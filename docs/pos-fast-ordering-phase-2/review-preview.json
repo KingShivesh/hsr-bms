@@ -1,0 +1,13 @@
+{
+  "url": "http://127.0.0.1:5197/cafe-pos",
+  "api": "http://127.0.0.1:8017",
+  "apiPid": 33882,
+  "uiPid": 33883,
+  "database": "Disposable local SQLite; QA fixture removed, normal local defaults may be bootstrapped",
+  "production": false,
+  "health": {
+    "status": "ok",
+    "service": "HSR Snooker Cafe BMS",
+    "revision": ""
+  }
+}

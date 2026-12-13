@@ -5,6 +5,20 @@ based on deployed main `c00402b`. Awaiting owner approval; NOT merged/deployed.
 Report date: 13 December 2026, IST. No production business records were accessed
 or mutated for these tests. No Phase 3 checkout build or SSE expansion was started.
 
+Review commits: `a18fdd8` (shared contrast repair), `abcef98` (fast ordering,
+tests and visual evidence). Independent branch run:
+[Backend production parity](https://github.com/KingShivesh/hsr-bms/actions/runs/49144791800).
+Its exact code SHA and final result are saved in `github-ci.json`; subsequent
+report-only commits do not change the verified application source.
+**Final CI result: success**, both `financial-client` and `postgres-parity`,
+for exact application commit `abcef98085d10bb6f3b50847377be58379005ae7`.
+
+Local review: http://127.0.0.1:5197/cafe-pos (admin/admin123, local only).
+The QA catalog/sessions/tickets were deliberately cleared after capture, so
+this starts empty; add local menu items in Inventory to try ordering. Your
+separate Phase 1 preview on 5193 was not reset. Preview process information is
+in `review-preview.json`; screenshot/video fixtures show the populated test.
+
 ## What Changed
 
 | Scope | Implementation |

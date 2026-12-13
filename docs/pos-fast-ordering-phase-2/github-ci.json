@@ -1,0 +1,21 @@
+{
+  "id": 49144791800,
+  "sha": "abcef98085d10bb6f3b50847377be58379005ae7",
+  "status": "completed",
+  "conclusion": "success",
+  "url": "https://github.com/KingShivesh/hsr-bms/actions/runs/49144791800",
+  "created_at": "2026-12-13T18:07:35Z",
+  "updated_at": "2026-12-13T18:10:26Z",
+  "codeCommit": "abcef98085d10bb6f3b50847377be58379005ae7",
+  "merged": false,
+  "jobs": [
+    {
+      "name": "postgres-parity",
+      "conclusion": "success"
+    },
+    {
+      "name": "financial-client",
+      "conclusion": "success"
+    }
+  ]
+}
