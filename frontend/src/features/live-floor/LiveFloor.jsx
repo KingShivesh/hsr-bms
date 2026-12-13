@@ -349,9 +349,8 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
         }}
       />}
       <Modal open={!!foodTable?.session} portal title={`Session food · ${String(foodTableId).toUpperCase()}`} onClose={() => setFoodTableId("")} closeDisabled={foodSaving} className="lf-food-modal" size="lg">
-        <ProductSelector tableId={foodTableId} sessionKey={foodTable?.session?.session_key} players={foodTable?.session?.players || []} onOptimistic={beginFoodChange} onSavingChange={setFoodSaving} onAdded={data => {
-          if (data?.item) setFloor(current => ({ ...current, tables: current.tables.map(row => row.id !== foodTableId || row.session?.session_key !== foodTable?.session?.session_key ? row : ({ ...row, session: { ...row.session, food_items: [...(row.session.food_items || []).filter(item => item.id !== data.item.id), data.item], food_total: data.food_total } })) }));
-          setFoodTableId(""); scheduleFloorRefresh();
+        <ProductSelector tableId={foodTableId} sessionKey={foodTable?.session?.session_key} players={foodTable?.session?.players || []} onOptimistic={beginFoodChange} onSavingChange={setFoodSaving} onAdded={async () => {
+          await loadFloor(); setFoodTableId("");
         }} />
       </Modal>
       <CheckoutPanel table={checkoutTable} open={!!checkoutTable} onClose={() => setCheckoutTableId("")} onComplete={loadFloor} onPendingChange={closing} />

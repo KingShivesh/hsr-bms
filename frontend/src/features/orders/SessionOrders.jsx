@@ -29,6 +29,7 @@ function OrderLine({ row, table, onChanged, onOptimistic }) {
   return <section className="session-order-line" aria-label={row.item} aria-busy={busy}>
     <div className="session-order-line-head"><strong>{row.item}</strong><b>{formatCurrency(row.price)}</b></div>
     <p>{row.served ? "Served" : "Pending"}{row.player_name ? ` · ${row.player_name}` : ""}</p>
+    {row.notes && <p>Note: {row.notes}</p>}
     {error && <Alert tone="danger">{error}</Alert>}
     <div className="session-order-edit">
       <label>Quantity<Input aria-label={`Quantity for ${row.item}`} type="number" min={1} max={100} step={1} value={quantity} disabled={busy} onChange={event => setQuantity(event.target.value)} /></label>

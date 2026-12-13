@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Boolean, Float, Text, UniqueConstraint, ForeignKey
+from sqlalchemy import Column, Integer, String, Boolean, Float, Text, UniqueConstraint, ForeignKey, false
 from database import Base
 
 class ClubProfile(Base):
@@ -215,6 +215,7 @@ class MenuItem(Base):
     price     = Column(Integer)
     category  = Column(String,  default="Snacks")
     available = Column(Boolean, default=True)
+    low_stock = Column(Boolean, default=False, server_default=false(), nullable=False)
 
 class FoodOnlyOrder(Base):
     __tablename__ = "food_only_orders"
@@ -226,6 +227,23 @@ class FoodOnlyOrder(Base):
     total         = Column(Integer)
     payment_method = Column(String, default="Cash")
     cancelled_at = Column(Float, default=0, nullable=False)
+
+class OrderTicket(Base):
+    __tablename__ = "order_tickets"
+    id = Column(String(40), primary_key=True)
+    target = Column(String(20), nullable=False)
+    table_id = Column(String(20), default="")
+    session_key = Column(String(255), default="", index=True)
+    player_name = Column(String(80), default="")
+    customer_name = Column(String(80), default="")
+    payment_method = Column(String(20), default="Cash")
+    items_json = Column(Text, default="[]", nullable=False)
+    status = Column(String(20), default="held", nullable=False, index=True)
+    version = Column(Integer, default=1, nullable=False)
+    created_at = Column(Float, nullable=False)
+    updated_at = Column(Float, nullable=False)
+    food_order_id = Column(Integer, nullable=True, index=True)
+    cancelled_from_status = Column(String(20), default="")
 
 class TableMaintenance(Base):
     __tablename__ = "table_maintenance"

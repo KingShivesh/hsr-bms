@@ -20,6 +20,7 @@ from routers.bookings import eligible_booking, booking_prices
 from session_controls import CheckoutProposal, checkout_context, controls
 from session_food import session_food_lines, store_session_food
 from money import MoneyRequest, assert_day_open
+from ordering import locked_held, sent_ticket, sync_session_line, request_payload
 
 router = APIRouter()
 MAX_SESSION_DURATION_MINUTES = 12 * 60
@@ -94,12 +95,15 @@ class FoodItem(BaseModel):
     mrp:  int | None = Field(default=None, ge=1, le=100000)
     session_key: str | None = None
     player_name: str = ""
+    notes: str = Field(default="", max_length=240)
 
 
 class FoodCart(BaseModel):
     session_key: str = Field(min_length=1)
     player_name: str = Field(default="", max_length=80)
     items: list[FoodItem] = Field(min_length=1, max_length=100)
+    ticket_id: str | None = None
+    ticket_version: int | None = Field(default=None, ge=1)
 
 
 class PauseState(BaseModel):
@@ -1329,6 +1333,10 @@ def transfer_session(
     for frame in frames:
         frame.table_id = target_id
         frame.session_key = new_key
+    for ticket in db.query(models.OrderTicket).filter_by(session_key=old_key).all():
+        ticket.table_id = target_id
+        ticket.version += 1
+        ticket.updated_at = time.time() * 1000
     record_session_event(
         db,
         event_type="session_transferred",
@@ -1517,7 +1525,7 @@ def add_food(
     db: Session = Depends(get_mutation_db),
     user: dict = Depends(get_current_claims),
 ):
-    intent = MoneyRequest(db, request, user, body.model_dump())
+    intent = MoneyRequest(db, request, user, request_payload(body))
     if intent.replay is not None:
         return intent.replay
     table_id = require_known_table_id(table_id)
@@ -1534,10 +1542,11 @@ def add_food(
     return response
 
 
+@router.post("/{table_id}/send-food")
 @router.post("/{table_id}/food-order")
 def add_food_cart(table_id: str, body: FoodCart, background_tasks: BackgroundTasks, request: Request,
     db: Session = Depends(get_mutation_db), user: dict = Depends(get_current_claims)):
-    intent = MoneyRequest(db, request, user, body.model_dump())
+    intent = MoneyRequest(db, request, user, request_payload(body))
     if intent.replay is not None:
         return intent.replay
     table_id = require_known_table_id(table_id)
@@ -1545,10 +1554,13 @@ def add_food_cart(table_id: str, body: FoodCart, background_tasks: BackgroundTas
     if not sess or sess.session_key != body.session_key:
         raise HTTPException(409, "This cart is for an earlier session. Refresh the table.")
     assert_day_open(db)
+    held = locked_held(db, body.ticket_id, body.ticket_version, target="table", table_id=table_id, session_key=sess.session_key)
     lines = [append_food_line(db, sess, FoodItem(**{
         **item.model_dump(), "session_key": body.session_key, "player_name": body.player_name,
     }), user["username"]) for item in body.items]
-    response = intent.remember({"ok": True, "food_total": sess.food_total, "items": lines},
+    ticket = sent_ticket(db, held, target="table", table_id=table_id, session_key=sess.session_key,
+        player_name=body.player_name, items=lines, actor=user["username"])
+    response = intent.remember({"ok": True, "food_total": sess.food_total, "items": lines, "ticket": ticket},
         kind="session_food", resource_id=sess.session_key)
     db.commit()
     queue_realtime_event(background_tasks, "session.orders.updated", "floor", "live-floor", "session-orders")
@@ -1589,6 +1601,8 @@ def append_food_line(db, sess, body, actor):
             raise HTTPException(status_code=400, detail="Select a valid player for this table.")
         player_name = player_lookup[player_name.lower()]
     line = {"id": uuid.uuid4().hex, "item": item_name, "qty": body.qty, "price": price, "unit_price": unit_price, "served": False}
+    if body.notes.strip():
+        line["notes"] = body.notes.strip()
     if player_name:
         line["player_name"] = player_name
     items.append(line)
@@ -1644,6 +1658,7 @@ def change_session_food(db, table_id, order_id, session_key, *, quantity=None, s
     if before == line:
         return sess, False
     store_session_food(sess, rows)
+    sync_session_line(db, sess.session_key, line)
     record_session_event(db, event_type="food_cancelled" if cancel else "food_updated", table_id=table_id,
         session_key=sess.session_key, actor=actor, detail=f"{line['item']} {'cancelled' if cancel else 'updated'}", payload={"before": before, "after": line})
     log_action(db, "food_cancel" if cancel else "food_update", f"{table_id.upper()} {line['item']} {'cancelled' if cancel else 'updated'}", table_id=table_id, staff=actor)

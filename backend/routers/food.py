@@ -1,4 +1,4 @@
-from fastapi import APIRouter, BackgroundTasks, HTTPException, Depends, Request
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Depends, Request, Query
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 from database import get_db, get_mutation_db
@@ -10,6 +10,7 @@ from realtime import queue_realtime_event
 from audit import log_action
 from deps import get_current_claims
 from money import MoneyRequest, assert_day_open
+from ordering import HeldOrder, save_hold, payload as ticket_payload, locked_held, sent_ticket, change_status, request_payload
 
 router = APIRouter()
 PAYMENT_METHODS = {"Cash", "UPI", "Card"}
@@ -18,11 +19,14 @@ class FoodOrderItem(BaseModel):
     item: str = Field(min_length=1, max_length=80)
     qty:  int = Field(ge=1, le=100)
     mrp:  int | None = Field(default=None, ge=1, le=100000)
+    notes: str = Field(default="", max_length=240)
 
 class FoodOnlyOrderBody(BaseModel):
     customer_name: str = Field(default="", max_length=80)
-    items:         List[FoodOrderItem]
+    items:         List[FoodOrderItem] = Field(max_length=100)
     payment_method: Literal["Cash", "UPI", "Card"] = "Cash"
+    ticket_id: str | None = None
+    ticket_version: int | None = Field(default=None, ge=1)
 
 class RestoreFoodOrderBody(BaseModel):
     date: str = Field(default="", max_length=80)
@@ -46,6 +50,7 @@ def _food_order_payload(order: models.FoodOnlyOrder):
         "payment_method": order.payment_method or "Cash",
     }
 
+@router.post("/send")
 @router.post("/order")
 def place_food_order(
     body: FoodOnlyOrderBody,
@@ -54,10 +59,11 @@ def place_food_order(
     db: Session = Depends(get_mutation_db),
     user: dict = Depends(get_current_claims),
 ):
-    intent = MoneyRequest(db, request, user, body.model_dump())
+    intent = MoneyRequest(db, request, user, request_payload(body))
     if intent.replay is not None:
         return intent.replay
     assert_day_open(db)
+    held = locked_held(db, body.ticket_id, body.ticket_version, target="counter")
     if not body.items:
         raise HTTPException(status_code=400, detail="No items in order")
     payment_method = body.payment_method
@@ -82,7 +88,7 @@ def place_food_order(
             raise HTTPException(409, "This menu price needs owner review before ordering")
         price = unit_price * fi.qty
         total += price
-        order.append({"item": item_name, "qty": fi.qty, "price": price})
+        order.append({"item": item_name, "qty": fi.qty, "price": price, **({"notes": fi.notes.strip()} if fi.notes.strip() else {})})
 
     saved = models.FoodOnlyOrder(
         date          = format_ist_now(),
@@ -94,8 +100,10 @@ def place_food_order(
     )
     db.add(saved)
     db.flush()
+    ticket = sent_ticket(db, held, target="counter", items=order, actor=user["username"],
+        customer_name=body.customer_name, payment_method=payment_method, food_order_id=saved.id)
     response = intent.remember({"ok": True, "id": saved.id, "total": total, "items": order,
-        "payment_method": payment_method}, kind="food_order", resource_id=saved.id)
+        "payment_method": payment_method, "ticket": ticket}, kind="food_order", resource_id=saved.id)
     db.commit()
     queue_realtime_event(background_tasks, "order.placed", "orders", "orders", "food-stats")
     return response
@@ -119,6 +127,10 @@ def cancel_food_order(
         return {"ok": True}
     assert_day_open(db, row=order)
     order.cancelled_at = time.time() * 1000
+    for ticket in db.query(models.OrderTicket).filter_by(food_order_id=order_id).all():
+        ticket.cancelled_from_status, ticket.status = ticket.status, "cancelled"
+        ticket.version += 1
+        ticket.updated_at = time.time() * 1000
     log_action(db, "order_cancel", f"Cafe order {order.id} cancelled", staff=claims["username"], amount=order.total)
     db.commit()
     queue_realtime_event(background_tasks, "order.cancelled", "orders", "orders", "food-stats")
@@ -140,11 +152,66 @@ def restore_food_order(
     assert_day_open(db, row=order)
     # Undo restores only the persisted receipt, never client-supplied financial data.
     order.cancelled_at = 0
+    for ticket in db.query(models.OrderTicket).filter_by(food_order_id=order_id).all():
+        ticket.status = ticket.cancelled_from_status or "new"
+        ticket.version += 1
+        ticket.updated_at = time.time() * 1000
     log_action(db, "order_restore", f"Cafe order {order.id} restored", staff=claims["username"], amount=order.total)
     db.commit()
     db.refresh(order)
     queue_realtime_event(background_tasks, "order.restored", "orders", "orders", "food-stats")
     return _food_order_payload(order)
+
+
+class TicketStatusBody(BaseModel):
+    status: Literal["preparing", "ready", "served"]
+    version: int = Field(ge=1)
+
+
+@router.get("/tickets")
+def get_tickets(status: Literal["all", "active", "held", "new", "preparing", "ready", "served", "cancelled"] = "all",
+    session_key: str = "", offset: int = Query(default=0, ge=0), limit: int = Query(default=50, ge=1, le=100), db: Session = Depends(get_db)):
+    query = db.query(models.OrderTicket)
+    if session_key:
+        query = query.filter_by(session_key=session_key)
+    if status == "active":
+        query = query.filter(models.OrderTicket.status.notin_(["served", "cancelled"]))
+    elif status != "all":
+        query = query.filter_by(status=status)
+    query = query.order_by(models.OrderTicket.created_at if status in {"active", "held", "new", "preparing", "ready"} else models.OrderTicket.updated_at.desc(), models.OrderTicket.id)
+    rows = query.offset(offset).limit(limit + 1).all()
+    return {"tickets": [ticket_payload(ticket) for ticket in rows[:limit]], "has_more": len(rows) > limit}
+
+
+@router.post("/tickets/hold")
+def hold_ticket(body: HeldOrder, db: Session = Depends(get_mutation_db), user: dict = Depends(get_current_claims)):
+    ticket = save_hold(db, body, user["username"])
+    result = ticket_payload(ticket)
+    db.commit()
+    return result
+
+
+@router.patch("/tickets/{ticket_id}")
+def update_ticket(ticket_id: str, body: TicketStatusBody, db: Session = Depends(get_mutation_db), user: dict = Depends(get_current_claims)):
+    ticket = db.query(models.OrderTicket).filter_by(id=ticket_id).with_for_update().first()
+    if not ticket:
+        raise HTTPException(404, "Ticket not found")
+    change_status(db, ticket, body.status, body.version, user["username"])
+    result = ticket_payload(ticket)
+    db.commit()
+    return result
+
+
+@router.delete("/tickets/{ticket_id}")
+def discard_held_ticket(ticket_id: str, version: int, db: Session = Depends(get_mutation_db), user: dict = Depends(get_current_claims)):
+    ticket = db.query(models.OrderTicket).filter_by(id=ticket_id).with_for_update().first()
+    if not ticket or ticket.status != "held" or ticket.version != version:
+        raise HTTPException(409, "Only the current held draft can be discarded. Reload tickets.")
+    ticket.status, ticket.updated_at = "cancelled", time.time() * 1000
+    ticket.version += 1
+    log_action(db, "held_order_discarded", f"Discarded held order {ticket.id[:8]}", staff=user["username"])
+    db.commit()
+    return {"ok": True}
 
 @router.get("/stats")
 def get_food_stats(db: Session = Depends(get_db)):

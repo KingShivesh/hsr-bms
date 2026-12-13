@@ -1,0 +1,1165 @@
+{
+  "baseline": "c00402b",
+  "scope": "Matched local fixtures; original before/after screenshots without retouching",
+  "captures": [
+    {
+      "stage": "before",
+      "width": 1440,
+      "theme": "light",
+      "floor": {
+        "overflow": 0,
+        "send": [],
+        "clipped": []
+      },
+      "contrast": [],
+      "inventoryContrast": [],
+      "varianceContrast": [
+        {
+          "route": "/daily-closing",
+          "theme": "light",
+          "state": "cash-variance",
+          "selector": "div.closing-variance.warn",
+          "kind": "text",
+          "text": "Expected cash ₹240 · Variance -₹240",
+          "color": "rgb(147, 96, 0)",
+          "foreground": {
+            "r": 147,
+            "g": 96,
+            "b": 0,
+            "a": 1
+          },
+          "background": {
+            "r": 230.58823529411765,
+            "g": 223.52941176470588,
+            "b": 209.5529411764706,
+            "a": 1
+          },
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "ratio": 4.07,
+          "required": 4.5,
+          "gradient": false,
+          "boxes": [
+            {
+              "x": 982.59375,
+              "y": 1064,
+              "width": 110.234375,
+              "height": 17
+            },
+            {
+              "x": 1092.828125,
+              "y": 1064,
+              "width": 35.03125,
+              "height": 17
+            },
+            {
+              "x": 1127.859375,
+              "y": 1064,
+              "width": 118.109375,
+              "height": 17
+            }
+          ]
+        }
+      ],
+      "checkbox": null,
+      "errors": []
+    },
+    {
+      "stage": "before",
+      "width": 1440,
+      "theme": "dark",
+      "floor": {
+        "overflow": 0,
+        "send": [],
+        "clipped": []
+      },
+      "contrast": [],
+      "inventoryContrast": [],
+      "varianceContrast": [
+        {
+          "route": "/daily-closing",
+          "theme": "dark",
+          "state": "cash-variance",
+          "selector": "div.closing-variance.warn",
+          "kind": "text",
+          "text": "Expected cash ₹240 · Variance -₹240",
+          "color": "rgb(242, 189, 88)",
+          "foreground": {
+            "r": 242,
+            "g": 189,
+            "b": 88,
+            "a": 1
+          },
+          "background": {
+            "r": 48.62352941176471,
+            "g": 41.56470588235294,
+            "b": 30.894117647058824,
+            "a": 1
+          },
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "ratio": 8.28,
+          "required": 4.5,
+          "gradient": false,
+          "boxes": [
+            {
+              "x": 982.59375,
+              "y": 1064,
+              "width": 110.234375,
+              "height": 17
+            },
+            {
+              "x": 1092.828125,
+              "y": 1064,
+              "width": 35.03125,
+              "height": 17
+            },
+            {
+              "x": 1127.859375,
+              "y": 1064,
+              "width": 118.109375,
+              "height": 17
+            }
+          ]
+        }
+      ],
+      "checkbox": null,
+      "errors": []
+    },
+    {
+      "stage": "before",
+      "width": 375,
+      "theme": "light",
+      "floor": {
+        "overflow": 0,
+        "send": [],
+        "clipped": []
+      },
+      "contrast": [],
+      "inventoryContrast": [],
+      "varianceContrast": [
+        {
+          "route": "/daily-closing",
+          "theme": "light",
+          "state": "cash-variance",
+          "selector": "div.closing-variance.warn",
+          "kind": "text",
+          "text": "Expected cash ₹240 · Variance -₹240",
+          "color": "rgb(147, 96, 0)",
+          "foreground": {
+            "r": 147,
+            "g": 96,
+            "b": 0,
+            "a": 1
+          },
+          "background": {
+            "r": 230.58823529411765,
+            "g": 223.52941176470588,
+            "b": 209.5529411764706,
+            "a": 1
+          },
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "ratio": 4.07,
+          "required": 4.5,
+          "gradient": false,
+          "boxes": [
+            {
+              "x": 105,
+              "y": 2832.25,
+              "width": 110.234375,
+              "height": 17
+            },
+            {
+              "x": 215.234375,
+              "y": 2832.25,
+              "width": 35.03125,
+              "height": 17
+            },
+            {
+              "x": 250.265625,
+              "y": 2832.25,
+              "width": 83.078125,
+              "height": 17
+            },
+            {
+              "x": 105,
+              "y": 2854.25,
+              "width": 35.03125,
+              "height": 17
+            }
+          ]
+        }
+      ],
+      "checkbox": null,
+      "errors": []
+    },
+    {
+      "stage": "before",
+      "width": 375,
+      "theme": "dark",
+      "floor": {
+        "overflow": 0,
+        "send": [],
+        "clipped": []
+      },
+      "contrast": [],
+      "inventoryContrast": [],
+      "varianceContrast": [
+        {
+          "route": "/daily-closing",
+          "theme": "dark",
+          "state": "cash-variance",
+          "selector": "div.closing-variance.warn",
+          "kind": "text",
+          "text": "Expected cash ₹240 · Variance -₹240",
+          "color": "rgb(242, 189, 88)",
+          "foreground": {
+            "r": 242,
+            "g": 189,
+            "b": 88,
+            "a": 1
+          },
+          "background": {
+            "r": 48.62352941176471,
+            "g": 41.56470588235294,
+            "b": 30.894117647058824,
+            "a": 1
+          },
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "ratio": 8.28,
+          "required": 4.5,
+          "gradient": false,
+          "boxes": [
+            {
+              "x": 105,
+              "y": 2832.25,
+              "width": 110.234375,
+              "height": 17
+            },
+            {
+              "x": 215.234375,
+              "y": 2832.25,
+              "width": 35.03125,
+              "height": 17
+            },
+            {
+              "x": 250.265625,
+              "y": 2832.25,
+              "width": 83.078125,
+              "height": 17
+            },
+            {
+              "x": 105,
+              "y": 2854.25,
+              "width": 35.03125,
+              "height": 17
+            }
+          ]
+        }
+      ],
+      "checkbox": null,
+      "errors": []
+    },
+    {
+      "stage": "before",
+      "width": 414,
+      "theme": "light",
+      "floor": {
+        "overflow": 0,
+        "send": [],
+        "clipped": []
+      },
+      "contrast": [],
+      "inventoryContrast": [],
+      "varianceContrast": [
+        {
+          "route": "/daily-closing",
+          "theme": "light",
+          "state": "cash-variance",
+          "selector": "div.closing-variance.warn",
+          "kind": "text",
+          "text": "Expected cash ₹240 · Variance -₹240",
+          "color": "rgb(147, 96, 0)",
+          "foreground": {
+            "r": 147,
+            "g": 96,
+            "b": 0,
+            "a": 1
+          },
+          "background": {
+            "r": 230.58823529411765,
+            "g": 223.52941176470588,
+            "b": 209.5529411764706,
+            "a": 1
+          },
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "ratio": 4.07,
+          "required": 4.5,
+          "gradient": false,
+          "boxes": [
+            {
+              "x": 105,
+              "y": 2569.5,
+              "width": 110.234375,
+              "height": 17
+            },
+            {
+              "x": 215.234375,
+              "y": 2569.5,
+              "width": 35.03125,
+              "height": 17
+            },
+            {
+              "x": 250.265625,
+              "y": 2569.5,
+              "width": 118.109375,
+              "height": 17
+            }
+          ]
+        }
+      ],
+      "checkbox": null,
+      "errors": []
+    },
+    {
+      "stage": "before",
+      "width": 414,
+      "theme": "dark",
+      "floor": {
+        "overflow": 0,
+        "send": [],
+        "clipped": []
+      },
+      "contrast": [],
+      "inventoryContrast": [],
+      "varianceContrast": [
+        {
+          "route": "/daily-closing",
+          "theme": "dark",
+          "state": "cash-variance",
+          "selector": "div.closing-variance.warn",
+          "kind": "text",
+          "text": "Expected cash ₹240 · Variance -₹240",
+          "color": "rgb(242, 189, 88)",
+          "foreground": {
+            "r": 242,
+            "g": 189,
+            "b": 88,
+            "a": 1
+          },
+          "background": {
+            "r": 48.62352941176471,
+            "g": 41.56470588235294,
+            "b": 30.894117647058824,
+            "a": 1
+          },
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "ratio": 8.28,
+          "required": 4.5,
+          "gradient": false,
+          "boxes": [
+            {
+              "x": 105,
+              "y": 2569.5,
+              "width": 110.234375,
+              "height": 17
+            },
+            {
+              "x": 215.234375,
+              "y": 2569.5,
+              "width": 35.03125,
+              "height": 17
+            },
+            {
+              "x": 250.265625,
+              "y": 2569.5,
+              "width": 118.109375,
+              "height": 17
+            }
+          ]
+        }
+      ],
+      "checkbox": null,
+      "errors": []
+    },
+    {
+      "stage": "after",
+      "width": 1440,
+      "theme": "light",
+      "floor": {
+        "overflow": 0,
+        "send": [
+          {
+            "text": "Hold order",
+            "x": 898.03125,
+            "y": 860,
+            "width": 122.96875,
+            "height": 44,
+            "top": 860,
+            "right": 1021,
+            "bottom": 904,
+            "left": 898.03125
+          },
+          {
+            "text": "Send order",
+            "x": 1029,
+            "y": 860,
+            "width": 130,
+            "height": 44,
+            "top": 860,
+            "right": 1159,
+            "bottom": 904,
+            "left": 1029
+          }
+        ],
+        "clipped": [
+          {
+            "text": "Hold order",
+            "visible": true,
+            "disabled": true
+          },
+          {
+            "text": "Send order",
+            "visible": true,
+            "disabled": true
+          }
+        ]
+      },
+      "contrast": [],
+      "inventoryContrast": [],
+      "varianceContrast": [
+        {
+          "route": "/daily-closing",
+          "theme": "light",
+          "state": "cash-variance",
+          "selector": "div.closing-variance.warn",
+          "kind": "text",
+          "text": "Expected cash ₹240 · Variance -₹240",
+          "color": "rgb(24, 24, 27)",
+          "foreground": {
+            "r": 24,
+            "g": 24,
+            "b": 27,
+            "a": 1
+          },
+          "background": {
+            "r": 230.58823529411765,
+            "g": 223.52941176470588,
+            "b": 209.5529411764706,
+            "a": 1
+          },
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "ratio": 13.43,
+          "required": 4.5,
+          "gradient": false,
+          "boxes": [
+            {
+              "x": 982.59375,
+              "y": 1064,
+              "width": 110.234375,
+              "height": 17
+            },
+            {
+              "x": 1092.828125,
+              "y": 1064,
+              "width": 35.03125,
+              "height": 17
+            },
+            {
+              "x": 1127.859375,
+              "y": 1064,
+              "width": 118.109375,
+              "height": 17
+            }
+          ]
+        }
+      ],
+      "checkbox": {
+        "x": 481,
+        "y": 576.5,
+        "width": 478,
+        "height": 48,
+        "top": 576.5,
+        "right": 959,
+        "bottom": 624.5,
+        "left": 481
+      },
+      "errors": []
+    },
+    {
+      "stage": "after",
+      "width": 1440,
+      "theme": "dark",
+      "floor": {
+        "overflow": 0,
+        "send": [
+          {
+            "text": "Hold order",
+            "x": 898.03125,
+            "y": 860,
+            "width": 122.96875,
+            "height": 44,
+            "top": 860,
+            "right": 1021,
+            "bottom": 904,
+            "left": 898.03125
+          },
+          {
+            "text": "Send order",
+            "x": 1029,
+            "y": 860,
+            "width": 130,
+            "height": 44,
+            "top": 860,
+            "right": 1159,
+            "bottom": 904,
+            "left": 1029
+          }
+        ],
+        "clipped": [
+          {
+            "text": "Hold order",
+            "visible": true,
+            "disabled": true
+          },
+          {
+            "text": "Send order",
+            "visible": true,
+            "disabled": true
+          }
+        ]
+      },
+      "contrast": [],
+      "inventoryContrast": [],
+      "varianceContrast": [
+        {
+          "route": "/daily-closing",
+          "theme": "dark",
+          "state": "cash-variance",
+          "selector": "div.closing-variance.warn",
+          "kind": "text",
+          "text": "Expected cash ₹240 · Variance -₹240",
+          "color": "rgb(250, 250, 250)",
+          "foreground": {
+            "r": 250,
+            "g": 250,
+            "b": 250,
+            "a": 1
+          },
+          "background": {
+            "r": 48.62352941176471,
+            "g": 41.56470588235294,
+            "b": 30.894117647058824,
+            "a": 1
+          },
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "ratio": 13.65,
+          "required": 4.5,
+          "gradient": false,
+          "boxes": [
+            {
+              "x": 982.59375,
+              "y": 1064,
+              "width": 110.234375,
+              "height": 17
+            },
+            {
+              "x": 1092.828125,
+              "y": 1064,
+              "width": 35.03125,
+              "height": 17
+            },
+            {
+              "x": 1127.859375,
+              "y": 1064,
+              "width": 118.109375,
+              "height": 17
+            }
+          ]
+        }
+      ],
+      "checkbox": {
+        "x": 481,
+        "y": 576.5,
+        "width": 478,
+        "height": 48,
+        "top": 576.5,
+        "right": 959,
+        "bottom": 624.5,
+        "left": 481
+      },
+      "errors": []
+    },
+    {
+      "stage": "after",
+      "width": 375,
+      "theme": "light",
+      "floor": {
+        "overflow": 0,
+        "send": [
+          {
+            "text": "Hold order",
+            "x": 37,
+            "y": 723,
+            "width": 146.5,
+            "height": 44,
+            "top": 723,
+            "right": 183.5,
+            "bottom": 767,
+            "left": 37
+          },
+          {
+            "text": "Send order",
+            "x": 191.5,
+            "y": 723,
+            "width": 146.5,
+            "height": 44,
+            "top": 723,
+            "right": 338,
+            "bottom": 767,
+            "left": 191.5
+          }
+        ],
+        "clipped": [
+          {
+            "text": "Hold order",
+            "visible": true,
+            "disabled": true
+          },
+          {
+            "text": "Send order",
+            "visible": true,
+            "disabled": true
+          }
+        ]
+      },
+      "contrast": [],
+      "inventoryContrast": [],
+      "varianceContrast": [
+        {
+          "route": "/daily-closing",
+          "theme": "light",
+          "state": "cash-variance",
+          "selector": "div.closing-variance.warn",
+          "kind": "text",
+          "text": "Expected cash ₹240 · Variance -₹240",
+          "color": "rgb(24, 24, 27)",
+          "foreground": {
+            "r": 24,
+            "g": 24,
+            "b": 27,
+            "a": 1
+          },
+          "background": {
+            "r": 230.58823529411765,
+            "g": 223.52941176470588,
+            "b": 209.5529411764706,
+            "a": 1
+          },
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "ratio": 13.43,
+          "required": 4.5,
+          "gradient": false,
+          "boxes": [
+            {
+              "x": 105,
+              "y": 2832.25,
+              "width": 110.234375,
+              "height": 17
+            },
+            {
+              "x": 215.234375,
+              "y": 2832.25,
+              "width": 35.03125,
+              "height": 17
+            },
+            {
+              "x": 250.265625,
+              "y": 2832.25,
+              "width": 83.078125,
+              "height": 17
+            },
+            {
+              "x": 105,
+              "y": 2854.25,
+              "width": 35.03125,
+              "height": 17
+            }
+          ]
+        }
+      ],
+      "checkbox": {
+        "x": 21,
+        "y": 506.5,
+        "width": 333,
+        "height": 48,
+        "top": 506.5,
+        "right": 354,
+        "bottom": 554.5,
+        "left": 21
+      },
+      "errors": []
+    },
+    {
+      "stage": "after",
+      "width": 375,
+      "theme": "dark",
+      "floor": {
+        "overflow": 0,
+        "send": [
+          {
+            "text": "Hold order",
+            "x": 37,
+            "y": 723,
+            "width": 146.5,
+            "height": 44,
+            "top": 723,
+            "right": 183.5,
+            "bottom": 767,
+            "left": 37
+          },
+          {
+            "text": "Send order",
+            "x": 191.5,
+            "y": 723,
+            "width": 146.5,
+            "height": 44,
+            "top": 723,
+            "right": 338,
+            "bottom": 767,
+            "left": 191.5
+          }
+        ],
+        "clipped": [
+          {
+            "text": "Hold order",
+            "visible": true,
+            "disabled": true
+          },
+          {
+            "text": "Send order",
+            "visible": true,
+            "disabled": true
+          }
+        ]
+      },
+      "contrast": [],
+      "inventoryContrast": [],
+      "varianceContrast": [
+        {
+          "route": "/daily-closing",
+          "theme": "dark",
+          "state": "cash-variance",
+          "selector": "div.closing-variance.warn",
+          "kind": "text",
+          "text": "Expected cash ₹240 · Variance -₹240",
+          "color": "rgb(250, 250, 250)",
+          "foreground": {
+            "r": 250,
+            "g": 250,
+            "b": 250,
+            "a": 1
+          },
+          "background": {
+            "r": 48.62352941176471,
+            "g": 41.56470588235294,
+            "b": 30.894117647058824,
+            "a": 1
+          },
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "ratio": 13.65,
+          "required": 4.5,
+          "gradient": false,
+          "boxes": [
+            {
+              "x": 105,
+              "y": 2832.25,
+              "width": 110.234375,
+              "height": 17
+            },
+            {
+              "x": 215.234375,
+              "y": 2832.25,
+              "width": 35.03125,
+              "height": 17
+            },
+            {
+              "x": 250.265625,
+              "y": 2832.25,
+              "width": 83.078125,
+              "height": 17
+            },
+            {
+              "x": 105,
+              "y": 2854.25,
+              "width": 35.03125,
+              "height": 17
+            }
+          ]
+        }
+      ],
+      "checkbox": {
+        "x": 21,
+        "y": 506.5,
+        "width": 333,
+        "height": 48,
+        "top": 506.5,
+        "right": 354,
+        "bottom": 554.5,
+        "left": 21
+      },
+      "errors": []
+    },
+    {
+      "stage": "after",
+      "width": 414,
+      "theme": "light",
+      "floor": {
+        "overflow": 0,
+        "send": [
+          {
+            "text": "Hold order",
+            "x": 37,
+            "y": 807,
+            "width": 166,
+            "height": 44,
+            "top": 807,
+            "right": 203,
+            "bottom": 851,
+            "left": 37
+          },
+          {
+            "text": "Send order",
+            "x": 211,
+            "y": 807,
+            "width": 166,
+            "height": 44,
+            "top": 807,
+            "right": 377,
+            "bottom": 851,
+            "left": 211
+          }
+        ],
+        "clipped": [
+          {
+            "text": "Hold order",
+            "visible": true,
+            "disabled": true
+          },
+          {
+            "text": "Send order",
+            "visible": true,
+            "disabled": true
+          }
+        ]
+      },
+      "contrast": [],
+      "inventoryContrast": [],
+      "varianceContrast": [
+        {
+          "route": "/daily-closing",
+          "theme": "light",
+          "state": "cash-variance",
+          "selector": "div.closing-variance.warn",
+          "kind": "text",
+          "text": "Expected cash ₹240 · Variance -₹240",
+          "color": "rgb(24, 24, 27)",
+          "foreground": {
+            "r": 24,
+            "g": 24,
+            "b": 27,
+            "a": 1
+          },
+          "background": {
+            "r": 230.58823529411765,
+            "g": 223.52941176470588,
+            "b": 209.5529411764706,
+            "a": 1
+          },
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "ratio": 13.43,
+          "required": 4.5,
+          "gradient": false,
+          "boxes": [
+            {
+              "x": 105,
+              "y": 2569.5,
+              "width": 110.234375,
+              "height": 17
+            },
+            {
+              "x": 215.234375,
+              "y": 2569.5,
+              "width": 35.03125,
+              "height": 17
+            },
+            {
+              "x": 250.265625,
+              "y": 2569.5,
+              "width": 118.109375,
+              "height": 17
+            }
+          ]
+        }
+      ],
+      "checkbox": {
+        "x": 21,
+        "y": 548.5,
+        "width": 372,
+        "height": 48,
+        "top": 548.5,
+        "right": 393,
+        "bottom": 596.5,
+        "left": 21
+      },
+      "errors": []
+    },
+    {
+      "stage": "after",
+      "width": 414,
+      "theme": "dark",
+      "floor": {
+        "overflow": 0,
+        "send": [
+          {
+            "text": "Hold order",
+            "x": 37,
+            "y": 807,
+            "width": 166,
+            "height": 44,
+            "top": 807,
+            "right": 203,
+            "bottom": 851,
+            "left": 37
+          },
+          {
+            "text": "Send order",
+            "x": 211,
+            "y": 807,
+            "width": 166,
+            "height": 44,
+            "top": 807,
+            "right": 377,
+            "bottom": 851,
+            "left": 211
+          }
+        ],
+        "clipped": [
+          {
+            "text": "Hold order",
+            "visible": true,
+            "disabled": true
+          },
+          {
+            "text": "Send order",
+            "visible": true,
+            "disabled": true
+          }
+        ]
+      },
+      "contrast": [],
+      "inventoryContrast": [],
+      "varianceContrast": [
+        {
+          "route": "/daily-closing",
+          "theme": "dark",
+          "state": "cash-variance",
+          "selector": "div.closing-variance.warn",
+          "kind": "text",
+          "text": "Expected cash ₹240 · Variance -₹240",
+          "color": "rgb(250, 250, 250)",
+          "foreground": {
+            "r": 250,
+            "g": 250,
+            "b": 250,
+            "a": 1
+          },
+          "background": {
+            "r": 48.62352941176471,
+            "g": 41.56470588235294,
+            "b": 30.894117647058824,
+            "a": 1
+          },
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "ratio": 13.65,
+          "required": 4.5,
+          "gradient": false,
+          "boxes": [
+            {
+              "x": 105,
+              "y": 2569.5,
+              "width": 110.234375,
+              "height": 17
+            },
+            {
+              "x": 215.234375,
+              "y": 2569.5,
+              "width": 35.03125,
+              "height": 17
+            },
+            {
+              "x": 250.265625,
+              "y": 2569.5,
+              "width": 118.109375,
+              "height": 17
+            }
+          ]
+        }
+      ],
+      "checkbox": {
+        "x": 21,
+        "y": 548.5,
+        "width": 372,
+        "height": 48,
+        "top": 548.5,
+        "right": 393,
+        "bottom": 596.5,
+        "left": 21
+      },
+      "errors": []
+    }
+  ],
+  "sharedSources": [
+    {
+      "file": "design-tokens.css",
+      "unchanged": true,
+      "sha256": "562f12e897f13864e8df81f6e7b79b580cf04d5cbdb977fc0a5a406eafd8aa59"
+    },
+    {
+      "file": "table-states.css",
+      "unchanged": true,
+      "sha256": "85edbbd6c47162d8308fddb21cc5a78d89f6a950903f2ef40b048fff3432eb24"
+    },
+    {
+      "file": "presentation.css",
+      "unchanged": true,
+      "sha256": "e04bfc9703ab89e44b99e8bcde954286ae50bafe3ac6544fcbe7c2e7d2ee6cc7"
+    },
+    {
+      "file": "index.css",
+      "unchanged": true,
+      "sha256": "6215bd8307ddf7c22fdb9fca97ffc20ab780b2d58cf3cd9d8a511e46e3d08caf"
+    },
+    {
+      "file": "main.jsx",
+      "unchanged": true,
+      "sha256": "55b96eb4a9ec843ce05a4569008fd485b2860338cbc4add2e93635bde955a7fd"
+    }
+  ],
+  "fonts": [
+    {
+      "path": "/assets/dm-mono-latin-400-normal--0xN8mdc.woff",
+      "sha256": "1736dbec4c2da8403e7cf80523dbe77b00bff5fe9b3c0f2a953032ad5d84869a",
+      "matchesVerifiedRelease": true,
+      "unchanged": true
+    },
+    {
+      "path": "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+      "sha256": "e1896b13b2b1bb112fac2f9571bd6c40e118746e77a4511edbf43fbb41bf3e1e",
+      "matchesVerifiedRelease": true,
+      "unchanged": true
+    },
+    {
+      "path": "/assets/dm-mono-latin-500-normal-CN8Miw6E.woff",
+      "sha256": "f9fbeef336ab52ff50c455d34ba361b686d4dc5f32b17e4ac5181606ff132e6b",
+      "matchesVerifiedRelease": true,
+      "unchanged": true
+    },
+    {
+      "path": "/assets/dm-mono-latin-500-normal-DRMDZjhP.woff2",
+      "sha256": "9964608a849396bd00c4bfd7034afe03486469dcf20b4f6b8cbdfdd310369951",
+      "matchesVerifiedRelease": true,
+      "unchanged": true
+    },
+    {
+      "path": "/assets/dm-mono-latin-ext-400-normal-1aZr6b2b.woff",
+      "sha256": "5357dcba4e325c781acf79d15fd21f740f4abb7ca3f0fad88af774bd94a74e78",
+      "matchesVerifiedRelease": true,
+      "unchanged": true
+    },
+    {
+      "path": "/assets/dm-mono-latin-ext-400-normal-C2zvOubV.woff2",
+      "sha256": "a52e19ebe0398c9c0f8fa28a0c5e9a6bc324f35d9f0881c9aa407d10af447175",
+      "matchesVerifiedRelease": true,
+      "unchanged": true
+    },
+    {
+      "path": "/assets/dm-mono-latin-ext-500-normal-BtRyHRi6.woff2",
+      "sha256": "8711f938c3f04f91e35ae64ebc7f2eecd800d2ae1c3542f6c837c758a50422f5",
+      "matchesVerifiedRelease": true,
+      "unchanged": true
+    },
+    {
+      "path": "/assets/dm-mono-latin-ext-500-normal-Dw3M13d8.woff",
+      "sha256": "244d27dd594826258c14fcfcc786e72af979448594887ff2c3f9553ab2f282a1",
+      "matchesVerifiedRelease": true,
+      "unchanged": true
+    },
+    {
+      "path": "/assets/syne-greek-wght-normal-5tOOQDeJ.woff2",
+      "sha256": "b9ade823e28b34c3a9c038ae698e659f64b66dabeed6c979e0bc347bfcc891a7",
+      "matchesVerifiedRelease": true,
+      "unchanged": true
+    },
+    {
+      "path": "/assets/syne-latin-ext-wght-normal-JjI8ZrW1.woff2",
+      "sha256": "83885b130cf2a67bc2fd6175d6f3c2875833552c1762b5943b51335038ae01f2",
+      "matchesVerifiedRelease": true,
+      "unchanged": true
+    },
+    {
+      "path": "/assets/syne-latin-wght-normal-BVsvWWA4.woff2",
+      "sha256": "68b623f0e45b905041b2edb9b2e4f563a505f13db1cd06b5f1946eb2e1f47048",
+      "matchesVerifiedRelease": true,
+      "unchanged": true
+    }
+  ],
+  "sheets": [
+    {
+      "file": "before-after-floor-picker-1440.png",
+      "legend": "Before left, after right; light above, dark below"
+    },
+    {
+      "file": "before-after-cafe-1440.png",
+      "legend": "Before left, after right; light above, dark below"
+    },
+    {
+      "file": "before-after-inventory-1440.png",
+      "legend": "Before left, after right; light above, dark below"
+    },
+    {
+      "file": "before-after-floor-picker-375.png",
+      "legend": "Before left, after right; light above, dark below"
+    },
+    {
+      "file": "before-after-cafe-375.png",
+      "legend": "Before left, after right; light above, dark below"
+    },
+    {
+      "file": "before-after-inventory-375.png",
+      "legend": "Before left, after right; light above, dark below"
+    },
+    {
+      "file": "before-after-floor-picker-414.png",
+      "legend": "Before left, after right; light above, dark below"
+    },
+    {
+      "file": "before-after-cafe-414.png",
+      "legend": "Before left, after right; light above, dark below"
+    },
+    {
+      "file": "before-after-inventory-414.png",
+      "legend": "Before left, after right; light above, dark below"
+    }
+  ]
+}

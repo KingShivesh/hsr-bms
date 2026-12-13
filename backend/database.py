@@ -77,6 +77,9 @@ def ensure_runtime_columns():
             "cancelled_at": "FLOAT NOT NULL DEFAULT 0",
             "payment_method": "VARCHAR(50) DEFAULT 'Cash'",
         },
+        "menu_items": {
+            "low_stock": "BOOLEAN NOT NULL DEFAULT FALSE",
+        },
         "members": {
             "current_balance": "INTEGER NOT NULL DEFAULT 0",
             "record_type": "VARCHAR(20) NOT NULL DEFAULT 'lp_member'",

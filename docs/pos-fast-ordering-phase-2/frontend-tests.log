@@ -1,0 +1,44 @@
+✔ uncertain request survives a full client recreation/reload (9.58925ms)
+✔ a confirmed order permits a new identical but distinct sale (1.982042ms)
+✔ payload changes and account changes do not share identities (1.631417ms)
+✔ conflicts and server errors retain the original intent (4.519ms)
+✔ definitive validation rejection releases the intent (1.028916ms)
+✔ concurrent preparations collapse to the same pending intent (0.598917ms)
+✔ unavailable persistence fails before a financial POST (0.61825ms)
+✔ only financial writes get the safety contract (0.482042ms)
+✔ uses only server supplied rounded points after a minute boundary (1.228042ms)
+✔ paused, frame, package and pending sessions do not extrapolate (0.337666ms)
+✔ expires lookahead and never selects points beyond its validity (0.367542ms)
+✔ older backend snapshots remain readable without a second billing formula (0.187792ms)
+✔ new REST snapshots replace estimates and no snapshot fields are mutated (1.243ms)
+✔ optimistic pause freezes the displayed estimate, not an older server amount (0.290208ms)
+✔ one tap adds and repeated taps increment without mutating the prior cart (3.7635ms)
+✔ different notes remain separate item variants (0.1765ms)
+✔ quantity and line caps agree with server constraints (0.254917ms)
+✔ legacy and object menu data are normalized fail-closed (0.437083ms)
+✔ subtotal uses menu prices and preserves the existing manual MRP plus 3 rule (0.46075ms)
+✔ send payload excludes UI IDs and new empty defaults for legacy intent compatibility (1.142833ms)
+✔ read timeouts share a 30s deadline, not three fresh timeouts (3.612708ms)
+✔ readiness has a bounded 75s wake budget (1.79575ms)
+✔ fast 503 reads retry twice then fail, and healthy retry returns data (1.438041ms)
+✔ post is never replayed (0.402459ms)
+✔ put is never replayed (1.095791ms)
+✔ patch is never replayed (0.294584ms)
+✔ delete is never replayed (0.233542ms)
+✔ 400 is not retried (0.2745ms)
+✔ 401 is not retried (0.2755ms)
+✔ 403 is not retried (0.311334ms)
+✔ 404 is not retried (0.215875ms)
+✔ 409 is not retried (0.211042ms)
+✔ 422 is not retried (0.18925ms)
+✔ 429 is not retried (0.192833ms)
+✔ cancellation and explicit noRetry never retry (0.630542ms)
+✔ abort while backing off cancels without another request (13.190709ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 222.208958
