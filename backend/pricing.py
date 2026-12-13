@@ -63,6 +63,7 @@ def calc_checkout(
     tariff_label: str = "",
     package_id: str = "",
     frame_count: int = 0,
+    gst_percent: float | None = None,
 ) -> dict:
     if tariff_mode == "frame":
         base_play = frame_count * (tariff_price or 0)
@@ -83,8 +84,9 @@ def calc_checkout(
     subtotal = play + food_total
     taxable = subtotal
 
-    settings = db.query(models.Settings).first()
-    gst_percent = settings.gst_percent if settings and settings.gst_percent else 0
+    if gst_percent is None:
+        settings = db.query(models.Settings).first()
+        gst_percent = settings.gst_percent if settings and settings.gst_percent else 0
     gst_amt = calc_gst(gst_percent, taxable)
     total = taxable + gst_amt
 

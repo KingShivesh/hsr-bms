@@ -188,6 +188,7 @@ def live_charge(db: Session, session: models.ActiveSession, elapsed_ms: float, s
         food_total=session.food_total or 0,
         peak_multiplier=session.rate_multiplier,
         peak_label=session.rate_label,
+        gst_percent=getattr(settings, "gst_percent", 0) or 0,
         **session_tariff(session, frames),
     )
     return {
@@ -211,6 +212,14 @@ def serialize_session(db: Session, session: models.ActiveSession, *, now_ms: flo
     if not players:
         players = [session.customer_name] if session.customer_name else []
     charge = live_charge(db, session, elapsed_ms, settings, frame_rows)
+    # Display-only lookahead uses the same calculator as checkout, including rounding.
+    projection = []
+    if not session.paused and (session.tariff_mode or "hourly") == "hourly":
+        next_minute = int(elapsed_ms // 60_000) + 1
+        for minute in range(next_minute, next_minute + 3):
+            boundary = minute * 60_000
+            projection.append({"after_elapsed_ms": boundary,
+                               **live_charge(db, session, boundary + 1, settings, frame_rows)})
     status = status_for_table(session=session)
     return {
         "table_id": normalize_table_id(session.table_id),
@@ -254,6 +263,7 @@ def serialize_session(db: Session, session: models.ActiveSession, *, now_ms: flo
             and (elapsed_ms / 1000 / 60) >= controls.alert_unbilled_minutes
         ),
         "running_total": charge["total"],
+        "display_projection": {"valid_for_ms": 120_000, "points": projection},
         "play_estimate": charge["play"],
         "status_key": status["key"],
         "status_label": status["label"],
