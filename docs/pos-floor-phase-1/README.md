@@ -3,7 +3,8 @@
 Date: 13 December 2026. Branch: `codex/pos-floor-phase-1`.
 Status: **owner-approved, merged and verified live on 13 December 2026**.
 Application merge: `5ba4334`; backend-first stage: `2709951`.
-See [deployment evidence](deployment/README.md). POS Phase 2 has not started.
+See [deployment evidence](deployment/README.md). POS Phase 2 was subsequently
+approved and deployed; see [its report](../pos-fast-ordering-phase-2/README.md).
 Based on audit `8f0a1ca`, whose application baseline is main `efd98b3`.
 No production account, record, credential or infrastructure was changed.
 The separate security branch and dirty desktop checkout are not included.
@@ -163,5 +164,6 @@ On an older backend the new frontend remains readable but cannot tick monetary
 estimates.
 
 The owner approved merging/deploying Phase 1 and explicitly required stopping
-before Phase 2. That is the current checkpoint; do not start fast ordering without
-a new instruction. The deployment adds no new production test/business records.
+before Phase 2. That was this phase's checkpoint; Phase 2 was later separately
+approved and deployed. See its report for the current stop-before-Phase-3 boundary.
+The Phase 1 deployment added no new production test/business records.

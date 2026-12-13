@@ -1,7 +1,9 @@
 # POS Phase 2: Fast Ordering
 
-Status: implemented and locally verified on `codex/pos-fast-ordering-phase-2`,
-based on deployed main `c00402b`. Awaiting owner approval; NOT merged/deployed.
+Status: **owner-approved, merged and verified live on 14 December 2026**.
+Backend-first stage `1361cfd`; application merge `0280e81`; test-only follow-up
+`67623fc`. See [deployment evidence](deployment/README.md). Based on deployed
+main `c00402b`; the original implementation branch was `codex/pos-fast-ordering-phase-2`.
 Report date: 13 December 2026, IST. No production business records were accessed
 or mutated for these tests. No Phase 3 checkout build or SSE expansion was started.
 
@@ -148,5 +150,7 @@ hard-guarded to `/private/tmp/hsr-pos2-qa.db`; never repoint it to production.
    do not drop tables or rewrite receipts. Reconcile/resolve any saved holds before
    later removing ticket support.
 
-Approval question: **May I merge and deploy POS Phase 2?** Phase 3 remains stopped
-until separately approved.
+The pre-deployment approval question was: **May I merge and deploy POS Phase 2?**
+The owner approved merge/deployment and confirmed an idle club/current backup.
+Phase 3 remains stopped until separately approved.
+The rollout is recorded in [deployment/README.md](deployment/README.md).

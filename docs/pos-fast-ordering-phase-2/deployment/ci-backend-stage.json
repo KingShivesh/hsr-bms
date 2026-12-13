@@ -1,0 +1,18 @@
+{
+  "id": 49163323756,
+  "sha": "1361cfd67d08a098107ceccecf4eed2efa69709f",
+  "status": "completed",
+  "conclusion": "failure",
+  "url": "https://github.com/KingShivesh/hsr-bms/actions/runs/49163323756",
+  "updatedAt": "2026-12-13T21:04:23Z",
+  "jobs": [
+    {
+      "name": "postgres-parity",
+      "conclusion": "failure"
+    },
+    {
+      "name": "financial-client",
+      "conclusion": "success"
+    }
+  ]
+}

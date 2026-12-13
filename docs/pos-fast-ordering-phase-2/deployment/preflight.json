@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-13T21:01:23.871Z",
+  "scope": "Public read-only preflight; owner confirmed idle club and current backup",
+  "samples": [
+    {
+      "url": "https://hsr-bms-backend.onrender.com/health",
+      "status": 200,
+      "value": {
+        "status": "ok",
+        "service": "HSR Snooker Cafe BMS",
+        "revision": "5ba4334262402d5a048629bb430af99f7cef15ca"
+      }
+    },
+    {
+      "url": "https://hsr-bms-backend.onrender.com/ready",
+      "status": 200,
+      "value": {
+        "status": "ok",
+        "service": "HSR Snooker Cafe BMS",
+        "database": "ok",
+        "financial_integrity_version": 2
+      }
+    },
+    {
+      "url": "https://hsr-bms.vercel.app/login",
+      "status": 200,
+      "value": "/assets/index-g58AJEtS.js"
+    }
+  ]
+}

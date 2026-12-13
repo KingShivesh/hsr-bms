@@ -1,0 +1,28 @@
+/private/tmp/hsr-pos-audit-venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+INFO:hsr-bms:request_id=535d7b14-c262-4570-b943-84505893d6c3 method=POST path=/sessions/start status=200 duration_ms=37
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=c07a9a3c-791b-4f41-8827-1b901017e3ac method=GET path=/sessions/quote/t1 status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=6d80a572-543f-40e9-87b4-7f3619470243 method=POST path=/sessions/checkout-preview/t1 status=200 duration_ms=6
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout-preview/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=e1093e85-3689-44d8-87e7-9538d799a5f0 method=POST path=/sessions/stop/t1 status=200 duration_ms=18
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=cb9f8eaf-5163-4e1e-99b7-03e7cc717123 method=POST path=/sessions/stop/t1 status=200 duration_ms=4
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=94ed1942-4765-4ea5-8881-b4d685ba2217 method=GET path=/reports/closing-report status=200 duration_ms=35
+INFO:httpx:HTTP Request: GET http://testserver/reports/closing-report "HTTP/1.1 200 OK"
+F
+======================================================================
+FAIL: test_credit_debit_and_balance_are_atomic_idempotent_and_not_cash (test_session_food_credit.SessionFoodCreditTests.test_credit_debit_and_balance_are_atomic_idempotent_and_not_cash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/hsr-pos-flow-audit/backend/test_session_food_credit.py", line 118, in test_credit_debit_and_balance_are_atomic_idempotent_and_not_cash
+    self.assertEqual(report["credit_total"], 240)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 240
+
+----------------------------------------------------------------------
+Ran 1 test in 0.172s
+
+FAILED (failures=1)

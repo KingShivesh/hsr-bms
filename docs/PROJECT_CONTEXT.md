@@ -62,11 +62,16 @@ Phase 3 security work stays separate and requires its own approval before merge.
 POS Phase 1 was owner-approved, merged and verified live on 13 December 2026:
 merge `5ba4334`, backend-first stage `2709951`; all 35 served assets matched the
 release by SHA-256. See `docs/pos-floor-phase-1/README.md`. POS Phase 2 fast ordering
-was subsequently approved for implementation and is verified on
-`codex/pos-fast-ordering-phase-2`, based on `c00402b`. It is NOT merged or deployed;
-the owner must approve the Phase 2 report before either action. See
-`docs/pos-fast-ordering-phase-2/README.md` for screenshots, measured taps, safety
-tests and the backend-first deployment/rollback plan. Ticket/hold writes use the
+was subsequently approved, merged and verified live on 14 December 2026:
+backend-first stage `1361cfd`, application merge `0280e81`, followed by test-only
+cutoff-clock corrections ending at `67623fc`. All 37 served frontend assets match
+the production-configured release, including the unchanged 11 font assets.
+See `docs/pos-fast-ordering-phase-2/deployment/README.md` for receipts and the
+initial CI date-fixture failure/correction. The owner confirmed an idle club and
+current backup before rollout; no production test orders/payments were created.
+POS Phase 3 and SSE expansion remain STOPPED pending a new approval. See
+`docs/pos-fast-ordering-phase-2/README.md` for screenshots, measured taps and safety
+tests. Ticket/hold writes use the
 existing venue mutation lock; send and charge commit atomically with the existing
 idempotency receipt. New clients use `/food/send` and `/sessions/{id}/send-food`
 so an old backend fails safely rather than silently ignoring notes. Preserve old
