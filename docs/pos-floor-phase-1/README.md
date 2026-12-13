@@ -106,7 +106,11 @@ unchanged: the new floor-only stylesheet is intentionally different.
   failures, not application exceptions; `postgres/` retains one failed attempt.
   The successful fresh container installed an official predownloaded Linux CP311
   wheelhouse with no package-index access. No requirement was changed to make it
-  pass. CI is configured to repeat a normal fresh online install independently.
+  pass. GitHub CI independently passed the normal fresh online install, app import,
+  all regression steps and the soak cycle for application commit `bda5f05`.
+  Both frontend and Postgres jobs passed. See [ci.json](ci.json) and
+  [the exact workflow run](https://github.com/KingShivesh/hsr-bms/actions/runs/49123955009).
+  The follow-up evidence commit changes only this report and the CI receipt.
 - Five generated local checkout tokens were redacted from the saved test log;
   HTTP outcomes and test counts are retained.
 - Lint, build, theme guard and Python syntax checks passed locally. Full-route
@@ -143,6 +147,13 @@ production mutation was tested. Mobile evidence is Chrome viewport/touch emulati
 The next ordering, checkout, feedback, offline/draft-safety and staff-testing phases
 are not implemented here. Merge/split session accounting and split tender are not
 implied by the new Move buttons. Existing draft-loss findings remain deferred.
+
+Local review: http://127.0.0.1:5193/live-floor, with the loopback-only API on 8013.
+The preview uses the cleaned disposable database, not production. Local-only
+default login is `admin` / `admin123`; logging in initializes the local account.
+The screenshots retain the disposable running-state fixtures, while the interactive
+preview starts empty of business records. Test containers and baseline servers
+were removed/stopped; only the local review servers remain available.
 
 If approved, deploy the additive backend first and then the frontend. Old clients
 ignore display metadata; a frontend rollback needs no schema rollback. On an older
