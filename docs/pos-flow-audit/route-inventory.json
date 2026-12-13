@@ -1,0 +1,182 @@
+{
+  "method": "Python AST route decorator inventory of unchanged main",
+  "mergeOrSplitRoutes": [
+    {
+      "file": "backend/routers/members.py",
+      "line": 217,
+      "method": "POST",
+      "path": "/merge"
+    }
+  ],
+  "sessionRoutes": [
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 31,
+      "method": "GET",
+      "path": "/alerts"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 43,
+      "method": "POST",
+      "path": "/weekly-summary/{week_start}/acknowledge"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 52,
+      "method": "POST",
+      "path": "/alerts/{alert_id}/acknowledge"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 634,
+      "method": "POST",
+      "path": "/start"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 765,
+      "method": "POST",
+      "path": "/pause/{table_id}"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 823,
+      "method": "GET",
+      "path": "/quote/{table_id}"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 966,
+      "method": "POST",
+      "path": "/checkout-preview/{table_id}"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 972,
+      "method": "POST",
+      "path": "/stop/{table_id}"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 1296,
+      "method": "POST",
+      "path": "/transfer/{table_id}"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 1373,
+      "method": "POST",
+      "path": "/reset/{table_id}"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 1413,
+      "method": "POST",
+      "path": "/{table_id}/frames/start"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 1450,
+      "method": "POST",
+      "path": "/{table_id}/frames/close"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 1509,
+      "method": "POST",
+      "path": "/{table_id}/food"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 1535,
+      "method": "POST",
+      "path": "/{table_id}/food-order"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 1650,
+      "method": "PATCH",
+      "path": "/{table_id}/food/{order_id}"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 1660,
+      "method": "DELETE",
+      "path": "/{table_id}/food/{order_id}"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 1670,
+      "method": "POST",
+      "path": "/{table_id}/notes"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 1686,
+      "method": "POST",
+      "path": "/{table_id}/reserve"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 1734,
+      "method": "DELETE",
+      "path": "/{table_id}/reserve"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 1759,
+      "method": "GET",
+      "path": "/active"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 1770,
+      "method": "GET",
+      "path": "/tables"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 1775,
+      "method": "GET",
+      "path": "/live-floor"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 1779,
+      "method": "GET",
+      "path": "/history/{table_id}"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 1817,
+      "method": "GET",
+      "path": "/audit/{table_id}"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 1837,
+      "method": "GET",
+      "path": "/events/{table_id}"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 1846,
+      "method": "POST",
+      "path": "/maintenance/{table_id}"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 1869,
+      "method": "DELETE",
+      "path": "/maintenance/{table_id}"
+    },
+    {
+      "file": "backend/routers/sessions.py",
+      "line": 1884,
+      "method": "GET",
+      "path": "/maintenance"
+    }
+  ],
+  "totalRoutes": 114
+}

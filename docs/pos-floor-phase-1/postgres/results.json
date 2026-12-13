@@ -1,0 +1,16 @@
+{
+  "python": "3.11.9",
+  "database": "disposable loopback PostgreSQL",
+  "steps": [
+    {
+      "name": "installer",
+      "status": 0,
+      "seconds": 0.836
+    },
+    {
+      "name": "requirements",
+      "status": 1,
+      "seconds": 87.03
+    }
+  ]
+}

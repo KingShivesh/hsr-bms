@@ -1,0 +1,419 @@
+/usr/local/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_admin_dashboard_is_not_staff_accessible (__main__.FullStackTests.test_admin_dashboard_is_not_staff_accessible) ... INFO:hsr-bms:request_id=9bfb43c5-3a50-43e6-92f7-37328cc9481e method=POST path=/auth/login status=200 duration_ms=395
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=a9aa6002-83da-40a6-ac8d-afc2a5d88b74 method=POST path=/auth/login status=200 duration_ms=385
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=7c9cc1bf-0892-4b19-862b-b24bf4572213 method=GET path=/reports/dashboard status=403 duration_ms=31
+INFO:httpx:HTTP Request: GET http://testserver/reports/dashboard "HTTP/1.1 403 Forbidden"
+ok
+test_admin_rotation_revokes_old_token (__main__.FullStackTests.test_admin_rotation_revokes_old_token) ... INFO:hsr-bms:request_id=948bb027-6cb4-4e1f-a9bf-5765650caf16 method=POST path=/auth/login status=200 duration_ms=385
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=609ca3ab-0e63-4aad-bb79-6311d8537daa method=POST path=/auth/login status=200 duration_ms=385
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=822eab95-3ec5-4236-b8af-038330c3a987 method=POST path=/auth/change status=200 duration_ms=392
+INFO:httpx:HTTP Request: POST http://testserver/auth/change "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=3f141adb-4f14-4583-85b8-07c810f30164 method=GET path=/auth/me status=401 duration_ms=3
+INFO:httpx:HTTP Request: GET http://testserver/auth/me "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=a6266cd7-2b0e-47f9-abc8-6753bb9aa08a method=POST path=/auth/login status=401 duration_ms=384
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=a334af89-bb46-4ab3-bd27-dbd024feffc5 method=POST path=/auth/login status=200 duration_ms=393
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=ae66c6b5-ef03-4f87-b6b3-3d0a236f373e method=GET path=/auth/me status=200 duration_ms=3
+INFO:httpx:HTTP Request: GET http://testserver/auth/me "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=2f4a8dd2-e5ae-4ada-8a67-812a4f317589 method=GET path=/auth/me status=200 duration_ms=3
+INFO:httpx:HTTP Request: GET http://testserver/auth/me "HTTP/1.1 200 OK"
+ok
+test_backdated_checkout_cannot_erase_shift (__main__.FullStackTests.test_backdated_checkout_cannot_erase_shift) ... INFO:hsr-bms:request_id=16c69c9e-4e16-4610-b158-d011ec931a11 method=POST path=/auth/login status=200 duration_ms=387
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=815f005b-72aa-4b6b-adb0-cdfb3e35e551 method=POST path=/auth/login status=200 duration_ms=387
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=61f30179-f205-4119-83a4-e0f9fb489305 method=POST path=/sessions/start status=200 duration_ms=27
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=5a0f4a02-ffd4-4669-a140-878d18e484f2 method=POST path=/sessions/stop/t1 status=409 duration_ms=20
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1?closed_at_ms=1797157967256.6409 "HTTP/1.1 409 Conflict"
+ok
+test_bcrypt_login_never_errors_on_long_input (__main__.FullStackTests.test_bcrypt_login_never_errors_on_long_input) ... INFO:hsr-bms:request_id=9cff9acf-5036-44dc-9afd-bce4a45c33fa method=POST path=/auth/login status=200 duration_ms=384
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=cdf81e02-22a3-4327-99af-2ea8210a5264 method=POST path=/auth/login status=200 duration_ms=385
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=a7ef25f7-f08e-44ce-82fa-386e189dc2ab method=POST path=/auth/login status=401 duration_ms=3
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 401 Unauthorized"
+ok
+test_booking_conflict_and_repeat_cancel (__main__.FullStackTests.test_booking_conflict_and_repeat_cancel) ... INFO:hsr-bms:request_id=262505f7-7a9c-4322-bbab-50284c8c8dc0 method=POST path=/auth/login status=200 duration_ms=385
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=156ea5c3-f6ab-4c4b-81c1-4fac43afdd7a method=POST path=/auth/login status=200 duration_ms=392
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=5d93f193-0182-4980-8938-189214f0abb1 method=POST path=/bookings status=200 duration_ms=36
+INFO:httpx:HTTP Request: POST http://testserver/bookings "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=e09391e1-317e-411f-b993-346fd6edb2e5 method=POST path=/bookings status=400 duration_ms=6
+INFO:httpx:HTTP Request: POST http://testserver/bookings "HTTP/1.1 400 Bad Request"
+INFO:hsr-bms:request_id=c2906bd7-e7ed-4908-b789-e52e433ddd55 method=DELETE path=/bookings/3 status=200 duration_ms=9
+INFO:httpx:HTTP Request: DELETE http://testserver/bookings/3 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=cedd3712-2dea-41a9-9dff-ef3d63e0fc6f method=DELETE path=/bookings/3 status=200 duration_ms=5
+INFO:httpx:HTTP Request: DELETE http://testserver/bookings/3 "HTTP/1.1 200 OK"
+ok
+test_concurrent_food_additions_preserve_all_lines (__main__.FullStackTests.test_concurrent_food_additions_preserve_all_lines) ... INFO:hsr-bms:request_id=530b7340-4340-4581-8269-0d40472cd9da method=POST path=/auth/login status=200 duration_ms=398
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=8320f9e4-0dd5-4e2c-bab7-4f2faa7a554c method=POST path=/auth/login status=200 duration_ms=392
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=01b3865d-45c6-46f8-a471-eed79e981586 method=POST path=/sessions/start status=200 duration_ms=13
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=d1138968-e55a-49b9-975e-8b678f44f877 method=POST path=/sessions/t1/food status=200 duration_ms=30
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/food "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=091349f3-e474-4a8a-9e67-f1189edf3f37 method=POST path=/sessions/t1/food status=200 duration_ms=26
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/food "HTTP/1.1 200 OK"
+ok
+test_legacy_token_requires_reauthentication (__main__.FullStackTests.test_legacy_token_requires_reauthentication) ... INFO:hsr-bms:request_id=30f9c681-8a1a-432c-be9a-66f6a3308926 method=POST path=/auth/login status=200 duration_ms=387
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=08eae75f-c08b-451c-8e0e-cb2a3d94f3a9 method=POST path=/auth/login status=200 duration_ms=393
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=d524662a-d327-40a3-8e73-e57260fc5ff2 method=GET path=/auth/me status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/auth/me "HTTP/1.1 401 Unauthorized"
+ok
+test_login_limit_cannot_be_bypassed_with_forwarded_header (__main__.FullStackTests.test_login_limit_cannot_be_bypassed_with_forwarded_header) ... INFO:hsr-bms:request_id=2326c823-00b4-4092-be0d-3a8e5d9e6f65 method=POST path=/auth/login status=200 duration_ms=388
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=3b3edcb9-07f6-4d48-8bbd-590e2b8b160b method=POST path=/auth/login status=200 duration_ms=386
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=da37f22b-3131-4623-994a-f8ed7638a2a8 method=POST path=/auth/login status=401 duration_ms=387
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=8486fd3b-e81b-4b39-805a-b94e18b801c9 method=POST path=/auth/login status=401 duration_ms=397
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=7a621ef8-0d4a-4475-b076-d5a60086f11a method=POST path=/auth/login status=401 duration_ms=388
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=a9f90d8d-32da-44e0-9989-e9099156cc38 method=POST path=/auth/login status=401 duration_ms=463
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=5d66b958-bd22-4131-8ecc-3794a923c084 method=POST path=/auth/login status=401 duration_ms=392
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=0369a71c-2cd5-4925-893b-805e24c57104 method=POST path=/auth/login status=429 duration_ms=3
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 429 Too Many Requests"
+ok
+test_logout_revokes_one_session_not_all (__main__.FullStackTests.test_logout_revokes_one_session_not_all) ... INFO:hsr-bms:request_id=393286fd-1a1f-40a2-bfb3-5961dbb0399b method=POST path=/auth/login status=200 duration_ms=387
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=fe11bbf9-f049-47e4-82ed-56efdeb6b818 method=POST path=/auth/login status=200 duration_ms=385
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=62eba0b2-6f53-4456-8e83-093cd2fcbae6 method=POST path=/auth/login status=200 duration_ms=425
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=436517d3-cd91-4b2c-bcb5-3a1583a93526 method=POST path=/auth/logout status=200 duration_ms=7
+INFO:httpx:HTTP Request: POST http://testserver/auth/logout "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=c83f42b0-dd3d-435e-b7a6-ddf3b78986f8 method=GET path=/auth/me status=401 duration_ms=2
+INFO:httpx:HTTP Request: GET http://testserver/auth/me "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=94a6078b-40a7-4389-80b4-0fa2f183f26c method=GET path=/auth/me status=200 duration_ms=3
+INFO:httpx:HTTP Request: GET http://testserver/auth/me "HTTP/1.1 200 OK"
+ok
+test_password_validation_applies_to_stored_password (__main__.FullStackTests.test_password_validation_applies_to_stored_password) ... INFO:hsr-bms:request_id=d1edadca-0676-4065-bab7-00320b6e8264 method=POST path=/auth/login status=200 duration_ms=387
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=2f7191b1-8349-4b77-8803-598f02311e36 method=POST path=/auth/login status=200 duration_ms=390
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=6dc2bae2-447d-44c0-bc1a-caea9db8cec9 method=POST path=/auth/change status=422 duration_ms=4
+INFO:httpx:HTTP Request: POST http://testserver/auth/change "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=39e34450-0655-48f0-9ec1-d0bee2db4863 method=POST path=/auth/change status=422 duration_ms=4
+INFO:httpx:HTTP Request: POST http://testserver/auth/change "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=690178b3-dce1-4c73-aa47-38a36750a9a3 method=POST path=/auth/change status=422 duration_ms=4
+INFO:httpx:HTTP Request: POST http://testserver/auth/change "HTTP/1.1 422 Unprocessable Entity"
+ok
+test_production_rejects_seeded_default_credentials (__main__.FullStackTests.test_production_rejects_seeded_default_credentials) ... INFO:hsr-bms:request_id=be083fa1-0e38-438c-a856-c0a89c55b785 method=POST path=/auth/login status=200 duration_ms=393
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=52b0cf43-ddaa-40b7-8f33-d67260835384 method=POST path=/auth/login status=200 duration_ms=440
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=3ddfa63c-927c-4941-90e3-b2aeb81689b6 method=POST path=/auth/login status=401 duration_ms=4
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=536d6c1f-8c1a-4c48-8316-27d73ba6c59e method=POST path=/auth/change status=422 duration_ms=5
+INFO:httpx:HTTP Request: POST http://testserver/auth/change "HTTP/1.1 422 Unprocessable Entity"
+ok
+test_public_route_boundary (__main__.FullStackTests.test_public_route_boundary) ... INFO:hsr-bms:request_id=815ec56b-4e61-47f2-b43d-54b632bd729c method=POST path=/auth/login status=200 duration_ms=390
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=cc9dfed4-80fe-42f8-9d5d-ce40e5af7b65 method=POST path=/auth/login status=200 duration_ms=391
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=20521655-bbac-4434-9d23-18d45217113a method=GET path=/auth/me status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/auth/me "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=c068f5d4-64df-4477-ab66-9bde1e87bec6 method=POST path=/auth/logout status=401 duration_ms=1
+INFO:httpx:HTTP Request: POST http://testserver/auth/logout "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=e6080e68-1990-492f-8c4f-df2c9ed3e02d method=POST path=/auth/change status=401 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/auth/change "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=3ad70bba-6b44-4460-885b-75e9c790d2b4 method=POST path=/auth/change-staff status=401 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/auth/change-staff "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=0ed2aef6-1adc-485f-9dd6-fc9cca622bfc method=GET path=/events/stream status=401 duration_ms=2
+INFO:httpx:HTTP Request: GET http://testserver/events/stream "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=49126d83-1436-428f-ac3e-3813290d8fb2 method=GET path=/sessions/alerts status=401 duration_ms=2
+INFO:httpx:HTTP Request: GET http://testserver/sessions/alerts "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=109135ee-ce2a-45c1-8d48-6c6561cfc02e method=POST path=/sessions/weekly-summary/1/acknowledge status=401 duration_ms=1
+INFO:httpx:HTTP Request: POST http://testserver/sessions/weekly-summary/1/acknowledge "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=8374c2ca-c292-4943-8306-21eaf6930172 method=POST path=/sessions/alerts/1/acknowledge status=401 duration_ms=1
+INFO:httpx:HTTP Request: POST http://testserver/sessions/alerts/1/acknowledge "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=dffa5935-a804-42ea-8871-c8ec3b2d9fc1 method=POST path=/sessions/start status=401 duration_ms=1
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=1af03134-d96d-494f-8a28-25025491497e method=POST path=/sessions/pause/t1 status=401 duration_ms=3
+INFO:httpx:HTTP Request: POST http://testserver/sessions/pause/t1 "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=236fdd17-d56e-4c09-b799-a6c8ec8f11eb method=GET path=/sessions/quote/t1 status=401 duration_ms=4
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=d05ba9a8-b23e-43f9-931e-989666a6b868 method=POST path=/sessions/checkout-preview/t1 status=401 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout-preview/t1 "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=b0a4d03e-8665-4a3c-8c22-3b188d09a4b7 method=POST path=/sessions/stop/t1 status=401 duration_ms=1
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=b0424eae-f5a3-4902-bd46-8e320fcdcc65 method=POST path=/sessions/transfer/t1 status=401 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/sessions/transfer/t1 "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=e424e6c8-704a-4356-a0a7-5c182ed30f97 method=POST path=/sessions/reset/t1 status=401 duration_ms=1
+INFO:httpx:HTTP Request: POST http://testserver/sessions/reset/t1 "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=34479108-3cd0-49a0-94b7-ccdafa03e690 method=POST path=/sessions/t1/frames/start status=401 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/frames/start "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=aa30bdfa-a01f-4e57-95aa-3ea6d8d00e3e method=POST path=/sessions/t1/frames/close status=401 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/frames/close "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=bb2fa10b-cdad-4736-945f-b790e2d6db75 method=POST path=/sessions/t1/food status=401 duration_ms=1
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/food "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=f8217255-d2e2-4105-8afd-44677ac4d645 method=POST path=/sessions/t1/food-order status=401 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/food-order "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=513a6d86-38a7-43b6-be70-d74b64fb2fd2 method=PATCH path=/sessions/t1/food/1 status=401 duration_ms=1
+INFO:httpx:HTTP Request: PATCH http://testserver/sessions/t1/food/1 "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=34d52c3c-0cb3-4b0f-a7c7-73d59f11db77 method=DELETE path=/sessions/t1/food/1 status=401 duration_ms=1
+INFO:httpx:HTTP Request: DELETE http://testserver/sessions/t1/food/1 "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=75ae7b90-2f2e-4080-9711-90e7528ac165 method=POST path=/sessions/t1/notes status=401 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/notes "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=a2eb8831-0973-4b7c-9f1f-00a40d45f0fe method=POST path=/sessions/t1/reserve status=401 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/reserve "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=3d42beca-937f-452a-8312-379104bf1574 method=DELETE path=/sessions/t1/reserve status=401 duration_ms=1
+INFO:httpx:HTTP Request: DELETE http://testserver/sessions/t1/reserve "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=7eedabdf-77bc-4149-8acd-f0507da46c73 method=GET path=/sessions/active status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/sessions/active "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=79596346-a8ae-4aec-a7ce-1a72a7c65757 method=GET path=/sessions/tables status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/sessions/tables "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=5fb9fe7c-cbde-4afa-9a87-07c5e8924435 method=GET path=/sessions/live-floor status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/sessions/live-floor "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=f3c071ca-5657-45d5-94df-e8b91d1407c9 method=GET path=/sessions/history/t1 status=401 duration_ms=2
+INFO:httpx:HTTP Request: GET http://testserver/sessions/history/t1 "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=91c59d34-b575-4477-8d98-a94ef15eccf2 method=GET path=/sessions/audit/t1 status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/sessions/audit/t1 "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=a950fd6e-087c-4f34-989f-dd15e6a3b3b8 method=GET path=/sessions/events/t1 status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/sessions/events/t1 "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=ea4cb96d-13c1-496c-baca-8665e82bec7c method=POST path=/sessions/maintenance/t1 status=401 duration_ms=1
+INFO:httpx:HTTP Request: POST http://testserver/sessions/maintenance/t1 "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=fece34e9-dfaf-4782-8db3-e920d3189e36 method=DELETE path=/sessions/maintenance/t1 status=401 duration_ms=1
+INFO:httpx:HTTP Request: DELETE http://testserver/sessions/maintenance/t1 "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=7454d435-9288-4545-9f2d-ceb51256e295 method=GET path=/sessions/maintenance status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/sessions/maintenance "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=f85c950a-c228-4050-98fe-51684e091b2d method=GET path=/members/search status=401 duration_ms=2
+INFO:httpx:HTTP Request: GET http://testserver/members/search "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=d07780a1-676d-4486-a120-bc12aa900b5b method=GET path=/members/recent status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/members/recent "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=2da9f501-e1e7-4c76-b1b0-6a33e9fc3ea2 method=GET path=/members/ status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/members/ "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=08da440e-f003-4971-a91a-33b234eb440f method=POST path=/members/ status=401 duration_ms=1
+INFO:httpx:HTTP Request: POST http://testserver/members/ "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=3b22f591-eeed-4efa-a2bc-6e0de145e83e method=GET path=/members/duplicates status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/members/duplicates "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=cc13afc4-d45b-402d-ad05-0fd0071e3d48 method=POST path=/members/merge status=401 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/members/merge "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=bfcd16db-26ad-49e9-ad67-24a0bc5ae1ed method=POST path=/members/1/upgrade status=401 duration_ms=1
+INFO:httpx:HTTP Request: POST http://testserver/members/1/upgrade "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=abe75ba4-ee59-4e77-81ad-ae16df83b7f7 method=POST path=/members/1/restore status=401 duration_ms=1
+INFO:httpx:HTTP Request: POST http://testserver/members/1/restore "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=f45f44c6-bbb2-43a7-a7a9-847303807172 method=DELETE path=/members/1 status=401 duration_ms=1
+INFO:httpx:HTTP Request: DELETE http://testserver/members/1 "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=11103be6-d24c-441c-bafa-4e10e6b92bc6 method=GET path=/reports/session-edits status=401 duration_ms=2
+INFO:httpx:HTTP Request: GET http://testserver/reports/session-edits "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=19574cfb-a50a-4175-8f9a-b8f3b9a537b4 method=GET path=/reports/summary status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/reports/summary "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=6c2a8988-1bdf-4476-b758-d18c1cb45562 method=GET path=/reports/dashboard status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/reports/dashboard "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=c2395c6b-9880-4186-aeaf-cc3cd49a8a69 method=GET path=/reports/history status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/reports/history "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=9887e35f-0ff3-46ee-aae0-d5c66d82aeda method=GET path=/reports/export status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/reports/export "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=ea1eeb3a-60f6-4ae1-86c1-cb735ad4c3ae method=GET path=/reports/top-customers status=401 duration_ms=2
+INFO:httpx:HTTP Request: GET http://testserver/reports/top-customers "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=f7929a99-22f5-4b2e-bc7a-a8090dcb04c8 method=GET path=/reports/table-utilization status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/reports/table-utilization "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=59fc278d-c49d-4d3e-9a9a-fec0d6480902 method=GET path=/reports/reconciliation status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/reports/reconciliation "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=8bf51aa0-cd66-4d70-8086-992871fa5436 method=GET path=/reports/closing-report status=401 duration_ms=3
+INFO:httpx:HTTP Request: GET http://testserver/reports/closing-report "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=a87af12e-f05d-429f-a111-992d23866436 method=POST path=/reports/day-close status=401 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/reports/day-close "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=2a02f5ae-0f88-4690-85e7-a1ae5064299b method=GET path=/reports/closing-insights status=401 duration_ms=2
+INFO:httpx:HTTP Request: GET http://testserver/reports/closing-insights "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=4155c3c7-8000-439a-8bd7-60a7375ab0c8 method=GET path=/reports/analytics status=401 duration_ms=2
+INFO:httpx:HTTP Request: GET http://testserver/reports/analytics "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=0a9a07a1-1315-4ff1-862c-66f85355dc5b method=GET path=/reports/advanced-analytics status=401 duration_ms=2
+INFO:httpx:HTTP Request: GET http://testserver/reports/advanced-analytics "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=af883123-00a5-4159-a172-6679aa15d42a method=GET path=/settings/session-controls status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/settings/session-controls "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=28406ef1-7a9c-4cf4-8ae3-eea991211a09 method=POST path=/settings/session-controls status=401 duration_ms=1
+INFO:httpx:HTTP Request: POST http://testserver/settings/session-controls "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=7d88602a-aeb4-40a1-a47f-a3c0448293d5 method=GET path=/settings/tariffs status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/settings/tariffs "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=253aee92-71d0-4f8e-a453-827d51ef4baa method=POST path=/settings/tariffs status=401 duration_ms=1
+INFO:httpx:HTTP Request: POST http://testserver/settings/tariffs "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=fae2a3fc-1fcb-40ac-a236-7bc605358689 method=GET path=/settings/rates status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/settings/rates "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=f098c9b1-2f55-4d6b-b673-6e5bb0963864 method=POST path=/settings/rates status=401 duration_ms=1
+INFO:httpx:HTTP Request: POST http://testserver/settings/rates "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=d3bb5808-56d7-434d-907a-fc28401ff572 method=GET path=/settings/min-session status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/settings/min-session "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=df2dd813-5e9f-4e61-a230-9f572e944fc2 method=POST path=/settings/min-session status=401 duration_ms=1
+INFO:httpx:HTTP Request: POST http://testserver/settings/min-session "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=bb5a6b54-e331-4e61-bfb9-a4da01226482 method=GET path=/settings/booking-grace status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/settings/booking-grace "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=20886011-c20a-432b-8796-5800e0432ee0 method=POST path=/settings/booking-grace status=401 duration_ms=1
+INFO:httpx:HTTP Request: POST http://testserver/settings/booking-grace "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=f28af131-c9a7-4c3c-9e55-554a93c84dfe method=GET path=/settings/menu status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=9ccd3a44-28a8-406f-9b18-198e3f372032 method=POST path=/settings/menu status=401 duration_ms=1
+INFO:httpx:HTTP Request: POST http://testserver/settings/menu "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=033d5244-57d6-4c70-94d9-f25e0c71dade method=POST path=/settings/menu/update status=401 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/settings/menu/update "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=b45feabe-f49c-47d9-9615-647696657a05 method=POST path=/settings/menu/restore status=401 duration_ms=1
+INFO:httpx:HTTP Request: POST http://testserver/settings/menu/restore "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=5d24b784-e037-4156-ad1e-a19246089470 method=POST path=/settings/menu/1/availability status=401 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/settings/menu/1/availability "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=51bce63c-8f93-44d1-a1ac-d8df1aee9e84 method=DELETE path=/settings/menu/1 status=401 duration_ms=1
+INFO:httpx:HTTP Request: DELETE http://testserver/settings/menu/1 "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=0e8a10b6-91a9-4f4e-a856-1b48e4162341 method=POST path=/settings/reset-daily status=401 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/settings/reset-daily "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=77b3100b-1bcf-4df7-b8d0-5870b826df2a method=POST path=/settings/clear-all status=401 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/settings/clear-all "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=fb9e243f-61ac-4543-9f41-86bd16556823 method=GET path=/product/context status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/product/context "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=7b2ea4ff-f95f-48a1-9703-eb54381f7408 method=PUT path=/product/profile status=401 duration_ms=2
+INFO:httpx:HTTP Request: PUT http://testserver/product/profile "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=0b9ef72d-6f10-4f70-92b5-eeb32b713245 method=GET path=/product/account status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/product/account "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=2a63d372-bfb3-4995-a6e3-fe4e244166e0 method=GET path=/product/setup status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/product/setup "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=54697ef9-8b6d-4237-aa6c-0646b3b092af method=PATCH path=/product/setup status=401 duration_ms=1
+INFO:httpx:HTTP Request: PATCH http://testserver/product/setup "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=09348acc-fca1-4bef-aa31-2658c259f67c method=POST path=/food/order status=401 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=b65b128c-4b94-4f2a-8728-9ce05c0986d1 method=GET path=/food/orders status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/food/orders "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=d7b873d0-6cae-4426-bb4e-d2e65b36642a method=DELETE path=/food/orders/1 status=401 duration_ms=1
+INFO:httpx:HTTP Request: DELETE http://testserver/food/orders/1 "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=0e67d1a2-73d0-47b9-b89f-18a37d1153c8 method=POST path=/food/orders/1/restore status=401 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/food/orders/1/restore "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=a19272b7-7f07-4aee-b470-628745594144 method=GET path=/food/stats status=401 duration_ms=2
+INFO:httpx:HTTP Request: GET http://testserver/food/stats "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=5d522c51-78e5-42ee-b990-3461f8e5fbac method=GET path=/operations/peak-hours status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/operations/peak-hours "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=66e42ca2-fdd1-4324-a5c4-9c5c254bc267 method=POST path=/operations/peak-hours status=401 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/operations/peak-hours "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=73c88d2e-9d2b-4bce-9ee3-af2769c9a0ed method=PUT path=/operations/peak-hours/1 status=401 duration_ms=1
+INFO:httpx:HTTP Request: PUT http://testserver/operations/peak-hours/1 "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=887c0421-9e88-43dd-a8cf-0946952c08c7 method=DELETE path=/operations/peak-hours/1 status=401 duration_ms=1
+INFO:httpx:HTTP Request: DELETE http://testserver/operations/peak-hours/1 "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=13a49708-8095-4530-9441-eaf21276f1b9 method=GET path=/operations/current-rate status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/operations/current-rate "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=de9bd6fd-25f7-43e6-8cbf-f4356f887a8b method=GET path=/operations/gst status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/operations/gst "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=8ddc2d8c-03d1-48c6-84f5-b942320557d9 method=POST path=/operations/gst status=401 duration_ms=1
+INFO:httpx:HTTP Request: POST http://testserver/operations/gst "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=fa7af943-9bf5-4e8c-838a-5d1afc244478 method=GET path=/operations/security-controls status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/operations/security-controls "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=963e4f26-c943-4406-962a-a1a1eae59f49 method=POST path=/operations/security-controls status=401 duration_ms=1
+INFO:httpx:HTTP Request: POST http://testserver/operations/security-controls "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=fb5d0221-bc57-44e1-a73a-3aeafeb7b8ea method=GET path=/operations/audit-logs status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/operations/audit-logs "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=3242e07e-d1f5-407b-b244-36574abce5b0 method=GET path=/tournaments/ status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/tournaments/ "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=c4dada5e-8bcf-4bab-8381-3bc05f7cf314 method=POST path=/tournaments/ status=401 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/tournaments/ "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=8259dcef-881b-453f-a9d9-95cc6b35dbf8 method=GET path=/tournaments/1 status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/tournaments/1 "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=a1efe6a8-f061-4563-94db-593bf26fb777 method=POST path=/tournaments/1/matches/1/winner status=401 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/tournaments/1/matches/1/winner "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=443c32eb-b00f-40df-b694-b98fd0c28709 method=POST path=/tournaments/1/close status=401 duration_ms=1
+INFO:httpx:HTTP Request: POST http://testserver/tournaments/1/close "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=320e9cb2-b4ea-4ca1-8e66-da2fb3b7be89 method=GET path=/waitlist status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/waitlist "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=23e789ac-7a37-407a-bb03-12e0afa84f4a method=POST path=/waitlist status=401 duration_ms=1
+INFO:httpx:HTTP Request: POST http://testserver/waitlist "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=35da5c0b-3b7a-4835-a139-ff3eed9ef550 method=POST path=/waitlist/1/seat status=401 duration_ms=1
+INFO:httpx:HTTP Request: POST http://testserver/waitlist/1/seat "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=cc612930-7edd-4cfc-a128-2a7a6a6cfb06 method=DELETE path=/waitlist/1 status=401 duration_ms=1
+INFO:httpx:HTTP Request: DELETE http://testserver/waitlist/1 "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=5c51b9bb-5cf2-45ae-a56c-484976d73036 method=GET path=/bookings/start-options/t1 status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/bookings/start-options/t1 "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=f90b98c4-08bd-446a-80fb-c2874b2bd680 method=GET path=/bookings status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/bookings "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=77b41d79-981c-45f6-a879-4a9d4a09e976 method=POST path=/bookings status=401 duration_ms=1
+INFO:httpx:HTTP Request: POST http://testserver/bookings "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=d172fc68-ac53-4bcb-ac75-839ce4095ba6 method=POST path=/bookings/1/restore status=401 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/bookings/1/restore "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=740d4cea-f901-4df9-beba-f99b4edf164c method=DELETE path=/bookings/1 status=401 duration_ms=1
+INFO:httpx:HTTP Request: DELETE http://testserver/bookings/1 "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=c4e84dd3-da3e-4de8-9ae7-73dd8cc2f980 method=GET path=/staff/roles status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/staff/roles "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=48245514-b8b1-410b-ae29-e506da3c2f94 method=POST path=/staff/roles status=401 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/staff/roles "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=2bea2031-95fb-4fe7-86fe-904f6b7875d0 method=GET path=/challenges status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/challenges "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=bdb81c7f-b5ed-48f8-97b6-0efacb11c22d method=POST path=/challenges status=401 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/challenges "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=4d064bd0-effd-43c8-a0d4-ac005a242e71 method=POST path=/challenges/1/match status=401 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/challenges/1/match "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=8dd9e9b2-c9a1-479f-9ba6-30f21f65237c method=DELETE path=/challenges/1 status=401 duration_ms=2
+INFO:httpx:HTTP Request: DELETE http://testserver/challenges/1 "HTTP/1.1 401 Unauthorized"
+ok
+test_signed_checkout_freezes_and_rejects_tampering (__main__.FullStackTests.test_signed_checkout_freezes_and_rejects_tampering) ... INFO:hsr-bms:request_id=444f90ff-c7d6-4f7c-97ee-c493bdbb0190 method=POST path=/auth/login status=200 duration_ms=389
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=092c7614-50d0-4945-8e2f-048f38a60523 method=POST path=/auth/login status=200 duration_ms=428
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=fbc1560f-32f9-4996-9168-68110848ddc3 method=POST path=/sessions/start status=200 duration_ms=14
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=d983b0c0-fbb2-4899-9722-c13090c19cae method=GET path=/sessions/quote/t1 status=200 duration_ms=12
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=666a5b5e-4915-48da-9efa-521b5ffd2d45 method=POST path=/sessions/stop/t1 status=409 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1?closed_at_ms=1797172326904.0422&checkout_token_value=[REDACTED_LOCAL_QA_TOKEN]&session_key=t1%3Afe556d3e50f84bd6bed6cd80d85d3bdf "HTTP/1.1 409 Conflict"
+INFO:hsr-bms:request_id=2ee82f21-754f-4181-9d4c-cd831231633c method=POST path=/sessions/start status=200 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=aa9e6551-7e0f-4276-9843-a6034f636267 method=POST path=/sessions/stop/t2 status=409 duration_ms=7
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t2?closed_at_ms=1797172326905.0422&checkout_token_value=[REDACTED_LOCAL_QA_TOKEN] "HTTP/1.1 409 Conflict"
+INFO:hsr-bms:request_id=f7d917c5-79f2-4fbc-8528-a72d0e731db6 method=POST path=/sessions/stop/t1 status=409 duration_ms=23
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1?closed_at_ms=1797172326905.0422&checkout_token_value=[REDACTED_LOCAL_QA_TOKEN]&session_key=t1%3Afe556d3e50f84bd6bed6cd80d85d3bdf "HTTP/1.1 409 Conflict"
+INFO:hsr-bms:request_id=eee5847e-e57b-469b-a737-762ba46c05b5 method=POST path=/sessions/stop/t1 status=200 duration_ms=18
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1?closed_at_ms=1797172326905.0422&checkout_token_value=[REDACTED_LOCAL_QA_TOKEN]&session_key=t1%3Afe556d3e50f84bd6bed6cd80d85d3bdf "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=fa3417f4-171e-4008-821d-4a063775d2b9 method=POST path=/sessions/stop/t1 status=200 duration_ms=9
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1?closed_at_ms=1797172326905.0422&checkout_token_value=[REDACTED_LOCAL_QA_TOKEN]&session_key=t1%3Afe556d3e50f84bd6bed6cd80d85d3bdf "HTTP/1.1 200 OK"
+ok
+test_staff_rotation_revokes_only_staff (__main__.FullStackTests.test_staff_rotation_revokes_only_staff) ... INFO:hsr-bms:request_id=1ff318f6-de95-4c4e-a631-0dcb5319e257 method=POST path=/auth/login status=200 duration_ms=391
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=71e0005b-2ce8-4818-95d5-b5865de08149 method=POST path=/auth/login status=200 duration_ms=400
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=4887911c-523a-4c53-9799-10ff3d2f8a87 method=POST path=/auth/change-staff status=200 duration_ms=395
+INFO:httpx:HTTP Request: POST http://testserver/auth/change-staff "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=60be7e87-3c40-4336-bccf-5a2b0a292df3 method=GET path=/auth/me status=401 duration_ms=3
+INFO:httpx:HTTP Request: GET http://testserver/auth/me "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=6f663023-b614-403b-8efa-83ef243ca29f method=GET path=/auth/me status=200 duration_ms=4
+INFO:httpx:HTTP Request: GET http://testserver/auth/me "HTTP/1.1 200 OK"
+ok
+test_undo_cannot_create_fictitious_sale (__main__.FullStackTests.test_undo_cannot_create_fictitious_sale) ... INFO:hsr-bms:request_id=5b277600-764d-4d36-9f13-64075af612ff method=POST path=/auth/login status=200 duration_ms=533
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=eda1d559-8090-4abf-bbd9-f71ec2a4a56b method=POST path=/auth/login status=200 duration_ms=483
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=94284aee-c50f-464a-8474-3c0cb570fa4c method=POST path=/food/orders/900000/restore status=404 duration_ms=21
+INFO:httpx:HTTP Request: POST http://testserver/food/orders/900000/restore "HTTP/1.1 404 Not Found"
+ok
+test_undo_preserves_server_receipt (__main__.FullStackTests.test_undo_preserves_server_receipt) ... INFO:hsr-bms:request_id=367be087-11c2-450e-8f59-00e55a0c3204 method=POST path=/auth/login status=200 duration_ms=391
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=437f8e95-a350-4df2-8313-04e45dbd5eaa method=POST path=/auth/login status=200 duration_ms=385
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=04a80d62-0eab-47f7-ae50-a30b52e39c83 method=POST path=/food/order status=200 duration_ms=11
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=e6cf0cd7-1dbb-4764-9853-33bd869427eb method=GET path=/food/orders status=200 duration_ms=6
+INFO:httpx:HTTP Request: GET http://testserver/food/orders "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=a4272324-d597-4c54-84c1-0b3481d1f00a method=DELETE path=/food/orders/1 status=200 duration_ms=8
+INFO:httpx:HTTP Request: DELETE http://testserver/food/orders/1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=fa0c1deb-949b-4aaa-97c4-cb939a22487e method=GET path=/food/orders status=200 duration_ms=4
+INFO:httpx:HTTP Request: GET http://testserver/food/orders "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=fb10990b-c277-47ba-a358-20c16e328295 method=GET path=/reports/closing-report status=200 duration_ms=35
+INFO:httpx:HTTP Request: GET http://testserver/reports/closing-report "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=154ebdb9-8fe5-48cb-b648-dfdc4dff1f55 method=POST path=/food/orders/1/restore status=200 duration_ms=9
+INFO:httpx:HTTP Request: POST http://testserver/food/orders/1/restore "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=de70e5d7-b3a4-46d6-be51-74a1b682b020 method=POST path=/food/orders/1/restore status=200 duration_ms=6
+INFO:httpx:HTTP Request: POST http://testserver/food/orders/1/restore "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=fc077d55-c0b8-45a8-ab3f-e38205deadb7 method=GET path=/food/orders status=200 duration_ms=5
+INFO:httpx:HTTP Request: GET http://testserver/food/orders "HTTP/1.1 200 OK"
+ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 31.552s
+
+OK

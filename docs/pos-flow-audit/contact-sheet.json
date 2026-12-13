@@ -1,0 +1,41 @@
+{
+  "legend": "Current UI only, no proposed design. Left light, right dark. Top floor, middle checkout at top, bottom payment controls after scrolling. Original 375x812 screenshots without retouching.",
+  "sources": [
+    {
+      "path": "screenshots/healthy-floor-light-375.png",
+      "sha256": "05fc0d9321955555949ebfe4581691a4627ed6f5314b0835d9385dae7c74437c",
+      "row": 0,
+      "column": 0
+    },
+    {
+      "path": "screenshots/healthy-floor-dark-375.png",
+      "sha256": "fef3234ef1d990b61ae49781c3823166c755537c1fa6053348cfa129bd335def",
+      "row": 0,
+      "column": 1
+    },
+    {
+      "path": "screenshots/healthy-checkout-light-375.png",
+      "sha256": "c6c95b67dcfbd95d4cf791a37791f4c95413fac7285664a9e936f40b6d7b702c",
+      "row": 1,
+      "column": 0
+    },
+    {
+      "path": "screenshots/healthy-checkout-dark-375.png",
+      "sha256": "fbd6328d8634fd3f115ac9dc5741cc427ceb66c314e8a22c29a7ab3b11e53132",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "path": "screenshots/healthy-checkout-payment-light-375.png",
+      "sha256": "91c5595e8ddf1bdcedc1b05e9cb35ca72dd1c1a7175d0caa59ddb0a90f4161e4",
+      "row": 2,
+      "column": 0
+    },
+    {
+      "path": "screenshots/healthy-checkout-payment-dark-375.png",
+      "sha256": "128f4fcbbdd98213225645b3b959169fb87dce5e58b0bee0aa6d1948e9895a01",
+      "row": 2,
+      "column": 1
+    }
+  ]
+}

@@ -1,0 +1,4777 @@
+{
+  "scope": "Local QA only",
+  "mode": "Unchanged application with its existing stream healthy; no SSE implementation changes",
+  "feedbackMethod": "Pointerdown to first animation frame after card aria-busy changes; mutation response delayed 300ms locally",
+  "feedback": [
+    {
+      "table": "t1",
+      "action": "Start Session",
+      "ms": 310.1,
+      "responseDelayedMs": 300
+    },
+    {
+      "table": "t2",
+      "action": "Start Session",
+      "ms": 27.9,
+      "responseDelayedMs": 300
+    },
+    {
+      "table": "t1",
+      "action": "Pause",
+      "ms": 17.1,
+      "responseDelayedMs": 300
+    },
+    {
+      "table": "t1",
+      "action": "Resume",
+      "ms": 14.8,
+      "responseDelayedMs": 300
+    }
+  ],
+  "views": [
+    {
+      "name": "healthy-floor",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "file": "screenshots/healthy-floor-light-1440.png",
+      "realtime": "connected",
+      "overflow": 0,
+      "cards": [
+        {
+          "id": "T1",
+          "top": 446,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 335,
+              "y": 881,
+              "width": 68.328125,
+              "height": 44,
+              "top": 881,
+              "right": 403.328125,
+              "bottom": 925,
+              "left": 335
+            },
+            {
+              "label": "Food",
+              "x": 411.328125,
+              "y": 881,
+              "width": 68.328125,
+              "height": 44,
+              "top": 881,
+              "right": 479.65625,
+              "bottom": 925,
+              "left": 411.328125
+            },
+            {
+              "label": "End",
+              "x": 491.65625,
+              "y": 881,
+              "width": 64.34375,
+              "height": 44,
+              "top": 881,
+              "right": 556,
+              "bottom": 925,
+              "left": 491.65625
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "top": 447,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 614,
+              "y": 882,
+              "width": 68.328125,
+              "height": 44,
+              "top": 882,
+              "right": 682.328125,
+              "bottom": 926,
+              "left": 614
+            },
+            {
+              "label": "Food",
+              "x": 690.328125,
+              "y": 882,
+              "width": 68.328125,
+              "height": 44,
+              "top": 882,
+              "right": 758.65625,
+              "bottom": 926,
+              "left": 690.328125
+            },
+            {
+              "label": "End",
+              "x": 770.65625,
+              "y": 882,
+              "width": 64.34375,
+              "height": 44,
+              "top": 882,
+              "right": 835,
+              "bottom": 926,
+              "left": 770.65625
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "top": 447,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 893,
+              "y": 882,
+              "width": 221,
+              "height": 44,
+              "top": 882,
+              "right": 1114,
+              "bottom": 926,
+              "left": 893
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "top": 447,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 1172,
+              "y": 882,
+              "width": 221,
+              "height": 44,
+              "top": 882,
+              "right": 1393,
+              "bottom": 926,
+              "left": 1172
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "top": 963,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 335,
+              "y": 1398,
+              "width": 221,
+              "height": 44,
+              "top": 1398,
+              "right": 556,
+              "bottom": 1442,
+              "left": 335
+            }
+          ]
+        }
+      ],
+      "dialogScroll": [],
+      "paymentButtons": []
+    },
+    {
+      "name": "healthy-floor",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "file": "screenshots/healthy-floor-dark-1440.png",
+      "realtime": "connected",
+      "overflow": 0,
+      "cards": [
+        {
+          "id": "T1",
+          "top": 500,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 335,
+              "y": 935,
+              "width": 68.328125,
+              "height": 44,
+              "top": 935,
+              "right": 403.328125,
+              "bottom": 979,
+              "left": 335
+            },
+            {
+              "label": "Food",
+              "x": 411.328125,
+              "y": 935,
+              "width": 68.328125,
+              "height": 44,
+              "top": 935,
+              "right": 479.65625,
+              "bottom": 979,
+              "left": 411.328125
+            },
+            {
+              "label": "End",
+              "x": 491.65625,
+              "y": 935,
+              "width": 64.34375,
+              "height": 44,
+              "top": 935,
+              "right": 556,
+              "bottom": 979,
+              "left": 491.65625
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "top": 501,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 614,
+              "y": 936,
+              "width": 68.328125,
+              "height": 44,
+              "top": 936,
+              "right": 682.328125,
+              "bottom": 980,
+              "left": 614
+            },
+            {
+              "label": "Food",
+              "x": 690.328125,
+              "y": 936,
+              "width": 68.328125,
+              "height": 44,
+              "top": 936,
+              "right": 758.65625,
+              "bottom": 980,
+              "left": 690.328125
+            },
+            {
+              "label": "End",
+              "x": 770.65625,
+              "y": 936,
+              "width": 64.34375,
+              "height": 44,
+              "top": 936,
+              "right": 835,
+              "bottom": 980,
+              "left": 770.65625
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "top": 501,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 893,
+              "y": 936,
+              "width": 221,
+              "height": 44,
+              "top": 936,
+              "right": 1114,
+              "bottom": 980,
+              "left": 893
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "top": 501,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 1172,
+              "y": 936,
+              "width": 221,
+              "height": 44,
+              "top": 936,
+              "right": 1393,
+              "bottom": 980,
+              "left": 1172
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "top": 1017,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 335,
+              "y": 1452,
+              "width": 221,
+              "height": 44,
+              "top": 1452,
+              "right": 556,
+              "bottom": 1496,
+              "left": 335
+            }
+          ]
+        }
+      ],
+      "dialogScroll": [],
+      "paymentButtons": []
+    },
+    {
+      "name": "healthy-floor",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "screenshots/healthy-floor-light-375.png",
+      "realtime": "connected",
+      "overflow": 0,
+      "cards": [
+        {
+          "id": "T1",
+          "top": 939,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1374,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1374,
+              "right": 175.328125,
+              "bottom": 1418,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 183.328125,
+              "y": 1374,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1374,
+              "right": 255.65625,
+              "bottom": 1418,
+              "left": 183.328125
+            },
+            {
+              "label": "End",
+              "x": 267.65625,
+              "y": 1374,
+              "width": 68.34375,
+              "height": 44,
+              "top": 1374,
+              "right": 336,
+              "bottom": 1418,
+              "left": 267.65625
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "top": 1455,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1890,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1890,
+              "right": 175.328125,
+              "bottom": 1934,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 183.328125,
+              "y": 1890,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1890,
+              "right": 255.65625,
+              "bottom": 1934,
+              "left": 183.328125
+            },
+            {
+              "label": "End",
+              "x": 267.65625,
+              "y": 1890,
+              "width": 68.34375,
+              "height": 44,
+              "top": 1890,
+              "right": 336,
+              "bottom": 1934,
+              "left": 267.65625
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "top": 1971,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2406,
+              "width": 233,
+              "height": 44,
+              "top": 2406,
+              "right": 336,
+              "bottom": 2450,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "top": 2487,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2922,
+              "width": 233,
+              "height": 44,
+              "top": 2922,
+              "right": 336,
+              "bottom": 2966,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "top": 3003,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3438,
+              "width": 233,
+              "height": 44,
+              "top": 3438,
+              "right": 336,
+              "bottom": 3482,
+              "left": 103
+            }
+          ]
+        }
+      ],
+      "dialogScroll": [],
+      "paymentButtons": []
+    },
+    {
+      "name": "healthy-floor",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "screenshots/healthy-floor-dark-375.png",
+      "realtime": "connected",
+      "overflow": 0,
+      "cards": [
+        {
+          "id": "T1",
+          "top": 939,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1374,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1374,
+              "right": 175.328125,
+              "bottom": 1418,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 183.328125,
+              "y": 1374,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1374,
+              "right": 255.65625,
+              "bottom": 1418,
+              "left": 183.328125
+            },
+            {
+              "label": "End",
+              "x": 267.65625,
+              "y": 1374,
+              "width": 68.34375,
+              "height": 44,
+              "top": 1374,
+              "right": 336,
+              "bottom": 1418,
+              "left": 267.65625
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "top": 1455,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1890,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1890,
+              "right": 175.328125,
+              "bottom": 1934,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 183.328125,
+              "y": 1890,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1890,
+              "right": 255.65625,
+              "bottom": 1934,
+              "left": 183.328125
+            },
+            {
+              "label": "End",
+              "x": 267.65625,
+              "y": 1890,
+              "width": 68.34375,
+              "height": 44,
+              "top": 1890,
+              "right": 336,
+              "bottom": 1934,
+              "left": 267.65625
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "top": 1971,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2406,
+              "width": 233,
+              "height": 44,
+              "top": 2406,
+              "right": 336,
+              "bottom": 2450,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "top": 2487,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2922,
+              "width": 233,
+              "height": 44,
+              "top": 2922,
+              "right": 336,
+              "bottom": 2966,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "top": 3003,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3438,
+              "width": 233,
+              "height": 44,
+              "top": 3438,
+              "right": 336,
+              "bottom": 3482,
+              "left": 103
+            }
+          ]
+        }
+      ],
+      "dialogScroll": [],
+      "paymentButtons": []
+    },
+    {
+      "name": "healthy-floor",
+      "width": 414,
+      "height": 896,
+      "theme": "light",
+      "file": "screenshots/healthy-floor-light-414.png",
+      "realtime": "connected",
+      "overflow": 0,
+      "cards": [
+        {
+          "id": "T1",
+          "top": 923,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1358,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1358,
+              "right": 188.328125,
+              "bottom": 1402,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 196.328125,
+              "y": 1358,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1358,
+              "right": 281.65625,
+              "bottom": 1402,
+              "left": 196.328125
+            },
+            {
+              "label": "End",
+              "x": 293.65625,
+              "y": 1358,
+              "width": 81.34375,
+              "height": 44,
+              "top": 1358,
+              "right": 375,
+              "bottom": 1402,
+              "left": 293.65625
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "top": 1439,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1874,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1874,
+              "right": 188.328125,
+              "bottom": 1918,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 196.328125,
+              "y": 1874,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1874,
+              "right": 281.65625,
+              "bottom": 1918,
+              "left": 196.328125
+            },
+            {
+              "label": "End",
+              "x": 293.65625,
+              "y": 1874,
+              "width": 81.34375,
+              "height": 44,
+              "top": 1874,
+              "right": 375,
+              "bottom": 1918,
+              "left": 293.65625
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "top": 1955,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2390,
+              "width": 272,
+              "height": 44,
+              "top": 2390,
+              "right": 375,
+              "bottom": 2434,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "top": 2471,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2906,
+              "width": 272,
+              "height": 44,
+              "top": 2906,
+              "right": 375,
+              "bottom": 2950,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "top": 2987,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3422,
+              "width": 272,
+              "height": 44,
+              "top": 3422,
+              "right": 375,
+              "bottom": 3466,
+              "left": 103
+            }
+          ]
+        }
+      ],
+      "dialogScroll": [],
+      "paymentButtons": []
+    },
+    {
+      "name": "healthy-floor",
+      "width": 414,
+      "height": 896,
+      "theme": "dark",
+      "file": "screenshots/healthy-floor-dark-414.png",
+      "realtime": "connected",
+      "overflow": 0,
+      "cards": [
+        {
+          "id": "T1",
+          "top": 923,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1358,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1358,
+              "right": 188.328125,
+              "bottom": 1402,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 196.328125,
+              "y": 1358,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1358,
+              "right": 281.65625,
+              "bottom": 1402,
+              "left": 196.328125
+            },
+            {
+              "label": "End",
+              "x": 293.65625,
+              "y": 1358,
+              "width": 81.34375,
+              "height": 44,
+              "top": 1358,
+              "right": 375,
+              "bottom": 1402,
+              "left": 293.65625
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "top": 1439,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1874,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1874,
+              "right": 188.328125,
+              "bottom": 1918,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 196.328125,
+              "y": 1874,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1874,
+              "right": 281.65625,
+              "bottom": 1918,
+              "left": 196.328125
+            },
+            {
+              "label": "End",
+              "x": 293.65625,
+              "y": 1874,
+              "width": 81.34375,
+              "height": 44,
+              "top": 1874,
+              "right": 375,
+              "bottom": 1918,
+              "left": 293.65625
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "top": 1955,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2390,
+              "width": 272,
+              "height": 44,
+              "top": 2390,
+              "right": 375,
+              "bottom": 2434,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "top": 2471,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2906,
+              "width": 272,
+              "height": 44,
+              "top": 2906,
+              "right": 375,
+              "bottom": 2950,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "top": 2987,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3422,
+              "width": 272,
+              "height": 44,
+              "top": 3422,
+              "right": 375,
+              "bottom": 3466,
+              "left": 103
+            }
+          ]
+        }
+      ],
+      "dialogScroll": [],
+      "paymentButtons": []
+    },
+    {
+      "name": "healthy-checkout",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "file": "screenshots/healthy-checkout-light-1440.png",
+      "realtime": "connected",
+      "overflow": 0,
+      "cards": [
+        {
+          "id": "T1",
+          "top": 404,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 335,
+              "y": 839,
+              "width": 68.328125,
+              "height": 44,
+              "top": 839,
+              "right": 403.328125,
+              "bottom": 883,
+              "left": 335
+            },
+            {
+              "label": "Food",
+              "x": 411.328125,
+              "y": 839,
+              "width": 68.328125,
+              "height": 44,
+              "top": 839,
+              "right": 479.65625,
+              "bottom": 883,
+              "left": 411.328125
+            },
+            {
+              "label": "End",
+              "x": 491.65625,
+              "y": 839,
+              "width": 64.34375,
+              "height": 44,
+              "top": 839,
+              "right": 556,
+              "bottom": 883,
+              "left": 491.65625
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "top": 404,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 614,
+              "y": 839,
+              "width": 68.328125,
+              "height": 44,
+              "top": 839,
+              "right": 682.328125,
+              "bottom": 883,
+              "left": 614
+            },
+            {
+              "label": "Food",
+              "x": 690.328125,
+              "y": 839,
+              "width": 68.328125,
+              "height": 44,
+              "top": 839,
+              "right": 758.65625,
+              "bottom": 883,
+              "left": 690.328125
+            },
+            {
+              "label": "End",
+              "x": 770.65625,
+              "y": 839,
+              "width": 64.34375,
+              "height": 44,
+              "top": 839,
+              "right": 835,
+              "bottom": 883,
+              "left": 770.65625
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "top": 404,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 893,
+              "y": 839,
+              "width": 221,
+              "height": 44,
+              "top": 839,
+              "right": 1114,
+              "bottom": 883,
+              "left": 893
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "top": 404,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 1172,
+              "y": 839,
+              "width": 221,
+              "height": 44,
+              "top": 839,
+              "right": 1393,
+              "bottom": 883,
+              "left": 1172
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "top": 920,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 335,
+              "y": 1355,
+              "width": 221,
+              "height": 44,
+              "top": 1355,
+              "right": 556,
+              "bottom": 1399,
+              "left": 335
+            }
+          ]
+        }
+      ],
+      "dialogScroll": [
+        {
+          "clientHeight": 877,
+          "scrollHeight": 1343,
+          "scrollTop": 0
+        }
+      ],
+      "paymentButtons": [
+        {
+          "label": "Reset",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "label": "Apply Change",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "label": "UPI",
+          "x": 939,
+          "y": 1287,
+          "width": 139.65625,
+          "height": 48,
+          "top": 1287,
+          "right": 1078.65625,
+          "bottom": 1335,
+          "left": 939
+        },
+        {
+          "label": "Cash",
+          "x": 1090.65625,
+          "y": 1287,
+          "width": 139.671875,
+          "height": 48,
+          "top": 1287,
+          "right": 1230.328125,
+          "bottom": 1335,
+          "left": 1090.65625
+        },
+        {
+          "label": "Credit",
+          "x": 1242.328125,
+          "y": 1287,
+          "width": 139.671875,
+          "height": 48,
+          "top": 1287,
+          "right": 1382,
+          "bottom": 1335,
+          "left": 1242.328125
+        },
+        {
+          "label": "Cancel",
+          "x": 1169.6875,
+          "y": 944,
+          "width": 77.875,
+          "height": 40,
+          "top": 944,
+          "right": 1247.5625,
+          "bottom": 984,
+          "left": 1169.6875
+        },
+        {
+          "label": "Confirm & Close · ₹5",
+          "x": 1259.5625,
+          "y": 944,
+          "width": 156.4375,
+          "height": 40,
+          "top": 944,
+          "right": 1416,
+          "bottom": 984,
+          "left": 1259.5625
+        }
+      ]
+    },
+    {
+      "name": "healthy-checkout-payment",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "file": "screenshots/healthy-checkout-payment-light-1440.png"
+    },
+    {
+      "name": "healthy-checkout",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "file": "screenshots/healthy-checkout-dark-1440.png",
+      "realtime": "connected",
+      "overflow": 0,
+      "cards": [
+        {
+          "id": "T1",
+          "top": 501,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 335,
+              "y": 936,
+              "width": 68.328125,
+              "height": 44,
+              "top": 936,
+              "right": 403.328125,
+              "bottom": 980,
+              "left": 335
+            },
+            {
+              "label": "Food",
+              "x": 411.328125,
+              "y": 936,
+              "width": 68.328125,
+              "height": 44,
+              "top": 936,
+              "right": 479.65625,
+              "bottom": 980,
+              "left": 411.328125
+            },
+            {
+              "label": "End",
+              "x": 491.65625,
+              "y": 936,
+              "width": 64.34375,
+              "height": 44,
+              "top": 936,
+              "right": 556,
+              "bottom": 980,
+              "left": 491.65625
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "top": 501,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 614,
+              "y": 936,
+              "width": 68.328125,
+              "height": 44,
+              "top": 936,
+              "right": 682.328125,
+              "bottom": 980,
+              "left": 614
+            },
+            {
+              "label": "Food",
+              "x": 690.328125,
+              "y": 936,
+              "width": 68.328125,
+              "height": 44,
+              "top": 936,
+              "right": 758.65625,
+              "bottom": 980,
+              "left": 690.328125
+            },
+            {
+              "label": "End",
+              "x": 770.65625,
+              "y": 936,
+              "width": 64.34375,
+              "height": 44,
+              "top": 936,
+              "right": 835,
+              "bottom": 980,
+              "left": 770.65625
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "top": 501,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 893,
+              "y": 936,
+              "width": 221,
+              "height": 44,
+              "top": 936,
+              "right": 1114,
+              "bottom": 980,
+              "left": 893
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "top": 501,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 1172,
+              "y": 936,
+              "width": 221,
+              "height": 44,
+              "top": 936,
+              "right": 1393,
+              "bottom": 980,
+              "left": 1172
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "top": 1017,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 335,
+              "y": 1452,
+              "width": 221,
+              "height": 44,
+              "top": 1452,
+              "right": 556,
+              "bottom": 1496,
+              "left": 335
+            }
+          ]
+        }
+      ],
+      "dialogScroll": [
+        {
+          "clientHeight": 877,
+          "scrollHeight": 1343,
+          "scrollTop": 0
+        }
+      ],
+      "paymentButtons": [
+        {
+          "label": "Reset",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "label": "Apply Change",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "label": "UPI",
+          "x": 939,
+          "y": 1287,
+          "width": 139.65625,
+          "height": 48,
+          "top": 1287,
+          "right": 1078.65625,
+          "bottom": 1335,
+          "left": 939
+        },
+        {
+          "label": "Cash",
+          "x": 1090.65625,
+          "y": 1287,
+          "width": 139.671875,
+          "height": 48,
+          "top": 1287,
+          "right": 1230.328125,
+          "bottom": 1335,
+          "left": 1090.65625
+        },
+        {
+          "label": "Credit",
+          "x": 1242.328125,
+          "y": 1287,
+          "width": 139.671875,
+          "height": 48,
+          "top": 1287,
+          "right": 1382,
+          "bottom": 1335,
+          "left": 1242.328125
+        },
+        {
+          "label": "Cancel",
+          "x": 1169.6875,
+          "y": 944,
+          "width": 77.875,
+          "height": 40,
+          "top": 944,
+          "right": 1247.5625,
+          "bottom": 984,
+          "left": 1169.6875
+        },
+        {
+          "label": "Confirm & Close · ₹5",
+          "x": 1259.5625,
+          "y": 944,
+          "width": 156.4375,
+          "height": 40,
+          "top": 944,
+          "right": 1416,
+          "bottom": 984,
+          "left": 1259.5625
+        }
+      ]
+    },
+    {
+      "name": "healthy-checkout-payment",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "file": "screenshots/healthy-checkout-payment-dark-1440.png"
+    },
+    {
+      "name": "healthy-checkout",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "screenshots/healthy-checkout-light-375.png",
+      "realtime": "connected",
+      "overflow": 0,
+      "cards": [
+        {
+          "id": "T1",
+          "top": 939,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1374,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1374,
+              "right": 175.328125,
+              "bottom": 1418,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 183.328125,
+              "y": 1374,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1374,
+              "right": 255.65625,
+              "bottom": 1418,
+              "left": 183.328125
+            },
+            {
+              "label": "End",
+              "x": 267.65625,
+              "y": 1374,
+              "width": 68.34375,
+              "height": 44,
+              "top": 1374,
+              "right": 336,
+              "bottom": 1418,
+              "left": 267.65625
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "top": 1455,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1890,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1890,
+              "right": 175.328125,
+              "bottom": 1934,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 183.328125,
+              "y": 1890,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1890,
+              "right": 255.65625,
+              "bottom": 1934,
+              "left": 183.328125
+            },
+            {
+              "label": "End",
+              "x": 267.65625,
+              "y": 1890,
+              "width": 68.34375,
+              "height": 44,
+              "top": 1890,
+              "right": 336,
+              "bottom": 1934,
+              "left": 267.65625
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "top": 1971,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2406,
+              "width": 233,
+              "height": 44,
+              "top": 2406,
+              "right": 336,
+              "bottom": 2450,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "top": 2487,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2922,
+              "width": 233,
+              "height": 44,
+              "top": 2922,
+              "right": 336,
+              "bottom": 2966,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "top": 3003,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3438,
+              "width": 233,
+              "height": 44,
+              "top": 3438,
+              "right": 336,
+              "bottom": 3482,
+              "left": 103
+            }
+          ]
+        }
+      ],
+      "dialogScroll": [
+        {
+          "clientHeight": 705,
+          "scrollHeight": 1733,
+          "scrollTop": 0
+        }
+      ],
+      "paymentButtons": [
+        {
+          "label": "Reset",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "label": "Apply Change",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "label": "UPI",
+          "x": 51,
+          "y": 1613,
+          "width": 83.328125,
+          "height": 44,
+          "top": 1613,
+          "right": 134.328125,
+          "bottom": 1657,
+          "left": 51
+        },
+        {
+          "label": "Cash",
+          "x": 146.328125,
+          "y": 1613,
+          "width": 83.328125,
+          "height": 44,
+          "top": 1613,
+          "right": 229.65625,
+          "bottom": 1657,
+          "left": 146.328125
+        },
+        {
+          "label": "Credit",
+          "x": 241.65625,
+          "y": 1613,
+          "width": 83.34375,
+          "height": 44,
+          "top": 1613,
+          "right": 325,
+          "bottom": 1657,
+          "left": 241.65625
+        },
+        {
+          "label": "Cancel",
+          "x": 17,
+          "y": 700,
+          "width": 342,
+          "height": 44,
+          "top": 700,
+          "right": 359,
+          "bottom": 744,
+          "left": 17
+        },
+        {
+          "label": "Confirm & Close · ₹5",
+          "x": 17,
+          "y": 756,
+          "width": 342,
+          "height": 44,
+          "top": 756,
+          "right": 359,
+          "bottom": 800,
+          "left": 17
+        }
+      ]
+    },
+    {
+      "name": "healthy-checkout-payment",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "screenshots/healthy-checkout-payment-light-375.png"
+    },
+    {
+      "name": "healthy-checkout",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "screenshots/healthy-checkout-dark-375.png",
+      "realtime": "connected",
+      "overflow": 0,
+      "cards": [
+        {
+          "id": "T1",
+          "top": 939,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1374,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1374,
+              "right": 175.328125,
+              "bottom": 1418,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 183.328125,
+              "y": 1374,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1374,
+              "right": 255.65625,
+              "bottom": 1418,
+              "left": 183.328125
+            },
+            {
+              "label": "End",
+              "x": 267.65625,
+              "y": 1374,
+              "width": 68.34375,
+              "height": 44,
+              "top": 1374,
+              "right": 336,
+              "bottom": 1418,
+              "left": 267.65625
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "top": 1455,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1890,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1890,
+              "right": 175.328125,
+              "bottom": 1934,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 183.328125,
+              "y": 1890,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1890,
+              "right": 255.65625,
+              "bottom": 1934,
+              "left": 183.328125
+            },
+            {
+              "label": "End",
+              "x": 267.65625,
+              "y": 1890,
+              "width": 68.34375,
+              "height": 44,
+              "top": 1890,
+              "right": 336,
+              "bottom": 1934,
+              "left": 267.65625
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "top": 1971,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2406,
+              "width": 233,
+              "height": 44,
+              "top": 2406,
+              "right": 336,
+              "bottom": 2450,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "top": 2487,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2922,
+              "width": 233,
+              "height": 44,
+              "top": 2922,
+              "right": 336,
+              "bottom": 2966,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "top": 3003,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3438,
+              "width": 233,
+              "height": 44,
+              "top": 3438,
+              "right": 336,
+              "bottom": 3482,
+              "left": 103
+            }
+          ]
+        }
+      ],
+      "dialogScroll": [
+        {
+          "clientHeight": 705,
+          "scrollHeight": 1733,
+          "scrollTop": 0
+        }
+      ],
+      "paymentButtons": [
+        {
+          "label": "Reset",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "label": "Apply Change",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "label": "UPI",
+          "x": 51,
+          "y": 1613,
+          "width": 83.328125,
+          "height": 44,
+          "top": 1613,
+          "right": 134.328125,
+          "bottom": 1657,
+          "left": 51
+        },
+        {
+          "label": "Cash",
+          "x": 146.328125,
+          "y": 1613,
+          "width": 83.328125,
+          "height": 44,
+          "top": 1613,
+          "right": 229.65625,
+          "bottom": 1657,
+          "left": 146.328125
+        },
+        {
+          "label": "Credit",
+          "x": 241.65625,
+          "y": 1613,
+          "width": 83.34375,
+          "height": 44,
+          "top": 1613,
+          "right": 325,
+          "bottom": 1657,
+          "left": 241.65625
+        },
+        {
+          "label": "Cancel",
+          "x": 17,
+          "y": 700,
+          "width": 342,
+          "height": 44,
+          "top": 700,
+          "right": 359,
+          "bottom": 744,
+          "left": 17
+        },
+        {
+          "label": "Confirm & Close · ₹5",
+          "x": 17,
+          "y": 756,
+          "width": 342,
+          "height": 44,
+          "top": 756,
+          "right": 359,
+          "bottom": 800,
+          "left": 17
+        }
+      ]
+    },
+    {
+      "name": "healthy-checkout-payment",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "screenshots/healthy-checkout-payment-dark-375.png"
+    },
+    {
+      "name": "healthy-checkout",
+      "width": 414,
+      "height": 896,
+      "theme": "light",
+      "file": "screenshots/healthy-checkout-light-414.png",
+      "realtime": "connected",
+      "overflow": 0,
+      "cards": [
+        {
+          "id": "T1",
+          "top": 923,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1358,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1358,
+              "right": 188.328125,
+              "bottom": 1402,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 196.328125,
+              "y": 1358,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1358,
+              "right": 281.65625,
+              "bottom": 1402,
+              "left": 196.328125
+            },
+            {
+              "label": "End",
+              "x": 293.65625,
+              "y": 1358,
+              "width": 81.34375,
+              "height": 44,
+              "top": 1358,
+              "right": 375,
+              "bottom": 1402,
+              "left": 293.65625
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "top": 1439,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1874,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1874,
+              "right": 188.328125,
+              "bottom": 1918,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 196.328125,
+              "y": 1874,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1874,
+              "right": 281.65625,
+              "bottom": 1918,
+              "left": 196.328125
+            },
+            {
+              "label": "End",
+              "x": 293.65625,
+              "y": 1874,
+              "width": 81.34375,
+              "height": 44,
+              "top": 1874,
+              "right": 375,
+              "bottom": 1918,
+              "left": 293.65625
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "top": 1955,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2390,
+              "width": 272,
+              "height": 44,
+              "top": 2390,
+              "right": 375,
+              "bottom": 2434,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "top": 2471,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2906,
+              "width": 272,
+              "height": 44,
+              "top": 2906,
+              "right": 375,
+              "bottom": 2950,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "top": 2987,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3422,
+              "width": 272,
+              "height": 44,
+              "top": 3422,
+              "right": 375,
+              "bottom": 3466,
+              "left": 103
+            }
+          ]
+        }
+      ],
+      "dialogScroll": [
+        {
+          "clientHeight": 789,
+          "scrollHeight": 1529,
+          "scrollTop": 0
+        }
+      ],
+      "paymentButtons": [
+        {
+          "label": "Reset",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "label": "Apply Change",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "label": "UPI",
+          "x": 51,
+          "y": 1409,
+          "width": 96.328125,
+          "height": 44,
+          "top": 1409,
+          "right": 147.328125,
+          "bottom": 1453,
+          "left": 51
+        },
+        {
+          "label": "Cash",
+          "x": 159.328125,
+          "y": 1409,
+          "width": 96.328125,
+          "height": 44,
+          "top": 1409,
+          "right": 255.65625,
+          "bottom": 1453,
+          "left": 159.328125
+        },
+        {
+          "label": "Credit",
+          "x": 267.65625,
+          "y": 1409,
+          "width": 96.34375,
+          "height": 44,
+          "top": 1409,
+          "right": 364,
+          "bottom": 1453,
+          "left": 267.65625
+        },
+        {
+          "label": "Cancel",
+          "x": 17,
+          "y": 784,
+          "width": 381,
+          "height": 44,
+          "top": 784,
+          "right": 398,
+          "bottom": 828,
+          "left": 17
+        },
+        {
+          "label": "Confirm & Close · ₹5",
+          "x": 17,
+          "y": 840,
+          "width": 381,
+          "height": 44,
+          "top": 840,
+          "right": 398,
+          "bottom": 884,
+          "left": 17
+        }
+      ]
+    },
+    {
+      "name": "healthy-checkout-payment",
+      "width": 414,
+      "height": 896,
+      "theme": "light",
+      "file": "screenshots/healthy-checkout-payment-light-414.png"
+    },
+    {
+      "name": "healthy-checkout",
+      "width": 414,
+      "height": 896,
+      "theme": "dark",
+      "file": "screenshots/healthy-checkout-dark-414.png",
+      "realtime": "connected",
+      "overflow": 0,
+      "cards": [
+        {
+          "id": "T1",
+          "top": 923,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1358,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1358,
+              "right": 188.328125,
+              "bottom": 1402,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 196.328125,
+              "y": 1358,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1358,
+              "right": 281.65625,
+              "bottom": 1402,
+              "left": 196.328125
+            },
+            {
+              "label": "End",
+              "x": 293.65625,
+              "y": 1358,
+              "width": 81.34375,
+              "height": 44,
+              "top": 1358,
+              "right": 375,
+              "bottom": 1402,
+              "left": 293.65625
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "top": 1439,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1874,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1874,
+              "right": 188.328125,
+              "bottom": 1918,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 196.328125,
+              "y": 1874,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1874,
+              "right": 281.65625,
+              "bottom": 1918,
+              "left": 196.328125
+            },
+            {
+              "label": "End",
+              "x": 293.65625,
+              "y": 1874,
+              "width": 81.34375,
+              "height": 44,
+              "top": 1874,
+              "right": 375,
+              "bottom": 1918,
+              "left": 293.65625
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "top": 1955,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2390,
+              "width": 272,
+              "height": 44,
+              "top": 2390,
+              "right": 375,
+              "bottom": 2434,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "top": 2471,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2906,
+              "width": 272,
+              "height": 44,
+              "top": 2906,
+              "right": 375,
+              "bottom": 2950,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "top": 2987,
+          "height": 500,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3422,
+              "width": 272,
+              "height": 44,
+              "top": 3422,
+              "right": 375,
+              "bottom": 3466,
+              "left": 103
+            }
+          ]
+        }
+      ],
+      "dialogScroll": [
+        {
+          "clientHeight": 789,
+          "scrollHeight": 1529,
+          "scrollTop": 0
+        }
+      ],
+      "paymentButtons": [
+        {
+          "label": "Reset",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "label": "Apply Change",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "label": "UPI",
+          "x": 51,
+          "y": 1409,
+          "width": 96.328125,
+          "height": 44,
+          "top": 1409,
+          "right": 147.328125,
+          "bottom": 1453,
+          "left": 51
+        },
+        {
+          "label": "Cash",
+          "x": 159.328125,
+          "y": 1409,
+          "width": 96.328125,
+          "height": 44,
+          "top": 1409,
+          "right": 255.65625,
+          "bottom": 1453,
+          "left": 159.328125
+        },
+        {
+          "label": "Credit",
+          "x": 267.65625,
+          "y": 1409,
+          "width": 96.34375,
+          "height": 44,
+          "top": 1409,
+          "right": 364,
+          "bottom": 1453,
+          "left": 267.65625
+        },
+        {
+          "label": "Cancel",
+          "x": 17,
+          "y": 784,
+          "width": 381,
+          "height": 44,
+          "top": 784,
+          "right": 398,
+          "bottom": 828,
+          "left": 17
+        },
+        {
+          "label": "Confirm & Close · ₹5",
+          "x": 17,
+          "y": 840,
+          "width": 381,
+          "height": 44,
+          "top": 840,
+          "right": 398,
+          "bottom": 884,
+          "left": 17
+        }
+      ]
+    },
+    {
+      "name": "healthy-checkout-payment",
+      "width": 414,
+      "height": 896,
+      "theme": "dark",
+      "file": "screenshots/healthy-checkout-payment-dark-414.png"
+    },
+    {
+      "name": "cafe-batch-cart",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "file": "screenshots/cafe-batch-cart-light-1440.png",
+      "overflow": 0,
+      "cards": [],
+      "dialogScroll": [],
+      "paymentButtons": []
+    },
+    {
+      "name": "cafe-batch-cart",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "file": "screenshots/cafe-batch-cart-dark-1440.png",
+      "overflow": 0,
+      "cards": [],
+      "dialogScroll": [],
+      "paymentButtons": []
+    },
+    {
+      "name": "cafe-batch-cart",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "screenshots/cafe-batch-cart-light-375.png",
+      "overflow": 0,
+      "cards": [],
+      "dialogScroll": [],
+      "paymentButtons": []
+    },
+    {
+      "name": "cafe-batch-cart",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "screenshots/cafe-batch-cart-dark-375.png",
+      "overflow": 0,
+      "cards": [],
+      "dialogScroll": [],
+      "paymentButtons": []
+    },
+    {
+      "name": "cafe-batch-cart",
+      "width": 414,
+      "height": 896,
+      "theme": "light",
+      "file": "screenshots/cafe-batch-cart-light-414.png",
+      "overflow": 0,
+      "cards": [],
+      "dialogScroll": [],
+      "paymentButtons": []
+    },
+    {
+      "name": "cafe-batch-cart",
+      "width": 414,
+      "height": 896,
+      "theme": "dark",
+      "file": "screenshots/cafe-batch-cart-dark-414.png",
+      "overflow": 0,
+      "cards": [],
+      "dialogScroll": [],
+      "paymentButtons": []
+    },
+    {
+      "name": "cafe-batch-cart",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "file": "screenshots/cafe-batch-cart-light-1440.png",
+      "overflow": 0,
+      "cards": [],
+      "dialogScroll": [],
+      "paymentButtons": []
+    },
+    {
+      "name": "cafe-batch-cart",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "file": "screenshots/cafe-batch-cart-dark-1440.png",
+      "overflow": 0,
+      "cards": [],
+      "dialogScroll": [],
+      "paymentButtons": []
+    },
+    {
+      "name": "cafe-batch-cart",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "screenshots/cafe-batch-cart-light-375.png",
+      "overflow": 0,
+      "cards": [],
+      "dialogScroll": [],
+      "paymentButtons": []
+    },
+    {
+      "name": "cafe-batch-cart",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "screenshots/cafe-batch-cart-dark-375.png",
+      "overflow": 0,
+      "cards": [],
+      "dialogScroll": [],
+      "paymentButtons": []
+    },
+    {
+      "name": "cafe-batch-cart",
+      "width": 414,
+      "height": 896,
+      "theme": "light",
+      "file": "screenshots/cafe-batch-cart-light-414.png",
+      "overflow": 0,
+      "cards": [],
+      "dialogScroll": [],
+      "paymentButtons": []
+    },
+    {
+      "name": "cafe-batch-cart",
+      "width": 414,
+      "height": 896,
+      "theme": "dark",
+      "file": "screenshots/cafe-batch-cart-dark-414.png",
+      "overflow": 0,
+      "cards": [],
+      "dialogScroll": [],
+      "paymentButtons": []
+    },
+    {
+      "name": "staff-floor",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "file": "screenshots/staff-floor-light-1440.png",
+      "realtime": "connected",
+      "overflow": 0,
+      "cards": [
+        {
+          "id": "T1",
+          "top": 501,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 335,
+              "y": 982,
+              "width": 68.328125,
+              "height": 44,
+              "top": 982,
+              "right": 403.328125,
+              "bottom": 1026,
+              "left": 335
+            },
+            {
+              "label": "Food",
+              "x": 411.328125,
+              "y": 982,
+              "width": 68.328125,
+              "height": 44,
+              "top": 982,
+              "right": 479.65625,
+              "bottom": 1026,
+              "left": 411.328125
+            },
+            {
+              "label": "End",
+              "x": 491.65625,
+              "y": 982,
+              "width": 64.34375,
+              "height": 44,
+              "top": 982,
+              "right": 556,
+              "bottom": 1026,
+              "left": 491.65625
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "top": 501,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 614,
+              "y": 982,
+              "width": 68.328125,
+              "height": 44,
+              "top": 982,
+              "right": 682.328125,
+              "bottom": 1026,
+              "left": 614
+            },
+            {
+              "label": "Food",
+              "x": 690.328125,
+              "y": 982,
+              "width": 68.328125,
+              "height": 44,
+              "top": 982,
+              "right": 758.65625,
+              "bottom": 1026,
+              "left": 690.328125
+            },
+            {
+              "label": "End",
+              "x": 770.65625,
+              "y": 982,
+              "width": 64.34375,
+              "height": 44,
+              "top": 982,
+              "right": 835,
+              "bottom": 1026,
+              "left": 770.65625
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "top": 501,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 893,
+              "y": 982,
+              "width": 221,
+              "height": 44,
+              "top": 982,
+              "right": 1114,
+              "bottom": 1026,
+              "left": 893
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "top": 501,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 1172,
+              "y": 982,
+              "width": 221,
+              "height": 44,
+              "top": 982,
+              "right": 1393,
+              "bottom": 1026,
+              "left": 1172
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "top": 1063,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 335,
+              "y": 1544,
+              "width": 221,
+              "height": 44,
+              "top": 1544,
+              "right": 556,
+              "bottom": 1588,
+              "left": 335
+            }
+          ]
+        }
+      ],
+      "dialogScroll": [],
+      "paymentButtons": []
+    },
+    {
+      "name": "staff-floor",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "file": "screenshots/staff-floor-dark-1440.png",
+      "realtime": "connected",
+      "overflow": 0,
+      "cards": [
+        {
+          "id": "T1",
+          "top": 501,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 335,
+              "y": 982,
+              "width": 68.328125,
+              "height": 44,
+              "top": 982,
+              "right": 403.328125,
+              "bottom": 1026,
+              "left": 335
+            },
+            {
+              "label": "Food",
+              "x": 411.328125,
+              "y": 982,
+              "width": 68.328125,
+              "height": 44,
+              "top": 982,
+              "right": 479.65625,
+              "bottom": 1026,
+              "left": 411.328125
+            },
+            {
+              "label": "End",
+              "x": 491.65625,
+              "y": 982,
+              "width": 64.34375,
+              "height": 44,
+              "top": 982,
+              "right": 556,
+              "bottom": 1026,
+              "left": 491.65625
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "top": 501,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 614,
+              "y": 982,
+              "width": 68.328125,
+              "height": 44,
+              "top": 982,
+              "right": 682.328125,
+              "bottom": 1026,
+              "left": 614
+            },
+            {
+              "label": "Food",
+              "x": 690.328125,
+              "y": 982,
+              "width": 68.328125,
+              "height": 44,
+              "top": 982,
+              "right": 758.65625,
+              "bottom": 1026,
+              "left": 690.328125
+            },
+            {
+              "label": "End",
+              "x": 770.65625,
+              "y": 982,
+              "width": 64.34375,
+              "height": 44,
+              "top": 982,
+              "right": 835,
+              "bottom": 1026,
+              "left": 770.65625
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "top": 501,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 893,
+              "y": 982,
+              "width": 221,
+              "height": 44,
+              "top": 982,
+              "right": 1114,
+              "bottom": 1026,
+              "left": 893
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "top": 501,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 1172,
+              "y": 982,
+              "width": 221,
+              "height": 44,
+              "top": 982,
+              "right": 1393,
+              "bottom": 1026,
+              "left": 1172
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "top": 1063,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 335,
+              "y": 1544,
+              "width": 221,
+              "height": 44,
+              "top": 1544,
+              "right": 556,
+              "bottom": 1588,
+              "left": 335
+            }
+          ]
+        }
+      ],
+      "dialogScroll": [],
+      "paymentButtons": []
+    },
+    {
+      "name": "staff-floor",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "screenshots/staff-floor-light-375.png",
+      "realtime": "connected",
+      "overflow": 0,
+      "cards": [
+        {
+          "id": "T1",
+          "top": 939,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1420,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1420,
+              "right": 175.328125,
+              "bottom": 1464,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 183.328125,
+              "y": 1420,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1420,
+              "right": 255.65625,
+              "bottom": 1464,
+              "left": 183.328125
+            },
+            {
+              "label": "End",
+              "x": 267.65625,
+              "y": 1420,
+              "width": 68.34375,
+              "height": 44,
+              "top": 1420,
+              "right": 336,
+              "bottom": 1464,
+              "left": 267.65625
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "top": 1501,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1982,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1982,
+              "right": 175.328125,
+              "bottom": 2026,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 183.328125,
+              "y": 1982,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1982,
+              "right": 255.65625,
+              "bottom": 2026,
+              "left": 183.328125
+            },
+            {
+              "label": "End",
+              "x": 267.65625,
+              "y": 1982,
+              "width": 68.34375,
+              "height": 44,
+              "top": 1982,
+              "right": 336,
+              "bottom": 2026,
+              "left": 267.65625
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "top": 2063,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2544,
+              "width": 233,
+              "height": 44,
+              "top": 2544,
+              "right": 336,
+              "bottom": 2588,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "top": 2625,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3106,
+              "width": 233,
+              "height": 44,
+              "top": 3106,
+              "right": 336,
+              "bottom": 3150,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "top": 3187,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3668,
+              "width": 233,
+              "height": 44,
+              "top": 3668,
+              "right": 336,
+              "bottom": 3712,
+              "left": 103
+            }
+          ]
+        }
+      ],
+      "dialogScroll": [],
+      "paymentButtons": []
+    },
+    {
+      "name": "staff-floor",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "screenshots/staff-floor-dark-375.png",
+      "realtime": "connected",
+      "overflow": 0,
+      "cards": [
+        {
+          "id": "T1",
+          "top": 939,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1420,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1420,
+              "right": 175.328125,
+              "bottom": 1464,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 183.328125,
+              "y": 1420,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1420,
+              "right": 255.65625,
+              "bottom": 1464,
+              "left": 183.328125
+            },
+            {
+              "label": "End",
+              "x": 267.65625,
+              "y": 1420,
+              "width": 68.34375,
+              "height": 44,
+              "top": 1420,
+              "right": 336,
+              "bottom": 1464,
+              "left": 267.65625
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "top": 1501,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1982,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1982,
+              "right": 175.328125,
+              "bottom": 2026,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 183.328125,
+              "y": 1982,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1982,
+              "right": 255.65625,
+              "bottom": 2026,
+              "left": 183.328125
+            },
+            {
+              "label": "End",
+              "x": 267.65625,
+              "y": 1982,
+              "width": 68.34375,
+              "height": 44,
+              "top": 1982,
+              "right": 336,
+              "bottom": 2026,
+              "left": 267.65625
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "top": 2063,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2544,
+              "width": 233,
+              "height": 44,
+              "top": 2544,
+              "right": 336,
+              "bottom": 2588,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "top": 2625,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3106,
+              "width": 233,
+              "height": 44,
+              "top": 3106,
+              "right": 336,
+              "bottom": 3150,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "top": 3187,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3668,
+              "width": 233,
+              "height": 44,
+              "top": 3668,
+              "right": 336,
+              "bottom": 3712,
+              "left": 103
+            }
+          ]
+        }
+      ],
+      "dialogScroll": [],
+      "paymentButtons": []
+    },
+    {
+      "name": "staff-floor",
+      "width": 414,
+      "height": 896,
+      "theme": "light",
+      "file": "screenshots/staff-floor-light-414.png",
+      "realtime": "connected",
+      "overflow": 0,
+      "cards": [
+        {
+          "id": "T1",
+          "top": 923,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1404,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1404,
+              "right": 188.328125,
+              "bottom": 1448,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 196.328125,
+              "y": 1404,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1404,
+              "right": 281.65625,
+              "bottom": 1448,
+              "left": 196.328125
+            },
+            {
+              "label": "End",
+              "x": 293.65625,
+              "y": 1404,
+              "width": 81.34375,
+              "height": 44,
+              "top": 1404,
+              "right": 375,
+              "bottom": 1448,
+              "left": 293.65625
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "top": 1485,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1966,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1966,
+              "right": 188.328125,
+              "bottom": 2010,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 196.328125,
+              "y": 1966,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1966,
+              "right": 281.65625,
+              "bottom": 2010,
+              "left": 196.328125
+            },
+            {
+              "label": "End",
+              "x": 293.65625,
+              "y": 1966,
+              "width": 81.34375,
+              "height": 44,
+              "top": 1966,
+              "right": 375,
+              "bottom": 2010,
+              "left": 293.65625
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "top": 2047,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2528,
+              "width": 272,
+              "height": 44,
+              "top": 2528,
+              "right": 375,
+              "bottom": 2572,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "top": 2609,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3090,
+              "width": 272,
+              "height": 44,
+              "top": 3090,
+              "right": 375,
+              "bottom": 3134,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "top": 3171,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3652,
+              "width": 272,
+              "height": 44,
+              "top": 3652,
+              "right": 375,
+              "bottom": 3696,
+              "left": 103
+            }
+          ]
+        }
+      ],
+      "dialogScroll": [],
+      "paymentButtons": []
+    },
+    {
+      "name": "staff-floor",
+      "width": 414,
+      "height": 896,
+      "theme": "dark",
+      "file": "screenshots/staff-floor-dark-414.png",
+      "realtime": "connected",
+      "overflow": 0,
+      "cards": [
+        {
+          "id": "T1",
+          "top": 923,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1404,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1404,
+              "right": 188.328125,
+              "bottom": 1448,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 196.328125,
+              "y": 1404,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1404,
+              "right": 281.65625,
+              "bottom": 1448,
+              "left": 196.328125
+            },
+            {
+              "label": "End",
+              "x": 293.65625,
+              "y": 1404,
+              "width": 81.34375,
+              "height": 44,
+              "top": 1404,
+              "right": 375,
+              "bottom": 1448,
+              "left": 293.65625
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "top": 1485,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1966,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1966,
+              "right": 188.328125,
+              "bottom": 2010,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 196.328125,
+              "y": 1966,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1966,
+              "right": 281.65625,
+              "bottom": 2010,
+              "left": 196.328125
+            },
+            {
+              "label": "End",
+              "x": 293.65625,
+              "y": 1966,
+              "width": 81.34375,
+              "height": 44,
+              "top": 1966,
+              "right": 375,
+              "bottom": 2010,
+              "left": 293.65625
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "top": 2047,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2528,
+              "width": 272,
+              "height": 44,
+              "top": 2528,
+              "right": 375,
+              "bottom": 2572,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "top": 2609,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3090,
+              "width": 272,
+              "height": 44,
+              "top": 3090,
+              "right": 375,
+              "bottom": 3134,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "top": 3171,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3652,
+              "width": 272,
+              "height": 44,
+              "top": 3652,
+              "right": 375,
+              "bottom": 3696,
+              "left": 103
+            }
+          ]
+        }
+      ],
+      "dialogScroll": [],
+      "paymentButtons": []
+    },
+    {
+      "name": "staff-checkout",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "file": "screenshots/staff-checkout-light-1440.png",
+      "realtime": "connected",
+      "overflow": 0,
+      "cards": [
+        {
+          "id": "T1",
+          "top": 501,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 335,
+              "y": 982,
+              "width": 68.328125,
+              "height": 44,
+              "top": 982,
+              "right": 403.328125,
+              "bottom": 1026,
+              "left": 335
+            },
+            {
+              "label": "Food",
+              "x": 411.328125,
+              "y": 982,
+              "width": 68.328125,
+              "height": 44,
+              "top": 982,
+              "right": 479.65625,
+              "bottom": 1026,
+              "left": 411.328125
+            },
+            {
+              "label": "End",
+              "x": 491.65625,
+              "y": 982,
+              "width": 64.34375,
+              "height": 44,
+              "top": 982,
+              "right": 556,
+              "bottom": 1026,
+              "left": 491.65625
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "top": 501,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 614,
+              "y": 982,
+              "width": 68.328125,
+              "height": 44,
+              "top": 982,
+              "right": 682.328125,
+              "bottom": 1026,
+              "left": 614
+            },
+            {
+              "label": "Food",
+              "x": 690.328125,
+              "y": 982,
+              "width": 68.328125,
+              "height": 44,
+              "top": 982,
+              "right": 758.65625,
+              "bottom": 1026,
+              "left": 690.328125
+            },
+            {
+              "label": "End",
+              "x": 770.65625,
+              "y": 982,
+              "width": 64.34375,
+              "height": 44,
+              "top": 982,
+              "right": 835,
+              "bottom": 1026,
+              "left": 770.65625
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "top": 501,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 893,
+              "y": 982,
+              "width": 221,
+              "height": 44,
+              "top": 982,
+              "right": 1114,
+              "bottom": 1026,
+              "left": 893
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "top": 501,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 1172,
+              "y": 982,
+              "width": 221,
+              "height": 44,
+              "top": 982,
+              "right": 1393,
+              "bottom": 1026,
+              "left": 1172
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "top": 1063,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 335,
+              "y": 1544,
+              "width": 221,
+              "height": 44,
+              "top": 1544,
+              "right": 556,
+              "bottom": 1588,
+              "left": 335
+            }
+          ]
+        }
+      ],
+      "dialogScroll": [
+        {
+          "clientHeight": 877,
+          "scrollHeight": 1343,
+          "scrollTop": 0
+        }
+      ],
+      "paymentButtons": [
+        {
+          "label": "Reset",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "label": "Apply Change",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "label": "UPI",
+          "x": 939,
+          "y": 1287,
+          "width": 139.65625,
+          "height": 48,
+          "top": 1287,
+          "right": 1078.65625,
+          "bottom": 1335,
+          "left": 939
+        },
+        {
+          "label": "Cash",
+          "x": 1090.65625,
+          "y": 1287,
+          "width": 139.671875,
+          "height": 48,
+          "top": 1287,
+          "right": 1230.328125,
+          "bottom": 1335,
+          "left": 1090.65625
+        },
+        {
+          "label": "Credit",
+          "x": 1242.328125,
+          "y": 1287,
+          "width": 139.671875,
+          "height": 48,
+          "top": 1287,
+          "right": 1382,
+          "bottom": 1335,
+          "left": 1242.328125
+        },
+        {
+          "label": "Cancel",
+          "x": 1161.90625,
+          "y": 944,
+          "width": 77.875,
+          "height": 40,
+          "top": 944,
+          "right": 1239.78125,
+          "bottom": 984,
+          "left": 1161.90625
+        },
+        {
+          "label": "Confirm & Close · ₹91",
+          "x": 1251.78125,
+          "y": 944,
+          "width": 164.21875,
+          "height": 40,
+          "top": 944,
+          "right": 1416,
+          "bottom": 984,
+          "left": 1251.78125
+        }
+      ]
+    },
+    {
+      "name": "staff-checkout",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "file": "screenshots/staff-checkout-dark-1440.png",
+      "realtime": "connected",
+      "overflow": 0,
+      "cards": [
+        {
+          "id": "T1",
+          "top": 501,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 335,
+              "y": 982,
+              "width": 68.328125,
+              "height": 44,
+              "top": 982,
+              "right": 403.328125,
+              "bottom": 1026,
+              "left": 335
+            },
+            {
+              "label": "Food",
+              "x": 411.328125,
+              "y": 982,
+              "width": 68.328125,
+              "height": 44,
+              "top": 982,
+              "right": 479.65625,
+              "bottom": 1026,
+              "left": 411.328125
+            },
+            {
+              "label": "End",
+              "x": 491.65625,
+              "y": 982,
+              "width": 64.34375,
+              "height": 44,
+              "top": 982,
+              "right": 556,
+              "bottom": 1026,
+              "left": 491.65625
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "top": 501,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 614,
+              "y": 982,
+              "width": 68.328125,
+              "height": 44,
+              "top": 982,
+              "right": 682.328125,
+              "bottom": 1026,
+              "left": 614
+            },
+            {
+              "label": "Food",
+              "x": 690.328125,
+              "y": 982,
+              "width": 68.328125,
+              "height": 44,
+              "top": 982,
+              "right": 758.65625,
+              "bottom": 1026,
+              "left": 690.328125
+            },
+            {
+              "label": "End",
+              "x": 770.65625,
+              "y": 982,
+              "width": 64.34375,
+              "height": 44,
+              "top": 982,
+              "right": 835,
+              "bottom": 1026,
+              "left": 770.65625
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "top": 501,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 893,
+              "y": 982,
+              "width": 221,
+              "height": 44,
+              "top": 982,
+              "right": 1114,
+              "bottom": 1026,
+              "left": 893
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "top": 501,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 1172,
+              "y": 982,
+              "width": 221,
+              "height": 44,
+              "top": 982,
+              "right": 1393,
+              "bottom": 1026,
+              "left": 1172
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "top": 1063,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 335,
+              "y": 1544,
+              "width": 221,
+              "height": 44,
+              "top": 1544,
+              "right": 556,
+              "bottom": 1588,
+              "left": 335
+            }
+          ]
+        }
+      ],
+      "dialogScroll": [
+        {
+          "clientHeight": 877,
+          "scrollHeight": 1343,
+          "scrollTop": 0
+        }
+      ],
+      "paymentButtons": [
+        {
+          "label": "Reset",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "label": "Apply Change",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "label": "UPI",
+          "x": 939,
+          "y": 1287,
+          "width": 139.65625,
+          "height": 48,
+          "top": 1287,
+          "right": 1078.65625,
+          "bottom": 1335,
+          "left": 939
+        },
+        {
+          "label": "Cash",
+          "x": 1090.65625,
+          "y": 1287,
+          "width": 139.671875,
+          "height": 48,
+          "top": 1287,
+          "right": 1230.328125,
+          "bottom": 1335,
+          "left": 1090.65625
+        },
+        {
+          "label": "Credit",
+          "x": 1242.328125,
+          "y": 1287,
+          "width": 139.671875,
+          "height": 48,
+          "top": 1287,
+          "right": 1382,
+          "bottom": 1335,
+          "left": 1242.328125
+        },
+        {
+          "label": "Cancel",
+          "x": 1161.90625,
+          "y": 944,
+          "width": 77.875,
+          "height": 40,
+          "top": 944,
+          "right": 1239.78125,
+          "bottom": 984,
+          "left": 1161.90625
+        },
+        {
+          "label": "Confirm & Close · ₹91",
+          "x": 1251.78125,
+          "y": 944,
+          "width": 164.21875,
+          "height": 40,
+          "top": 944,
+          "right": 1416,
+          "bottom": 984,
+          "left": 1251.78125
+        }
+      ]
+    },
+    {
+      "name": "staff-checkout",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "screenshots/staff-checkout-light-375.png",
+      "realtime": "connected",
+      "overflow": 0,
+      "cards": [
+        {
+          "id": "T1",
+          "top": 939,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1420,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1420,
+              "right": 175.328125,
+              "bottom": 1464,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 183.328125,
+              "y": 1420,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1420,
+              "right": 255.65625,
+              "bottom": 1464,
+              "left": 183.328125
+            },
+            {
+              "label": "End",
+              "x": 267.65625,
+              "y": 1420,
+              "width": 68.34375,
+              "height": 44,
+              "top": 1420,
+              "right": 336,
+              "bottom": 1464,
+              "left": 267.65625
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "top": 1501,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1982,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1982,
+              "right": 175.328125,
+              "bottom": 2026,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 183.328125,
+              "y": 1982,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1982,
+              "right": 255.65625,
+              "bottom": 2026,
+              "left": 183.328125
+            },
+            {
+              "label": "End",
+              "x": 267.65625,
+              "y": 1982,
+              "width": 68.34375,
+              "height": 44,
+              "top": 1982,
+              "right": 336,
+              "bottom": 2026,
+              "left": 267.65625
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "top": 2063,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2544,
+              "width": 233,
+              "height": 44,
+              "top": 2544,
+              "right": 336,
+              "bottom": 2588,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "top": 2625,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3106,
+              "width": 233,
+              "height": 44,
+              "top": 3106,
+              "right": 336,
+              "bottom": 3150,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "top": 3187,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3668,
+              "width": 233,
+              "height": 44,
+              "top": 3668,
+              "right": 336,
+              "bottom": 3712,
+              "left": 103
+            }
+          ]
+        }
+      ],
+      "dialogScroll": [
+        {
+          "clientHeight": 705,
+          "scrollHeight": 1733,
+          "scrollTop": 0
+        }
+      ],
+      "paymentButtons": [
+        {
+          "label": "Reset",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "label": "Apply Change",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "label": "UPI",
+          "x": 51,
+          "y": 1613,
+          "width": 83.328125,
+          "height": 44,
+          "top": 1613,
+          "right": 134.328125,
+          "bottom": 1657,
+          "left": 51
+        },
+        {
+          "label": "Cash",
+          "x": 146.328125,
+          "y": 1613,
+          "width": 83.328125,
+          "height": 44,
+          "top": 1613,
+          "right": 229.65625,
+          "bottom": 1657,
+          "left": 146.328125
+        },
+        {
+          "label": "Credit",
+          "x": 241.65625,
+          "y": 1613,
+          "width": 83.34375,
+          "height": 44,
+          "top": 1613,
+          "right": 325,
+          "bottom": 1657,
+          "left": 241.65625
+        },
+        {
+          "label": "Cancel",
+          "x": 17,
+          "y": 700,
+          "width": 342,
+          "height": 44,
+          "top": 700,
+          "right": 359,
+          "bottom": 744,
+          "left": 17
+        },
+        {
+          "label": "Confirm & Close · ₹91",
+          "x": 17,
+          "y": 756,
+          "width": 342,
+          "height": 44,
+          "top": 756,
+          "right": 359,
+          "bottom": 800,
+          "left": 17
+        }
+      ]
+    },
+    {
+      "name": "staff-checkout",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "screenshots/staff-checkout-dark-375.png",
+      "realtime": "connected",
+      "overflow": 0,
+      "cards": [
+        {
+          "id": "T1",
+          "top": 939,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1420,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1420,
+              "right": 175.328125,
+              "bottom": 1464,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 183.328125,
+              "y": 1420,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1420,
+              "right": 255.65625,
+              "bottom": 1464,
+              "left": 183.328125
+            },
+            {
+              "label": "End",
+              "x": 267.65625,
+              "y": 1420,
+              "width": 68.34375,
+              "height": 44,
+              "top": 1420,
+              "right": 336,
+              "bottom": 1464,
+              "left": 267.65625
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "top": 1501,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1982,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1982,
+              "right": 175.328125,
+              "bottom": 2026,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 183.328125,
+              "y": 1982,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1982,
+              "right": 255.65625,
+              "bottom": 2026,
+              "left": 183.328125
+            },
+            {
+              "label": "End",
+              "x": 267.65625,
+              "y": 1982,
+              "width": 68.34375,
+              "height": 44,
+              "top": 1982,
+              "right": 336,
+              "bottom": 2026,
+              "left": 267.65625
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "top": 2063,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2544,
+              "width": 233,
+              "height": 44,
+              "top": 2544,
+              "right": 336,
+              "bottom": 2588,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "top": 2625,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3106,
+              "width": 233,
+              "height": 44,
+              "top": 3106,
+              "right": 336,
+              "bottom": 3150,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "top": 3187,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3668,
+              "width": 233,
+              "height": 44,
+              "top": 3668,
+              "right": 336,
+              "bottom": 3712,
+              "left": 103
+            }
+          ]
+        }
+      ],
+      "dialogScroll": [
+        {
+          "clientHeight": 705,
+          "scrollHeight": 1733,
+          "scrollTop": 0
+        }
+      ],
+      "paymentButtons": [
+        {
+          "label": "Reset",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "label": "Apply Change",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "label": "UPI",
+          "x": 51,
+          "y": 1613,
+          "width": 83.328125,
+          "height": 44,
+          "top": 1613,
+          "right": 134.328125,
+          "bottom": 1657,
+          "left": 51
+        },
+        {
+          "label": "Cash",
+          "x": 146.328125,
+          "y": 1613,
+          "width": 83.328125,
+          "height": 44,
+          "top": 1613,
+          "right": 229.65625,
+          "bottom": 1657,
+          "left": 146.328125
+        },
+        {
+          "label": "Credit",
+          "x": 241.65625,
+          "y": 1613,
+          "width": 83.34375,
+          "height": 44,
+          "top": 1613,
+          "right": 325,
+          "bottom": 1657,
+          "left": 241.65625
+        },
+        {
+          "label": "Cancel",
+          "x": 17,
+          "y": 700,
+          "width": 342,
+          "height": 44,
+          "top": 700,
+          "right": 359,
+          "bottom": 744,
+          "left": 17
+        },
+        {
+          "label": "Confirm & Close · ₹91",
+          "x": 17,
+          "y": 756,
+          "width": 342,
+          "height": 44,
+          "top": 756,
+          "right": 359,
+          "bottom": 800,
+          "left": 17
+        }
+      ]
+    },
+    {
+      "name": "staff-checkout",
+      "width": 414,
+      "height": 896,
+      "theme": "light",
+      "file": "screenshots/staff-checkout-light-414.png",
+      "realtime": "connected",
+      "overflow": 0,
+      "cards": [
+        {
+          "id": "T1",
+          "top": 923,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1404,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1404,
+              "right": 188.328125,
+              "bottom": 1448,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 196.328125,
+              "y": 1404,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1404,
+              "right": 281.65625,
+              "bottom": 1448,
+              "left": 196.328125
+            },
+            {
+              "label": "End",
+              "x": 293.65625,
+              "y": 1404,
+              "width": 81.34375,
+              "height": 44,
+              "top": 1404,
+              "right": 375,
+              "bottom": 1448,
+              "left": 293.65625
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "top": 1485,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1966,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1966,
+              "right": 188.328125,
+              "bottom": 2010,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 196.328125,
+              "y": 1966,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1966,
+              "right": 281.65625,
+              "bottom": 2010,
+              "left": 196.328125
+            },
+            {
+              "label": "End",
+              "x": 293.65625,
+              "y": 1966,
+              "width": 81.34375,
+              "height": 44,
+              "top": 1966,
+              "right": 375,
+              "bottom": 2010,
+              "left": 293.65625
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "top": 2047,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2528,
+              "width": 272,
+              "height": 44,
+              "top": 2528,
+              "right": 375,
+              "bottom": 2572,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "top": 2609,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3090,
+              "width": 272,
+              "height": 44,
+              "top": 3090,
+              "right": 375,
+              "bottom": 3134,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "top": 3171,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3652,
+              "width": 272,
+              "height": 44,
+              "top": 3652,
+              "right": 375,
+              "bottom": 3696,
+              "left": 103
+            }
+          ]
+        }
+      ],
+      "dialogScroll": [
+        {
+          "clientHeight": 789,
+          "scrollHeight": 1529,
+          "scrollTop": 0
+        }
+      ],
+      "paymentButtons": [
+        {
+          "label": "Reset",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "label": "Apply Change",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "label": "UPI",
+          "x": 51,
+          "y": 1409,
+          "width": 96.328125,
+          "height": 44,
+          "top": 1409,
+          "right": 147.328125,
+          "bottom": 1453,
+          "left": 51
+        },
+        {
+          "label": "Cash",
+          "x": 159.328125,
+          "y": 1409,
+          "width": 96.328125,
+          "height": 44,
+          "top": 1409,
+          "right": 255.65625,
+          "bottom": 1453,
+          "left": 159.328125
+        },
+        {
+          "label": "Credit",
+          "x": 267.65625,
+          "y": 1409,
+          "width": 96.34375,
+          "height": 44,
+          "top": 1409,
+          "right": 364,
+          "bottom": 1453,
+          "left": 267.65625
+        },
+        {
+          "label": "Cancel",
+          "x": 17,
+          "y": 784,
+          "width": 381,
+          "height": 44,
+          "top": 784,
+          "right": 398,
+          "bottom": 828,
+          "left": 17
+        },
+        {
+          "label": "Confirm & Close · ₹91",
+          "x": 17,
+          "y": 840,
+          "width": 381,
+          "height": 44,
+          "top": 840,
+          "right": 398,
+          "bottom": 884,
+          "left": 17
+        }
+      ]
+    },
+    {
+      "name": "staff-checkout",
+      "width": 414,
+      "height": 896,
+      "theme": "dark",
+      "file": "screenshots/staff-checkout-dark-414.png",
+      "realtime": "connected",
+      "overflow": 0,
+      "cards": [
+        {
+          "id": "T1",
+          "top": 923,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1404,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1404,
+              "right": 188.328125,
+              "bottom": 1448,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 196.328125,
+              "y": 1404,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1404,
+              "right": 281.65625,
+              "bottom": 1448,
+              "left": 196.328125
+            },
+            {
+              "label": "End",
+              "x": 293.65625,
+              "y": 1404,
+              "width": 81.34375,
+              "height": 44,
+              "top": 1404,
+              "right": 375,
+              "bottom": 1448,
+              "left": 293.65625
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "top": 1485,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1966,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1966,
+              "right": 188.328125,
+              "bottom": 2010,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 196.328125,
+              "y": 1966,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1966,
+              "right": 281.65625,
+              "bottom": 2010,
+              "left": 196.328125
+            },
+            {
+              "label": "End",
+              "x": 293.65625,
+              "y": 1966,
+              "width": 81.34375,
+              "height": 44,
+              "top": 1966,
+              "right": 375,
+              "bottom": 2010,
+              "left": 293.65625
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "top": 2047,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2528,
+              "width": 272,
+              "height": 44,
+              "top": 2528,
+              "right": 375,
+              "bottom": 2572,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "top": 2609,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3090,
+              "width": 272,
+              "height": 44,
+              "top": 3090,
+              "right": 375,
+              "bottom": 3134,
+              "left": 103
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "top": 3171,
+          "height": 546,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3652,
+              "width": 272,
+              "height": 44,
+              "top": 3652,
+              "right": 375,
+              "bottom": 3696,
+              "left": 103
+            }
+          ]
+        }
+      ],
+      "dialogScroll": [
+        {
+          "clientHeight": 789,
+          "scrollHeight": 1529,
+          "scrollTop": 0
+        }
+      ],
+      "paymentButtons": [
+        {
+          "label": "Reset",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "label": "Apply Change",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "label": "UPI",
+          "x": 51,
+          "y": 1409,
+          "width": 96.328125,
+          "height": 44,
+          "top": 1409,
+          "right": 147.328125,
+          "bottom": 1453,
+          "left": 51
+        },
+        {
+          "label": "Cash",
+          "x": 159.328125,
+          "y": 1409,
+          "width": 96.328125,
+          "height": 44,
+          "top": 1409,
+          "right": 255.65625,
+          "bottom": 1453,
+          "left": 159.328125
+        },
+        {
+          "label": "Credit",
+          "x": 267.65625,
+          "y": 1409,
+          "width": 96.34375,
+          "height": 44,
+          "top": 1409,
+          "right": 364,
+          "bottom": 1453,
+          "left": 267.65625
+        },
+        {
+          "label": "Cancel",
+          "x": 17,
+          "y": 784,
+          "width": 381,
+          "height": 44,
+          "top": 784,
+          "right": 398,
+          "bottom": 828,
+          "left": 17
+        },
+        {
+          "label": "Confirm & Close · ₹91",
+          "x": 17,
+          "y": 840,
+          "width": 381,
+          "height": 44,
+          "top": 840,
+          "right": 398,
+          "bottom": 884,
+          "left": 17
+        }
+      ]
+    }
+  ],
+  "staff": {
+    "navLabels": [
+      "Live Floor2 Active",
+      "Bookings",
+      "Cafe POS",
+      "Daily Closing"
+    ],
+    "waitlistNavCount": 0,
+    "salesNavCount": 0,
+    "waitlistPaletteOptions": 1,
+    "waitlistDirectRouteWorks": true,
+    "salesDirectRoute": "/",
+    "discountDisabled": true,
+    "cashCheckoutConfirmed": true
+  },
+  "errors": [],
+  "cafe": {
+    "soldOutVisible": 0,
+    "notesFields": 0,
+    "holdButtons": 0,
+    "quantitySteppers": 2,
+    "undoButtons": 0,
+    "submitLabel": "Add to table bill · ₹80",
+    "tableBatchActions": [
+      "Cafe POS navigation",
+      "QA Tea",
+      "QA Fries",
+      "Add to running table",
+      "Order table picker (two taps)",
+      "Add to table bill · ₹80"
+    ],
+    "tableBatchTapEquivalents": 7
+  },
+  "harnessNote": "Continued after matching the styled checkbox by its visible label rather than the covered native input. No application change."
+}

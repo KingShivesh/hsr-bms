@@ -1,0 +1,105 @@
+{
+  "status": "Proposed only; no after measurements",
+  "countingMethod": "Buttons/items/card activations 1 tap; native select 2 tap equivalents; field focus 1 unless already focused; typed characters excluded. Automated warm-local times, not human task speed or Render latency. Screenshot capture time excluded.",
+  "flows": [
+    {
+      "name": "start-session",
+      "currentTaps": 1,
+      "currentFields": 0,
+      "targetTaps": 1
+    },
+    {
+      "name": "add-food-one-item",
+      "currentTaps": 3,
+      "currentFields": 0,
+      "targetTaps": 3
+    },
+    {
+      "name": "add-food-two-items",
+      "currentTaps": 6,
+      "currentFields": 0,
+      "targetTaps": 4
+    },
+    {
+      "name": "pause",
+      "currentTaps": 1,
+      "currentFields": 0,
+      "targetTaps": 1
+    },
+    {
+      "name": "resume",
+      "currentTaps": 1,
+      "currentFields": 0,
+      "targetTaps": 1
+    },
+    {
+      "name": "move-table",
+      "currentTaps": 5,
+      "currentFields": 0,
+      "targetTaps": 3
+    },
+    {
+      "name": "checkout-cash",
+      "currentTaps": 3,
+      "currentFields": 0,
+      "targetTaps": 3
+    },
+    {
+      "name": "checkout-upi",
+      "currentTaps": 4,
+      "currentFields": 0,
+      "targetTaps": 4
+    },
+    {
+      "name": "checkout-member-credit",
+      "currentTaps": 6,
+      "currentFields": 1,
+      "targetTaps": 5
+    },
+    {
+      "name": "checkout-discount",
+      "currentTaps": 5,
+      "currentFields": 1,
+      "targetTaps": 4,
+      "scope": "10% discount and full checkout"
+    },
+    {
+      "name": "add-walk-in",
+      "currentTaps": 4,
+      "currentFields": 1,
+      "targetTaps": 3
+    },
+    {
+      "name": "reprint-receipt",
+      "currentTaps": 5,
+      "currentFields": 1,
+      "targetTaps": 4
+    },
+    {
+      "name": "eod-close",
+      "currentTaps": 4,
+      "currentFields": 1,
+      "targetTaps": 4
+    }
+  ],
+  "unavailable": [
+    {
+      "name": "merge-tables",
+      "currentTaps": null,
+      "provisionalTarget": 4,
+      "requires": "Accounting scope approval"
+    },
+    {
+      "name": "split-existing-session",
+      "currentTaps": null,
+      "provisionalTarget": 5,
+      "requires": "Allocation rules, additional entry excluded"
+    },
+    {
+      "name": "split-tender",
+      "currentTaps": null,
+      "provisionalTarget": 6,
+      "requires": "Atomic multi-tender ledger and one amount entry"
+    }
+  ]
+}

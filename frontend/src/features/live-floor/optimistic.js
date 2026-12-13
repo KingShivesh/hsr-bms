@@ -7,7 +7,8 @@ export function changeFood(table, update) {
     // Financial totals remain authoritative; pending food is labelled until reconciliation.
     pending_food_delta: delta } };
 }
-export function pauseTable(table, paused, elapsed, tick) {
+export function pauseTable(table, paused, elapsed, tick, display) {
   return { ...table, status_key: paused ? "paused" : "running", status_label: paused ? "Paused" : "Running", elapsed_seconds: elapsed, pending_label: paused ? "Pausing…" : "Resuming…",
-    session: { ...table.session, paused, elapsed_seconds: paused ? elapsed : elapsed - tick } };
+    session: { ...table.session, paused, pending: true, elapsed_seconds: paused ? elapsed : elapsed - tick,
+      ...(display ? { running_total: display.total, play_estimate: display.play, peak_estimate: display.peak, tax_estimate: display.tax } : {}) } };
 }

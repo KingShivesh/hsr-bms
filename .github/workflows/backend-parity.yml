@@ -39,6 +39,7 @@ jobs:
       - run: npm run lint
       - run: npm run test:financial-intents
       - run: npm run test:request-recovery
+      - run: node --test scripts/test-floor-display.mjs
       - run: npm run build
   postgres-parity:
     # Python 3.11.9 has official builds for 24.04, not the moving latest image.
@@ -99,6 +100,9 @@ jobs:
       - name: Verify idempotency, 3 AM business days and closing reconciliation
         working-directory: backend
         run: HSR_TEST_DATABASE_URL="$DATABASE_URL" python test_money_integrity.py
+      - name: Verify floor display projections and guarded transfer
+        working-directory: backend
+        run: HSR_TEST_DATABASE_URL="$DATABASE_URL" python test_floor_display.py
       - name: Run one full Postgres soak cycle
         id: postgres-soak
         continue-on-error: true
