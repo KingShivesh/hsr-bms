@@ -1,0 +1,48 @@
+{
+  "baseline": "efd98b308b9b25cdafec87e2fe2dc55441ac9e35",
+  "applicationChanges": 0,
+  "productionBusinessMutations": 0,
+  "ownerFlows": {
+    "cases": 13,
+    "passed": 13,
+    "pageErrors": 0
+  },
+  "staffCashCheckout": true,
+  "staffDiscountDisabled": true,
+  "normalViewsWithOverflow": 0,
+  "pollingOnlyViewsWithOverflow": 0,
+  "releaseFeedback": [
+    {
+      "table": "T1",
+      "action": "Start Session",
+      "responseDelayMs": 300,
+      "feedbackMs": 402.3,
+      "under100ms": false
+    },
+    {
+      "table": "T2",
+      "action": "Start Session",
+      "responseDelayMs": 300,
+      "feedbackMs": 12.2,
+      "under100ms": true
+    },
+    {
+      "table": "T1",
+      "action": "Pause",
+      "responseDelayMs": 300,
+      "feedbackMs": 13.5,
+      "under100ms": true
+    },
+    {
+      "table": "T1",
+      "action": "Resume",
+      "responseDelayMs": 300,
+      "feedbackMs": 14,
+      "under100ms": true
+    }
+  ],
+  "firstClickUnder100ms": false,
+  "localQaRowsRemaining": 0,
+  "localAuditServersStopped": true,
+  "draftLossReproduced": true
+}

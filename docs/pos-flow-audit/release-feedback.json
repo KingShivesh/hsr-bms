@@ -1,0 +1,36 @@
+{
+  "build": "Production build of unchanged main, local API address only",
+  "role": "Staff",
+  "scope": "Local QA only; SSE blocked; REST available",
+  "samples": [
+    {
+      "table": "T1",
+      "action": "Start Session",
+      "responseDelayMs": 300,
+      "feedbackMs": 402.3,
+      "under100ms": false
+    },
+    {
+      "table": "T2",
+      "action": "Start Session",
+      "responseDelayMs": 300,
+      "feedbackMs": 12.2,
+      "under100ms": true
+    },
+    {
+      "table": "T1",
+      "action": "Pause",
+      "responseDelayMs": 300,
+      "feedbackMs": 13.5,
+      "under100ms": true
+    },
+    {
+      "table": "T1",
+      "action": "Resume",
+      "responseDelayMs": 300,
+      "feedbackMs": 14,
+      "under100ms": true
+    }
+  ],
+  "errors": []
+}

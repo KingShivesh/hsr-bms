@@ -1,0 +1,61 @@
+{
+  "scope": "Warm local SQLite on loopback; neither production nor cold-start measurements",
+  "coreRequests": [
+    {
+      "path": "/sessions/start",
+      "n": 4,
+      "minMs": 14,
+      "medianMs": 31.1,
+      "maxMs": 105.1
+    },
+    {
+      "path": "/sessions/:table/food",
+      "n": 3,
+      "minMs": 11.2,
+      "medianMs": 20.9,
+      "maxMs": 57.2
+    },
+    {
+      "path": "/sessions/pause/:table",
+      "n": 2,
+      "minMs": 31.9,
+      "medianMs": 39.2,
+      "maxMs": 46.4
+    },
+    {
+      "path": "/sessions/transfer/:table",
+      "n": 1,
+      "minMs": 36.6,
+      "medianMs": 36.6,
+      "maxMs": 36.6
+    },
+    {
+      "path": "/sessions/stop/:table",
+      "n": 4,
+      "minMs": 28.1,
+      "medianMs": 44.9,
+      "maxMs": 90.4
+    },
+    {
+      "path": "/sessions/checkout-preview/:table",
+      "n": 4,
+      "minMs": 12.9,
+      "medianMs": 15.2,
+      "maxMs": 17.7
+    },
+    {
+      "path": "/waitlist",
+      "n": 1,
+      "minMs": 133.7,
+      "medianMs": 133.7,
+      "maxMs": 133.7
+    },
+    {
+      "path": "/reports/day-close",
+      "n": 1,
+      "minMs": 60.7,
+      "medianMs": 60.7,
+      "maxMs": 60.7
+    }
+  ]
+}
