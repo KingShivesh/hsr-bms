@@ -101,12 +101,14 @@ class MenuItemBody(BaseModel):
 
 class RestoreMenuItemBody(MenuItemBody):
     available: bool = True
+    low_stock: bool = False
 
 class RenameItem(BaseModel):
     old_name: str = Field(min_length=1, max_length=80)
     new_name: str = Field(min_length=1, max_length=80)
     price:    int = Field(ge=0, le=100000)
     category: str = Field(default="Snacks", max_length=50)
+    low_stock: bool | None = None
 
 class AvailabilityBody(BaseModel):
     available: bool
@@ -176,6 +178,7 @@ def get_menu(db: Session = Depends(get_db)):
             "price":     item.price,
             "category":  item.category or "Snacks",
             "available": item.available if item.available is not None else True,
+            "low_stock": bool(item.low_stock),
         }
         for item in items
     }
@@ -210,6 +213,8 @@ def update_menu_item(
     item.name     = " ".join(body.new_name.strip().split())
     item.price    = body.price
     item.category = " ".join((body.category or "Snacks").strip().split()) or "Snacks"
+    if body.low_stock is not None:
+        item.low_stock = body.low_stock
     db.commit()
     queue_realtime_event(background_tasks, "inventory.updated", "inventory", "menu")
     return {"ok": True}
@@ -228,12 +233,14 @@ def restore_menu_item(
         existing.price = body.price
         existing.category = category
         existing.available = body.available
+        existing.low_stock = body.low_stock
     else:
         db.add(models.MenuItem(
             name=name,
             price=body.price,
             category=category,
             available=body.available,
+            low_stock=body.low_stock,
         ))
     db.commit()
     queue_realtime_event(background_tasks, "inventory.updated", "inventory", "menu")
