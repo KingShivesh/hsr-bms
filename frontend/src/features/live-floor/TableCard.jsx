@@ -8,6 +8,7 @@ import TableStatusBadge from "./TableStatusBadge.jsx";
 import { tariffDescription } from "../sessions/tariffs.js";
 import SessionIdentity from "../sessions/SessionIdentity.jsx";
 import { useSessionAlerts } from "../sessions/alertsContext.js";
+import { sessionDisplay } from "./displayEstimate.js";
 
 function formatTimer(seconds = 0) { return polishDuration(seconds); }
 
@@ -50,11 +51,12 @@ function TableCard({
   const session = table.session;
   const { alerts, acknowledge, urgentKeys } = useSessionAlerts();
   const reminder = alerts.filter(row => row.session_key === session?.session_key).at(-1);
-  const elapsed = session && !session.paused ? (session.elapsed_seconds || 0) + tick : table.elapsed_seconds || 0;
+  const display = sessionDisplay(session, tick);
+  const elapsed = display.elapsedSeconds;
   const isAvailable = statusKey === "available";
   const isMaintenance = statusKey === "maintenance";
   const customer = session ? session.customer_name || "Guest" : table.booking?.customer_name || "";
-  const runningTotal = Number(session?.running_total || table.running_total || 0);
+  const runningTotal = display.total;
   const foodTotal = Number(session?.food_total || 0);
   const foodItems = session?.food_items || [];
   const groupedItems = Array.from(foodItems.reduce((items, row) => {
@@ -174,7 +176,7 @@ function TableCard({
         <div>
           <span>{session ? "Customer" : statusKey === "reserved" ? "Booking time" : "Availability"}</span>
           <b title={statusKey === "reserved" ? bookingTime(table.booking) : customer || "Walk-in ready"}>
-            {session ? <SessionIdentity session={session} /> : statusKey === "reserved" ? bookingTime(table.booking) : isMaintenance ? "Unavailable" : customer || "Walk-in ready"}
+            {session ? <SessionIdentity session={session} compact /> : statusKey === "reserved" ? bookingTime(table.booking) : isMaintenance ? "Unavailable" : customer || "Walk-in ready"}
           </b>
         </div>
         <div>
@@ -237,17 +239,12 @@ function TableCard({
 
       {session && (
         <div className="lf-table-money">
-          <div className="session-charge-lines">
-            <div><span>Table</span><b>₹{(Number(session.play_estimate || 0) + Number(session.peak_estimate || 0)).toLocaleString("en-IN")}</b></div>
-            {!!foodTotal && <div><span>Canteen</span><b>₹{foodTotal.toLocaleString("en-IN")}</b></div>}
-            {!!session.tax_estimate && <div><span>Tax</span><b>₹{Number(session.tax_estimate).toLocaleString("en-IN")}</b></div>}
-          </div>
-          <div>
-            <span>Running total</span>
+          <div className="pos-card-total">
+            <span>{display.stale ? "Last synced total" : "Est. total"}</span>
             <strong>₹{runningTotal.toLocaleString("en-IN")}</strong>
           </div>
-          <small>{tariffDescription(session)}</small>
-          <HsrButton native type="button" disabled={!!session.pending} className="session-canteen-summary" aria-label={`Canteen orders for ${String(table.id).toUpperCase()}`} onClick={event => { event.stopPropagation(); onOrders?.(table); }}>
+          <div className="pos-card-food-total"><span>{tariffDescription(session)}</span><b>Food ₹{foodTotal.toLocaleString("en-IN")}</b></div>
+          <HsrButton native type="button" disabled={!!session.pending} className="session-canteen-summary" title={foodSummary || "No canteen orders"} aria-label={`Canteen orders for ${String(table.id).toUpperCase()}`} onClick={event => { event.stopPropagation(); onOrders?.(table); }}>
             <span>{pendingItems > 0 && <span className="session-order-dot" aria-hidden="true" />}{foodSummary || "No canteen orders"}</span>
             {!!foodItems.length && <small>{pendingItems ? `${pendingItems} pending` : "All served"} · ₹{foodTotal.toLocaleString("en-IN")}</small>}
           </HsrButton>
@@ -282,7 +279,7 @@ function TableCard({
         ) : (
           <HsrButton native type="button" data-variant="primary" disabled={isMaintenance || busy} onClick={handleAction}>
             <HsrIcon className={`ti ${isAvailable ? "ti-player-play" : statusKey === "reserved" ? "ti-calendar-check" : "ti-lock"}`} aria-hidden="true" />
-            {isAvailable ? "Start Session" : statusKey === "reserved" ? "Check In" : "Unavailable"}
+            {isAvailable ? "Start Session" : statusKey === "reserved" ? status.primaryAction.label : "Unavailable"}
           </HsrButton>
         )}
       </div>

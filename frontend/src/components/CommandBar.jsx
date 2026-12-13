@@ -12,6 +12,7 @@ import {
 } from "../api/index.js";
 import { HSR_TABLES, getTableLabel } from "../config/hsrTables.js";
 import { formatCurrency } from "../utils/format.js";
+import { topDialog } from "./ui/useDialogFocus.js";
 
 const numberText = value => value != null && value !== "" && Number.isFinite(Number(value)) ? Number(value).toLocaleString("en-IN") : "-";
 const moneyText = value => numberText(value) === "-" ? "-" : formatCurrency(value);
@@ -318,13 +319,15 @@ export default function CommandBar({ page, setPage, onNewSession, role = "admin"
         target instanceof HTMLSelectElement ||
         target?.isContentEditable;
       if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
-        if (document.querySelector('[aria-modal="true"]:not(.command-palette)')) return;
+        const dialog = topDialog();
+        if (dialog && !dialog.classList.contains("command-palette")) return;
         e.preventDefault();
         openCommandPalette();
       }
     }
     function onOpenCommand() {
-      if (document.querySelector('[aria-modal="true"]:not(.command-palette)')) return;
+      const dialog = topDialog();
+      if (dialog && !dialog.classList.contains("command-palette")) return;
       openCommandPalette();
     }
     window.addEventListener("keydown", onKeyDown);

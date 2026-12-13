@@ -1,0 +1,2197 @@
+{
+  "before": "Archived main efd98b3 frontend",
+  "after": "Phase 1 production build",
+  "scope": "Same disposable local DB; no business mutations",
+  "captures": [
+    {
+      "stage": "before",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "file": "before-light-1440.png",
+      "cards": [
+        {
+          "id": "T1",
+          "top": 501,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 335,
+              "y": 936,
+              "width": 68.328125,
+              "height": 44,
+              "top": 936,
+              "right": 403.328125,
+              "bottom": 980,
+              "left": 335
+            },
+            {
+              "label": "Food",
+              "x": 411.328125,
+              "y": 936,
+              "width": 68.328125,
+              "height": 44,
+              "top": 936,
+              "right": 479.65625,
+              "bottom": 980,
+              "left": 411.328125
+            },
+            {
+              "label": "End",
+              "x": 491.65625,
+              "y": 936,
+              "width": 64.34375,
+              "height": 44,
+              "top": 936,
+              "right": 556,
+              "bottom": 980,
+              "left": 491.65625
+            }
+          ],
+          "colors": {
+            "background": "rgb(220, 38, 38)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(239, 68, 68)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": "\"DM Mono\", monospace"
+        },
+        {
+          "id": "T2",
+          "top": 501,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 614,
+              "y": 936,
+              "width": 68.328125,
+              "height": 44,
+              "top": 936,
+              "right": 682.328125,
+              "bottom": 980,
+              "left": 614
+            },
+            {
+              "label": "Food",
+              "x": 690.328125,
+              "y": 936,
+              "width": 68.328125,
+              "height": 44,
+              "top": 936,
+              "right": 758.65625,
+              "bottom": 980,
+              "left": 690.328125
+            },
+            {
+              "label": "End",
+              "x": 770.65625,
+              "y": 936,
+              "width": 64.34375,
+              "height": 44,
+              "top": 936,
+              "right": 835,
+              "bottom": 980,
+              "left": 770.65625
+            }
+          ],
+          "colors": {
+            "background": "rgb(220, 38, 38)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(239, 68, 68)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": "\"DM Mono\", monospace"
+        },
+        {
+          "id": "T3",
+          "top": 501,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 893,
+              "y": 936,
+              "width": 221,
+              "height": 44,
+              "top": 936,
+              "right": 1114,
+              "bottom": 980,
+              "left": 893
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        },
+        {
+          "id": "T4",
+          "top": 501,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 1172,
+              "y": 936,
+              "width": 221,
+              "height": 44,
+              "top": 936,
+              "right": 1393,
+              "bottom": 980,
+              "left": 1172
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        },
+        {
+          "id": "T5",
+          "top": 1017,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 335,
+              "y": 1452,
+              "width": 221,
+              "height": 44,
+              "top": 1452,
+              "right": 556,
+              "bottom": 1496,
+              "left": 335
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        }
+      ],
+      "sha256": "c34b0af6f1356d9911a9806590666b1b95bd8d3e18c0cf8ce9e76f791f99f750"
+    },
+    {
+      "stage": "after",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "file": "after-light-1440.png",
+      "cards": [
+        {
+          "id": "T1",
+          "top": 173,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 313,
+              "y": 394,
+              "width": 108.65625,
+              "height": 44,
+              "top": 394,
+              "right": 421.65625,
+              "bottom": 438,
+              "left": 313
+            },
+            {
+              "label": "Food",
+              "x": 429.65625,
+              "y": 394,
+              "width": 108.671875,
+              "height": 44,
+              "top": 394,
+              "right": 538.328125,
+              "bottom": 438,
+              "left": 429.65625
+            },
+            {
+              "label": "End",
+              "x": 550.328125,
+              "y": 394,
+              "width": 104.65625,
+              "height": 44,
+              "top": 394,
+              "right": 654.984375,
+              "bottom": 438,
+              "left": 550.328125
+            }
+          ],
+          "colors": {
+            "background": "rgb(220, 38, 38)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(239, 68, 68)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": "\"DM Mono\", monospace"
+        },
+        {
+          "id": "T2",
+          "top": 173,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 693,
+              "y": 394,
+              "width": 108.65625,
+              "height": 44,
+              "top": 394,
+              "right": 801.65625,
+              "bottom": 438,
+              "left": 693
+            },
+            {
+              "label": "Food",
+              "x": 809.65625,
+              "y": 394,
+              "width": 108.671875,
+              "height": 44,
+              "top": 394,
+              "right": 918.328125,
+              "bottom": 438,
+              "left": 809.65625
+            },
+            {
+              "label": "End",
+              "x": 930.328125,
+              "y": 394,
+              "width": 104.65625,
+              "height": 44,
+              "top": 394,
+              "right": 1034.984375,
+              "bottom": 438,
+              "left": 930.328125
+            }
+          ],
+          "colors": {
+            "background": "rgb(220, 38, 38)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(239, 68, 68)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": "\"DM Mono\", monospace"
+        },
+        {
+          "id": "T3",
+          "top": 173,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 1073,
+              "y": 394,
+              "width": 342,
+              "height": 44,
+              "top": 394,
+              "right": 1415,
+              "bottom": 438,
+              "left": 1073
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        },
+        {
+          "id": "T4",
+          "top": 463,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 313,
+              "y": 684,
+              "width": 342,
+              "height": 44,
+              "top": 684,
+              "right": 655,
+              "bottom": 728,
+              "left": 313
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        },
+        {
+          "id": "T5",
+          "top": 463,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 693,
+              "y": 684,
+              "width": 342,
+              "height": 44,
+              "top": 684,
+              "right": 1035,
+              "bottom": 728,
+              "left": 693
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        }
+      ],
+      "sha256": "940e4dae0f33bbb993c48f8ff4ed19312a7536f02f609856fe3f28e5b54bcd22"
+    },
+    {
+      "stage": "before",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "file": "before-dark-1440.png",
+      "cards": [
+        {
+          "id": "T1",
+          "top": 501,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 335,
+              "y": 936,
+              "width": 68.328125,
+              "height": 44,
+              "top": 936,
+              "right": 403.328125,
+              "bottom": 980,
+              "left": 335
+            },
+            {
+              "label": "Food",
+              "x": 411.328125,
+              "y": 936,
+              "width": 68.328125,
+              "height": 44,
+              "top": 936,
+              "right": 479.65625,
+              "bottom": 980,
+              "left": 411.328125
+            },
+            {
+              "label": "End",
+              "x": 491.65625,
+              "y": 936,
+              "width": 64.34375,
+              "height": 44,
+              "top": 936,
+              "right": 556,
+              "bottom": 980,
+              "left": 491.65625
+            }
+          ],
+          "colors": {
+            "background": "rgb(220, 38, 38)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(239, 68, 68)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": "\"DM Mono\", monospace"
+        },
+        {
+          "id": "T2",
+          "top": 501,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 614,
+              "y": 936,
+              "width": 68.328125,
+              "height": 44,
+              "top": 936,
+              "right": 682.328125,
+              "bottom": 980,
+              "left": 614
+            },
+            {
+              "label": "Food",
+              "x": 690.328125,
+              "y": 936,
+              "width": 68.328125,
+              "height": 44,
+              "top": 936,
+              "right": 758.65625,
+              "bottom": 980,
+              "left": 690.328125
+            },
+            {
+              "label": "End",
+              "x": 770.65625,
+              "y": 936,
+              "width": 64.34375,
+              "height": 44,
+              "top": 936,
+              "right": 835,
+              "bottom": 980,
+              "left": 770.65625
+            }
+          ],
+          "colors": {
+            "background": "rgb(220, 38, 38)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(239, 68, 68)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": "\"DM Mono\", monospace"
+        },
+        {
+          "id": "T3",
+          "top": 501,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 893,
+              "y": 936,
+              "width": 221,
+              "height": 44,
+              "top": 936,
+              "right": 1114,
+              "bottom": 980,
+              "left": 893
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        },
+        {
+          "id": "T4",
+          "top": 501,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 1172,
+              "y": 936,
+              "width": 221,
+              "height": 44,
+              "top": 936,
+              "right": 1393,
+              "bottom": 980,
+              "left": 1172
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        },
+        {
+          "id": "T5",
+          "top": 1017,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 335,
+              "y": 1452,
+              "width": 221,
+              "height": 44,
+              "top": 1452,
+              "right": 556,
+              "bottom": 1496,
+              "left": 335
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        }
+      ],
+      "sha256": "b543a0399c2b105bbcd0d00da6460bdab5184b125ff5fc0f417fc7f9239040ca"
+    },
+    {
+      "stage": "after",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "file": "after-dark-1440.png",
+      "cards": [
+        {
+          "id": "T1",
+          "top": 173,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 313,
+              "y": 394,
+              "width": 108.65625,
+              "height": 44,
+              "top": 394,
+              "right": 421.65625,
+              "bottom": 438,
+              "left": 313
+            },
+            {
+              "label": "Food",
+              "x": 429.65625,
+              "y": 394,
+              "width": 108.671875,
+              "height": 44,
+              "top": 394,
+              "right": 538.328125,
+              "bottom": 438,
+              "left": 429.65625
+            },
+            {
+              "label": "End",
+              "x": 550.328125,
+              "y": 394,
+              "width": 104.65625,
+              "height": 44,
+              "top": 394,
+              "right": 654.984375,
+              "bottom": 438,
+              "left": 550.328125
+            }
+          ],
+          "colors": {
+            "background": "rgb(220, 38, 38)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(239, 68, 68)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": "\"DM Mono\", monospace"
+        },
+        {
+          "id": "T2",
+          "top": 173,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 693,
+              "y": 394,
+              "width": 108.65625,
+              "height": 44,
+              "top": 394,
+              "right": 801.65625,
+              "bottom": 438,
+              "left": 693
+            },
+            {
+              "label": "Food",
+              "x": 809.65625,
+              "y": 394,
+              "width": 108.671875,
+              "height": 44,
+              "top": 394,
+              "right": 918.328125,
+              "bottom": 438,
+              "left": 809.65625
+            },
+            {
+              "label": "End",
+              "x": 930.328125,
+              "y": 394,
+              "width": 104.65625,
+              "height": 44,
+              "top": 394,
+              "right": 1034.984375,
+              "bottom": 438,
+              "left": 930.328125
+            }
+          ],
+          "colors": {
+            "background": "rgb(220, 38, 38)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(239, 68, 68)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": "\"DM Mono\", monospace"
+        },
+        {
+          "id": "T3",
+          "top": 173,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 1073,
+              "y": 394,
+              "width": 342,
+              "height": 44,
+              "top": 394,
+              "right": 1415,
+              "bottom": 438,
+              "left": 1073
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        },
+        {
+          "id": "T4",
+          "top": 463,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 313,
+              "y": 684,
+              "width": 342,
+              "height": 44,
+              "top": 684,
+              "right": 655,
+              "bottom": 728,
+              "left": 313
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        },
+        {
+          "id": "T5",
+          "top": 463,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 693,
+              "y": 684,
+              "width": 342,
+              "height": 44,
+              "top": 684,
+              "right": 1035,
+              "bottom": 728,
+              "left": 693
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        }
+      ],
+      "sha256": "5e3b7a4b6af468d2f41ba28232c69eeca659f189406e8aa8172c9321043014d5"
+    },
+    {
+      "stage": "before",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "before-light-375.png",
+      "cards": [
+        {
+          "id": "T1",
+          "top": 939,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1374,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1374,
+              "right": 175.328125,
+              "bottom": 1418,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 183.328125,
+              "y": 1374,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1374,
+              "right": 255.65625,
+              "bottom": 1418,
+              "left": 183.328125
+            },
+            {
+              "label": "End",
+              "x": 267.65625,
+              "y": 1374,
+              "width": 68.34375,
+              "height": 44,
+              "top": 1374,
+              "right": 336,
+              "bottom": 1418,
+              "left": 267.65625
+            }
+          ],
+          "colors": {
+            "background": "rgb(220, 38, 38)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(239, 68, 68)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": "\"DM Mono\", monospace"
+        },
+        {
+          "id": "T2",
+          "top": 1455,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1890,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1890,
+              "right": 175.328125,
+              "bottom": 1934,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 183.328125,
+              "y": 1890,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1890,
+              "right": 255.65625,
+              "bottom": 1934,
+              "left": 183.328125
+            },
+            {
+              "label": "End",
+              "x": 267.65625,
+              "y": 1890,
+              "width": 68.34375,
+              "height": 44,
+              "top": 1890,
+              "right": 336,
+              "bottom": 1934,
+              "left": 267.65625
+            }
+          ],
+          "colors": {
+            "background": "rgb(220, 38, 38)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(239, 68, 68)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": "\"DM Mono\", monospace"
+        },
+        {
+          "id": "T3",
+          "top": 1971,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2406,
+              "width": 233,
+              "height": 44,
+              "top": 2406,
+              "right": 336,
+              "bottom": 2450,
+              "left": 103
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        },
+        {
+          "id": "T4",
+          "top": 2487,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2922,
+              "width": 233,
+              "height": 44,
+              "top": 2922,
+              "right": 336,
+              "bottom": 2966,
+              "left": 103
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        },
+        {
+          "id": "T5",
+          "top": 3003,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3438,
+              "width": 233,
+              "height": 44,
+              "top": 3438,
+              "right": 336,
+              "bottom": 3482,
+              "left": 103
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        }
+      ],
+      "sha256": "bbbc771c5fa180d5b9a622d91bb47715239fd5d45f2ff0d0386f25161a4ec973"
+    },
+    {
+      "stage": "after",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "after-light-375.png",
+      "cards": [
+        {
+          "id": "T1",
+          "top": 229,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 89,
+              "y": 450,
+              "width": 81.65625,
+              "height": 44,
+              "top": 450,
+              "right": 170.65625,
+              "bottom": 494,
+              "left": 89
+            },
+            {
+              "label": "Food",
+              "x": 178.65625,
+              "y": 450,
+              "width": 81.671875,
+              "height": 44,
+              "top": 450,
+              "right": 260.328125,
+              "bottom": 494,
+              "left": 178.65625
+            },
+            {
+              "label": "End",
+              "x": 272.328125,
+              "y": 450,
+              "width": 77.65625,
+              "height": 44,
+              "top": 450,
+              "right": 349.984375,
+              "bottom": 494,
+              "left": 272.328125
+            }
+          ],
+          "colors": {
+            "background": "rgb(220, 38, 38)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(239, 68, 68)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": "\"DM Mono\", monospace"
+        },
+        {
+          "id": "T2",
+          "top": 519,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 89,
+              "y": 740,
+              "width": 81.65625,
+              "height": 44,
+              "top": 740,
+              "right": 170.65625,
+              "bottom": 784,
+              "left": 89
+            },
+            {
+              "label": "Food",
+              "x": 178.65625,
+              "y": 740,
+              "width": 81.671875,
+              "height": 44,
+              "top": 740,
+              "right": 260.328125,
+              "bottom": 784,
+              "left": 178.65625
+            },
+            {
+              "label": "End",
+              "x": 272.328125,
+              "y": 740,
+              "width": 77.65625,
+              "height": 44,
+              "top": 740,
+              "right": 349.984375,
+              "bottom": 784,
+              "left": 272.328125
+            }
+          ],
+          "colors": {
+            "background": "rgb(220, 38, 38)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(239, 68, 68)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": "\"DM Mono\", monospace"
+        },
+        {
+          "id": "T3",
+          "top": 809,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 89,
+              "y": 1030,
+              "width": 261,
+              "height": 44,
+              "top": 1030,
+              "right": 350,
+              "bottom": 1074,
+              "left": 89
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        },
+        {
+          "id": "T4",
+          "top": 1099,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 89,
+              "y": 1320,
+              "width": 261,
+              "height": 44,
+              "top": 1320,
+              "right": 350,
+              "bottom": 1364,
+              "left": 89
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        },
+        {
+          "id": "T5",
+          "top": 1389,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 89,
+              "y": 1610,
+              "width": 261,
+              "height": 44,
+              "top": 1610,
+              "right": 350,
+              "bottom": 1654,
+              "left": 89
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        }
+      ],
+      "sha256": "e815de11887145e204c199ea12a655a0effe704fac5d534658c6cc982ffbe408"
+    },
+    {
+      "stage": "before",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "before-dark-375.png",
+      "cards": [
+        {
+          "id": "T1",
+          "top": 939,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1374,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1374,
+              "right": 175.328125,
+              "bottom": 1418,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 183.328125,
+              "y": 1374,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1374,
+              "right": 255.65625,
+              "bottom": 1418,
+              "left": 183.328125
+            },
+            {
+              "label": "End",
+              "x": 267.65625,
+              "y": 1374,
+              "width": 68.34375,
+              "height": 44,
+              "top": 1374,
+              "right": 336,
+              "bottom": 1418,
+              "left": 267.65625
+            }
+          ],
+          "colors": {
+            "background": "rgb(220, 38, 38)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(239, 68, 68)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": "\"DM Mono\", monospace"
+        },
+        {
+          "id": "T2",
+          "top": 1455,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1890,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1890,
+              "right": 175.328125,
+              "bottom": 1934,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 183.328125,
+              "y": 1890,
+              "width": 72.328125,
+              "height": 44,
+              "top": 1890,
+              "right": 255.65625,
+              "bottom": 1934,
+              "left": 183.328125
+            },
+            {
+              "label": "End",
+              "x": 267.65625,
+              "y": 1890,
+              "width": 68.34375,
+              "height": 44,
+              "top": 1890,
+              "right": 336,
+              "bottom": 1934,
+              "left": 267.65625
+            }
+          ],
+          "colors": {
+            "background": "rgb(220, 38, 38)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(239, 68, 68)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": "\"DM Mono\", monospace"
+        },
+        {
+          "id": "T3",
+          "top": 1971,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2406,
+              "width": 233,
+              "height": 44,
+              "top": 2406,
+              "right": 336,
+              "bottom": 2450,
+              "left": 103
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        },
+        {
+          "id": "T4",
+          "top": 2487,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2922,
+              "width": 233,
+              "height": 44,
+              "top": 2922,
+              "right": 336,
+              "bottom": 2966,
+              "left": 103
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        },
+        {
+          "id": "T5",
+          "top": 3003,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3438,
+              "width": 233,
+              "height": 44,
+              "top": 3438,
+              "right": 336,
+              "bottom": 3482,
+              "left": 103
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        }
+      ],
+      "sha256": "d5e3e40cb91ffc7e98110ac341ab428a150a356b1a0361ef391b07c35a6927f0"
+    },
+    {
+      "stage": "after",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "after-dark-375.png",
+      "cards": [
+        {
+          "id": "T1",
+          "top": 229,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 89,
+              "y": 450,
+              "width": 81.65625,
+              "height": 44,
+              "top": 450,
+              "right": 170.65625,
+              "bottom": 494,
+              "left": 89
+            },
+            {
+              "label": "Food",
+              "x": 178.65625,
+              "y": 450,
+              "width": 81.671875,
+              "height": 44,
+              "top": 450,
+              "right": 260.328125,
+              "bottom": 494,
+              "left": 178.65625
+            },
+            {
+              "label": "End",
+              "x": 272.328125,
+              "y": 450,
+              "width": 77.65625,
+              "height": 44,
+              "top": 450,
+              "right": 349.984375,
+              "bottom": 494,
+              "left": 272.328125
+            }
+          ],
+          "colors": {
+            "background": "rgb(220, 38, 38)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(239, 68, 68)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": "\"DM Mono\", monospace"
+        },
+        {
+          "id": "T2",
+          "top": 519,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 89,
+              "y": 740,
+              "width": 81.65625,
+              "height": 44,
+              "top": 740,
+              "right": 170.65625,
+              "bottom": 784,
+              "left": 89
+            },
+            {
+              "label": "Food",
+              "x": 178.65625,
+              "y": 740,
+              "width": 81.671875,
+              "height": 44,
+              "top": 740,
+              "right": 260.328125,
+              "bottom": 784,
+              "left": 178.65625
+            },
+            {
+              "label": "End",
+              "x": 272.328125,
+              "y": 740,
+              "width": 77.65625,
+              "height": 44,
+              "top": 740,
+              "right": 349.984375,
+              "bottom": 784,
+              "left": 272.328125
+            }
+          ],
+          "colors": {
+            "background": "rgb(220, 38, 38)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(239, 68, 68)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": "\"DM Mono\", monospace"
+        },
+        {
+          "id": "T3",
+          "top": 809,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 89,
+              "y": 1030,
+              "width": 261,
+              "height": 44,
+              "top": 1030,
+              "right": 350,
+              "bottom": 1074,
+              "left": 89
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        },
+        {
+          "id": "T4",
+          "top": 1099,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 89,
+              "y": 1320,
+              "width": 261,
+              "height": 44,
+              "top": 1320,
+              "right": 350,
+              "bottom": 1364,
+              "left": 89
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        },
+        {
+          "id": "T5",
+          "top": 1389,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 89,
+              "y": 1610,
+              "width": 261,
+              "height": 44,
+              "top": 1610,
+              "right": 350,
+              "bottom": 1654,
+              "left": 89
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        }
+      ],
+      "sha256": "f7083b658c769eb2fd0643b0f24645b2e5ed84f3cb9c153c0762e8ca71f93007"
+    },
+    {
+      "stage": "before",
+      "width": 414,
+      "height": 896,
+      "theme": "light",
+      "file": "before-light-414.png",
+      "cards": [
+        {
+          "id": "T1",
+          "top": 923,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1358,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1358,
+              "right": 188.328125,
+              "bottom": 1402,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 196.328125,
+              "y": 1358,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1358,
+              "right": 281.65625,
+              "bottom": 1402,
+              "left": 196.328125
+            },
+            {
+              "label": "End",
+              "x": 293.65625,
+              "y": 1358,
+              "width": 81.34375,
+              "height": 44,
+              "top": 1358,
+              "right": 375,
+              "bottom": 1402,
+              "left": 293.65625
+            }
+          ],
+          "colors": {
+            "background": "rgb(220, 38, 38)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(239, 68, 68)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": "\"DM Mono\", monospace"
+        },
+        {
+          "id": "T2",
+          "top": 1439,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1874,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1874,
+              "right": 188.328125,
+              "bottom": 1918,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 196.328125,
+              "y": 1874,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1874,
+              "right": 281.65625,
+              "bottom": 1918,
+              "left": 196.328125
+            },
+            {
+              "label": "End",
+              "x": 293.65625,
+              "y": 1874,
+              "width": 81.34375,
+              "height": 44,
+              "top": 1874,
+              "right": 375,
+              "bottom": 1918,
+              "left": 293.65625
+            }
+          ],
+          "colors": {
+            "background": "rgb(220, 38, 38)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(239, 68, 68)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": "\"DM Mono\", monospace"
+        },
+        {
+          "id": "T3",
+          "top": 1955,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2390,
+              "width": 272,
+              "height": 44,
+              "top": 2390,
+              "right": 375,
+              "bottom": 2434,
+              "left": 103
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        },
+        {
+          "id": "T4",
+          "top": 2471,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2906,
+              "width": 272,
+              "height": 44,
+              "top": 2906,
+              "right": 375,
+              "bottom": 2950,
+              "left": 103
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        },
+        {
+          "id": "T5",
+          "top": 2987,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3422,
+              "width": 272,
+              "height": 44,
+              "top": 3422,
+              "right": 375,
+              "bottom": 3466,
+              "left": 103
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        }
+      ],
+      "sha256": "9e7d2761f239cd5034d2437aee908dd7fceb7c2d0f9192129e3517e6ed0e526a"
+    },
+    {
+      "stage": "after",
+      "width": 414,
+      "height": 896,
+      "theme": "light",
+      "file": "after-light-414.png",
+      "cards": [
+        {
+          "id": "T1",
+          "top": 229,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 89,
+              "y": 450,
+              "width": 94.65625,
+              "height": 44,
+              "top": 450,
+              "right": 183.65625,
+              "bottom": 494,
+              "left": 89
+            },
+            {
+              "label": "Food",
+              "x": 191.65625,
+              "y": 450,
+              "width": 94.671875,
+              "height": 44,
+              "top": 450,
+              "right": 286.328125,
+              "bottom": 494,
+              "left": 191.65625
+            },
+            {
+              "label": "End",
+              "x": 298.328125,
+              "y": 450,
+              "width": 90.65625,
+              "height": 44,
+              "top": 450,
+              "right": 388.984375,
+              "bottom": 494,
+              "left": 298.328125
+            }
+          ],
+          "colors": {
+            "background": "rgb(220, 38, 38)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(239, 68, 68)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": "\"DM Mono\", monospace"
+        },
+        {
+          "id": "T2",
+          "top": 519,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 89,
+              "y": 740,
+              "width": 94.65625,
+              "height": 44,
+              "top": 740,
+              "right": 183.65625,
+              "bottom": 784,
+              "left": 89
+            },
+            {
+              "label": "Food",
+              "x": 191.65625,
+              "y": 740,
+              "width": 94.671875,
+              "height": 44,
+              "top": 740,
+              "right": 286.328125,
+              "bottom": 784,
+              "left": 191.65625
+            },
+            {
+              "label": "End",
+              "x": 298.328125,
+              "y": 740,
+              "width": 90.65625,
+              "height": 44,
+              "top": 740,
+              "right": 388.984375,
+              "bottom": 784,
+              "left": 298.328125
+            }
+          ],
+          "colors": {
+            "background": "rgb(220, 38, 38)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(239, 68, 68)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": "\"DM Mono\", monospace"
+        },
+        {
+          "id": "T3",
+          "top": 809,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 89,
+              "y": 1030,
+              "width": 300,
+              "height": 44,
+              "top": 1030,
+              "right": 389,
+              "bottom": 1074,
+              "left": 89
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        },
+        {
+          "id": "T4",
+          "top": 1099,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 89,
+              "y": 1320,
+              "width": 300,
+              "height": 44,
+              "top": 1320,
+              "right": 389,
+              "bottom": 1364,
+              "left": 89
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        },
+        {
+          "id": "T5",
+          "top": 1389,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 89,
+              "y": 1610,
+              "width": 300,
+              "height": 44,
+              "top": 1610,
+              "right": 389,
+              "bottom": 1654,
+              "left": 89
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        }
+      ],
+      "sha256": "c967aa540ca3cf6d523ee3a2a99c1ecaccfa80e50a6da29318abd5ff9923ba82"
+    },
+    {
+      "stage": "before",
+      "width": 414,
+      "height": 896,
+      "theme": "dark",
+      "file": "before-dark-414.png",
+      "cards": [
+        {
+          "id": "T1",
+          "top": 923,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1358,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1358,
+              "right": 188.328125,
+              "bottom": 1402,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 196.328125,
+              "y": 1358,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1358,
+              "right": 281.65625,
+              "bottom": 1402,
+              "left": 196.328125
+            },
+            {
+              "label": "End",
+              "x": 293.65625,
+              "y": 1358,
+              "width": 81.34375,
+              "height": 44,
+              "top": 1358,
+              "right": 375,
+              "bottom": 1402,
+              "left": 293.65625
+            }
+          ],
+          "colors": {
+            "background": "rgb(220, 38, 38)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(239, 68, 68)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": "\"DM Mono\", monospace"
+        },
+        {
+          "id": "T2",
+          "top": 1439,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 103,
+              "y": 1874,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1874,
+              "right": 188.328125,
+              "bottom": 1918,
+              "left": 103
+            },
+            {
+              "label": "Food",
+              "x": 196.328125,
+              "y": 1874,
+              "width": 85.328125,
+              "height": 44,
+              "top": 1874,
+              "right": 281.65625,
+              "bottom": 1918,
+              "left": 196.328125
+            },
+            {
+              "label": "End",
+              "x": 293.65625,
+              "y": 1874,
+              "width": 81.34375,
+              "height": 44,
+              "top": 1874,
+              "right": 375,
+              "bottom": 1918,
+              "left": 293.65625
+            }
+          ],
+          "colors": {
+            "background": "rgb(220, 38, 38)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(239, 68, 68)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": "\"DM Mono\", monospace"
+        },
+        {
+          "id": "T3",
+          "top": 1955,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2390,
+              "width": 272,
+              "height": 44,
+              "top": 2390,
+              "right": 375,
+              "bottom": 2434,
+              "left": 103
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        },
+        {
+          "id": "T4",
+          "top": 2471,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 2906,
+              "width": 272,
+              "height": 44,
+              "top": 2906,
+              "right": 375,
+              "bottom": 2950,
+              "left": 103
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        },
+        {
+          "id": "T5",
+          "top": 2987,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 103,
+              "y": 3422,
+              "width": 272,
+              "height": 44,
+              "top": 3422,
+              "right": 375,
+              "bottom": 3466,
+              "left": 103
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        }
+      ],
+      "sha256": "2c016b4b1e960d8c269335cc868166c43f8b2846a27b911538323c4aec3be910"
+    },
+    {
+      "stage": "after",
+      "width": 414,
+      "height": 896,
+      "theme": "dark",
+      "file": "after-dark-414.png",
+      "cards": [
+        {
+          "id": "T1",
+          "top": 229,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 89,
+              "y": 450,
+              "width": 94.65625,
+              "height": 44,
+              "top": 450,
+              "right": 183.65625,
+              "bottom": 494,
+              "left": 89
+            },
+            {
+              "label": "Food",
+              "x": 191.65625,
+              "y": 450,
+              "width": 94.671875,
+              "height": 44,
+              "top": 450,
+              "right": 286.328125,
+              "bottom": 494,
+              "left": 191.65625
+            },
+            {
+              "label": "End",
+              "x": 298.328125,
+              "y": 450,
+              "width": 90.65625,
+              "height": 44,
+              "top": 450,
+              "right": 388.984375,
+              "bottom": 494,
+              "left": 298.328125
+            }
+          ],
+          "colors": {
+            "background": "rgb(220, 38, 38)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(239, 68, 68)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": "\"DM Mono\", monospace"
+        },
+        {
+          "id": "T2",
+          "top": 519,
+          "actions": [
+            {
+              "label": "Pause",
+              "x": 89,
+              "y": 740,
+              "width": 94.65625,
+              "height": 44,
+              "top": 740,
+              "right": 183.65625,
+              "bottom": 784,
+              "left": 89
+            },
+            {
+              "label": "Food",
+              "x": 191.65625,
+              "y": 740,
+              "width": 94.671875,
+              "height": 44,
+              "top": 740,
+              "right": 286.328125,
+              "bottom": 784,
+              "left": 191.65625
+            },
+            {
+              "label": "End",
+              "x": 298.328125,
+              "y": 740,
+              "width": 90.65625,
+              "height": 44,
+              "top": 740,
+              "right": 388.984375,
+              "bottom": 784,
+              "left": 298.328125
+            }
+          ],
+          "colors": {
+            "background": "rgb(220, 38, 38)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(239, 68, 68)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": "\"DM Mono\", monospace"
+        },
+        {
+          "id": "T3",
+          "top": 809,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 89,
+              "y": 1030,
+              "width": 300,
+              "height": 44,
+              "top": 1030,
+              "right": 389,
+              "bottom": 1074,
+              "left": 89
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        },
+        {
+          "id": "T4",
+          "top": 1099,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 89,
+              "y": 1320,
+              "width": 300,
+              "height": 44,
+              "top": 1320,
+              "right": 389,
+              "bottom": 1364,
+              "left": 89
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        },
+        {
+          "id": "T5",
+          "top": 1389,
+          "actions": [
+            {
+              "label": "Start Session",
+              "x": 89,
+              "y": 1610,
+              "width": 300,
+              "height": 44,
+              "top": 1610,
+              "right": 389,
+              "bottom": 1654,
+              "left": 89
+            }
+          ],
+          "colors": {
+            "background": "rgb(21, 128, 61)",
+            "color": "rgb(255, 255, 255)",
+            "border": "rgb(34, 197, 94)"
+          },
+          "font": "\"Syne Variable\", Syne, sans-serif",
+          "timerFont": null
+        }
+      ],
+      "sha256": "52919f5d94d9f734a8b3b8779d1576b7345211f786e6e07d7f76dccae95ec4a0"
+    }
+  ],
+  "sheets": [
+    {
+      "file": "before-after-1440.png",
+      "width": 1440,
+      "legend": "Before left; after right. Light top; dark bottom. Original screenshots without retouching."
+    },
+    {
+      "file": "before-after-375.png",
+      "width": 375,
+      "legend": "Before left; after right. Light top; dark bottom. Original screenshots without retouching."
+    },
+    {
+      "file": "before-after-414.png",
+      "width": 414,
+      "legend": "Before left; after right. Light top; dark bottom. Original screenshots without retouching."
+    }
+  ],
+  "sharedAppearanceSources": [
+    {
+      "file": "design-tokens.css",
+      "unchanged": true,
+      "sha256": "562f12e897f13864e8df81f6e7b79b580cf04d5cbdb977fc0a5a406eafd8aa59"
+    },
+    {
+      "file": "table-states.css",
+      "unchanged": true,
+      "sha256": "85edbbd6c47162d8308fddb21cc5a78d89f6a950903f2ef40b048fff3432eb24"
+    },
+    {
+      "file": "index.css",
+      "unchanged": true,
+      "sha256": "6215bd8307ddf7c22fdb9fca97ffc20ab780b2d58cf3cd9d8a511e46e3d08caf"
+    },
+    {
+      "file": "presentation.css",
+      "unchanged": true,
+      "sha256": "e04bfc9703ab89e44b99e8bcde954286ae50bafe3ac6544fcbe7c2e7d2ee6cc7"
+    },
+    {
+      "file": "main.jsx",
+      "unchanged": true,
+      "sha256": "55b96eb4a9ec843ce05a4569008fd485b2860338cbc4add2e93635bde955a7fd"
+    }
+  ],
+  "fontAssets": [
+    {
+      "path": "/assets/dm-mono-latin-400-normal--0xN8mdc.woff",
+      "sha256": "1736dbec4c2da8403e7cf80523dbe77b00bff5fe9b3c0f2a953032ad5d84869a",
+      "matchesVerifiedRelease": true
+    },
+    {
+      "path": "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+      "sha256": "e1896b13b2b1bb112fac2f9571bd6c40e118746e77a4511edbf43fbb41bf3e1e",
+      "matchesVerifiedRelease": true
+    },
+    {
+      "path": "/assets/dm-mono-latin-500-normal-CN8Miw6E.woff",
+      "sha256": "f9fbeef336ab52ff50c455d34ba361b686d4dc5f32b17e4ac5181606ff132e6b",
+      "matchesVerifiedRelease": true
+    },
+    {
+      "path": "/assets/dm-mono-latin-500-normal-DRMDZjhP.woff2",
+      "sha256": "9964608a849396bd00c4bfd7034afe03486469dcf20b4f6b8cbdfdd310369951",
+      "matchesVerifiedRelease": true
+    },
+    {
+      "path": "/assets/dm-mono-latin-ext-400-normal-1aZr6b2b.woff",
+      "sha256": "5357dcba4e325c781acf79d15fd21f740f4abb7ca3f0fad88af774bd94a74e78",
+      "matchesVerifiedRelease": true
+    },
+    {
+      "path": "/assets/dm-mono-latin-ext-400-normal-C2zvOubV.woff2",
+      "sha256": "a52e19ebe0398c9c0f8fa28a0c5e9a6bc324f35d9f0881c9aa407d10af447175",
+      "matchesVerifiedRelease": true
+    },
+    {
+      "path": "/assets/dm-mono-latin-ext-500-normal-BtRyHRi6.woff2",
+      "sha256": "8711f938c3f04f91e35ae64ebc7f2eecd800d2ae1c3542f6c837c758a50422f5",
+      "matchesVerifiedRelease": true
+    },
+    {
+      "path": "/assets/dm-mono-latin-ext-500-normal-Dw3M13d8.woff",
+      "sha256": "244d27dd594826258c14fcfcc786e72af979448594887ff2c3f9553ab2f282a1",
+      "matchesVerifiedRelease": true
+    },
+    {
+      "path": "/assets/syne-greek-wght-normal-5tOOQDeJ.woff2",
+      "sha256": "b9ade823e28b34c3a9c038ae698e659f64b66dabeed6c979e0bc347bfcc891a7",
+      "matchesVerifiedRelease": true
+    },
+    {
+      "path": "/assets/syne-latin-ext-wght-normal-JjI8ZrW1.woff2",
+      "sha256": "83885b130cf2a67bc2fd6175d6f3c2875833552c1762b5943b51335038ae01f2",
+      "matchesVerifiedRelease": true
+    },
+    {
+      "path": "/assets/syne-latin-wght-normal-BVsvWWA4.woff2",
+      "sha256": "68b623f0e45b905041b2edb9b2e4f563a505f13db1cd06b5f1946eb2e1f47048",
+      "matchesVerifiedRelease": true
+    }
+  ],
+  "colorsAndFontFamiliesMatch": true
+}

@@ -1,13 +1,14 @@
 import { Card as HsrCard, Panel as HsrPanel } from "../../components/ui/index.js";
 import { formatDuration as polishDuration } from "../../utils/format.js";
-import { Icon as HsrIcon, Button as HsrButton, Select as HsrSelect, Tabs, EmptyState } from "../../components/ui/index.js";
-import { useMemo, useState } from "react";
+import { Icon as HsrIcon, Button as HsrButton, Tabs, EmptyState, Alert } from "../../components/ui/index.js";
+import { useMemo, useRef, useState } from "react";
 import { transferSession } from "../../api/index.js";
 import { useToast } from "../../components/toastContext.js";
 import TableStatusBadge from "../live-floor/TableStatusBadge.jsx";
 import FrameControls from "./FrameControls.jsx";
 import { tariffDescription } from "./tariffs.js";
 import SessionIdentity from "./SessionIdentity.jsx";
+import { sessionDisplay } from "../live-floor/displayEstimate.js";
 
 function formatTimer(seconds = 0) { return polishDuration(seconds); }
 
@@ -27,32 +28,69 @@ export default function SessionWorkspace({
   table,
   tables = [],
   tick = 0,
+  busy: tableBusy = false,
+  onStart,
+  onPause,
+  onFood,
+  onCheckout,
+  onReviewBooking,
+  onMoved,
   onRefresh,
 }) {
   const { showToast } = useToast();
   const [activeTab, setActiveTab] = useState("overview");
   const [busy, setBusy] = useState("");
   const [transferTarget, setTransferTarget] = useState("");
+  const [actionError, setActionError] = useState("");
+  const pending = useRef(false);
   const session = table?.session;
-  const elapsed = session && !session.paused ? (session.elapsed_seconds || 0) + tick : session?.elapsed_seconds || 0;
+  const display = sessionDisplay(session, tick);
+  const elapsed = display.elapsedSeconds;
   const players = useMemo(() => sessionPlayers(session), [session]);
   const availableTargets = tables.filter((row) => row.id !== table?.id && row.status_key === "available");
+  const destination = availableTargets.find(row => row.id === transferTarget);
   const tabs = session ? ["overview", "orders", "customer", "activity"] : ["overview"];
 
   async function runAction(key, action, success) {
+    if (pending.current || tableBusy) return;
+    pending.current = true;
     setBusy(key);
+    setActionError("");
     try {
       await action();
       showToast(success, "success");
       await onRefresh?.();
+      onMoved?.();
     } catch (err) {
-      showToast(err.userMessage || "The session could not be updated. Try again.", "error");
+      const message = err.userMessage || "The session could not be updated. Try again.";
+      setActionError(message);
+      showToast(message, "error");
     } finally {
       setBusy("");
+      pending.current = false;
     }
   }
 
   if (!table) return null;
+
+  const transferSection = session && (
+    <section className="pos-session-transfer" aria-label="Move session">
+      <h3>Move table</h3>
+      <div className="pos-transfer-targets" role="group" aria-label="Destination table">
+        {availableTargets.map(row => (
+          <HsrButton variant="secondary" key={row.id} disabled={!!busy || tableBusy} aria-pressed={transferTarget === row.id} onClick={() => setTransferTarget(row.id)}>
+            <strong>{row.id.toUpperCase()} · {row.label || row.type}</strong><span>₹{row.rate}/hr</span>
+          </HsrButton>
+        ))}
+      </div>
+      {!availableTargets.length && <p>No available tables</p>}
+      {destination && (session.tariff_mode || "hourly") === "hourly" && <p className="pos-transfer-rate">Hourly rate ₹{session.rate}/hr → ₹{destination.rate}/hr</p>}
+      <HsrButton native type="button" disabled={!destination || !!busy || tableBusy} loading={busy === "transfer"}
+        onClick={() => runAction("transfer", () => transferSession(table.id, transferTarget, session.session_key), "Session transferred")}>
+        {busy === "transfer" ? "Moving..." : "Move Session"}
+      </HsrButton>
+    </section>
+  );
 
   return (
     <div className="session-workspace lf-session-details" aria-label="Session details">
@@ -61,13 +99,25 @@ export default function SessionWorkspace({
         <div>
           <TableStatusBadge statusKey={table.status_key} label={table.status_label} />
           <strong>{session ? <SessionIdentity session={session} /> : table.booking?.customer_name || "No active customer"}</strong>
-          <span className="session-billing-note">{session ? "Backend-authoritative billing" : "Ready for a new session"}</span>
+          <span className="session-billing-note">{session ? display.stale ? "Last synced total" : "Est. total" : `₹${table.rate}/hr`}</span>
         </div>
-        <div>
-          <span>{session ? formatTimer(elapsed) : "00:00:00"}</span>
-          <b>₹{Number(session?.running_total || table.running_total || 0).toLocaleString("en-IN")}</b>
-        </div>
+        {session && <div>
+          <span>{formatTimer(elapsed)}</span>
+          <b>₹{display.total.toLocaleString("en-IN")}</b>
+        </div>}
       </div>
+
+      <div className="pos-session-actions" aria-label="Table actions">
+        {session ? <>
+          <HsrButton variant="secondary" icon={session.paused ? "ti-player-play" : "ti-player-pause"} disabled={tableBusy || !!busy} onClick={() => onPause?.(table)}>{session.paused ? "Resume" : "Pause"}</HsrButton>
+          <HsrButton variant="secondary" icon="ti-tools-kitchen-2" disabled={tableBusy || !!busy} onClick={() => onFood?.(table)}>Add items</HsrButton>
+          <HsrButton variant="primary" icon="ti-receipt" disabled={tableBusy || !!busy} onClick={() => onCheckout?.(table)}>Checkout</HsrButton>
+        </> : table.status_key === "reserved" ? <HsrButton variant="primary" icon="ti-calendar-event" onClick={() => onReviewBooking?.(table)}>Review Booking</HsrButton>
+          : <HsrButton variant="primary" icon="ti-player-play" loading={tableBusy} disabled={table.status_key !== "available"} onClick={() => onStart?.(table.id)}>{table.status_key === "available" ? "Start Session" : "Unavailable"}</HsrButton>}
+      </div>
+
+      {actionError && <Alert tone="danger">{actionError}</Alert>}
+      {transferSection}
 
       {!session && (
         <EmptyState icon="ti-player-play" title={table.status_key === "maintenance" ? "Table unavailable" : "No active session"} description={table.maintenance?.reason || table.booking?.customer_name || `Rate: ₹${table.rate}/hr`} />
@@ -83,19 +133,19 @@ export default function SessionWorkspace({
               <FrameControls tableId={table.id} session={session} onRefresh={onRefresh} />
               <HsrCard as="div" className="session-money-card">
                 <span>Table charges</span>
-                <strong>₹{Number(session.play_estimate || 0).toLocaleString("en-IN")}</strong>
+                <strong>₹{display.play.toLocaleString("en-IN")}</strong>
               </HsrCard>
               <HsrCard as="div" className="session-money-card">
                 <span>Food charges</span>
                 <strong>₹{Number(session.food_total || 0).toLocaleString("en-IN")}</strong>
               </HsrCard>
               <HsrCard as="div" className="session-money-card">
-                <span>Discount</span>
-                <strong>₹0</strong>
+                <span>Tax</span>
+                <strong>₹{display.tax.toLocaleString("en-IN")}</strong>
               </HsrCard>
               <HsrCard as="div" className="session-money-card is-total">
-                <span>Current total</span>
-                <strong>₹{Number(session.running_total || 0).toLocaleString("en-IN")}</strong>
+                <span>{display.stale ? "Last synced total" : "Est. total"}</span>
+                <strong>₹{display.total.toLocaleString("en-IN")}</strong>
               </HsrCard>
               <dl className="session-facts">
                 <div><dt>Started</dt><dd>{formatClock(session.session_started_at || session.start_time)}</dd></div>
@@ -150,24 +200,6 @@ export default function SessionWorkspace({
             </HsrPanel>
           )}
 
-          </div>
-          <div className="session-action-bar">
-            <label className="session-transfer">
-              <span>Transfer</span>
-              <HsrSelect value={transferTarget} onChange={(event) => setTransferTarget(event.target.value)}>
-                <option value="">Select table</option>
-                {availableTargets.map((row) => (
-                  <option key={row.id} value={row.id}>{String(row.id).toUpperCase()} · {row.type}</option>
-                ))}
-              </HsrSelect>
-              <HsrButton native
-                type="button"
-                disabled={!transferTarget || busy === "transfer"}
-                onClick={() => runAction("transfer", () => transferSession(table.id, transferTarget), "Session transferred")}
-              >
-                {busy === "transfer" ? "Moving..." : "Move Session"}
-              </HsrButton>
-            </label>
           </div>
         </>
       )}

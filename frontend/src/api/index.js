@@ -335,9 +335,10 @@ export const cancelReserve = (table_id) =>
 export const getActive = () => getResource("/sessions/active");
 export const getTableState = () => getResource("/sessions/tables");
 export const getLiveFloor = () => getResource("/sessions/live-floor");
-export const transferSession = (table_id, target_table_id) =>
+export const transferSession = (table_id, target_table_id, session_key) =>
   api.post(`/sessions/transfer/${tableKey(table_id)}`, {
     target_table_id: tableKey(target_table_id),
+    ...(session_key ? { session_key } : {}),
   });
 
 // Members

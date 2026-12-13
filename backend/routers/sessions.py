@@ -130,6 +130,7 @@ class CloseFrameBody(BaseModel):
 
 class TransferTableBody(BaseModel):
     target_table_id: str
+    session_key: str | None = None
 
 class MaintenanceBody(BaseModel):
     reason: str = "Under maintenance"
@@ -1307,6 +1308,8 @@ def transfer_session(
     sess = active_session_for_table(db, source_id, lock=True)
     if not sess:
         raise HTTPException(status_code=404, detail="No active session")
+    if body.session_key is not None and body.session_key != ensure_session_key(db, sess):
+        raise HTTPException(status_code=409, detail="The table session changed. Reload before moving it.")
     if active_session_for_table(db, target_id):
         raise HTTPException(status_code=400, detail="Target table already has a running session.")
     maint = maintenance_for_table(db, target_id)
