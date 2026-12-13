@@ -59,8 +59,10 @@ See `docs/daily-use-readiness/phase-2/README.md` for evidence and rollback.
 Phase 3 security work stays separate and requires its own approval before merge.
 
 ## Design system (established, do not redefine ad hoc)
-POS Phase 1 is implemented on `codex/pos-floor-phase-1` for owner review, not yet
-approved for merge/deployment. See `docs/pos-floor-phase-1/README.md`. Keep shared
+POS Phase 1 was owner-approved, merged and verified live on 13 December 2026:
+merge `5ba4334`, backend-first stage `2709951`; all 35 served assets matched the
+release by SHA-256. See `docs/pos-floor-phase-1/README.md`. POS Phase 2 fast ordering
+has NOT started; the owner explicitly required stopping here. Keep shared
 colors/fonts and canonical table states. Floor-only geometry must not bleed into
 other routes. Monetary display ticks select bounded server-calculated projection
 points; never duplicate checkout arithmetic in JavaScript. Final checkout stays

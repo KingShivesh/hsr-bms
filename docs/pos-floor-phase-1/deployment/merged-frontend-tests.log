@@ -1,0 +1,38 @@
+✔ uncertain request survives a full client recreation/reload (11.613375ms)
+✔ a confirmed order permits a new identical but distinct sale (1.653917ms)
+✔ payload changes and account changes do not share identities (1.752042ms)
+✔ conflicts and server errors retain the original intent (2.169209ms)
+✔ definitive validation rejection releases the intent (0.927041ms)
+✔ concurrent preparations collapse to the same pending intent (0.9575ms)
+✔ unavailable persistence fails before a financial POST (1.135166ms)
+✔ only financial writes get the safety contract (0.645833ms)
+✔ uses only server supplied rounded points after a minute boundary (1.739791ms)
+✔ paused, frame, package and pending sessions do not extrapolate (0.343459ms)
+✔ expires lookahead and never selects points beyond its validity (0.316208ms)
+✔ older backend snapshots remain readable without a second billing formula (0.23325ms)
+✔ new REST snapshots replace estimates and no snapshot fields are mutated (1.248958ms)
+✔ optimistic pause freezes the displayed estimate, not an older server amount (0.3035ms)
+✔ read timeouts share a 30s deadline, not three fresh timeouts (13.5775ms)
+✔ readiness has a bounded 75s wake budget (5.57125ms)
+✔ fast 503 reads retry twice then fail, and healthy retry returns data (3.17325ms)
+✔ post is never replayed (3.259834ms)
+✔ put is never replayed (0.848709ms)
+✔ patch is never replayed (0.58025ms)
+✔ delete is never replayed (0.446208ms)
+✔ 400 is not retried (0.494791ms)
+✔ 401 is not retried (0.501208ms)
+✔ 403 is not retried (0.559167ms)
+✔ 404 is not retried (0.392083ms)
+✔ 409 is not retried (0.411917ms)
+✔ 422 is not retried (0.360125ms)
+✔ 429 is not retried (0.771041ms)
+✔ cancellation and explicit noRetry never retry (2.10175ms)
+✔ abort while backing off cancels without another request (21.050208ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 385.017417
