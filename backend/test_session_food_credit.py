@@ -1,7 +1,7 @@
 """Order visibility and atomic credit checkout, only on disposable local databases."""
 import json
 import unittest
-from datetime import datetime
+from datetime import datetime, timedelta
 from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import patch
 from test_session_controls import SessionControlsTests
@@ -126,7 +126,7 @@ class SessionFoodCreditTests(unittest.TestCase):
             self.call("POST", "/settings/clear-all", expected=409)
 
     def test_credit_receipt_day_after_simulated_three_am_is_not_previous_day(self):
-        wall_clock = datetime(2026, 12, 14, 2, 30, tzinfo=IST_TZ)
+        wall_clock = datetime.now(IST_TZ).replace(hour=2, minute=30, second=0, microsecond=0)
         self.now = wall_clock.timestamp() * 1000
         self.member()
         with patch("hsr_config.get_ist_now", return_value=wall_clock):
@@ -136,9 +136,9 @@ class SessionFoodCreditTests(unittest.TestCase):
                 receipt_day = record_business_date(db.query(models.Transaction).one())
             current = self.call("GET", "/reports/closing-report")
             selected = self.call("GET", "/reports/closing-report", params={"day": receipt_day})
-        self.assertEqual(current["date"], "13/12/2026")
+        self.assertEqual(current["date"], (wall_clock - timedelta(days=1)).strftime("%d/%m/%Y"))
         self.assertEqual(current["credit_total"], 0)
-        self.assertEqual(receipt_day, "14/12/2026")
+        self.assertEqual(receipt_day, wall_clock.strftime("%d/%m/%Y"))
         self.assertEqual(selected["credit_total"], 240)
 
     def test_cash_and_upi_create_payments_not_credit_and_reference_saved(self):
