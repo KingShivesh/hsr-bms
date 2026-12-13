@@ -1,12 +1,15 @@
 """Order visibility and atomic credit checkout, only on disposable local databases."""
 import json
 import unittest
+from datetime import datetime
 from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import patch
 from test_session_controls import SessionControlsTests
 from database import SessionLocal
 from realtime import event_broker
 import models
+from hsr_config import IST_TZ
+from money import record_business_date
 
 class SessionFoodCreditTests(unittest.TestCase):
     setUp = SessionControlsTests.setUp
@@ -98,27 +101,45 @@ class SessionFoodCreditTests(unittest.TestCase):
             self.assertEqual(db.query(models.CreditLedger).count(), 0)
 
     def test_credit_debit_and_balance_are_atomic_idempotent_and_not_cash(self):
+        # Reports/reset use wall time; advance it with the simulated session clock.
+        with patch("hsr_config.get_ist_now", side_effect=lambda: datetime.fromtimestamp(self.now / 1000, IST_TZ)):
+            self.member()
+            body = self.proposal(60, payment_method="Credit", customer={"member_id": "CUSQA"})
+            self.call("POST", "/sessions/checkout-preview/t1", json=body)
+            with SessionLocal() as db:
+                self.assertEqual(db.query(models.CreditLedger).count(), 0)
+                self.assertEqual(db.query(models.Member).one().current_balance, 0)
+            receipt = self.call("POST", "/sessions/stop/t1", json=body)
+            repeated = self.call("POST", "/sessions/stop/t1", json=body)
+            self.assertEqual(receipt["payment_status"], "credit")
+            self.assertEqual(receipt["tot"], 240)
+            self.assertTrue(repeated["idempotent"])
+            with SessionLocal() as db:
+                self.assertEqual(db.query(models.CreditLedger).count(), 1)
+                self.assertEqual(db.query(models.Payment).count(), 0)
+                self.assertEqual(db.query(models.Member).one().current_balance, 240)
+            report = self.call("GET", "/reports/closing-report")
+            self.assertEqual(report["cash_total"], 0)
+            self.assertEqual(report["credit_total"], 240)
+            self.call("DELETE", "/members/CUSQA", expected=409)
+            self.call("POST", "/settings/reset-daily", expected=409)
+            self.call("POST", "/settings/clear-all", expected=409)
+
+    def test_credit_receipt_day_after_simulated_three_am_is_not_previous_day(self):
+        wall_clock = datetime(2026, 12, 14, 2, 30, tzinfo=IST_TZ)
+        self.now = wall_clock.timestamp() * 1000
         self.member()
-        body = self.proposal(60, payment_method="Credit", customer={"member_id": "CUSQA"})
-        self.call("POST", "/sessions/checkout-preview/t1", json=body)
-        with SessionLocal() as db:
-            self.assertEqual(db.query(models.CreditLedger).count(), 0)
-            self.assertEqual(db.query(models.Member).one().current_balance, 0)
-        receipt = self.call("POST", "/sessions/stop/t1", json=body)
-        repeated = self.call("POST", "/sessions/stop/t1", json=body)
-        self.assertEqual(receipt["payment_status"], "credit")
-        self.assertEqual(receipt["tot"], 240)
-        self.assertTrue(repeated["idempotent"])
-        with SessionLocal() as db:
-            self.assertEqual(db.query(models.CreditLedger).count(), 1)
-            self.assertEqual(db.query(models.Payment).count(), 0)
-            self.assertEqual(db.query(models.Member).one().current_balance, 240)
-        report = self.call("GET", "/reports/closing-report")
-        self.assertEqual(report["cash_total"], 0)
-        self.assertEqual(report["credit_total"], 240)
-        self.call("DELETE", "/members/CUSQA", expected=409)
-        self.call("POST", "/settings/reset-daily", expected=409)
-        self.call("POST", "/settings/clear-all", expected=409)
+        with patch("hsr_config.get_ist_now", return_value=wall_clock):
+            body = self.proposal(60, payment_method="Credit", customer={"member_id": "CUSQA"})
+            self.call("POST", "/sessions/stop/t1", json=body)
+            with SessionLocal() as db:
+                receipt_day = record_business_date(db.query(models.Transaction).one())
+            current = self.call("GET", "/reports/closing-report")
+            selected = self.call("GET", "/reports/closing-report", params={"day": receipt_day})
+        self.assertEqual(current["date"], "13/12/2026")
+        self.assertEqual(current["credit_total"], 0)
+        self.assertEqual(receipt_day, "14/12/2026")
+        self.assertEqual(selected["credit_total"], 240)
 
     def test_cash_and_upi_create_payments_not_credit_and_reference_saved(self):
         for method in ["Cash", "UPI"]:

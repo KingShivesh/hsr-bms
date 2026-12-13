@@ -149,7 +149,7 @@ try {
   assert.equal(starts, 1); report.rapidStartRequests = starts;
   await card("t1").getByRole("button", { name: "Food", exact: true }).click();
   assert.equal(await page.getByRole("dialog").count(), 1);
-  await page.locator(".order-item").filter({ hasText: "QA Tea" }).click(); await page.getByRole("button", { name: "Add Food to Session", exact: true }).click();
+  await page.getByRole("button", { name: "Add QA Tea", exact: true }).click(); await page.getByRole("button", { name: "Send order", exact: true }).click();
   await page.locator(".lf-food-modal").waitFor({ state: "hidden" });
   await card("t1").getByRole("button", { name: "End", exact: true }).click();
   await page.locator(".checkout-summary-grid").waitFor();

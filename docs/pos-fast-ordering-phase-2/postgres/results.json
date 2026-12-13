@@ -1,0 +1,87 @@
+{
+  "python": "3.11.9",
+  "database": "disposable loopback PostgreSQL",
+  "steps": [
+    {
+      "name": "installer",
+      "status": 0,
+      "seconds": 2.493
+    },
+    {
+      "name": "requirements",
+      "status": 0,
+      "seconds": 5.251
+    },
+    {
+      "name": "production-import",
+      "status": 0,
+      "seconds": 1.54
+    },
+    {
+      "name": "database_reliability",
+      "status": 0,
+      "seconds": 37.112,
+      "tests": 10
+    },
+    {
+      "name": "session_engine",
+      "status": 0,
+      "seconds": 4.849,
+      "tests": 34
+    },
+    {
+      "name": "full_stack",
+      "status": 0,
+      "seconds": 34.401,
+      "tests": 16
+    },
+    {
+      "name": "session_controls",
+      "status": 0,
+      "seconds": 4.793,
+      "tests": 16
+    },
+    {
+      "name": "session_food_credit",
+      "status": 0,
+      "seconds": 5.32,
+      "tests": 28
+    },
+    {
+      "name": "identity_migrations",
+      "status": 0,
+      "seconds": 0.854,
+      "tests": 1
+    },
+    {
+      "name": "product_shell",
+      "status": 0,
+      "seconds": 2.195,
+      "tests": 10
+    },
+    {
+      "name": "money_integrity",
+      "status": 0,
+      "seconds": 3.086,
+      "tests": 26
+    },
+    {
+      "name": "floor_display",
+      "status": 0,
+      "seconds": 1.756,
+      "tests": 6
+    },
+    {
+      "name": "fast_ordering",
+      "status": 0,
+      "seconds": 2.456,
+      "tests": 15
+    },
+    {
+      "name": "soak",
+      "status": 0,
+      "seconds": 5.041
+    }
+  ],
+  "passed": true
+}

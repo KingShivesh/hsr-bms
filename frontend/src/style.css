@@ -13493,7 +13493,7 @@ body.dark .backend-status-banner.is-connecting {
 .checkout-split-payment-total.warn,
 .closing-variance.warn {
   background: color-mix(in srgb, var(--premium-warning) 14%, transparent);
-  color: var(--premium-warning);
+  color: var(--text-primary);
 }
 
 .checkout-discount-reason {

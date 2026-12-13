@@ -62,7 +62,19 @@ Phase 3 security work stays separate and requires its own approval before merge.
 POS Phase 1 was owner-approved, merged and verified live on 13 December 2026:
 merge `5ba4334`, backend-first stage `2709951`; all 35 served assets matched the
 release by SHA-256. See `docs/pos-floor-phase-1/README.md`. POS Phase 2 fast ordering
-has NOT started; the owner explicitly required stopping here. Keep shared
+was subsequently approved for implementation and is verified on
+`codex/pos-fast-ordering-phase-2`, based on `c00402b`. It is NOT merged or deployed;
+the owner must approve the Phase 2 report before either action. See
+`docs/pos-fast-ordering-phase-2/README.md` for screenshots, measured taps, safety
+tests and the backend-first deployment/rollback plan. Ticket/hold writes use the
+existing venue mutation lock; send and charge commit atomically with the existing
+idempotency receipt. New clients use `/food/send` and `/sessions/{id}/send-food`
+so an old backend fails safely rather than silently ignoring notes. Preserve old
+receipt payload fingerprints on the retained legacy endpoints. New ticket/menu
+updates use 15-second visible polling, not additional SSE work. Low stock is an
+Owner-controlled menu flag, not an automatic quantity engine. Unsaved cart offline
+recovery is still POS Phase 5; saved holds are unbilled and session-UUID-bound.
+Keep shared
 colors/fonts and canonical table states. Floor-only geometry must not bleed into
 other routes. Monetary display ticks select bounded server-calculated projection
 points; never duplicate checkout arithmetic in JavaScript. Final checkout stays

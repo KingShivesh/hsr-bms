@@ -316,9 +316,9 @@ export const resetSession = (table_id, manager_pin = "") =>
   );
 export const addFood = (table_id, item, qty, mrp = null, player_name = "", session_key = null) =>
   api.post(`/sessions/${tableKey(table_id)}/food`, { item, qty, mrp, player_name, session_key });
-export const addSessionFoodOrder = (table_id, items, player_name, session_key) =>
-  api.post(`/sessions/${tableKey(table_id)}/food-order`, {
-    items: items.map(({ item, qty, mrp }) => ({ item, qty, mrp: mrp ?? null })), player_name, session_key,
+export const addSessionFoodOrder = (table_id, items, player_name, session_key, ticket = {}) =>
+  api.post(`/sessions/${tableKey(table_id)}/send-food`, {
+    items: items.map(({ item, qty, mrp, notes }) => ({ item, qty, mrp: mrp ?? null, ...(notes ? { notes } : {}) })), player_name, session_key, ...ticket,
   });
 export const updateSessionFood = (table_id, order_id, session_key, changes) =>
   api.patch(`/sessions/${tableKey(table_id)}/food/${encodeURIComponent(order_id)}`, { session_key, ...changes });
@@ -379,7 +379,8 @@ export const updateMenuItem = (
   new_name,
   price,
   category = "Snacks",
-) => api.post("/settings/menu/update", { old_name, new_name, price, category });
+  low_stock,
+) => api.post("/settings/menu/update", { old_name, new_name, price, category, ...(typeof low_stock === "boolean" ? { low_stock } : {}) });
 export const deleteMenuItem = (item_name) =>
   api.delete(`/settings/menu/${item_name}`);
 export const restoreMenuItem = (item) => api.post("/settings/menu/restore", item);
@@ -399,8 +400,12 @@ export const saveBookingGrace = (booking_grace_minutes) =>
   api.post("/settings/booking-grace", { booking_grace_minutes });
 
 // Food Orders
-export const placeFoodOrder = (customer_name, items, payment_method = "Cash") =>
-  api.post("/food/order", { customer_name, items, payment_method });
+export const placeFoodOrder = (customer_name, items, payment_method = "Cash", ticket = {}) =>
+  api.post("/food/send", { customer_name, items, payment_method, ...ticket });
+export const getOrderTickets = params => api.get("/food/tickets", { params });
+export const holdOrder = body => api.post("/food/tickets/hold", body);
+export const updateOrderTicket = (id, status, version) => api.patch(`/food/tickets/${encodeURIComponent(id)}`, { status, version });
+export const discardHeldOrder = (id, version) => api.delete(`/food/tickets/${encodeURIComponent(id)}`, { params: { version } });
 export const getFoodOrders = () => getResource("/food/orders");
 export const cancelFoodOrder = (orderId) => api.delete(`/food/orders/${orderId}`);
 export const restoreFoodOrder = (orderId, order) =>

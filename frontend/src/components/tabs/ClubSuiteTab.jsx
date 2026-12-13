@@ -1,6 +1,6 @@
 import { Panel as HsrPanel } from "../ui/index.js";
 import { formatCurrency as polishCurrency } from "../../utils/format.js";
-import { Icon as HsrIcon, Button as HsrButton, Select as HsrSelect, Input as HsrInput, Textarea as HsrTextarea, EmptyState, Button, Modal as SharedModal } from "../ui/index.js";
+import { Icon as HsrIcon, Button as HsrButton, Select as HsrSelect, Input as HsrInput, Textarea as HsrTextarea, EmptyState, Button, Checkbox, Modal as SharedModal } from "../ui/index.js";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useCachedState, hasCachedState } from "../../hooks/useCachedState.js";
 import {
@@ -95,6 +95,7 @@ function menuItemRestorePayload(item = {}) {
     price: Number(item.price || 0),
     category: item.category || "Snacks",
     available: item.available !== false,
+    low_stock: !!item.low_stock,
   };
 }
 
@@ -682,7 +683,7 @@ function BillingView({ history, foodOrders, actions, busy, activeAction }) {
 
 function inventoryDetail(item) {
   const price = typeof item.price === "number" && Number.isFinite(item.price) ? money(item.price) : "—";
-  const stock = typeof item.available !== "boolean" ? "Stock unavailable" : item.available ? "In stock" : "Out of stock";
+  const stock = typeof item.available !== "boolean" ? "Stock unavailable" : item.available ? item.low_stock ? "Low stock" : "In stock" : "Out of stock";
   return `${item.category || "Menu"} · ${price} · ${stock}`;
 }
 
@@ -822,7 +823,7 @@ function InventoryView({ menu, maintenance, known, onRetry, actions, busy, activ
       showToast("Enter item name and valid price.", "error");
       return;
     }
-    const success = await actions.updateMenuItem(editing.oldName, editing.newName, price, editing.category);
+    const success = await actions.updateMenuItem(editing.oldName, editing.newName, price, editing.category, !!editing.low_stock);
     if (!success) return;
     setEditing(null);
   }
@@ -945,6 +946,7 @@ function InventoryView({ menu, maintenance, known, onRetry, actions, busy, activ
                       newName: item.name,
                       price: item.price ?? "",
                       category: item.category || "Veg Snacks",
+                      low_stock: !!item.low_stock,
                     })}
                   >
                     Edit
@@ -1113,6 +1115,7 @@ function InventoryView({ menu, maintenance, known, onRetry, actions, busy, activ
                 </HsrSelect>
               </FormField>
             </div>
+            <Checkbox label="Low stock" checked={!!editing.low_stock} disabled={busy} onChange={checked => setEditing(prev => ({ ...prev, low_stock: checked }))} />
             <div className="cf-modal-actions">
               <ActionButton disabled={busy} onClick={() => setEditing(null)}>Discard Changes</ActionButton>
               <HsrButton native className="cf-action-btn primary" type="submit" loading={busy}>
@@ -1373,12 +1376,12 @@ export default function ClubSuiteTab({ view }) {
       successMessage: "Menu item added",
       optimisticUpdate: current => ({ ...current, menu: [...current.menu, { name, price, category, available: true, pending: true }] }),
     }),
-    updateMenuItem: (oldName, newName, price, category) => runAction(
-      () => updateMenuItem(oldName, newName, price, category),
+    updateMenuItem: (oldName, newName, price, category, low_stock) => runAction(
+      () => updateMenuItem(oldName, newName, price, category, low_stock),
       {
         actionKey: `menu-edit-${oldName}`,
         successMessage: "Menu item saved",
-        optimisticUpdate: current => ({ ...current, menu: current.menu.map(row => row.name === oldName ? { ...row, name: newName, price, category, pending: true } : row) }),
+        optimisticUpdate: current => ({ ...current, menu: current.menu.map(row => row.name === oldName ? { ...row, name: newName, price, category, low_stock, pending: true } : row) }),
       },
     ),
     deleteMenuItem: (item) => runAction(

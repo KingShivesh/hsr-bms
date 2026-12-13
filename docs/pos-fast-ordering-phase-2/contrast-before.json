@@ -1,0 +1,140 @@
+{
+  "generatedAt": "2026-12-13T15:53:57.946Z",
+  "appUrl": "http://127.0.0.1:5197",
+  "apiUrl": "http://127.0.0.1:8017",
+  "routes": [
+    "/",
+    "/login",
+    "/dashboard",
+    "/live-floor",
+    "/inventory",
+    "/bookings",
+    "/customers",
+    "/sales",
+    "/analytics",
+    "/cafe-pos",
+    "/waitlist",
+    "/legacy-table-controls",
+    "/tournaments",
+    "/daily-closing",
+    "/pricing-rules",
+    "/audit-log",
+    "/settings",
+    "/help",
+    "/status",
+    "/changelog",
+    "/demo"
+  ],
+  "dynamicStatesIncluded": [
+    "default (including login)",
+    "login error and filled fields",
+    "notification popover",
+    "command palette",
+    "first safe action"
+  ],
+  "method": "Pilot minimum 4.5:1 for every rendered text sample, including large text and disabled controls; composited opacity and rendered gradient backgrounds",
+  "violations": [
+    {
+      "route": "/daily-closing",
+      "theme": "light",
+      "state": "default",
+      "selector": "div.closing-variance.warn",
+      "kind": "text",
+      "text": "Expected cash ₹240 · Variance -₹240",
+      "color": "rgb(147, 96, 0)",
+      "background": {
+        "r": 230.58823529411765,
+        "g": 223.52941176470588,
+        "b": 209.5529411764706,
+        "a": 1
+      },
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "ratio": 4.07,
+      "required": 4.5,
+      "gradient": false
+    },
+    {
+      "route": "/daily-closing",
+      "theme": "light",
+      "state": "notification-popover",
+      "selector": "div.closing-variance.warn",
+      "kind": "text",
+      "text": "Expected cash ₹240 · Variance -₹240",
+      "color": "rgb(147, 96, 0)",
+      "background": {
+        "r": 230.58823529411765,
+        "g": 223.52941176470588,
+        "b": 209.5529411764706,
+        "a": 1
+      },
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "ratio": 4.07,
+      "required": 4.5,
+      "gradient": false
+    },
+    {
+      "route": "/daily-closing",
+      "theme": "light",
+      "state": "help-popover",
+      "selector": "div.closing-variance.warn",
+      "kind": "text",
+      "text": "Expected cash ₹240 · Variance -₹240",
+      "color": "rgb(147, 96, 0)",
+      "background": {
+        "r": 230.58823529411765,
+        "g": 223.52941176470588,
+        "b": 209.5529411764706,
+        "a": 1
+      },
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "ratio": 4.07,
+      "required": 4.5,
+      "gradient": false
+    },
+    {
+      "route": "/daily-closing",
+      "theme": "light",
+      "state": "user-menu-popover",
+      "selector": "div.closing-variance.warn",
+      "kind": "text",
+      "text": "Expected cash ₹240 · Variance -₹240",
+      "color": "rgb(147, 96, 0)",
+      "background": {
+        "r": 230.58823529411765,
+        "g": 223.52941176470588,
+        "b": 209.5529411764706,
+        "a": 1
+      },
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "ratio": 4.07,
+      "required": 4.5,
+      "gradient": false
+    },
+    {
+      "route": "/daily-closing",
+      "theme": "light",
+      "state": "club-menu-popover",
+      "selector": "div.closing-variance.warn",
+      "kind": "text",
+      "text": "Expected cash ₹240 · Variance -₹240",
+      "color": "rgb(147, 96, 0)",
+      "background": {
+        "r": 230.58823529411765,
+        "g": 223.52941176470588,
+        "b": 209.5529411764706,
+        "a": 1
+      },
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "ratio": 4.07,
+      "required": 4.5,
+      "gradient": false
+    }
+  ],
+  "errors": [],
+  "strictPilot": true
+}

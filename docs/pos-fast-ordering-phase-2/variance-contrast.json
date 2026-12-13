@@ -1,0 +1,210 @@
+[
+  {
+    "stage": "before",
+    "theme": "light",
+    "samples": [
+      {
+        "route": "/daily-closing",
+        "theme": "light",
+        "state": "cash-variance",
+        "selector": "div.closing-variance.warn",
+        "kind": "text",
+        "text": "Expected cash ₹240 · Variance -₹240",
+        "color": "rgb(147, 96, 0)",
+        "foreground": {
+          "r": 147,
+          "g": 96,
+          "b": 0,
+          "a": 1
+        },
+        "background": {
+          "r": 230.58823529411765,
+          "g": 223.52941176470588,
+          "b": 209.5529411764706,
+          "a": 1
+        },
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "ratio": 4.07,
+        "required": 4.5,
+        "gradient": false,
+        "boxes": [
+          {
+            "x": 982.59375,
+            "y": 1064,
+            "width": 110.234375,
+            "height": 17
+          },
+          {
+            "x": 1092.828125,
+            "y": 1064,
+            "width": 35.03125,
+            "height": 17
+          },
+          {
+            "x": 1127.859375,
+            "y": 1064,
+            "width": 118.109375,
+            "height": 17
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "stage": "before",
+    "theme": "dark",
+    "samples": [
+      {
+        "route": "/daily-closing",
+        "theme": "dark",
+        "state": "cash-variance",
+        "selector": "div.closing-variance.warn",
+        "kind": "text",
+        "text": "Expected cash ₹240 · Variance -₹240",
+        "color": "rgb(242, 189, 88)",
+        "foreground": {
+          "r": 242,
+          "g": 189,
+          "b": 88,
+          "a": 1
+        },
+        "background": {
+          "r": 48.62352941176471,
+          "g": 41.56470588235294,
+          "b": 30.894117647058824,
+          "a": 1
+        },
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "ratio": 8.28,
+        "required": 4.5,
+        "gradient": false,
+        "boxes": [
+          {
+            "x": 982.59375,
+            "y": 1064,
+            "width": 110.234375,
+            "height": 17
+          },
+          {
+            "x": 1092.828125,
+            "y": 1064,
+            "width": 35.03125,
+            "height": 17
+          },
+          {
+            "x": 1127.859375,
+            "y": 1064,
+            "width": 118.109375,
+            "height": 17
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "stage": "after",
+    "theme": "light",
+    "samples": [
+      {
+        "route": "/daily-closing",
+        "theme": "light",
+        "state": "cash-variance",
+        "selector": "div.closing-variance.warn",
+        "kind": "text",
+        "text": "Expected cash ₹240 · Variance -₹240",
+        "color": "rgb(24, 24, 27)",
+        "foreground": {
+          "r": 24,
+          "g": 24,
+          "b": 27,
+          "a": 1
+        },
+        "background": {
+          "r": 230.58823529411765,
+          "g": 223.52941176470588,
+          "b": 209.5529411764706,
+          "a": 1
+        },
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "ratio": 13.43,
+        "required": 4.5,
+        "gradient": false,
+        "boxes": [
+          {
+            "x": 982.59375,
+            "y": 1064,
+            "width": 110.234375,
+            "height": 17
+          },
+          {
+            "x": 1092.828125,
+            "y": 1064,
+            "width": 35.03125,
+            "height": 17
+          },
+          {
+            "x": 1127.859375,
+            "y": 1064,
+            "width": 118.109375,
+            "height": 17
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "stage": "after",
+    "theme": "dark",
+    "samples": [
+      {
+        "route": "/daily-closing",
+        "theme": "dark",
+        "state": "cash-variance",
+        "selector": "div.closing-variance.warn",
+        "kind": "text",
+        "text": "Expected cash ₹240 · Variance -₹240",
+        "color": "rgb(250, 250, 250)",
+        "foreground": {
+          "r": 250,
+          "g": 250,
+          "b": 250,
+          "a": 1
+        },
+        "background": {
+          "r": 48.62352941176471,
+          "g": 41.56470588235294,
+          "b": 30.894117647058824,
+          "a": 1
+        },
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "ratio": 13.65,
+        "required": 4.5,
+        "gradient": false,
+        "boxes": [
+          {
+            "x": 982.59375,
+            "y": 1064,
+            "width": 110.234375,
+            "height": 17
+          },
+          {
+            "x": 1092.828125,
+            "y": 1064,
+            "width": 35.03125,
+            "height": 17
+          },
+          {
+            "x": 1127.859375,
+            "y": 1064,
+            "width": 118.109375,
+            "height": 17
+          }
+        ]
+      }
+    ]
+  }
+]
