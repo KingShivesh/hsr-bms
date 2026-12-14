@@ -117,6 +117,10 @@ All four methods, left to right Cash / UPI / Credit / Split; light above, dark b
   is [print-preview.png](browser/print-preview.png). The blank first iteration is
   retained as [print-before.png](browser/print-before.png).
 - **42 frontend unit tests passed**; lint, theme guard and release build passed.
+- Independent GitHub CI passed for exact feature commit `f5fd106`:
+  [run 49240747388](https://github.com/KingShivesh/hsr-bms/actions/runs/49240747388).
+  Both financial-client and postgres-parity jobs succeeded. Remote main remained
+  `f6b6d81`; no merge/deployment occurred.
 - **175 backend test executions passed** on disposable PostgreSQL 16, after a
   fresh Python 3.11.9 environment and exact requirements install, plus production-
   shaped psycopg app import. Includes 12 new checkout tests: allocation/validation,
@@ -150,6 +154,12 @@ CI receipt and exact feature commit are recorded separately in `github-ci.json`.
   must not submit an expired real-time quote. It now uses the existing server-
   clock close path for that date-only check; production expiry and signed-quote
   regression coverage are unchanged.
+- `f5fd106`: checkout implementation, regression tests, screenshots, recording and
+  local verification evidence. The subsequent evidence-only commit records CI.
+
+Local review: <http://127.0.0.1:5199/live-floor>, API 8019. Disposable database was
+cleared after tests; no seeded sessions/menu/members/payments remain. Local-only
+default Owner login is admin/admin123; these are not production credentials.
 
 ## Limits / Approval Gate
 
