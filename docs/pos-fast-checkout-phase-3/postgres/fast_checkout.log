@@ -1,0 +1,195 @@
+/usr/local/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_allocation_corruption_blocks_daily_close (__main__.FastCheckoutTests.test_allocation_corruption_blocks_daily_close) ... INFO:hsr-bms:request_id=938092a1-1c47-477d-a130-cca58480ad81 method=POST path=/sessions/start status=200 duration_ms=44
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=7f2a8ccc-cec1-4a69-a895-540d6b5a13de method=GET path=/sessions/quote/t1 status=200 duration_ms=19
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=e4adc775-8f2f-4f8f-915d-ffabd1f9d867 method=POST path=/sessions/checkout/t1 status=200 duration_ms=31
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout/t1 "HTTP/1.1 200 OK"
+ok
+test_cash_change_is_saved_on_receipt_ledger_and_reprint (__main__.FastCheckoutTests.test_cash_change_is_saved_on_receipt_ledger_and_reprint) ... INFO:hsr-bms:request_id=89fb15e6-3d29-49ed-8de5-25bd4a4862b3 method=POST path=/sessions/start status=200 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=798d65f5-5671-4a48-804b-5f1c52604a9c method=GET path=/sessions/quote/t1 status=200 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=e6d4cfd5-e85e-480f-a18d-d33b46a882e3 method=POST path=/sessions/checkout/t1 status=200 duration_ms=13
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=c78d8c5d-6c8a-4bbd-98cc-36ff0e7068ec method=GET path=/reports/history status=200 duration_ms=16
+INFO:httpx:HTTP Request: GET http://testserver/reports/history "HTTP/1.1 200 OK"
+ok
+test_credit_requires_member_and_records_only_debt (__main__.FastCheckoutTests.test_credit_requires_member_and_records_only_debt) ... INFO:hsr-bms:request_id=c9d6b088-d704-49d6-8712-73941bbced3f method=POST path=/sessions/start status=200 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=0a7dfed4-e02b-450f-ad5a-68d4016fd9ab method=GET path=/sessions/quote/t1 status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=65a1b95f-0d27-44b9-8d44-ca1870d0b4d9 method=POST path=/sessions/checkout/t1 status=422 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout/t1 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=4e838c70-6375-4eb4-a083-43cfdf145a4c method=POST path=/sessions/checkout/t1 status=200 duration_ms=18
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout/t1 "HTTP/1.1 200 OK"
+ok
+test_duplicate_submission_and_changed_payload_key_are_guarded (__main__.FastCheckoutTests.test_duplicate_submission_and_changed_payload_key_are_guarded) ... INFO:hsr-bms:request_id=0cdb3d0c-b38f-4da9-abf3-927322f0daad method=POST path=/sessions/start status=200 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=e41cf98e-0df8-44be-b03e-f27c6e610d63 method=GET path=/sessions/quote/t1 status=200 duration_ms=6
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=6e1b6c65-01be-41fa-8ab7-eef789864a9b method=POST path=/sessions/checkout/t1 status=200 duration_ms=14
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=994dde44-8d3f-4f18-b85d-10732785535c method=POST path=/sessions/checkout/t1 status=200 duration_ms=4
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=91bd2389-eeb9-4666-a3b9-b4992a5dba4c method=POST path=/sessions/checkout/t1 status=409 duration_ms=5
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout/t1 "HTTP/1.1 409 Conflict"
+ok
+test_invalid_split_never_creates_partial_financial_rows (__main__.FastCheckoutTests.test_invalid_split_never_creates_partial_financial_rows) ... INFO:hsr-bms:request_id=88613bb2-400d-4518-98f4-a3bc69622e1a method=POST path=/sessions/start status=200 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=c2676c1b-bf4a-4538-9e1d-a525a0f8eabe method=GET path=/sessions/quote/t1 status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=132deb9a-c403-43ad-833e-5cc57b90c53c method=POST path=/sessions/checkout/t1 status=422 duration_ms=9
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout/t1 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=185103f5-e905-44df-84e3-06179bdddddc method=POST path=/sessions/checkout/t1 status=422 duration_ms=4
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout/t1 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=e4c54aea-1501-4630-9c0c-dd7aa48c3c7f method=POST path=/sessions/checkout/t1 status=422 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout/t1 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=bf41e791-7cb0-4486-86a0-d199edb13961 method=POST path=/sessions/checkout/t1 status=422 duration_ms=4
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout/t1 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=239a28df-d1fc-4382-aa45-d1313f5579ba method=POST path=/sessions/checkout/t1 status=422 duration_ms=5
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout/t1 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=bc40ab9c-90ef-4dca-a48b-faf4a4f4f8fc method=POST path=/sessions/checkout/t1 status=422 duration_ms=4
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout/t1 "HTTP/1.1 422 Unprocessable Entity"
+ok
+test_legacy_proposal_receipt_fingerprint_replays_without_new_fields (__main__.FastCheckoutTests.test_legacy_proposal_receipt_fingerprint_replays_without_new_fields) ... INFO:hsr-bms:request_id=c5d71d16-72b2-470d-b155-88c229880b46 method=POST path=/sessions/start status=200 duration_ms=45
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=00c46a84-1988-4bf2-ad27-14506a2d9d70 method=GET path=/sessions/quote/t1 status=200 duration_ms=6
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=0e970533-836d-4d58-b98b-0400f6541529 method=POST path=/sessions/stop/t1 status=200 duration_ms=4
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 200 OK"
+ok
+test_rollback_keeps_session_open_and_no_money_or_intent (__main__.FastCheckoutTests.test_rollback_keeps_session_open_and_no_money_or_intent) ... INFO:hsr-bms:request_id=089f1901-a4db-4127-8d10-60bd9cb1e413 method=POST path=/sessions/start status=200 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=9b804b2f-b3a8-459d-bcad-773dee332bed method=GET path=/sessions/quote/t1 status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+ERROR:hsr-bms:request_id=cee88c9b-4cd2-49fe-aeeb-46b080742ec6 method=POST path=/sessions/checkout/t1 status=500 duration_ms=9
+Traceback (most recent call last):
+  File "/app/main.py", line 93, in add_security_headers
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/cors.py", line 149, in simple_response
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 390, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/starlette/concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/telemetry/_api.py", line 251, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/routers/sessions.py", line 1226, in stop_session
+    archive_closed_frames(db, transaction=t, frames=frames)
+  File "/usr/local/lib/python3.11/unittest/mock.py", line 1124, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/unittest/mock.py", line 1128, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    raise effect
+RuntimeError: QA forced rollback
+INFO:hsr-bms:request_id=cee88c9b-4cd2-49fe-aeeb-46b080742ec6 method=POST path=/sessions/checkout/t1 status=500 duration_ms=14
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout/t1 "HTTP/1.1 500 Internal Server Error"
+ok
+test_short_invalid_and_boolean_cash_are_rejected (__main__.FastCheckoutTests.test_short_invalid_and_boolean_cash_are_rejected) ... INFO:hsr-bms:request_id=21f04b9c-1ac2-4cca-bc56-46d74fb264c8 method=POST path=/sessions/start status=200 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=ee8989de-d92a-4aee-a81e-855acda9e2a0 method=GET path=/sessions/quote/t1 status=200 duration_ms=6
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=dd801e37-0bc4-4431-8b93-08b12cba44cf method=POST path=/sessions/checkout/t1 status=422 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout/t1 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=d89c96cb-79df-46c9-aa1b-136ba3978602 method=POST path=/sessions/checkout/t1 status=422 duration_ms=4
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout/t1 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=768f3032-72d4-4d88-96f8-9066bf84a079 method=POST path=/sessions/checkout/t1 status=422 duration_ms=4
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout/t1 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=1294df8a-201b-462f-a663-5b9c1ae5414a method=POST path=/sessions/checkout/t1 status=422 duration_ms=4
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout/t1 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=2fce30de-6d58-4536-81ce-a41c37c4cc68 method=POST path=/sessions/checkout/t1 status=422 duration_ms=4
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout/t1 "HTTP/1.1 422 Unprocessable Entity"
+ok
+test_split_reconciles_cash_upi_and_never_member_debt (__main__.FastCheckoutTests.test_split_reconciles_cash_upi_and_never_member_debt) ... INFO:hsr-bms:request_id=5c31a703-fdf6-4841-ab47-10b5d0fba8f7 method=POST path=/sessions/start status=200 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=a670f046-e5c0-417b-9552-0e7739f538d8 method=GET path=/sessions/quote/t1 status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=63883d47-a3ea-4015-aa82-9dee4082ec89 method=POST path=/sessions/checkout/t1 status=200 duration_ms=14
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout/t1 "HTTP/1.1 200 OK"
+ok
+test_stale_total_and_held_order_block_checkout (__main__.FastCheckoutTests.test_stale_total_and_held_order_block_checkout) ... INFO:hsr-bms:request_id=2812bf01-eb8b-4e50-9e7b-758767d2a3d1 method=POST path=/sessions/start status=200 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=e0c80925-4998-4eec-a789-f78bff973515 method=GET path=/sessions/quote/t1 status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=0d08e416-7c0c-4e28-b80a-711e98f8aff8 method=POST path=/sessions/checkout/t1 status=409 duration_ms=9
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout/t1 "HTTP/1.1 409 Conflict"
+INFO:hsr-bms:request_id=02d220bf-0232-4a0f-9776-022d73db96d7 method=POST path=/sessions/checkout/t1 status=409 duration_ms=7
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout/t1 "HTTP/1.1 409 Conflict"
+ok
+test_upgrade_keeps_existing_payment_and_adds_empty_legacy_details (__main__.FastCheckoutTests.test_upgrade_keeps_existing_payment_and_adds_empty_legacy_details) ... INFO:hsr-bms:request_id=0588d7f4-56a4-4b95-a228-595504841290 method=POST path=/sessions/start status=200 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=6b2bb768-47dd-406d-80d5-839d584f1a93 method=GET path=/sessions/quote/t1 status=200 duration_ms=6
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=0b92a5af-edb6-4dbc-a346-bcd94785f560 method=POST path=/sessions/stop/t1 status=200 duration_ms=13
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 200 OK"
+ok
+test_upi_requires_staff_acknowledgement_not_a_bank_assertion (__main__.FastCheckoutTests.test_upi_requires_staff_acknowledgement_not_a_bank_assertion) ... INFO:hsr-bms:request_id=30dddf31-1361-4bd7-a9eb-77d003e89e0e method=POST path=/sessions/start status=200 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=68140024-58a0-4311-bbe8-f3ac9a4d0d54 method=GET path=/sessions/quote/t1 status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=1d22aabd-ca1b-4a4d-9ac4-5ffb09c9e57b method=POST path=/sessions/checkout/t1 status=422 duration_ms=9
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout/t1 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=00afc5ac-b259-4d09-9917-7f5ba1fe71ce method=POST path=/sessions/checkout/t1 status=200 duration_ms=14
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout/t1 "HTTP/1.1 200 OK"
+ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.984s
+
+OK

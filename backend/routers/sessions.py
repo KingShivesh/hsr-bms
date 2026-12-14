@@ -21,10 +21,11 @@ from session_controls import CheckoutProposal, checkout_context, controls
 from session_food import session_food_lines, store_session_food
 from money import MoneyRequest, assert_day_open
 from ordering import locked_held, sent_ticket, sync_session_line, request_payload
+from fast_checkout import allocate, receipt_details, request_payload as checkout_request_payload
 
 router = APIRouter()
 MAX_SESSION_DURATION_MINUTES = 12 * 60
-PAYMENT_METHODS = {"Cash", "UPI", "Credit"}
+PAYMENT_METHODS = {"Cash", "UPI", "Credit", "Split"}
 DISCOUNT_TYPES = {"none", "percent_5", "percent_10", "rupee"}
 GENERIC_SESSION_PLAYER_NAMES = {"player one", "player two", "walk in customer"}
 
@@ -392,6 +393,9 @@ def transaction_checkout_response(
     share_count: int | None = None,
 ) -> dict:
     payment_split = payment_split if payment_split is not None else safe_json_list(t.payment_split_json)
+    components = [t.play_charge, t.food_charge, t.gst_amt]
+    saved_raw = sum(components) if all(type(value) is int for value in components) else t.total
+    saved_discount = max(0, saved_raw - t.total) if type(saved_raw) is int and type(t.total) is int else 0
     frames = frames if frames is not None else [
         serialize_closed_frame(frame)
         for frame in closed_frames_for_transaction(db, t.id)
@@ -402,6 +406,7 @@ def transaction_checkout_response(
         math.ceil((t.total or 0) / share_count) if share_count > 1 else (t.total or 0)
     )
     return {
+        "id": t.id,
         "date": t.date,
         "tariff_mode": t.tariff_mode or "hourly",
         "tariff_price": t.tariff_price,
@@ -427,8 +432,8 @@ def transaction_checkout_response(
         "food": t.food_items,
         "tot": t.total,
         "notes": t.notes,
-        "raw_total": raw_total if raw_total is not None else t.total,
-        "discount_amount": discount_amount,
+        "raw_total": raw_total if raw_total is not None else saved_raw,
+        "discount_amount": discount_amount if raw_total is not None else saved_discount,
         "discount_type": discount_type,
         "subtotal": checkout.get("subtotal", t.play_charge + t.food_charge) if checkout else t.play_charge + t.food_charge,
         "gst_amt": checkout.get("gst_amt", t.gst_amt) if checkout else t.gst_amt,
@@ -439,6 +444,8 @@ def transaction_checkout_response(
         "payment_status": t.payment_status,
         "payment_reference": t.payment_reference or "",
         "payment_split": payment_split,
+        "payment_details": receipt_details(db, t.id),
+        "food_items": safe_json_list(t.food_json),
         "discount_reason": t.discount_reason,
         "billing_mode": t.billing_mode,
         "session_key": t.session_key,
@@ -951,7 +958,10 @@ def quote_session(
         "peak_surcharge": checkout["peak_surcharge"],
         "peak_label": checkout["peak_label"],
         "payment_method": payment_method,
-        "payment_methods": ["UPI", "Cash", "Credit"],
+        "payment_methods": ["Cash", "UPI", "Credit", "Split"],
+        "fast_checkout_version": 1,
+        "held_order_count": db.query(models.OrderTicket).filter_by(session_key=sess.session_key, status="held").count(),
+        "food_items": food_items,
         "upi_id": controls(settings)["upiId"],
         "billing_mode": billing_mode,
         "session_key": ensure_session_key(db, sess),
@@ -973,6 +983,7 @@ def preview_checkout(table_id: str, body: CheckoutProposal, db: Session = Depend
         discount_value=body.discount_value, closed_at_ms=body.closed_at_ms,
         checkout_token_value=body.checkout_token_value, proposal=body, db=db, user=user)
 
+@router.post("/checkout/{table_id}")
 @router.post("/stop/{table_id}")
 def stop_session(
     table_id:       str,
@@ -991,7 +1002,7 @@ def stop_session(
     db: Session = Depends(get_mutation_db),
     user: dict = Depends(get_current_claims),
 ):
-    intent = MoneyRequest(db, request, user, proposal.model_dump() if proposal else None)
+    intent = MoneyRequest(db, request, user, checkout_request_payload(proposal))
     if intent.replay is not None:
         return intent.replay
     table_id = require_known_table_id(table_id)
@@ -1024,6 +1035,11 @@ def stop_session(
         return transaction_checkout_response(db, existing_transaction, idempotent=True)
 
     assert_day_open(db)
+    fast = request.url.path.startswith("/sessions/checkout/")
+    if fast and (proposal is None or proposal.expected_total is None):
+        raise HTTPException(422, "Review the current bill before fast checkout")
+    if db.query(models.OrderTicket).filter_by(session_key=actual_session_key, status="held").first():
+        raise HTTPException(409, "Resolve held orders before checkout; held food has not been billed")
     # Minimum session check
     settings   = db.query(models.Settings).first()
     min_mins   = settings.min_session if settings else 0
@@ -1069,7 +1085,7 @@ def stop_session(
         credit_member = db.query(models.Member).filter(models.Member.customer_id == sess.member_id, models.Member.record_type == "lp_member").with_for_update().first() if sess.member_id else None
         if not credit_member:
             raise HTTPException(422, "Credit requires a linked member")
-    payment_split = [] if credit_member else [{"method": payment_method, "amount": total}]
+    payment_split, payment_details = allocate(total, payment_method, proposal, fast=fast)
 
     food_items = session_food_lines(sess)
     food_str   = ", ".join(f"{x['item']} x{x['qty']}" for x in food_items) or "None"
@@ -1172,7 +1188,7 @@ def stop_session(
         peak_surcharge = checkout["peak_surcharge"],
         payment_method = payment_method,
         payment_status = "credit" if credit_member else "paid",
-        payment_reference = (proposal.payment_reference.strip() if proposal and payment_method == "UPI" else ""),
+        payment_reference = (proposal.payment_reference.strip() if proposal and payment_method in {"UPI", "Split"} else ""),
         payment_split_json = json.dumps(payment_split),
         discount_reason = discount_reason,
         session_key    = actual_session_key,
@@ -1201,7 +1217,8 @@ def stop_session(
             amount=total, balance_after=credit_member.current_balance, actor=user["username"], created_at=t.ts))
         log_action(db, "credit_charge", f"{table_id.upper()} charged to member credit", amount=total, table_id=table_id, staff=user["username"])
     else:
-        db.add(models.Payment(transaction_id=t.id, method=payment_method, amount=total, reference=t.payment_reference, created_at=t.ts))
+        db.add(models.Payment(transaction_id=t.id, method=payment_method, amount=total, reference=t.payment_reference,
+            allocation_json=json.dumps(payment_details), created_at=t.ts))
     if sess.member_id:
         member_amount = total if billing_mode == "single" else sum(item["total"] for item in player_breakdown if normalize_person_name(item["name"]).casefold() == normalize_person_name(sess.customer_name).casefold())
         update_member_on_checkout(sess.member_id, member_amount, db)

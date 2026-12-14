@@ -27,5 +27,5 @@ export function createFinancialIntents({ storage, crypto, identity }) {
 }
 
 export function isFinancialRequest(config) {
-  return String(config.method).toLowerCase() === "post" && /^\/(food\/(?:order|send)(?:\?|$)|sessions\/(start|pause\/[^/?]+|stop\/[^/?]+|[^/?]+\/(?:food|food-order|send-food))(?:\?|$))/.test(config.url || "");
+  return String(config.method).toLowerCase() === "post" && /^\/(food\/(?:order|send)(?:\?|$)|sessions\/(start|pause\/[^/?]+|(?:stop|checkout)\/[^/?]+|[^/?]+\/(?:food|food-order|send-food))(?:\?|$))/.test(config.url || "");
 }

@@ -174,7 +174,7 @@ def closed_frames_by_transaction(db: Session, transaction_ids: list[int]):
         by_txn[frame.transaction_id].append(frame)
     return by_txn
 
-def transaction_report_row(t: models.Transaction, frames_by_txn: dict[int, list[models.ClosedSessionFrame]] | None = None):
+def transaction_report_row(t: models.Transaction, frames_by_txn: dict[int, list[models.ClosedSessionFrame]] | None = None, payment_details=None):
     frames_by_txn = frames_by_txn or {}
     payment_split = parse_food_items(getattr(t, "payment_split_json", "[]"))
     return {
@@ -208,6 +208,7 @@ def transaction_report_row(t: models.Transaction, frames_by_txn: dict[int, list[
         "payment_status": t.payment_status,
         "payment_reference": t.payment_reference or "",
         "payment_split": payment_split,
+        "payment_details": (payment_details or {}).get(t.id, []),
         "discount_reason": getattr(t, "discount_reason", "") or "",
         "session_key": getattr(t, "session_key", "") or "",
         "session_started_at": getattr(t, "session_started_at", 0) or 0,
@@ -250,8 +251,9 @@ def get_dashboard(
 def get_history(db: Session = Depends(get_db), _: dict = Depends(require_admin)):
     txns = sorted(report_transactions(db), key=lambda t: t.ts or 0, reverse=True)
     frames_by_txn = closed_frames_by_transaction(db, [t.id for t in txns])
+    details = {row.transaction_id: parse_food_items(row.allocation_json) for row in db.query(models.Payment).filter(models.Payment.transaction_id.in_([t.id for t in txns])).all()}
     return [
-        transaction_report_row(t, frames_by_txn)
+        transaction_report_row(t, frames_by_txn, details)
         for t in txns
     ]
 

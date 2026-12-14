@@ -227,6 +227,7 @@ export const pauseSession = (table_id, paused, session_key) =>
 export const startGuestSession = (table_id) => api.post("/sessions/start", { table_id: tableKey(table_id) });
 export const previewCheckout = (table_id, body) => api.post(`/sessions/checkout-preview/${tableKey(table_id)}`, body);
 export const closeWithProposal = (table_id, body, discount_reason = "") => api.post(`/sessions/stop/${tableKey(table_id)}?discount_reason=${encodeURIComponent(discount_reason)}`, body);
+export const fastCheckout = (table_id, body, reason = "") => api.post(`/sessions/checkout/${tableKey(table_id)}?discount_reason=${encodeURIComponent(reason)}`, body);
 export const getRecentMembers = () => api.get("/members/recent");
 export const getSessionAlerts = () => getResource("/sessions/alerts");
 export const acknowledgeWeeklySummary = (week) => api.post(`/sessions/weekly-summary/${encodeURIComponent(week)}/acknowledge`);

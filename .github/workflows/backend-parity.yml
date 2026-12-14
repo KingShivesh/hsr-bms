@@ -41,6 +41,7 @@ jobs:
       - run: npm run test:request-recovery
       - run: node --test scripts/test-floor-display.mjs
       - run: node --test scripts/test-order-cart.mjs
+      - run: node --test scripts/test-checkout-payments.mjs
       - run: npm run build
   postgres-parity:
     # Python 3.11.9 has official builds for 24.04, not the moving latest image.
@@ -107,6 +108,9 @@ jobs:
       - name: Verify fast-ordering holds, notes, tickets and safe replay
         working-directory: backend
         run: HSR_TEST_DATABASE_URL="$DATABASE_URL" python test_fast_ordering.py
+      - name: Verify fast-checkout allocation, cash change and guarded close
+        working-directory: backend
+        run: HSR_TEST_DATABASE_URL="$DATABASE_URL" python test_fast_checkout.py
       - name: Run one full Postgres soak cycle
         id: postgres-soak
         continue-on-error: true

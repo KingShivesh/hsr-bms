@@ -353,7 +353,7 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
           await loadFloor(); setFoodTableId("");
         }} />
       </Modal>
-      <CheckoutPanel table={checkoutTable} open={!!checkoutTable} onClose={() => setCheckoutTableId("")} onComplete={loadFloor} onPendingChange={closing} />
+      <CheckoutPanel table={checkoutTable} open={!!checkoutTable} onClose={() => setCheckoutTableId("")} onComplete={loadFloor} onPendingChange={closing} onReviewHeld={() => { setCheckoutTableId(""); setFoodTableId(checkoutTableId); }} />
       <Drawer portal open={!!ordersTable?.session} title={`Canteen orders · ${String(ordersTableId).toUpperCase()}`} onClose={() => setOrdersTableId("")}>
         {ordersTable?.session && <SessionOrders table={ordersTable} onOptimistic={beginFoodChange} onChanged={loadFloor} onAdd={() => { setOrdersTableId(""); setFoodTableId(ordersTableId); }} />}
       </Drawer>
