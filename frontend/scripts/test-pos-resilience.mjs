@@ -43,7 +43,7 @@ async function timedClick(button, name, expression) {
     node.addEventListener("click", () => { window.__clickAt = performance.now(); }, { once: true, capture: true });
     node.addEventListener("pointerdown", () => {
       const start = performance.now(), check = new Function(`return (${expression})`);
-      requestAnimationFrame(() => { const filter = getComputedStyle(node).filter; if (filter !== before) requestAnimationFrame(() => { window.__pressFeedback = { ms: performance.now() - start, before, after: filter }; }); });
+      requestAnimationFrame(() => { const filter = getComputedStyle(node).filter, firstFrameMs = performance.now() - start; if (filter !== before) requestAnimationFrame(() => { window.__pressFeedback = { ms: firstFrameMs, corroboratingFrameMs: performance.now() - start, before, after: filter }; }); });
       const observer = new MutationObserver(() => { if (check()) { observer.disconnect(); requestAnimationFrame(() => { window.__feedback = { fromPointerDownMs: performance.now() - start, commitAfterClickMs: performance.now() - window.__clickAt }; }); } });
       observer.observe(document.body, { attributes: true, childList: true, characterData: true, subtree: true });
     }, { once: true });
