@@ -1,0 +1,218 @@
+{
+  "verifiedAt": "2026-12-14T08:07:55.530Z",
+  "featureCommit": "f5fd106f4a00d92993c5f201ac23043d094a7d44",
+  "branch": "codex/pos-fast-checkout-phase-3",
+  "runId": 49240747388,
+  "url": "https://github.com/KingShivesh/hsr-bms/actions/runs/49240747388",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "financial-client",
+      "conclusion": "success",
+      "url": "https://github.com/KingShivesh/hsr-bms/actions/runs/49240747388/job/151486406667",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run lint",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run test:financial-intents",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run test:request-recovery",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run node --test scripts/test-floor-display.mjs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run node --test scripts/test-order-cart.mjs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run node --test scripts/test-checkout-payments.mjs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "postgres-parity",
+      "conclusion": "success",
+      "url": "https://github.com/KingShivesh/hsr-bms/actions/runs/49240747388/job/151486407115",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install backend requirements in fresh environment",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Import production-shaped application",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify database idle recovery and bounded waits",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify session engine and additive schema upgrade on Postgres",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify authentication and financial integrity on Postgres",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify session-close controls and reminders on Postgres",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify session order visibility and atomic credit checkout on Postgres",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify staged identity migration upgrade and rollback",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify product-shell permissions and profile integrity on Postgres",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify idempotency, 3 AM business days and closing reconciliation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify floor display projections and guarded transfer",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify fast-ordering holds, notes, tickets and safe replay",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify fast-checkout allocation, cash change and guarded close",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run one full Postgres soak cycle",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Publish Postgres soak diagnostics",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Enforce Postgres soak result",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "remoteMain": "f6b6d813a921f628abab43cfc54e94313da2e60d",
+  "merged": false,
+  "deployed": false
+}

@@ -66,7 +66,9 @@ export function AdjustSessionTime({ quote, value, onChange, onDirtyChange, disab
   const [notes, setNotes] = useState("");
   const originalStarted = localDateTime(quote.time_edit?.original_started_at || quote.session_started_at);
   const originalPaused = String((quote.time_edit?.original_paused_ms ?? quote.paused_minutes * 60000) / 60000);
-  const dirty = started !== originalStarted || paused !== originalPaused || !!reason || !!notes;
+  const dirty = started !== (value ? localDateTime(value.started_at_ms) : originalStarted) ||
+    paused !== (value ? String(value.total_paused_minutes) : originalPaused) ||
+    reason !== (value?.reason || "") || notes !== (value?.notes || "");
   useEffect(() => { onDirtyChange?.(dirty); }, [dirty, onDirtyChange]);
   function apply() {
     onChange({ started_at_ms: new Date(started).getTime(), total_paused_minutes: Number(paused), reason, notes, manager_pin: value?.manager_pin || "" });

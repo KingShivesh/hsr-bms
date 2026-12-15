@@ -1,0 +1,78 @@
+.fast-checkout.ui-drawer { width: min(1000px, 100vw); max-width: 100vw; }
+.fast-checkout .ui-overlay-body { padding: var(--space-4); min-height: 0; overflow-y: auto; }
+.fast-checkout .ui-overlay-head { flex-shrink: 0; }
+.fast-checkout .ui-overlay-footer { flex-shrink: 0; padding: var(--space-3) var(--space-4); border-top: 1px solid var(--border); background: var(--surface); }
+.fast-checkout button,.fast-checkout input,.fast-checkout summary { min-height: 44px; }
+.fast-checkout button { min-width: 44px; }
+.fc-workspace { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--space-6); color: var(--text-primary); }
+.fc-payment,.fc-bill { min-width: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+.fc-bill { border-left: 1px solid var(--border); padding-left: var(--space-5); }
+.fc-bill h3 { font-size: var(--text-lg); margin: 0; }
+.fc-discount { display: grid; gap: var(--space-2); }
+.fc-discount h4 { font-size: var(--text-sm); margin: 0; }
+.fc-allocation { border-top: 1px solid var(--border); padding-top: var(--space-3); }
+.fc-allocation h4 { font-size: var(--text-sm); margin: 0 0 var(--space-2); }
+.fc-total { display: grid; gap: var(--space-1); }
+.fc-total>span,.fc-total small { color: var(--text-secondary); font-size: var(--text-sm); }
+.fc-total>strong { font: 500 var(--text-3xl)/1.2 var(--font-mono); }
+.fc-total small { display: flex; gap: var(--space-1); align-items: center; flex-wrap: wrap; }
+.fc-methods { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: var(--space-2); }
+.fc-methods button { padding: var(--space-2); }
+.fc-methods .ui-button-content>span { display: flex; align-items: center; gap: var(--space-1); }
+.fc-methods button[aria-pressed=true],.fc-discounts button[aria-pressed=true] { color: var(--accent); border-color: var(--accent); }
+.fc-customer { display: grid; gap: var(--space-2); }
+.fc-search { display: flex; align-items: center; gap: var(--space-2); }
+.fc-search input { min-width: 0; width: 100%; }
+.fc-members { border: 1px solid var(--border); border-radius: 4px; padding: var(--space-2); max-height: 220px; overflow: auto; display: grid; gap: var(--space-2); }
+.fc-members button { text-align: left; white-space: normal; }
+.fc-members .ui-button-content>span { display: grid; gap: var(--space-1); }
+.fc-members button[aria-selected=true] { border-color: var(--accent); }
+.fc-members span { color: var(--text-secondary); }
+.fc-cash,.fc-upi { display: grid; gap: var(--space-2); }
+.fc-cash label,.fc-upi label,.fc-discount label { display: grid; gap: var(--space-1); }
+.fc-quick-cash,.fc-discounts,.fc-receipt-tools { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.fc-change,.fc-upi>p { display: flex; justify-content: space-between; gap: var(--space-2); margin: 0; }
+.fc-change { border-top: 1px solid var(--border); padding-top: var(--space-2); }
+.fc-change strong { font-family: var(--font-mono); font-weight: 500; }
+.fc-validation { color: var(--text-primary); border-left: 3px solid var(--warning); padding-left: var(--space-2); font-size: var(--text-sm); margin: 0; }
+.fc-status { color: var(--text-secondary); margin: 0; }
+.fc-footer { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
+.fc-footer>span { display: flex; align-items: center; gap: var(--space-2); }
+.fc-footer button:last-child { min-width: 180px; max-width: 75%; white-space: normal; }
+.fc-lines { display: grid; gap: var(--space-3); margin: 0; }
+.fc-lines>div { display: flex; justify-content: space-between; gap: var(--space-3); }
+.fc-lines dt { font-weight: 400; min-width: 0; overflow-wrap: anywhere; }
+.fc-lines dd { font-family: var(--font-mono); font-weight: 500; margin: 0; white-space: nowrap; }
+.fc-lines small { display: block; color: var(--text-secondary); }
+.fc-bill-total { border-top: 1px solid var(--border); padding-top: var(--space-3); font-weight: 600; }
+.fc-receipt { color: var(--text-primary); padding: var(--space-4); border: 1px solid var(--border); border-radius: 4px; background: var(--surface); }
+.fc-receipt header { display: grid; gap: var(--space-2); margin-bottom: var(--space-4); }
+.fc-receipt header strong { font-size: var(--text-lg); }
+.fc-receipt-payment { display: grid; gap: var(--space-1); margin-block: var(--space-2); }
+.fc-receipt-tools { margin-top: var(--space-3); }
+.fc-icon.ui-button { width: 44px; height: 44px; min-width: 44px; padding: 0; }
+@media(max-width:760px) {
+  .fc-workspace { grid-template-columns: minmax(0,1fr); gap: var(--space-4); }
+  .fc-bill { border-left: 0; padding-left: 0; border-top: 1px solid var(--border); padding-top: var(--space-4); }
+  .fc-methods button .ui-button-content>span { flex-direction: column; }
+  .fc-footer button:last-child { min-width: 0; flex: 1; }
+}
+@media print {
+  body:has(.ui-overlay:not([inert]) .fc-receipt) * { visibility: hidden !important; }
+  body:has(.ui-overlay:not([inert]) .fc-receipt) .fc-receipt,body:has(.ui-overlay:not([inert]) .fc-receipt) .fc-receipt * { visibility: visible !important; color: black !important; background: white !important; }
+  body:has(.ui-overlay:not([inert]) .fc-receipt) { background: white !important; }
+  body:has(.ui-overlay:not([inert]) .fc-receipt)>:not(.ui-overlay:has(.fc-receipt)) { display: none !important; }
+  body:has(.ui-overlay:not([inert]) .fc-receipt) .ui-overlay:has(.fc-receipt),
+  body:has(.ui-overlay:not([inert]) .fc-receipt) .ui-drawer:has(.fc-receipt),
+  body:has(.ui-overlay:not([inert]) .fc-receipt) .ui-overlay-body:has(.fc-receipt),
+  body:has(.ui-overlay:not([inert]) .fc-receipt) .fc-receipt-wrap {
+    display: block !important; position: static !important; visibility: visible !important;
+    transform: none !important; filter: none !important; backdrop-filter: none !important;
+    opacity: 1 !important; animation: none !important; overflow: visible !important;
+    height: auto !important; width: 100% !important; max-width: none !important;
+    background: white !important; box-shadow: none !important; border: 0 !important; padding: 0 !important;
+  }
+  body:has(.ui-overlay:not([inert]) .fc-receipt) .ui-overlay-head,
+  body:has(.ui-overlay:not([inert]) .fc-receipt) .ui-overlay-footer { display: none !important; }
+  body:has(.ui-overlay:not([inert]) .fc-receipt) .fc-receipt { display: block !important; position: static !important; width: 100%; border: 0; overflow: visible; }
+}

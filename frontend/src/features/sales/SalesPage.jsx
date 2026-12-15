@@ -8,7 +8,7 @@ import RetryNotice from "../../components/RetryNotice.jsx";
 import { Button, Drawer, MetricCard, EmptyState } from "../../components/ui/index.js";
 import Pagination from "../../components/ui/Pagination.jsx";
 import { useRealtimeSubscription } from "../../realtime/useRealtimeSubscription.js";
-import { tariffDescription } from "../sessions/tariffs.js";
+import ReceiptPreview from "../checkout/ReceiptPreview.jsx";
 
 function asArray(value) {
   return Array.isArray(value) ? value.filter(row => row && typeof row === "object") : [];
@@ -128,6 +128,13 @@ export default function SalesPage() {
     const payment = { Cash: 0, UPI: 0, Card: 0, Credit: 0, Unspecified: 0 };
     let unclassifiedCount = 0;
     history.forEach((row) => {
+      if (row.payment_method === "Split" && Array.isArray(row.payment_split)) {
+        const parts = row.payment_split;
+        if (parts.length === 2 && new Set(parts.map(p=>p.method)).size === 2 && parts.every(p=>["Cash","UPI"].includes(p.method)&&Number.isSafeInteger(p.amount)&&p.amount>0) && parts.reduce((sum,p)=>sum+p.amount,0)===billTotal(row)) {
+          for (const part of parts) payment[part.method] += part.amount;
+          return;
+        }
+      }
       const method = paymentMethod(row);
       const recognized = method !== "Unspecified" && Object.hasOwn(payment, method);
       if (!recognized) unclassifiedCount += 1;
@@ -159,6 +166,7 @@ export default function SalesPage() {
           row.tbl,
           billCustomer(row),
           paymentMethod(row),
+          ...(row.payment_split || []).map(part => part.method),
           row.billing_mode,
           row.session_key,
         ].some((value) => String(value || "").toLowerCase().includes(needle));
@@ -278,21 +286,9 @@ export default function SalesPage() {
       >
         {selected && (
           <div className="sales-detail">
-            <dl className="sales-detail-grid">
-              <div><dt>Date</dt><dd>{billDate(selected)}</dd></div>
-              <div><dt>Table</dt><dd>{String(selected.tbl || "-").toUpperCase()}</dd></div>
-              <div><dt>Payment</dt><dd>{paymentMethod(selected)}</dd></div>
-              <div><dt>Duration</dt><dd>{Number(selected.dur || 0)} min</dd></div>
-              {selected.tbl !== "CAFE" && <div><dt>Tariff</dt><dd>{tariffDescription(selected)}</dd></div>}
-              <div><dt>Table charge</dt><dd>{money(billTableCharge(selected))}</dd></div>
-              <div><dt>Food</dt><dd>{money(billFoodCharge(selected))}</dd></div>
-              <div><dt>Total</dt><dd>{money(billTotal(selected))}</dd></div>
-            </dl>
+            <ReceiptPreview receipt={selected} />
             {selected.notes && <p className="sales-notes">{selected.notes}</p>}
             <div className="checkout-actions">
-              <Button variant="secondary" icon="ti-printer" onClick={() => window.print()}>
-                Print receipt
-              </Button>
               <Button variant="primary" onClick={() => setSelected(null)}>
                 Close Receipt
               </Button>

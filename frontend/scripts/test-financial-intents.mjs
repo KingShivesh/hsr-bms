@@ -53,7 +53,7 @@ test("unavailable persistence fails before a financial POST", async () => {
   await assert.rejects(client.prepare({ url: "/food/order", method: "post", headers: {} }));
 });
 test("only financial writes get the safety contract", () => {
-  for (const url of ["/food/order", "/food/send", "/sessions/start", "/sessions/pause/t1", "/sessions/stop/t1?session_key=QA", "/sessions/t1/food", "/sessions/t1/food-order", "/sessions/t1/send-food"]) assert.ok(isFinancialRequest({ method: "post", url }), url);
+  for (const url of ["/food/order", "/food/send", "/sessions/start", "/sessions/pause/t1", "/sessions/stop/t1?session_key=QA", "/sessions/checkout/t1?discount_reason=QA", "/sessions/t1/food", "/sessions/t1/food-order", "/sessions/t1/send-food"]) assert.ok(isFinancialRequest({ method: "post", url }), url);
   for (const url of ["/auth/login", "/sessions/checkout-preview/t1", "/food/orders/1/restore"]) assert.ok(!isFinancialRequest({ method: "post", url }), url);
   assert.ok(!isFinancialRequest({ method: "get", url: "/food/order" }));
 });

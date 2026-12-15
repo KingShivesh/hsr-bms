@@ -1,0 +1,9 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { paymentPlan, receiptText, rupees } from "../src/features/checkout/paymentModel.js";
+test("whole rupees only; booleans, fractional and unsafe values rejected",()=>{for(const x of [true,"1.2","-1","NaN","1e3","",Infinity,10000001])assert.equal(rupees(x),null);assert.equal(rupees("500"),500);});
+test("cash exact and change are based on amount tendered",()=>{assert.equal(paymentPlan(300,"Cash").change,0);assert.equal(paymentPlan(300,"Cash","500").change,200);assert.equal(paymentPlan(0,"Cash","100").change,100);assert.ok(paymentPlan(300,"Cash","299").error);assert.ok(paymentPlan(0,"Cash","bad").error);});
+test("split uses exact integer remainder, never extra rounding",()=>{const x=paymentPlan(301,"Split","200","100");assert.deepEqual(x.parts,[{method:"Cash",amount:100},{method:"UPI",amount:201}]);assert.equal(x.change,100);assert.equal(paymentPlan(301,"Split").upi,151);});
+test("invalid split legs and unknown modes fail closed",()=>{for(const x of ["0","301","-1","1.5","bad"])assert.ok(paymentPlan(301,"Split","",x).error);assert.ok(paymentPlan(1,"Split").error);assert.ok(paymentPlan(300,"invented").error);});
+test("credit receipt never claims collected cash",()=>{const text=receiptText({tot:300,payment_method:"Credit",payment_status:"credit",ply:300});assert.match(text,/Outstanding member credit: Rs 300 \(not collected\)/);assert.doesNotMatch(text,/Tendered/);});
+test("receipt text includes line notes, tender split, reference and change",()=>{const text=receiptText({id:1,tbl:"T1",tot:300,ply:240,food_items:[{item:"Tea",qty:3,price:60,notes:"Less sugar"}],payment_method:"Split",payment_details:[{method:"Cash",amount:100,tendered:200,change:100},{method:"UPI",amount:200,reference:"QA-ref"}]});for(const s of ["3 x Tea","Less sugar","Cash: Rs 100","UPI: Rs 200","change: Rs 100","QA-ref"])assert.ok(text.includes(s));});

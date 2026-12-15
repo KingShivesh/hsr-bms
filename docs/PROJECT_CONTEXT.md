@@ -69,7 +69,16 @@ the production-configured release, including the unchanged 11 font assets.
 See `docs/pos-fast-ordering-phase-2/deployment/README.md` for receipts and the
 initial CI date-fixture failure/correction. The owner confirmed an idle club and
 current backup before rollout; no production test orders/payments were created.
-POS Phase 3 and SSE expansion remain STOPPED pending a new approval. See
+POS Phase 3 fast checkout is implemented on `codex/pos-fast-checkout-phase-3`
+for owner review, not merged or deployed. See
+`docs/pos-fast-checkout-phase-3/README.md` for evidence and the approval gate.
+It adds `/sessions/checkout/{id}` and additive `payments.allocation_json`;
+deploy the compatible backend before the new client only after owner approval.
+Retain one aggregate Payment per transaction; Cash + UPI allocation lives in
+receipt/payment metadata and must reconcile exactly. Member Credit remains an
+uncollected debt, not a collected split leg. Preserve legacy idempotency hashes
+when new optional proposal fields have default values. Never silently fall back
+to legacy close if the new route is unavailable. SSE expansion remains paused. See
 `docs/pos-fast-ordering-phase-2/README.md` for screenshots, measured taps and safety
 tests. Ticket/hold writes use the
 existing venue mutation lock; send and charge commit atomically with the existing
