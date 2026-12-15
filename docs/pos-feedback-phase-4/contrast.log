@@ -1,0 +1,85 @@
+
+> frontend@0.1.0 scan:contrast
+> node ./scripts/scan-contrast.mjs
+
+Contrast: light /
+Contrast: light /login
+Contrast: light /dashboard
+Contrast: light /live-floor
+Contrast: light /inventory
+Contrast: light /bookings
+Contrast: light /customers
+Contrast: light /sales
+Contrast: light /analytics
+Contrast: light /cafe-pos
+Contrast: light /waitlist
+Contrast: light /legacy-table-controls
+Contrast: light /tournaments
+Contrast: light /daily-closing
+Contrast: light /pricing-rules
+Contrast: light /audit-log
+Contrast: light /settings
+Contrast: light /help
+Contrast: light /status
+Contrast: light /changelog
+Contrast: light /demo
+Contrast: dark /
+Contrast: dark /login
+Contrast: dark /dashboard
+Contrast: dark /live-floor
+Contrast: dark /inventory
+Contrast: dark /bookings
+Contrast: dark /customers
+Contrast: dark /sales
+Contrast: dark /analytics
+Contrast: dark /cafe-pos
+Contrast: dark /waitlist
+Contrast: dark /legacy-table-controls
+Contrast: dark /tournaments
+Contrast: dark /daily-closing
+Contrast: dark /pricing-rules
+Contrast: dark /audit-log
+Contrast: dark /settings
+Contrast: dark /help
+Contrast: dark /status
+Contrast: dark /changelog
+Contrast: dark /demo
+{
+  "generatedAt": "2026-12-15T16:16:55.109Z",
+  "appUrl": "http://127.0.0.1:5201",
+  "apiUrl": "http://127.0.0.1:8021",
+  "routes": [
+    "/",
+    "/login",
+    "/dashboard",
+    "/live-floor",
+    "/inventory",
+    "/bookings",
+    "/customers",
+    "/sales",
+    "/analytics",
+    "/cafe-pos",
+    "/waitlist",
+    "/legacy-table-controls",
+    "/tournaments",
+    "/daily-closing",
+    "/pricing-rules",
+    "/audit-log",
+    "/settings",
+    "/help",
+    "/status",
+    "/changelog",
+    "/demo"
+  ],
+  "dynamicStatesIncluded": [
+    "default (including login)",
+    "login error and filled fields",
+    "notification popover",
+    "command palette",
+    "first safe action"
+  ],
+  "method": "Pilot minimum 4.5:1 for every rendered text sample, including large text and disabled controls; composited opacity and rendered gradient backgrounds",
+  "violations": [],
+  "errors": [],
+  "strictPilot": true
+}

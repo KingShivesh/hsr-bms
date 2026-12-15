@@ -10,11 +10,13 @@ import ReceiptPreview, { BillLines, PlayerAllocation } from "./ReceiptPreview.js
 import { paymentPlan } from "./paymentModel.js";
 import { formatCurrency as money, formatDateTime } from "../../utils/format.js";
 import "./fast-checkout.css";
+import { useCounterFeedback } from "../counter/feedbackContext.js";
 
 const methods = [["Cash",Banknote],["UPI",QrCode],["Credit",CreditCard],["Split",Split]];
 export default function CheckoutPanel({table,open,onClose,onComplete,onPendingChange,onReviewHeld}) {
   const tableId=table?.id || "";
   const {showToast}=useToast(),{requestConfirm}=useConfirm();
+  const {play}=useCounterFeedback();
   const [quote,setQuote]=useState(null),[receipt,setReceipt]=useState(null),[loading,setLoading]=useState(false),[finalizing,setFinalizing]=useState(false);
   const [quoteError,setQuoteError]=useState(""),[error,setError]=useState(""),[method,setMethod]=useState("Cash");
   const [customer,setCustomer]=useState(null),[timeOverride,setTimeOverride]=useState(null),[timeDirty,setTimeDirty]=useState(false);
@@ -72,6 +74,7 @@ export default function CheckoutPanel({table,open,onClose,onComplete,onPendingCh
     try{
       const {data}=await fastCheckout(tableId,submission.body,submission.reason);
       setReceipt(data);frozen.current=null;setUncertain(false);saved=true;
+      play("payment", `receipt:${data.session_key || data.id}`);
       showToast(data.payment_status==="credit"?"Charged to member Credit":"Payment recorded","success");
       if(data.time_edit && data.edit_count_today===data.edit_soft_cap)showToast(`Session time edits today: ${data.edit_count_today}`,"warning");
     }catch(err){

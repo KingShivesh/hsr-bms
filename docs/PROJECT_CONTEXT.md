@@ -74,7 +74,12 @@ POS Phase 3 fast checkout was owner-approved, merged and verified live on
 all 39 served assets matched by SHA-256, DB readiness ok and financial protocol 2.
 The owner confirmed an idle club and current backup. See
 `docs/pos-fast-checkout-phase-3/deployment/README.md` for receipts and limits.
-STOP before POS Phase 4; it has not been started. The new client uses
+POS Phase 4 is implemented for review on `codex/pos-feedback-phase-4`, feature
+`ab6ef04`, NOT merged/deployed. See `docs/pos-feedback-phase-4/README.md` for
+both-theme/mobile evidence and the approval gate. New attention uses 30-second
+visible REST polling, not SSE expansion; device sounds/haptics default muted.
+Preserve canonical table colors and Syne/DM Mono. Phase 5 remains unstarted.
+The production Phase 3 client uses
 `/sessions/checkout/{id}` and additive `payments.allocation_json`.
 Retain one aggregate Payment per transaction; Cash + UPI allocation lives in
 receipt/payment metadata and must reconcile exactly. Member Credit remains an

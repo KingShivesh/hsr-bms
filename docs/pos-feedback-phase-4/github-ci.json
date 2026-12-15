@@ -1,0 +1,181 @@
+{
+  "at": "2026-12-15T16:16:24.945Z",
+  "featureCommit": "ab6ef041d88591ca11b5beacbc83d5b8246dfc6d",
+  "branch": "codex/pos-feedback-phase-4",
+  "url": "https://github.com/KingShivesh/hsr-bms/actions/runs/49586288049",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "financial-client",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run lint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run test:financial-intents",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run test:request-recovery",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run node --test scripts/test-floor-display.mjs",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run node --test scripts/test-order-cart.mjs",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run node --test scripts/test-checkout-payments.mjs",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run node --test scripts/test-counter-feedback.mjs",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "postgres-parity",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install backend requirements in fresh environment",
+          "conclusion": "success"
+        },
+        {
+          "name": "Import production-shaped application",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify database idle recovery and bounded waits",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify session engine and additive schema upgrade on Postgres",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify authentication and financial integrity on Postgres",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify session-close controls and reminders on Postgres",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify session order visibility and atomic credit checkout on Postgres",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify staged identity migration upgrade and rollback",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify product-shell permissions and profile integrity on Postgres",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify idempotency, 3 AM business days and closing reconciliation",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify floor display projections and guarded transfer",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify fast-ordering holds, notes, tickets and safe replay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify fast-checkout allocation, cash change and guarded close",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run one full Postgres soak cycle",
+          "conclusion": "success"
+        },
+        {
+          "name": "Publish Postgres soak diagnostics",
+          "conclusion": "success"
+        },
+        {
+          "name": "Enforce Postgres soak result",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "remoteMain": "a601668aab49106b0cea5be3c73b167befe1c05e",
+  "merged": false,
+  "deployed": false
+}

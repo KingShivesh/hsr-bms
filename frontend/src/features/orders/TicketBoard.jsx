@@ -34,7 +34,7 @@ export default function TicketBoard({ target, onResume, onNew, revision = 0 }) {
   const visible = tickets;
   return <section className="fast-tickets" aria-label="Order tickets">
     <div className="fast-categories" aria-label="Ticket status">
-      {["active", "held", "new", "preparing", "ready", "served", "cancelled"].map(status => <Button key={status} disabled={!!busy} aria-pressed={filter === status} onClick={() => { setOffset(0); setFilter(status); }}>{status === "active" ? "Active" : states[status][1]}</Button>)}
+      {["active", "held", "new", "preparing", "ready", "served", "cancelled"].map(status => <Button key={status} disabled={!!busy} aria-pressed={filter === status} onClick={() => { if (filter !== status || offset !== 0) setLoading(true); setOffset(0); setFilter(status); }}>{status === "active" ? "Active" : states[status][1]}</Button>)}
     </div>
     {error && <Alert tone="danger">{error}<Button onClick={load}>Retry tickets</Button></Alert>}
     {loading ? <SkeletonBlock rows={4} label="Loading tickets" /> : !visible.length ? <EmptyState secondaryAction={false} icon="ti-receipt" title="No tickets here" action={<Button onClick={onNew}>New order</Button>} /> : <div className="fast-ticket-grid">{visible.map(ticket => <article key={ticket.id} className="fast-ticket" aria-label={`Ticket ${ticket.id.slice(0, 8)}`} aria-busy={busy === ticket.id}>
@@ -47,6 +47,6 @@ export default function TicketBoard({ target, onResume, onNew, revision = 0 }) {
         {discard === ticket.id ? <><Button disabled={!!busy} onClick={() => setDiscard("")}>Keep hold</Button><Button variant="danger" loading={busy === ticket.id} onClick={() => change(ticket, true)}>Discard held order</Button></> : <Button disabled={!!busy} onClick={() => setDiscard(ticket.id)}>Discard hold</Button>}
       </> : next[ticket.status] && <Button variant="primary" loading={busy === ticket.id} disabled={!!busy} onClick={() => change(ticket)}>{next[ticket.status][1]}</Button>}</footer>
     </article>)}</div>}
-    {(offset > 0 || hasMore) && <footer className="fast-categories"><Button disabled={offset === 0 || !!busy} onClick={() => setOffset(value => Math.max(0, value - 50))}>Previous tickets</Button><Button disabled={!hasMore || !!busy} onClick={() => setOffset(value => value + 50)}>Next tickets</Button></footer>}
+    {(offset > 0 || hasMore) && <footer className="fast-categories"><Button disabled={offset === 0 || !!busy} onClick={() => { setLoading(true); setOffset(value => Math.max(0, value - 50)); }}>Previous tickets</Button><Button disabled={!hasMore || !!busy} onClick={() => { setLoading(true); setOffset(value => value + 50); }}>Next tickets</Button></footer>}
   </section>;
 }

@@ -265,14 +265,14 @@ function TableCard({
       <div className="lf-card-actions" onClick={(event) => event.stopPropagation()}>
         {session ? (
           <>
-            <HsrButton native type="button" data-session-shortcut="pause" data-variant={session.paused ? "primary" : "secondary"} disabled={busy} onClick={() => onPause?.(table)}>
+            <HsrButton native type="button" title={session.paused ? "Resume (R)" : "Pause (P)"} data-session-shortcut="pause" data-variant={session.paused ? "primary" : "secondary"} disabled={busy} onClick={() => onPause?.(table)}>
               <HsrIcon className={`ti ${session.paused ? "ti-player-play" : "ti-player-pause"}`} aria-hidden="true" />
               {busy ? "Working..." : session.paused ? "Resume" : "Pause"}
             </HsrButton>
-            <HsrButton native type="button" data-session-shortcut="food" disabled={busy} onClick={() => onFood?.(table)}>
+            <HsrButton native type="button" title="Order food (O)" data-session-shortcut="food" disabled={busy} onClick={() => onFood?.(table)}>
               <HsrIcon className="ti ti-tools-kitchen-2" aria-hidden="true" /> Food
             </HsrButton>
-            <HsrButton native type="button" data-session-shortcut="end" data-variant="danger" disabled={busy} onClick={handleAction}>
+            <HsrButton native type="button" title="Open checkout (E)" data-session-shortcut="end" data-variant="danger" disabled={busy} onClick={handleAction}>
               <HsrIcon className="ti ti-receipt" aria-hidden="true" /> End
             </HsrButton>
           </>

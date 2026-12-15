@@ -1,0 +1,485 @@
+{
+  "stage": "before",
+  "scope": "Disposable local Phase 4 only; external requests blocked",
+  "captures": [
+    {
+      "name": "floor",
+      "width": 1440,
+      "theme": "light",
+      "overflow": 0,
+      "topbar": {
+        "x": 288,
+        "y": 0,
+        "width": 1152,
+        "height": 77,
+        "top": 0,
+        "right": 1440,
+        "bottom": 77,
+        "left": 288
+      },
+      "font": "\"Syne Variable\", Syne, sans-serif",
+      "animation": "none",
+      "contrast": []
+    },
+    {
+      "name": "commands",
+      "width": 1440,
+      "theme": "light",
+      "overflow": 0,
+      "topbar": {
+        "x": 288,
+        "y": 0,
+        "width": 1152,
+        "height": 77,
+        "top": 0,
+        "right": 1440,
+        "bottom": 77,
+        "left": 288
+      },
+      "font": "\"Syne Variable\", Syne, sans-serif",
+      "animation": "none",
+      "contrast": []
+    },
+    {
+      "name": "order",
+      "width": 1440,
+      "theme": "light",
+      "overflow": 0,
+      "topbar": {
+        "x": 288,
+        "y": 0,
+        "width": 1152,
+        "height": 77,
+        "top": 0,
+        "right": 1440,
+        "bottom": 77,
+        "left": 288
+      },
+      "font": "\"Syne Variable\", Syne, sans-serif",
+      "animation": "none",
+      "contrast": []
+    },
+    {
+      "name": "floor",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": 0,
+      "topbar": {
+        "x": 288,
+        "y": 0,
+        "width": 1152,
+        "height": 77,
+        "top": 0,
+        "right": 1440,
+        "bottom": 77,
+        "left": 288
+      },
+      "font": "\"Syne Variable\", Syne, sans-serif",
+      "animation": "none",
+      "contrast": []
+    },
+    {
+      "name": "commands",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": 0,
+      "topbar": {
+        "x": 288,
+        "y": 0,
+        "width": 1152,
+        "height": 77,
+        "top": 0,
+        "right": 1440,
+        "bottom": 77,
+        "left": 288
+      },
+      "font": "\"Syne Variable\", Syne, sans-serif",
+      "animation": "none",
+      "contrast": []
+    },
+    {
+      "name": "order",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": 0,
+      "topbar": {
+        "x": 288,
+        "y": 0,
+        "width": 1152,
+        "height": 77,
+        "top": 0,
+        "right": 1440,
+        "bottom": 77,
+        "left": 288
+      },
+      "font": "\"Syne Variable\", Syne, sans-serif",
+      "animation": "none",
+      "contrast": []
+    },
+    {
+      "name": "floor",
+      "width": 375,
+      "theme": "light",
+      "overflow": 0,
+      "topbar": {
+        "x": 64,
+        "y": 0,
+        "width": 311,
+        "height": 157,
+        "top": 0,
+        "right": 375,
+        "bottom": 157,
+        "left": 64
+      },
+      "font": "\"Syne Variable\", Syne, sans-serif",
+      "animation": "none",
+      "contrast": []
+    },
+    {
+      "name": "commands",
+      "width": 375,
+      "theme": "light",
+      "overflow": 0,
+      "topbar": {
+        "x": 64,
+        "y": 0,
+        "width": 311,
+        "height": 157,
+        "top": 0,
+        "right": 375,
+        "bottom": 157,
+        "left": 64
+      },
+      "font": "\"Syne Variable\", Syne, sans-serif",
+      "animation": "none",
+      "contrast": []
+    },
+    {
+      "name": "order",
+      "width": 375,
+      "theme": "light",
+      "overflow": 0,
+      "topbar": {
+        "x": 64,
+        "y": -367,
+        "width": 311,
+        "height": 157,
+        "top": -367,
+        "right": 375,
+        "bottom": -210,
+        "left": 64
+      },
+      "font": "\"Syne Variable\", Syne, sans-serif",
+      "animation": "none",
+      "contrast": []
+    },
+    {
+      "name": "floor",
+      "width": 375,
+      "theme": "dark",
+      "overflow": 0,
+      "topbar": {
+        "x": 64,
+        "y": 0,
+        "width": 311,
+        "height": 157,
+        "top": 0,
+        "right": 375,
+        "bottom": 157,
+        "left": 64
+      },
+      "font": "\"Syne Variable\", Syne, sans-serif",
+      "animation": "none",
+      "contrast": []
+    },
+    {
+      "name": "commands",
+      "width": 375,
+      "theme": "dark",
+      "overflow": 0,
+      "topbar": {
+        "x": 64,
+        "y": 0,
+        "width": 311,
+        "height": 157,
+        "top": 0,
+        "right": 375,
+        "bottom": 157,
+        "left": 64
+      },
+      "font": "\"Syne Variable\", Syne, sans-serif",
+      "animation": "none",
+      "contrast": []
+    },
+    {
+      "name": "order",
+      "width": 375,
+      "theme": "dark",
+      "overflow": 0,
+      "topbar": {
+        "x": 64,
+        "y": -367,
+        "width": 311,
+        "height": 157,
+        "top": -367,
+        "right": 375,
+        "bottom": -210,
+        "left": 64
+      },
+      "font": "\"Syne Variable\", Syne, sans-serif",
+      "animation": "none",
+      "contrast": []
+    },
+    {
+      "name": "floor",
+      "width": 414,
+      "theme": "light",
+      "overflow": 0,
+      "topbar": {
+        "x": 64,
+        "y": 0,
+        "width": 350,
+        "height": 157,
+        "top": 0,
+        "right": 414,
+        "bottom": 157,
+        "left": 64
+      },
+      "font": "\"Syne Variable\", Syne, sans-serif",
+      "animation": "none",
+      "contrast": []
+    },
+    {
+      "name": "commands",
+      "width": 414,
+      "theme": "light",
+      "overflow": 0,
+      "topbar": {
+        "x": 64,
+        "y": 0,
+        "width": 350,
+        "height": 157,
+        "top": 0,
+        "right": 414,
+        "bottom": 157,
+        "left": 64
+      },
+      "font": "\"Syne Variable\", Syne, sans-serif",
+      "animation": "none",
+      "contrast": []
+    },
+    {
+      "name": "order",
+      "width": 414,
+      "theme": "light",
+      "overflow": 0,
+      "topbar": {
+        "x": 64,
+        "y": -263,
+        "width": 350,
+        "height": 157,
+        "top": -263,
+        "right": 414,
+        "bottom": -106,
+        "left": 64
+      },
+      "font": "\"Syne Variable\", Syne, sans-serif",
+      "animation": "none",
+      "contrast": []
+    },
+    {
+      "name": "floor",
+      "width": 414,
+      "theme": "dark",
+      "overflow": 0,
+      "topbar": {
+        "x": 64,
+        "y": 0,
+        "width": 350,
+        "height": 157,
+        "top": 0,
+        "right": 414,
+        "bottom": 157,
+        "left": 64
+      },
+      "font": "\"Syne Variable\", Syne, sans-serif",
+      "animation": "none",
+      "contrast": []
+    },
+    {
+      "name": "commands",
+      "width": 414,
+      "theme": "dark",
+      "overflow": 0,
+      "topbar": {
+        "x": 64,
+        "y": 0,
+        "width": 350,
+        "height": 157,
+        "top": 0,
+        "right": 414,
+        "bottom": 157,
+        "left": 64
+      },
+      "font": "\"Syne Variable\", Syne, sans-serif",
+      "animation": "none",
+      "contrast": []
+    },
+    {
+      "name": "order",
+      "width": 414,
+      "theme": "dark",
+      "overflow": 0,
+      "topbar": {
+        "x": 64,
+        "y": -263,
+        "width": 350,
+        "height": 157,
+        "top": -263,
+        "right": 414,
+        "bottom": -106,
+        "left": 64
+      },
+      "font": "\"Syne Variable\", Syne, sans-serif",
+      "animation": "none",
+      "contrast": []
+    }
+  ],
+  "feedback": [
+    {
+      "name": "Start pending",
+      "ms": 120,
+      "url": "http://127.0.0.1:5202/live-floor"
+    },
+    {
+      "name": "Pause pending",
+      "ms": 26.5,
+      "url": "http://127.0.0.1:5202/live-floor"
+    },
+    {
+      "name": "Cart add",
+      "ms": 48,
+      "url": "http://127.0.0.1:5202/live-floor"
+    },
+    {
+      "name": "Start pending",
+      "ms": 78.1,
+      "url": "http://127.0.0.1:5202/live-floor"
+    },
+    {
+      "name": "Pause pending",
+      "ms": 30.7,
+      "url": "http://127.0.0.1:5202/live-floor"
+    },
+    {
+      "name": "Cart add",
+      "ms": 30.7,
+      "url": "http://127.0.0.1:5202/live-floor"
+    },
+    {
+      "name": "Start pending",
+      "ms": 76.5,
+      "url": "http://127.0.0.1:5202/live-floor"
+    },
+    {
+      "name": "Pause pending",
+      "ms": 31.1,
+      "url": "http://127.0.0.1:5202/live-floor"
+    },
+    {
+      "name": "Cart add",
+      "ms": 29.6,
+      "url": "http://127.0.0.1:5202/live-floor"
+    },
+    {
+      "name": "Start pending",
+      "ms": 78.6,
+      "url": "http://127.0.0.1:5202/live-floor"
+    },
+    {
+      "name": "Pause pending",
+      "ms": 31.2,
+      "url": "http://127.0.0.1:5202/live-floor"
+    },
+    {
+      "name": "Cart add",
+      "ms": 29.8,
+      "url": "http://127.0.0.1:5202/live-floor"
+    },
+    {
+      "name": "Start pending",
+      "ms": 66.6,
+      "url": "http://127.0.0.1:5202/live-floor"
+    },
+    {
+      "name": "Pause pending",
+      "ms": 30.2,
+      "url": "http://127.0.0.1:5202/live-floor"
+    },
+    {
+      "name": "Cart add",
+      "ms": 30.7,
+      "url": "http://127.0.0.1:5202/live-floor"
+    },
+    {
+      "name": "Start pending",
+      "ms": 69.8,
+      "url": "http://127.0.0.1:5202/live-floor"
+    },
+    {
+      "name": "Pause pending",
+      "ms": 30.9,
+      "url": "http://127.0.0.1:5202/live-floor"
+    },
+    {
+      "name": "Cart add",
+      "ms": 30.3,
+      "url": "http://127.0.0.1:5202/live-floor"
+    }
+  ],
+  "checks": [
+    "1440/light: palette opens/Escape; Start one request; optimistic pause; cart add/Undo",
+    "1440/dark: palette opens/Escape; Start one request; optimistic pause; cart add/Undo",
+    "375/light: palette opens/Escape; Start one request; optimistic pause; cart add/Undo",
+    "375/dark: palette opens/Escape; Start one request; optimistic pause; cart add/Undo",
+    "414/light: palette opens/Escape; Start one request; optimistic pause; cart add/Undo",
+    "414/dark: palette opens/Escape; Start one request; optimistic pause; cart add/Undo"
+  ],
+  "errors": [],
+  "cleanup": {
+    "scope": "Disposable Phase 4 only",
+    "mode": "cleanup",
+    "rows": {
+      "active_sessions": 0,
+      "audit_logs": 0,
+      "bookings": 0,
+      "challenges": 0,
+      "closed_session_frames": 0,
+      "club_profile": 0,
+      "day_closes": 0,
+      "food_only_orders": 0,
+      "members": 0,
+      "menu_items": 0,
+      "mutation_receipts": 0,
+      "order_tickets": 0,
+      "peak_hour_rates": 0,
+      "revoked_tokens": 0,
+      "security_controls": 0,
+      "session_alerts": 0,
+      "session_events": 0,
+      "session_frames": 0,
+      "session_weekly_summaries": 0,
+      "settings": 0,
+      "staff_role_settings": 0,
+      "table_maintenance": 0,
+      "tournament_matches": 0,
+      "tournament_players": 0,
+      "tournaments": 0,
+      "transactions": 0,
+      "waitlist_entries": 0,
+      "credit_ledger": 0,
+      "payments": 0
+    },
+    "totalRows": 0
+  }
+}

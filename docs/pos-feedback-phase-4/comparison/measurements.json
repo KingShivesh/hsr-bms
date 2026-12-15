@@ -1,0 +1,154 @@
+{
+  "before": {
+    "captures": 18,
+    "feedback": {
+      "Start pending": {
+        "count": 6,
+        "min": 66.6,
+        "max": 120,
+        "median": 78.1
+      },
+      "Pause pending": {
+        "count": 6,
+        "min": 26.5,
+        "max": 31.2,
+        "median": 30.9
+      },
+      "Cart add": {
+        "count": 6,
+        "min": 29.6,
+        "max": 48,
+        "median": 30.7
+      }
+    },
+    "geometry": [
+      {
+        "width": 1440,
+        "theme": "light",
+        "topbarHeight": 77,
+        "attentionHeight": 0
+      },
+      {
+        "width": 1440,
+        "theme": "dark",
+        "topbarHeight": 77,
+        "attentionHeight": 0
+      },
+      {
+        "width": 375,
+        "theme": "light",
+        "topbarHeight": 157,
+        "attentionHeight": 0
+      },
+      {
+        "width": 375,
+        "theme": "dark",
+        "topbarHeight": 157,
+        "attentionHeight": 0
+      },
+      {
+        "width": 414,
+        "theme": "light",
+        "topbarHeight": 157,
+        "attentionHeight": 0
+      },
+      {
+        "width": 414,
+        "theme": "dark",
+        "topbarHeight": 157,
+        "attentionHeight": 0
+      }
+    ]
+  },
+  "after": {
+    "captures": 91,
+    "feedback": {
+      "Start pending": {
+        "count": 6,
+        "min": 34.8,
+        "max": 42.4,
+        "median": 40.9
+      },
+      "Pause pending": {
+        "count": 6,
+        "min": 13.2,
+        "max": 14.5,
+        "median": 14.1
+      },
+      "Cart add": {
+        "count": 6,
+        "min": 12.5,
+        "max": 14.8,
+        "median": 13.9
+      },
+      "Ticket filter skeleton": {
+        "count": 6,
+        "min": 12.6,
+        "max": 13.8,
+        "median": 13.1
+      },
+      "Cash payment pending": {
+        "count": 6,
+        "min": 39.8,
+        "max": 42.6,
+        "median": 40.8
+      },
+      "UPI payment pending": {
+        "count": 6,
+        "min": 37.2,
+        "max": 43.1,
+        "median": 40.7
+      },
+      "Credit payment pending": {
+        "count": 6,
+        "min": 39.9,
+        "max": 43.5,
+        "median": 42.1
+      },
+      "Split payment pending": {
+        "count": 6,
+        "min": 39.8,
+        "max": 43.9,
+        "median": 42.1
+      }
+    },
+    "geometry": [
+      {
+        "width": 1440,
+        "theme": "light",
+        "topbarHeight": 77,
+        "attentionHeight": 75
+      },
+      {
+        "width": 1440,
+        "theme": "dark",
+        "topbarHeight": 77,
+        "attentionHeight": 75
+      },
+      {
+        "width": 375,
+        "theme": "light",
+        "topbarHeight": 157,
+        "attentionHeight": 75
+      },
+      {
+        "width": 375,
+        "theme": "dark",
+        "topbarHeight": 157,
+        "attentionHeight": 75
+      },
+      {
+        "width": 414,
+        "theme": "light",
+        "topbarHeight": 157,
+        "attentionHeight": 75
+      },
+      {
+        "width": 414,
+        "theme": "dark",
+        "topbarHeight": 157,
+        "attentionHeight": 75
+      }
+    ]
+  }
+}
