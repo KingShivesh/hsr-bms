@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-15T11:26:08.779Z",
+  "ownerConfirmedIdleAndBackup": true,
+  "scope": "Public read-only preflight; no production business writes",
+  "initialProbe": {
+    "outcome": "90-second timeout before any production push",
+    "cause": "Not established; retry succeeded"
+  },
+  "rows": [
+    {
+      "url": "https://hsr-bms-backend.onrender.com/health",
+      "status": 200,
+      "value": {
+        "status": "ok",
+        "service": "HSR Snooker Cafe BMS",
+        "revision": "67623fcaeb8473716833aed7c39dadd267e1211c"
+      }
+    },
+    {
+      "url": "https://hsr-bms-backend.onrender.com/ready",
+      "status": 200,
+      "value": {
+        "status": "ok",
+        "service": "HSR Snooker Cafe BMS",
+        "database": "ok",
+        "financial_integrity_version": 2
+      }
+    },
+    {
+      "url": "https://hsr-bms.vercel.app/login",
+      "status": 200,
+      "value": "/assets/index-Cmyy2Uk8.js"
+    }
+  ]
+}

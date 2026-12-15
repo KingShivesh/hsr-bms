@@ -1,0 +1,18 @@
+{
+  "run": 49539514427,
+  "sha": "62948993911ff63e637267be8a6ba442d9c4c07c",
+  "jobs": [
+    {
+      "name": "financial-client",
+      "conclusion": "success",
+      "executedBackendTests": 0,
+      "redactedQaTokens": 0
+    },
+    {
+      "name": "postgres-parity",
+      "conclusion": "success",
+      "executedBackendTests": 175,
+      "redactedQaTokens": 0
+    }
+  ]
+}

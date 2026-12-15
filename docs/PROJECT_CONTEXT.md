@@ -69,11 +69,13 @@ the production-configured release, including the unchanged 11 font assets.
 See `docs/pos-fast-ordering-phase-2/deployment/README.md` for receipts and the
 initial CI date-fixture failure/correction. The owner confirmed an idle club and
 current backup before rollout; no production test orders/payments were created.
-POS Phase 3 fast checkout is implemented on `codex/pos-fast-checkout-phase-3`
-for owner review, not merged or deployed. See
-`docs/pos-fast-checkout-phase-3/README.md` for evidence and the approval gate.
-It adds `/sessions/checkout/{id}` and additive `payments.allocation_json`;
-deploy the compatible backend before the new client only after owner approval.
+POS Phase 3 fast checkout was owner-approved, merged and verified live on
+15 December 2026: backend-first stage `1c2e3f4`, application merge `6294899`;
+all 39 served assets matched by SHA-256, DB readiness ok and financial protocol 2.
+The owner confirmed an idle club and current backup. See
+`docs/pos-fast-checkout-phase-3/deployment/README.md` for receipts and limits.
+STOP before POS Phase 4; it has not been started. The new client uses
+`/sessions/checkout/{id}` and additive `payments.allocation_json`.
 Retain one aggregate Payment per transaction; Cash + UPI allocation lives in
 receipt/payment metadata and must reconcile exactly. Member Credit remains an
 uncollected debt, not a collected split leg. Preserve legacy idempotency hashes

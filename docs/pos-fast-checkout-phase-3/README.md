@@ -1,8 +1,10 @@
 # POS Phase 3: Fast Checkout
 
-Status: implemented for review on `codex/pos-fast-checkout-phase-3`.
-Not merged or deployed. Production records were not used or changed. Phase 4 and
-SSE expansion remain paused. Baseline: deployed main `f6b6d81`.
+Status: owner-approved, merged and verified live on 15 December 2026. Backend-first
+stage `1c2e3f4`, application merge `6294899`; all 39 served assets matched by
+SHA-256. See [deployment evidence](deployment/README.md). No production business
+records were used or changed by verification. Phase 4 and SSE expansion remain
+paused. The implementation baseline below was deployed main `f6b6d81`.
 
 ## What Changed
 
@@ -19,7 +21,7 @@ SSE expansion remain paused. Baseline: deployed main `f6b6d81`.
   search text cannot silently become a guest name. Guest naming stays optional.
 - Split: exactly two positive whole-rupee parts, Cash + UPI, totaling the bill.
   Full member Credit remains separate. Partial Credit is **not implemented**;
-  the scope question about this has not yet received an answer.
+  the approved rollout uses Cash + UPI Split only.
 - Saved receipt: itemized notes, tax/discount, tender/change/reference, existing
   Sharing player allocations, print/copy/share/WhatsApp text, then one Next action.
   Sales reprints use the same receipt and classify Split into Cash and UPI.
@@ -169,9 +171,9 @@ were intercepted to inspect payloads without sending messages. Mobile uses Chrom
 touch emulation; production/cold-start timings were not measured. There is no
 partial-Credit split, bank polling, new SSE work or broader offline recovery.
 
-Do not merge/deploy until the owner approves this report. An eventual rollout
-must stage the compatible backend first, with an idle club and current backup,
-then the frontend, and verify actual production revision and asset hashes.
+The owner approved this report and confirmed an idle club/current backup. The
+compatible backend was deployed and verified before the frontend. See the
+deployment receipt for actual revision, ancestry and asset-hash checks.
 
-**Approval question:** Approve POS Phase 3 (Cash + UPI Split, full member Credit
-separate) for merge and staged deployment, stopping before Phase 4?
+**STOP before Phase 4.** Phase 4 requires its own approval; no further work was
+started by the Phase 3 rollout.
