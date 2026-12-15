@@ -80,6 +80,7 @@ def ensure_runtime_columns():
         "menu_items": {
             "low_stock": "BOOLEAN NOT NULL DEFAULT FALSE",
         },
+        "payments": {"allocation_json": "TEXT NOT NULL DEFAULT '[]'"},
         "members": {
             "current_balance": "INTEGER NOT NULL DEFAULT 0",
             "record_type": "VARCHAR(20) NOT NULL DEFAULT 'lp_member'",

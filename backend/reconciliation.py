@@ -3,6 +3,7 @@ from collections import defaultdict
 import json
 
 import models
+from fast_checkout import valid_details
 from money import business_date, day_rows, record_business_date
 
 
@@ -25,6 +26,8 @@ def tender_parts(transaction):
     if not isinstance(rows, list):
         return None
     if rows:
+        if transaction.payment_method == "Split" and (len(rows) != 2 or any(not isinstance(r, dict) or type(r.get("amount")) is not int or r["amount"] <= 0 for r in rows) or {r.get("method") for r in rows if isinstance(r, dict)} != {"Cash", "UPI"}):
+            return None
         parts = defaultdict(int)
         for row in rows:
             if not isinstance(row, dict) or row.get("method") not in {"Cash", "UPI", "Card"} or amount(row.get("amount")) is None:
@@ -51,6 +54,8 @@ def reconcile_day(db, day=None):
         ledger[row.transaction_id].append(row)
     strict = {(row.resource_kind, row.resource_id) for row in db.query(models.MutationReceipt).filter(
         models.MutationReceipt.resource_kind.in_(["transaction", "food_order"])).all()}
+    fast_receipts = {row.resource_id for row in db.query(models.MutationReceipt).filter(
+        models.MutationReceipt.resource_kind == "transaction").all() if ":/sessions/checkout/" in row.scope}
 
     def issue(code, kind, resource_id, message, *, warning=False):
         (warnings if warning else errors).append({"code": code, "resource": kind, "id": resource_id, "message": message})
@@ -84,6 +89,8 @@ def reconcile_day(db, day=None):
         else:
             for method, value in parts.items():
                 breakdown[method] += value
+            if str(tid) in fast_receipts and transaction.payment_method != "Split" and parts != {transaction.payment_method: transaction.total}:
+                issue("invalid_tender", "transaction", tid, "Payment allocation conflicts with the selected method.")
         credit = transaction.payment_method == "Credit" or transaction.payment_status == "credit"
         if credit:
             rows = ledger[tid]
@@ -97,6 +104,8 @@ def reconcile_day(db, day=None):
                 issue("missing_payment", "transaction", tid, "Receipt has no payment-ledger coverage.", warning=not required)
             elif len(rows) != 1 or rows[0].amount != transaction.total or rows[0].method != transaction.payment_method:
                 issue("payment_mismatch", "transaction", tid, "Payment ledger does not match its receipt.")
+            elif (str(tid) in fast_receipts or rows[0].allocation_json not in {None, "", "[]"}) and not valid_details(rows[0].allocation_json, parts or {}, transaction.payment_reference):
+                issue("payment_allocation_mismatch", "transaction", tid, "Collected tender details do not match the receipt.")
             if ledger[tid]:
                 issue("unexpected_credit_debit", "transaction", tid, "Collected receipt also has a credit debit.")
 

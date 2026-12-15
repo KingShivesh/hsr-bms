@@ -3,7 +3,8 @@ import json
 import math
 
 from fastapi import HTTPException
-from pydantic import BaseModel, Field, field_validator, ConfigDict
+from pydantic import BaseModel, Field, field_validator, ConfigDict, StrictInt, StrictBool
+from fast_checkout import TenderPart
 from typing import Literal
 
 import models
@@ -68,7 +69,10 @@ class CheckoutProposal(BaseModel):
     session_key: str = Field(min_length=1)
     closed_at_ms: float | None = None
     checkout_token_value: str = ""
-    payment_method: Literal["UPI", "Cash", "Credit"] = "Cash"
+    payment_method: Literal["UPI", "Cash", "Credit", "Split"] = "Cash"
+    payment_split: list[TenderPart] | None = Field(default=None, max_length=2)
+    cash_tendered: StrictInt | None = Field(default=None, ge=0, le=10000000)
+    upi_received: StrictBool = False
     payment_reference: str = Field(default="", max_length=120)
     expected_total: int | None = Field(default=None, ge=0)
     discount_type: str = "none"

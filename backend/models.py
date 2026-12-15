@@ -107,6 +107,7 @@ class Payment(Base):
     method = Column(String, nullable=False)
     amount = Column(Integer, nullable=False)
     reference = Column(String, default="")
+    allocation_json = Column(Text, default="[]", server_default="[]", nullable=False)
     created_at = Column(Float, nullable=False)
 
 class CreditLedger(Base):

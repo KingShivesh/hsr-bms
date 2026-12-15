@@ -131,6 +131,9 @@ class SessionFoodCreditTests(unittest.TestCase):
         self.member()
         with patch("hsr_config.get_ist_now", return_value=wall_clock):
             body = self.proposal(60, payment_method="Credit", customer={"member_id": "CUSQA"})
+            # This tests reporting dates, not a real-time JWT issued at historical 03:30.
+            body.pop("closed_at_ms")
+            body.pop("checkout_token_value")
             self.call("POST", "/sessions/stop/t1", json=body)
             with SessionLocal() as db:
                 receipt_day = record_business_date(db.query(models.Transaction).one())
