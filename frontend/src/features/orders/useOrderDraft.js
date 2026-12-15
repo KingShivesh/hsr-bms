@@ -15,18 +15,25 @@ export default function useOrderDraft(target, fixedTarget) {
   const id = useRef(orderId), serialized = useRef("");
   const [storageError, setStorageError] = useState("");
   const [editable, setEditable] = useState(false);
+  const [editorMessage, setEditorMessage] = useState("Waiting for draft editor");
   const entry = entries.find(row => row.id === orderId);
   // Hold a browser-wide editor lease; other tabs can inspect/retry, never overwrite.
   useEffect(() => {
-    let release, stopped = false;
+    let release, retry, stopped = false;
     if (!navigator.locks) { setEditable(true); return undefined; }
-    navigator.locks.request(`hsr:order-editor:${id.current}`, { ifAvailable: true }, async lock => {
+    const acquire = () => navigator.locks.request(`hsr:order-editor:${orderId}`, { ifAvailable: true }, async lock => {
       if (stopped) return;
-      setEditable(!!lock);
-      if (lock) await new Promise(resolve => { release = resolve; });
-    });
-    return () => { stopped = true; release?.(); };
-  }, [orderId]);
+      if (!lock) { setEditable(false); setEditorMessage("Open in another tab · read-only"); retry = setTimeout(acquire, 250); return; }
+      const latest = store.read(orderId), content = row => JSON.stringify([row?.cart, row?.target, row?.held, row?.mrp]);
+      if (initial?.id === orderId && latest && content(initial) !== content(latest)) {
+        setEditable(false); setEditorMessage("Draft changed in another tab · reload before editing"); return;
+      }
+      setEditable(true);
+      await new Promise(resolve => { release = resolve; });
+    }).catch(() => { if (!stopped) { setEditable(false); setEditorMessage("Draft editor unavailable · read-only"); } });
+    acquire();
+    return () => { stopped = true; clearTimeout(retry); release?.(); };
+  }, [orderId, initial, store]);
   function persist(data) {
     const existing = store.read(id.current);
     if (frozenOrder(existing)) return existing;
@@ -36,7 +43,7 @@ export default function useOrderDraft(target, fixedTarget) {
   function next() {
     store.remove(id.current); id.current = newOrderId(); setOrderId(id.current); serialized.current = "";
   }
-  return { ...recovery, id, orderId, initial, entry, persist, next, storageError, setStorageError, serialized, editable,
+  return { ...recovery, id, orderId, initial, entry, persist, next, storageError, setStorageError, serialized, editable, editorMessage,
     retrySave() { serialized.current = ""; setStorageError(""); },
   };
 }
