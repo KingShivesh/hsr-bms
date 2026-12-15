@@ -2,6 +2,7 @@
 import json
 import time
 import uuid
+from datetime import datetime
 from typing import Literal
 from fastapi import HTTPException
 from pydantic import BaseModel, Field
@@ -9,18 +10,36 @@ import models
 from audit import log_action
 from session_food import session_food_lines, store_session_food
 from session_identity import is_active_session
+from money import business_date
+from hsr_config import IST_TZ
 
 
 def request_payload(body):
     # Preserve fingerprints of receipts created before optional ordering fields existed.
     data = body.model_dump()
-    for field in ["ticket_id", "ticket_version"]:
+    for field in ["ticket_id", "ticket_version", "expected_total", "submitted_at_ms"]:
         if data.get(field) is None:
             data.pop(field, None)
     for row in data.get("items", [data]):
         if not row.get("notes"):
             row.pop("notes", None)
     return data
+
+
+def validate_recovered_order(body, total):
+    # Replay is checked first; only an uncommitted order is guarded.
+    if body.expected_total is not None and body.expected_total != total:
+        raise HTTPException(409, "Menu prices changed. Review this saved order before sending again.")
+    if body.submitted_at_ms is not None:
+        age = time.time() * 1000 - body.submitted_at_ms
+        submitted = datetime.fromtimestamp(body.submitted_at_ms / 1000, IST_TZ)
+        if age < -60000 or age > 86400000 or business_date(submitted) != business_date():
+            raise HTTPException(409, "This saved order belongs to another business day or has an invalid time. Review it before sending again.")
+
+
+def require_recovery_fields(request, body):
+    if "send-saved" in request.url.path and (body.expected_total is None or body.submitted_at_ms is None):
+        raise HTTPException(428, "Saved orders require the original total and submission time.")
 
 
 class DraftItem(BaseModel):

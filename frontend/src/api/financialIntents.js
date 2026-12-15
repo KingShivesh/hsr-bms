@@ -7,6 +7,13 @@ function canonical(value) {
 export function createFinancialIntents({ storage, crypto, identity }) {
   return {
     async prepare(config) {
+      // The durable outbox owns this key until its receipt is saved locally.
+      if (config.orderRecoveryKey) {
+        if (!/^[0-9a-f]{32}$/.test(config.orderRecoveryKey)) throw Error("Invalid saved order key");
+        if (!/^\/(food\/send-saved|sessions\/[^/?]+\/send-saved-food)$/.test(config.url)) throw Error("Saved order needs a guarded endpoint");
+        config.headers["Idempotency-Key"] = config.orderRecoveryKey;
+        return config;
+      }
       const bytes = new TextEncoder().encode(JSON.stringify(canonical({ identity: identity(), url: config.url, method: config.method, data: config.data ?? null })));
       const digest = await crypto.subtle.digest("SHA-256", bytes);
       const hash = [...new Uint8Array(digest)].map(value => value.toString(16).padStart(2, "0")).join("");
@@ -27,5 +34,5 @@ export function createFinancialIntents({ storage, crypto, identity }) {
 }
 
 export function isFinancialRequest(config) {
-  return String(config.method).toLowerCase() === "post" && /^\/(food\/(?:order|send)(?:\?|$)|sessions\/(start|pause\/[^/?]+|(?:stop|checkout)\/[^/?]+|[^/?]+\/(?:food|food-order|send-food))(?:\?|$))/.test(config.url || "");
+  return String(config.method).toLowerCase() === "post" && /^\/(food\/(?:order|send|send-saved)(?:\?|$)|sessions\/(start|pause\/[^/?]+|(?:stop|checkout)\/[^/?]+|[^/?]+\/(?:food|food-order|send-food|send-saved-food))(?:\?|$))/.test(config.url || "");
 }

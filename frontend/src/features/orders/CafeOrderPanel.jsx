@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { Button, Input, Select } from "../../components/ui/index.js";
 import FastOrderComposer from "./FastOrderComposer.jsx";
+import { useLocation } from "react-router-dom";
 
 export default function CafeOrderPanel({ menu, popular, loading, error, onRefresh, sessions, orderContext, onOrderContextHandled, onSent }) {
+  const location = useLocation();
   const [mode, setMode] = useState("counter"), [tableId, setTableId] = useState(""), [player, setPlayer] = useState("");
   const [customer, setCustomer] = useState(""), [payment, setPayment] = useState("Cash");
   useEffect(() => {
@@ -14,7 +16,7 @@ export default function CafeOrderPanel({ menu, popular, loading, error, onRefres
   const players = session?.players || [];
   const target = mode === "counter" ? { target: "counter", customer_name: customer, payment_method: payment }
     : { target: "table", table_id: tableId, session_key: session?.session_key || "", player_name: player };
-  return <FastOrderComposer menu={menu} popular={popular} loading={loading} menuError={error} onRefresh={onRefresh} target={target}
+  return <FastOrderComposer key={new URLSearchParams(location.search).get("draft") || "cafe"} menu={menu} popular={popular} loading={loading} menuError={error} onRefresh={onRefresh} target={target}
     targetControls={<div className="fast-cafe-target">
       <Select aria-label="Order target" value={mode === "counter" ? "counter" : tableId} onChange={event => { setMode(event.target.value === "counter" ? "counter" : "table"); setTableId(event.target.value === "counter" ? "" : event.target.value); setPlayer(""); }}><option value="counter">Counter</option>{sessions.map(row => <option key={row.table_id} value={row.table_id}>{row.table_id.toUpperCase()} · {row.customer_name || "Guest"}</option>)}</Select>
       {mode === "counter" ? <>

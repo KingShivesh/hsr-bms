@@ -27,6 +27,8 @@ class FoodOnlyOrderBody(BaseModel):
     payment_method: Literal["Cash", "UPI", "Card"] = "Cash"
     ticket_id: str | None = None
     ticket_version: int | None = Field(default=None, ge=1)
+    expected_total: int | None = Field(default=None, ge=0, le=100000000, strict=True)
+    submitted_at_ms: int | None = Field(default=None, ge=1, le=32503680000000, strict=True)
 
 class RestoreFoodOrderBody(BaseModel):
     date: str = Field(default="", max_length=80)
@@ -50,6 +52,7 @@ def _food_order_payload(order: models.FoodOnlyOrder):
         "payment_method": order.payment_method or "Cash",
     }
 
+@router.post("/send-saved")
 @router.post("/send")
 @router.post("/order")
 def place_food_order(
@@ -59,6 +62,8 @@ def place_food_order(
     db: Session = Depends(get_mutation_db),
     user: dict = Depends(get_current_claims),
 ):
+    from ordering import require_recovery_fields
+    require_recovery_fields(request, body)
     intent = MoneyRequest(db, request, user, request_payload(body))
     if intent.replay is not None:
         return intent.replay
@@ -90,6 +95,8 @@ def place_food_order(
         total += price
         order.append({"item": item_name, "qty": fi.qty, "price": price, **({"notes": fi.notes.strip()} if fi.notes.strip() else {})})
 
+    from ordering import validate_recovered_order
+    validate_recovered_order(body, total)
     saved = models.FoodOnlyOrder(
         date          = format_ist_now(),
         ts            = time.time() * 1000,

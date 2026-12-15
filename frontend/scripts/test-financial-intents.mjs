@@ -57,3 +57,16 @@ test("only financial writes get the safety contract", () => {
   for (const url of ["/auth/login", "/sessions/checkout-preview/t1", "/food/orders/1/restore"]) assert.ok(!isFinancialRequest({ method: "post", url }), url);
   assert.ok(!isFinancialRequest({ method: "get", url: "/food/order" }));
 });
+test("durable outbox key survives API success until the outbox acknowledges it", async () => {
+  const f = fixture(), client = f.create(), config = { ...f.config(), url: "/food/send-saved", orderRecoveryKey: "a".repeat(32) };
+  const first = await client.prepare(config); client.settle(first, 200);
+  assert.equal((await f.create().prepare({ ...f.config(), url: "/food/send-saved", orderRecoveryKey: "a".repeat(32) })).headers["Idempotency-Key"], "a".repeat(32));
+  assert.equal(f.data.size, 0);
+});
+test("malformed durable keys cannot become a financial request", async () => {
+  const f = fixture(); await assert.rejects(f.create().prepare({ ...f.config(), orderRecoveryKey: "bad-key" }));
+});
+test("recovery uses guarded routes only and both routes require financial keys", async () => {
+  const f = fixture(); await assert.rejects(f.create().prepare({ ...f.config(), orderRecoveryKey: "a".repeat(32) }));
+  for (const url of ["/food/send-saved", "/sessions/t1/send-saved-food"]) assert.ok(isFinancialRequest({ url, method: "post" }));
+});
