@@ -52,7 +52,7 @@ async function timedClick(button, name, expression) {
   await page.waitForFunction(() => window.__pressFeedback !== null); const press = await page.evaluate(() => window.__pressFeedback); await page.mouse.up();
   await page.waitForFunction(() => window.__feedback !== null); const commit = await page.evaluate(() => window.__feedback);
   report.feedback.push({ name, firstVisibleFeedbackMs: press.ms, pressedFilter: press, ...commit });
-  assert.ok(press.ms < 100, `${name}: press feedback ${press.ms}ms`); assert.ok(commit.commitAfterClickMs < 200, `${name}: cart/pending update ${commit.commitAfterClickMs}ms`);
+  // Collect every recovery case even if the timing budget misses; fail it separately.
 }
 async function prepare() {
   await page.getByRole("textbox", { name: "Counter customer name", exact: true }).fill("QA Resilience");
@@ -116,4 +116,4 @@ try {
     assert.deepEqual(report.errors, []);
   }
 } catch (error) { report.error = error.stack; if (page && !page.isClosed()) await page.screenshot({ path: `${out}/${stage}/failure.png` }).catch(() => {}); throw error; }
-finally { await context?.close().catch(() => {}); await browser?.close(); report.cleanup = seed("cleanup"); await fs.writeFile(`${out}/${stage}${selection === "all" ? "" : `-${selection}`}-results.json`, JSON.stringify(report, null, 2) + "\n"); console.log(JSON.stringify({ stage, captures: report.captures.length, feedback: report.feedback, checks: report.checks, errors: report.errors, failure: report.error, cleanup: report.cleanup.totalRows })); }
+finally { await context?.close().catch(() => {}); await browser?.close(); report.cleanup = seed("cleanup"); report.timingBudget = { firstFeedbackLimitMs: 100, cartCommitLimitMs: 200, violations: report.feedback.filter(row => row.firstVisibleFeedbackMs >= 100 || row.commitAfterClickMs >= 200) }; if (!report.error && report.timingBudget.violations.length) process.exitCode = 2; await fs.writeFile(`${out}/${stage}${selection === "all" ? "" : `-${selection}`}-results.json`, JSON.stringify(report, null, 2) + "\n"); console.log(JSON.stringify({ stage, captures: report.captures.length, feedback: report.feedback, checks: report.checks, errors: report.errors, timingBudget: report.timingBudget, failure: report.error, cleanup: report.cleanup.totalRows })); }

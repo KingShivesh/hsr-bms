@@ -10,3 +10,5 @@
 .fast-ordering { overflow: hidden; min-height: 320px; }
 .fast-workspace-scroll { display: flex; flex-direction: column; gap: var(--space-3); overflow-y: auto; min-height: 0; flex: 1; }
 .fast-ordering .fast-order-layout { min-height: 200px; }
+.fast-send-bar[data-resolution="true"] { grid-template-columns: minmax(0, 1fr) auto; }
+.fast-send-bar[data-resolution="true"] > .ui-button { grid-column: 2; }
