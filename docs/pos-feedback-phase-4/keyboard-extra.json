@@ -1,0 +1,151 @@
+{
+  "scope": "Local QA only, writes blocked; native Cmd+K and role-safe existing shortcuts",
+  "cases": [
+    {
+      "role": "staff",
+      "width": 1440,
+      "theme": "light",
+      "cmdK": true,
+      "roleFiltering": true,
+      "gThenB": true,
+      "newSessionN": true,
+      "escape": true,
+      "typingUndoProtected": true,
+      "composerNProtected": true
+    },
+    {
+      "role": "staff",
+      "width": 1440,
+      "theme": "dark",
+      "cmdK": true,
+      "roleFiltering": true,
+      "gThenB": true,
+      "newSessionN": true,
+      "escape": true,
+      "typingUndoProtected": true,
+      "composerNProtected": true
+    },
+    {
+      "role": "staff",
+      "width": 375,
+      "theme": "light",
+      "cmdK": true,
+      "roleFiltering": true,
+      "gThenB": true,
+      "newSessionN": true,
+      "escape": true,
+      "typingUndoProtected": true,
+      "composerNProtected": true
+    },
+    {
+      "role": "staff",
+      "width": 375,
+      "theme": "dark",
+      "cmdK": true,
+      "roleFiltering": true,
+      "gThenB": true,
+      "newSessionN": true,
+      "escape": true,
+      "typingUndoProtected": true,
+      "composerNProtected": true
+    },
+    {
+      "role": "staff",
+      "width": 414,
+      "theme": "light",
+      "cmdK": true,
+      "roleFiltering": true,
+      "gThenB": true,
+      "newSessionN": true,
+      "escape": true,
+      "typingUndoProtected": true,
+      "composerNProtected": true
+    },
+    {
+      "role": "staff",
+      "width": 414,
+      "theme": "dark",
+      "cmdK": true,
+      "roleFiltering": true,
+      "gThenB": true,
+      "newSessionN": true,
+      "escape": true,
+      "typingUndoProtected": true,
+      "composerNProtected": true
+    },
+    {
+      "role": "admin",
+      "width": 1440,
+      "theme": "light",
+      "cmdK": true,
+      "roleFiltering": true,
+      "gThenB": true,
+      "newSessionN": true,
+      "escape": true,
+      "typingUndoProtected": true,
+      "composerNProtected": true
+    },
+    {
+      "role": "admin",
+      "width": 1440,
+      "theme": "dark",
+      "cmdK": true,
+      "roleFiltering": true,
+      "gThenB": true,
+      "newSessionN": true,
+      "escape": true,
+      "typingUndoProtected": true,
+      "composerNProtected": true
+    },
+    {
+      "role": "admin",
+      "width": 375,
+      "theme": "light",
+      "cmdK": true,
+      "roleFiltering": true,
+      "gThenB": true,
+      "newSessionN": true,
+      "escape": true,
+      "typingUndoProtected": true,
+      "composerNProtected": true
+    },
+    {
+      "role": "admin",
+      "width": 375,
+      "theme": "dark",
+      "cmdK": true,
+      "roleFiltering": true,
+      "gThenB": true,
+      "newSessionN": true,
+      "escape": true,
+      "typingUndoProtected": true,
+      "composerNProtected": true
+    },
+    {
+      "role": "admin",
+      "width": 414,
+      "theme": "light",
+      "cmdK": true,
+      "roleFiltering": true,
+      "gThenB": true,
+      "newSessionN": true,
+      "escape": true,
+      "typingUndoProtected": true,
+      "composerNProtected": true
+    },
+    {
+      "role": "admin",
+      "width": 414,
+      "theme": "dark",
+      "cmdK": true,
+      "roleFiltering": true,
+      "gThenB": true,
+      "newSessionN": true,
+      "escape": true,
+      "typingUndoProtected": true,
+      "composerNProtected": true
+    }
+  ],
+  "writes": [],
+  "errors": []
+}
