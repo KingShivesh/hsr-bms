@@ -74,9 +74,13 @@ POS Phase 3 fast checkout was owner-approved, merged and verified live on
 all 39 served assets matched by SHA-256, DB readiness ok and financial protocol 2.
 The owner confirmed an idle club and current backup. See
 `docs/pos-fast-checkout-phase-3/deployment/README.md` for receipts and limits.
-POS Phase 4 is implemented for review on `codex/pos-feedback-phase-4`, feature
-`ab6ef04`, NOT merged/deployed. See `docs/pos-feedback-phase-4/README.md` for
-both-theme/mobile evidence and the approval gate. New attention uses 30-second
+POS Phase 4 was owner-approved, merged and verified live on 15 December 2026:
+application merge `d97a429`, reviewed feature `ab6ef04` / evidence `b407c1a`.
+All 39 served JS/CSS/font assets match by SHA-256; health/readiness 200, DB ok,
+financial protocol 2. The served backend revision is an ancestor with identical
+backend source; this release changes no backend code or schema. See
+`docs/pos-feedback-phase-4/deployment/README.md` for receipts and limits, and
+`docs/pos-feedback-phase-4/README.md` for both-theme/mobile evidence. Attention uses 30-second
 visible REST polling, not SSE expansion; device sounds/haptics default muted.
 Preserve canonical table colors and Syne/DM Mono. Phase 5 remains unstarted.
 The production Phase 3 client uses
@@ -101,7 +105,8 @@ other routes. Monetary display ticks select bounded server-calculated projection
 points; never duplicate checkout arithmetic in JavaScript. Final checkout stays
 authoritative. Add `test_floor_display.py` and `test-floor-display.mjs` to parity
 checks. SSE expansion remains paused. The slow first-use feedback frame remains
-an explicit Phase 4/5 issue, not a passed interaction-speed budget.
+an explicit unproven cold-start/API timing budget: Phase 4's local rendered UI
+samples passed, but they do not establish production API or physical-device timing.
 
 CSS custom properties are centralized in `frontend/src/design-tokens.css`.
 The parser-time bootstrap in `frontend/index.html` owns theme resolution before

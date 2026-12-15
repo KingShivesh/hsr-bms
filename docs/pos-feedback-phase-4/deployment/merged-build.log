@@ -1,0 +1,54 @@
+
+> frontend@0.1.0 build
+> node ./node_modules/vite/bin/vite.js build --outDir /private/tmp/hsr-pos4-production-dist
+
+vite v8.0.16 building client environment for production...
+[2Ktransforming...✓ 2590 modules transformed.
+
+(!) outDir /private/tmp/hsr-pos4-production-dist is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+rendering chunks...
+computing gzip size...
+../../hsr-pos4-production-dist/index.html                                            2.66 kB │ gzip:   1.01 kB
+../../hsr-pos4-production-dist/assets/dm-mono-latin-ext-500-normal-Dw3M13d8.woff     7.48 kB
+../../hsr-pos4-production-dist/assets/dm-mono-latin-ext-400-normal-1aZr6b2b.woff     7.50 kB
+../../hsr-pos4-production-dist/assets/dm-mono-latin-ext-400-normal-C2zvOubV.woff2    9.55 kB
+../../hsr-pos4-production-dist/assets/dm-mono-latin-ext-500-normal-BtRyHRi6.woff2    9.61 kB
+../../hsr-pos4-production-dist/assets/syne-greek-wght-normal-5tOOQDeJ.woff2         11.20 kB
+../../hsr-pos4-production-dist/assets/dm-mono-latin-400-normal--0xN8mdc.woff        11.21 kB
+../../hsr-pos4-production-dist/assets/dm-mono-latin-500-normal-CN8Miw6E.woff        11.24 kB
+../../hsr-pos4-production-dist/assets/syne-latin-ext-wght-normal-JjI8ZrW1.woff2     14.72 kB
+../../hsr-pos4-production-dist/assets/dm-mono-latin-400-normal-4GdczIuU.woff2       14.82 kB
+../../hsr-pos4-production-dist/assets/dm-mono-latin-500-normal-DRMDZjhP.woff2       14.98 kB
+../../hsr-pos4-production-dist/assets/syne-latin-wght-normal-BVsvWWA4.woff2         34.60 kB
+../../hsr-pos4-production-dist/assets/ReceiptPreview-SCRLE2bJ.css                    5.74 kB │ gzip:   1.38 kB
+../../hsr-pos4-production-dist/assets/LiveFloor-DCO6X3xR.css                         6.33 kB │ gzip:   1.45 kB
+../../hsr-pos4-production-dist/assets/FastOrderComposer-TPyHE2TA.css                 7.00 kB │ gzip:   1.75 kB
+../../hsr-pos4-production-dist/assets/index-DmW4viqR.css                           718.08 kB │ gzip: 101.55 kB
+../../hsr-pos4-production-dist/assets/tariffs-B1h1B4KP.js                            0.21 kB │ gzip:   0.16 kB
+../../hsr-pos4-production-dist/assets/ContextHelp-Cz2JRODj.js                        0.30 kB │ gzip:   0.22 kB
+../../hsr-pos4-production-dist/assets/floorData-C1MFzQCY.js                          0.50 kB │ gzip:   0.29 kB
+../../hsr-pos4-production-dist/assets/Pagination-H21jQdf3.js                         0.68 kB │ gzip:   0.41 kB
+../../hsr-pos4-production-dist/assets/useCachedState-Dk6aW9tG.js                     0.83 kB │ gzip:   0.42 kB
+../../hsr-pos4-production-dist/assets/TableStateUI-A-VjCkZ6.js                       0.99 kB │ gzip:   0.44 kB
+../../hsr-pos4-production-dist/assets/tableStatus-BXmwxmnR.js                        2.25 kB │ gzip:   0.87 kB
+../../hsr-pos4-production-dist/assets/FrameControls-CfakWJ-Q.js                      2.58 kB │ gzip:   1.22 kB
+../../hsr-pos4-production-dist/assets/ReceiptPreview-8zoBaqRq.js                     6.60 kB │ gzip:   2.49 kB
+../../hsr-pos4-production-dist/assets/SalesPage-Clna5AeC.js                          8.12 kB │ gzip:   2.96 kB
+../../hsr-pos4-production-dist/assets/OperationsTab-g1HWHlZV.js                     10.34 kB │ gzip:   3.29 kB
+../../hsr-pos4-production-dist/assets/CustomersPage-CeeFCaQ6.js                     11.49 kB │ gzip:   3.88 kB
+../../hsr-pos4-production-dist/assets/FoodTab-BMPLm-gD.js                           11.51 kB │ gzip:   3.82 kB
+../../hsr-pos4-production-dist/assets/BookingsPage-tEV3fwXz.js                      14.04 kB │ gzip:   4.76 kB
+../../hsr-pos4-production-dist/assets/TournamentTab-114Qsxdx.js                     14.19 kB │ gzip:   4.66 kB
+../../hsr-pos4-production-dist/assets/Dashboard-CwAqR17b.js                         14.28 kB │ gzip:   4.96 kB
+../../hsr-pos4-production-dist/assets/ClosingTab-CO1lod_D.js                        14.87 kB │ gzip:   4.35 kB
+../../hsr-pos4-production-dist/assets/SettingsTab-ymt8CLvD.js                       18.09 kB │ gzip:   5.07 kB
+../../hsr-pos4-production-dist/assets/FastOrderComposer-DjATcVVb.js                 18.93 kB │ gzip:   6.88 kB
+../../hsr-pos4-production-dist/assets/ReportsTab-wQ7nqFog.js                        32.68 kB │ gzip:   7.91 kB
+../../hsr-pos4-production-dist/assets/ClubSuiteTab-BskinABl.js                      35.42 kB │ gzip:   9.73 kB
+../../hsr-pos4-production-dist/assets/TablesTab-DMrz5IFa.js                         42.85 kB │ gzip:  12.13 kB
+../../hsr-pos4-production-dist/assets/LiveFloor-DVV5kWeb.js                         50.48 kB │ gzip:  15.47 kB
+../../hsr-pos4-production-dist/assets/index-Bh7zFwSR.js                            483.12 kB │ gzip: 155.19 kB
+
+✓ built in 837ms

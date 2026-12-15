@@ -1,8 +1,10 @@
 # POS Phase 4: Interaction And Feedback
 
-Status: ready for owner review on `codex/pos-feedback-phase-4`, feature commit
-`ab6ef04`. **Not merged or deployed.** Production/main remain Phase 3 at `a601668`.
-All business writes used the disposable local Phase 4 database. Backend code,
+Status: **owner-approved, merged and verified live** on 15 December 2026.
+Application merge: `d97a429`; reviewed feature `ab6ef04`, evidence head `b407c1a`.
+See [deployment evidence](deployment/README.md) for exact-commit CI, all 39 served
+asset hashes, revision ancestry and health/readiness. All business writes used
+the disposable local Phase 4 database. Backend code,
 schema, financial permissions, approved colors and fonts are unchanged. SSE
 expansion remains paused. Phase 5 has not started.
 
@@ -137,7 +139,9 @@ legacy overdue badge rule; the new heads-up names the configured overtime thresh
   for exact feature commit `ab6ef04`, including fresh Postgres parity and soak.
 - All **11 approved font assets** and six shared font/palette/bootstrap source
   files are byte-identical to `a601668`; backend tree unchanged. No color token or
-  typeface switch. No HSR production requests or business mutations in this phase.
+  typeface switch. No HSR production requests during implementation QA; deployment
+  verification used only public read-only assets and health/readiness. No
+  production account or business mutations.
 - Disposable local QA cleanup: **0 rows across all 29 tables** (`cleanup.json`).
 
 Evidence: [before](before-results.json), [after](after-results.json),
@@ -145,7 +149,7 @@ Evidence: [before](before-results.json), [after](after-results.json),
 [keyboard checks](keyboard-extra.json), [focused comparisons](extra-evidence.json),
 [contrast](contrast.json), [CI](github-ci.json), [test logs](checks).
 
-## Files / Review Gate
+## Files / Deployment Gate
 
 Feature commit: **`ab6ef04`**. The following evidence-only commit adds this report,
 screenshots, logs and CI receipt without changing runtime code.
@@ -163,5 +167,6 @@ form/button combination. This is a tested counter-flow pass plus shared-control
 regressions and whole-app contrast coverage, not a claim of universal timing.
 Offline draft recovery, refresh/back protection and durable sync remain Phase 5.
 
-**Approval question:** Approve merging and deploying Phase 4, then stop before
-Phase 5? No merge or deployment will occur until that approval.
+The owner approved merging and deploying Phase 4, with an explicit stop before
+Phase 5. That release is verified live; see [the deployment receipt](deployment/README.md).
+**STOP: Phase 5 has not started and requires a separate request.**
