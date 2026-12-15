@@ -1,6 +1,6 @@
 import { Icon as HsrIcon, Button as HsrButton } from "../../components/ui/index.js";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
 import { getLiveFloor, getRates, saveRates, pauseSession, startGuestSession } from "../../api/index.js";
 import RetryNotice from "../../components/RetryNotice.jsx";
 import { Modal, Drawer } from "../../components/ui/index.js";
@@ -45,7 +45,8 @@ function LiveFloorSkeleton() {
 
 export default function LiveFloor({ role = "admin", onNavigate, newSessionRequest = 0 }) {
   const { showToast } = useToast();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
   const requestedTable = searchParams.get("table") || "";
   const requestedAction = searchParams.get("action") || "";
   const [floor, setFloor] = useCachedState("floor", null);
@@ -67,6 +68,12 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
   const tickRef = useRef(0);
   const snapshotAt = useRef(performance.now());
   useEffect(() => { tickRef.current = tick; }, [tick]);
+  const clearTableRequest = useCallback(() => {
+    if (!requestedTable) return;
+    const next = new URLSearchParams(searchParams);
+    next.delete("table"); next.delete("action");
+    setSearchParams(next, { replace: true });
+  }, [requestedTable, searchParams, setSearchParams]);
 
   const openNewSession = useCallback((tableId = "") => {
     setNewSessionTableId(tableId);
@@ -154,6 +161,13 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
   }, [newSessionRequest, openNewSession]);
 
   useEffect(() => {
+    if (!requestedTable) return;
+    if (requestedAction === "checkout") { setSelectedTableId(""); setCheckoutTableId(requestedTable); }
+    else if (requestedAction === "start") { setNewSessionTableId(requestedTable); setNewSessionOpen(true); }
+    else { setCheckoutTableId(""); setSelectedTableId(requestedTable); }
+  }, [location.key, requestedTable, requestedAction]);
+
+  useEffect(() => {
     function handleNewSessionRequest() {
       openNewSession();
     }
@@ -212,7 +226,6 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
     const undo = beginChange(`pause:${table.id}`, table.id, table.session?.session_key, row => pauseTable(row, !table.session?.paused, elapsed, tick, display));
     try {
       await pauseSession(table.id, !table.session?.paused, table.session?.session_key);
-      showToast(table.session?.paused ? "Session resumed" : "Session paused", "success");
       await loadFloor();
     } catch (err) {
       showToast(err.userMessage || "Could not update session.", "error");
@@ -230,7 +243,6 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
     const undo = beginChange(`start:${tableId}`, tableId, null, row => row.session ? row : ({ ...row, status_key: "running", status_label: "Starting…", pending_label: "Starting session…", session: { paused: false, elapsed_seconds: -tick, food_items: [], customer_name: "Guest", pending: true } }));
     try {
       await startGuestSession(tableId);
-      showToast(`${tableId.toUpperCase()} session started`, "success");
       await loadFloor();
       return true;
     } catch (err) { showToast(err.userMessage || "Could not start session.", "error"); }
@@ -240,9 +252,9 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
       setBusyTables(current => ({ ...current, [tableId]: false }));
     }
   }, [beginChange, loadFloor, showToast]);
-  const selectTable = useCallback(table => { setCheckoutTableId(""); setSelectedTableId(table.id); }, []);
-  const checkout = useCallback(table => { setSelectedTableId(""); setCheckoutTableId(table.id); }, []);
-  const food = useCallback(table => { setSelectedTableId(""); setFoodTableId(table.id); }, []);
+  const selectTable = useCallback(table => { clearTableRequest(); setCheckoutTableId(""); setSelectedTableId(table.id); }, [clearTableRequest]);
+  const checkout = useCallback(table => { clearTableRequest(); setSelectedTableId(""); setCheckoutTableId(table.id); }, [clearTableRequest]);
+  const food = useCallback(table => { clearTableRequest(); setSelectedTableId(""); setFoodTableId(table.id); }, [clearTableRequest]);
   const orders = useCallback(table => setOrdersTableId(table.id), []);
   const booking = useCallback(() => { setSelectedTableId(""); onNavigate?.("reservations"); }, [onNavigate]);
   const invalidRate = useCallback(message => showToast(message, "error"), [showToast]);
@@ -319,19 +331,19 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
 
           </div>
 
-          <Drawer open={!!selectedTable} portal title={`Session details · ${String(selectedTable?.id || "").toUpperCase()}`} onClose={() => setSelectedTableId("")} className="lf-detail-drawer">
+          <Drawer open={!!selectedTable} portal title={`Session details · ${String(selectedTable?.id || "").toUpperCase()}`} onClose={() => { setSelectedTableId(""); clearTableRequest(); }} className="lf-detail-drawer">
             <SessionWorkspace
               key={selectedTable?.id || "none"}
               table={selectedTable}
               tables={tables}
               tick={tick}
               busy={!!busyTables[selectedTableId]}
-              onStart={async tableId => { if (await quickStart(tableId)) setSelectedTableId(""); }}
+              onStart={async tableId => { if (await quickStart(tableId)) { setSelectedTableId(""); clearTableRequest(); } }}
               onPause={togglePause}
               onFood={food}
               onCheckout={checkout}
               onReviewBooking={booking}
-              onMoved={() => setSelectedTableId("")}
+              onMoved={() => { setSelectedTableId(""); clearTableRequest(); }}
               onRefresh={() => loadFloor()}
             />
           </Drawer>
@@ -342,7 +354,7 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
         tables={tables}
         onStart={quickStart}
         initialTableId={newSessionTableId}
-        onClose={() => setNewSessionOpen(false)}
+        onClose={() => { setNewSessionOpen(false); clearTableRequest(); }}
         onCreated={async () => {
           await loadFloor();
           setSelectedTableId("");
@@ -353,7 +365,7 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
           await loadFloor(); setFoodTableId("");
         }} />
       </Modal>
-      <CheckoutPanel table={checkoutTable} open={!!checkoutTable} onClose={() => setCheckoutTableId("")} onComplete={loadFloor} onPendingChange={closing} onReviewHeld={() => { setCheckoutTableId(""); setFoodTableId(checkoutTableId); }} />
+      <CheckoutPanel table={checkoutTable} open={!!checkoutTable} onClose={() => { setCheckoutTableId(""); clearTableRequest(); }} onComplete={loadFloor} onPendingChange={closing} onReviewHeld={() => { clearTableRequest(); setCheckoutTableId(""); setFoodTableId(checkoutTableId); }} />
       <Drawer portal open={!!ordersTable?.session} title={`Canteen orders · ${String(ordersTableId).toUpperCase()}`} onClose={() => setOrdersTableId("")}>
         {ordersTable?.session && <SessionOrders table={ordersTable} onOptimistic={beginFoodChange} onChanged={loadFloor} onAdd={() => { setOrdersTableId(""); setFoodTableId(ordersTableId); }} />}
       </Drawer>

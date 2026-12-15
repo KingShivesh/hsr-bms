@@ -9,7 +9,7 @@ export default function Dropdown({ label, children, trigger, className = "" }) {
   const popup = useRef(null);
   const initialItem = useRef("first");
   const id = useId();
-  const items = () => [...(popup.current?.querySelectorAll('[role="menuitem"]') || [])]
+  const items = () => [...(popup.current?.querySelectorAll('[role^="menuitem"]') || [])]
     .filter(node => !node.disabled && node.getAttribute("aria-disabled") !== "true" && node.getClientRects().length);
 
   useLayoutEffect(() => {
@@ -53,7 +53,7 @@ export default function Dropdown({ label, children, trigger, className = "" }) {
     </Button>
     {open && createPortal(<div id={id} className="ui-dropdown" role="menu" aria-label={label} ref={popup} style={position}
       onClick={event => {
-        const item = event.target.closest('[role="menuitem"]');
+        const item = event.target.closest('[role^="menuitem"]');
         if (item && !item.disabled && item.getAttribute("aria-disabled") !== "true") closeAndRestore();
       }}
       onKeyDown={event => {

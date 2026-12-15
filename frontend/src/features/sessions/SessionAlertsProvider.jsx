@@ -5,6 +5,7 @@ import { useRealtimeSubscription } from "../../realtime/useRealtimeSubscription.
 import { SessionAlertsContext } from "./alertsContext.js";
 import { formatCurrency } from "../../utils/format.js";
 import "./start-session.css";
+import { useCounterFeedback } from "../counter/feedbackContext.js";
 
 function readSeenAlerts() {
   try {
@@ -15,16 +16,16 @@ function readSeenAlerts() {
 
 export default function SessionAlertsProvider({ children, onNavigate }) {
   const { showToast, dismissToast } = useToast();
+  const { play } = useCounterFeedback();
+  const [alertConfig, setAlertConfig] = useState(null);
   const [alerts, setAlerts] = useState([]);
   const [urgentKeys, setUrgentKeys] = useState(new Set());
   const [ownerSummaries, setOwnerSummaries] = useState([]);
   const seen = useRef(readSeenAlerts());
   const toastIds = useRef(new Map());
-  const audio = useRef(null);
   const version = useRef(0);
   const refreshTimer = useRef(null);
   const pulseTimer = useRef(null);
-  const config = useRef({});
   const navigate = useRef(onNavigate);
   const pendingAcks = useRef(new Set());
   const alertsRef = useRef([]);
@@ -57,7 +58,7 @@ export default function SessionAlertsProvider({ children, onNavigate }) {
     try {
       const { data } = await getSessionAlerts();
       if (request !== version.current) return;
-      config.current = data.config;
+      setAlertConfig(current => JSON.stringify(current) === JSON.stringify(data.config) ? current : data.config);
       const rows = (data.alerts || []).filter(row => !pendingAcks.current.has(row.id));
       setAlerts(current => JSON.stringify(current) === JSON.stringify(rows) ? current : rows);
       setOwnerSummaries(current => JSON.stringify(current) === JSON.stringify(data.owner_summaries || []) ? current : data.owner_summaries || []);
@@ -70,15 +71,7 @@ export default function SessionAlertsProvider({ children, onNavigate }) {
       for (const row of latest.values()) {
         const firstDelivery = !seen.current.has(row.id);
         for (const item of rows.filter(item => item.session_key === row.session_key)) seen.current.add(item.id);
-        if (firstDelivery && data.config.soundEnabled && audio.current?.state === "running") {
-          const oscillator = audio.current.createOscillator();
-          const gain = audio.current.createGain();
-          oscillator.frequency.value = row.intensity === "urgent" ? 660 : 440;
-          gain.gain.setValueAtTime(row.intensity === "urgent" ? 0.12 : 0.04, audio.current.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, audio.current.currentTime + 0.4);
-          oscillator.connect(gain); gain.connect(audio.current.destination);
-          oscillator.start(); oscillator.stop(audio.current.currentTime + 0.4);
-        }
+        if (firstDelivery && data.config.soundEnabled) play("attention", `reminder:${row.id}`);
         if (row.intensity === "subtle") continue;
         // Keep older IDs tracked so a subsequent poll cannot resurrect their dismissed UI.
         for (const earlier of rows) {
@@ -103,7 +96,7 @@ export default function SessionAlertsProvider({ children, onNavigate }) {
     } catch {
       // A transient reminder read must never interrupt table operation.
     }
-  }, [acknowledge, dismissToast, showToast]);
+  }, [acknowledge, dismissToast, showToast, play]);
   const scheduleLoad = useCallback(() => {
     window.clearTimeout(refreshTimer.current);
     refreshTimer.current = window.setTimeout(load, 150);
@@ -116,21 +109,11 @@ export default function SessionAlertsProvider({ children, onNavigate }) {
     window.addEventListener("hsr:data-changed", changed);
     return () => { version.current += 1; window.clearInterval(timer); window.removeEventListener("hsr:data-changed", changed); window.clearTimeout(refreshTimer.current); };
   }, [load, scheduleLoad, state]);
-  useEffect(() => {
-    function enableSound() {
-      const Context = window.AudioContext || window.webkitAudioContext;
-      if (!Context) return;
-      audio.current ||= new Context();
-      audio.current.resume().catch(() => {});
-    }
-    window.addEventListener("pointerdown", enableSound);
-    window.addEventListener("keydown", enableSound);
-    return () => { window.removeEventListener("pointerdown", enableSound); window.removeEventListener("keydown", enableSound); audio.current?.close(); window.clearTimeout(pulseTimer.current); };
-  }, []);
+  useEffect(() => () => window.clearTimeout(pulseTimer.current), []);
   const acknowledgeSummary = useCallback(async (week) => {
     try { await acknowledgeWeeklySummary(week); setOwnerSummaries(current => current.filter(row => row.week_start !== week)); }
     catch (error) { showToast(error.userMessage || "Could not acknowledge summary.", "error"); }
   }, [showToast]);
-  const context = useMemo(() => ({ alerts, acknowledge, urgentKeys, ownerSummaries, acknowledgeSummary }), [alerts, acknowledge, urgentKeys, ownerSummaries, acknowledgeSummary]);
+  const context = useMemo(() => ({ alerts, acknowledge, urgentKeys, ownerSummaries, acknowledgeSummary, config: alertConfig }), [alerts, acknowledge, urgentKeys, ownerSummaries, acknowledgeSummary, alertConfig]);
   return <SessionAlertsContext.Provider value={context}>{children}</SessionAlertsContext.Provider>;
 }

@@ -6,6 +6,8 @@ import { useSessionAlerts } from "../features/sessions/alertsContext.js";
 import { useLocation } from "react-router-dom";
 import { HelpMenu, UserMenu } from "../product/ProductMenus.jsx";
 import { useProduct } from "../product/context.js";
+import { Volume2, VolumeX } from "lucide-react";
+import { useCounterFeedback } from "../features/counter/feedbackContext.js";
 
 const PAGE_DESCRIPTIONS = {
   "Executive Overview": "For owners: see today's revenue, floor pressure and what needs attention first.",
@@ -103,6 +105,7 @@ export default function Topbar({
   onNavigate,
 }) {
   const product = useProduct();
+  const feedback = useCounterFeedback();
   const location = useLocation();
   const { alerts, acknowledge, ownerSummaries, acknowledgeSummary } = useSessionAlerts();
   const reminders = alerts.filter(row => row.intensity !== "subtle");
@@ -323,6 +326,7 @@ export default function Topbar({
             </div>
           )}
         </div>
+        <HsrButton className="counter-icon counter-feedback-toggle" aria-pressed={feedback.enabled} disabled={!feedback.available} title={feedback.enabled ? "Mute counter sounds and haptics" : "Enable counter sounds and haptics"} aria-label={feedback.enabled ? "Mute counter sounds and haptics" : "Enable counter sounds and haptics"} onClick={feedback.toggle}>{feedback.enabled ? <Volume2 size={18}/> : <VolumeX size={18}/>}</HsrButton>
         <HelpMenu />
         <UserMenu />
         <div className="topbar-date">

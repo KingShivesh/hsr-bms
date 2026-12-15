@@ -42,6 +42,7 @@ jobs:
       - run: node --test scripts/test-floor-display.mjs
       - run: node --test scripts/test-order-cart.mjs
       - run: node --test scripts/test-checkout-payments.mjs
+      - run: node --test scripts/test-counter-feedback.mjs
       - run: npm run build
   postgres-parity:
     # Python 3.11.9 has official builds for 24.04, not the moving latest image.

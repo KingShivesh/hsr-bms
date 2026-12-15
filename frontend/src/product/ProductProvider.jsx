@@ -63,6 +63,7 @@ export default function ProductProvider({ children, role, username, onNavigate, 
     const keydown = event => {
       const target = event.target;
       if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || target?.closest?.("input,textarea,select,[contenteditable=true]")) return;
+      if (target?.closest?.(".fast-ordering")) return;
       if (document.querySelector('[role="dialog"], [role="menu"]')) return;
       if (event.key === "?") { event.preventDefault(); setDialog("shortcuts"); return; }
       const key = event.key.toLowerCase();

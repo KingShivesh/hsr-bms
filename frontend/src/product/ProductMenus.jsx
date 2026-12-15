@@ -1,5 +1,7 @@
 import { Button, Dropdown as Menu, Icon } from "../components/ui/index.js";
 import { useProduct, APP_VERSION, supportLink } from "./context.js";
+import { Volume2, VolumeX } from "lucide-react";
+import { useCounterFeedback } from "../features/counter/feedbackContext.js";
 
 export function ClubMenu({ onNavigate } = {}) {
   const p = useProduct();
@@ -24,9 +26,11 @@ export function HelpMenu() {
 
 export function UserMenu() {
   const p = useProduct();
+  const feedback = useCounterFeedback();
   return <Menu label="User menu" className="topbar-icon-btn product-user-trigger product-menu-trigger" trigger={<span>{(p?.username || "U").slice(0, 2).toUpperCase()}</span>}>
     <div className="product-menu-heading">{p?.username}<small>{p?.role === "admin" ? "Owner" : "Staff"}</small></div>
     <Button native role="menuitem" onClick={() => p.openDialog("profile")}><Icon name="user" />My profile</Button>
+    <Button role="menuitemcheckbox" className="counter-mobile-feedback" aria-checked={feedback.enabled} disabled={!feedback.available} onClick={feedback.toggle}>{feedback.enabled ? <Volume2 size={18}/> : <VolumeX size={18}/>}Counter sounds and haptics</Button>
     {p?.role === "admin" && <Button native role="menuitem" onClick={() => p.onNavigate("settings")}><Icon name="settings" />Settings</Button>}
     <Button native role="menuitem" onClick={p?.onLogout}><Icon name="logout" />Sign out</Button>
   </Menu>;

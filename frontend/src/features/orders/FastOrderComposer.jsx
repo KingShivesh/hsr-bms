@@ -6,8 +6,10 @@ import { formatCurrency as money } from "../../utils/format.js";
 import { addCartLine, cartAmount, cartPayload, cigaretteItem, menuRows } from "./cartModel.js";
 import TicketBoard from "./TicketBoard.jsx";
 import "./fast-ordering.css";
+import { useCounterFeedback } from "../counter/feedbackContext.js";
 
 export default function FastOrderComposer({ menu, popular = [], loading, menuError, onRefresh, target, targetControls, paymentControls, fixedTarget = false, onSent, onBusy, onOptimistic }) {
+  const {play}=useCounterFeedback();
   const [cart, setCart] = useState([]), [query, setQuery] = useState(""), [category, setCategory] = useState("All");
   const [view, setView] = useState("menu"), [held, setHeld] = useState(null), [busy, setBusy] = useState("");
   const [error, setError] = useState(""), [feedback, setFeedback] = useState(""), [undo, setUndo] = useState(null);
@@ -41,7 +43,7 @@ export default function FastOrderComposer({ menu, popular = [], loading, menuErr
   const label = effective?.target === "table" ? effective.table_id?.toUpperCase() || "Choose table" : "Counter";
   const confirmation = !count && feedback.startsWith("Order #");
   function edit(next, message) { setUndo(cart); setCart(next); setFeedback(message); setError(""); }
-  function add(name, price = null) { edit(addCartLine(cart, name, price), `${name} added`); }
+  function add(name, price = null) { edit(addCartLine(cart, name, price), `${name} added`); play("add"); }
   function favorite(name) {
     const next = favorites.includes(name) ? favorites.filter(x => x !== name) : [...favorites, name];
     setFavorites(next); try { localStorage.setItem(key, JSON.stringify(next)); } catch { setFeedback("Favorite changed for this visit; browser storage is unavailable."); }
@@ -67,6 +69,7 @@ export default function FastOrderComposer({ menu, popular = [], loading, menuErr
         }
         const response = effective.target === "table" ? await addSessionFoodOrder(effective.table_id, items, effective.player_name || "", effective.session_key, metadata)
           : await placeFoodOrder(effective.customer_name.trim(), items, effective.payment_method || "Cash", metadata);
+        play("order", `ticket:${response.data.ticket?.id || draftKey.current}`);
         reset(); setFeedback(`Order #${response.data.ticket?.id.slice(0, 8) || ""} · ${money(response.data.items.reduce((sum, row) => sum + row.price, 0))} · ${effective.target === "table" ? `added to ${effective.table_id.toUpperCase()} bill` : `${effective.payment_method || "Cash"} collected`}`); setRevision(v => v + 1);
         try { await onSent?.(response.data, effective); } catch { setFeedback("Order sent. Refresh the table to see its latest bill."); }
       }
@@ -79,8 +82,14 @@ export default function FastOrderComposer({ menu, popular = [], loading, menuErr
     finally { rollback?.(); pending.current = false; setBusy(""); onBusy?.(false); }
   }
   function resume(ticket) { if (uncertain) { setError("Retry the unchanged order before opening another hold."); return; } setHeld(ticket); setCart(ticket.items.map(row => ({ ...row, id: crypto.randomUUID() }))); setUndo(null); setError(""); setFeedback(`Resumed hold #${ticket.id.slice(0, 8)}`); setView("menu"); }
-  return <section ref={root} className="fast-ordering" aria-label="Fast ordering">
-    <nav className="fast-categories" aria-label="Ordering view"><Button aria-pressed={view === "menu"} disabled={!!busy} onClick={() => { setView("menu"); layout.current?.scrollTo({ top: 0 }); }}>Menu</Button><Button aria-label={`Order (${count})`} disabled={!!busy} onClick={() => { setView("menu"); showCart(); }}>Order ({count})</Button><Button aria-label="Tickets & holds" title="Tickets & held orders" aria-pressed={view === "tickets"} disabled={!!busy} onClick={() => setView("tickets")}>Tickets</Button><Button native className="fast-icon" title="Undo last cart change" aria-label="Undo last cart change" disabled={!undo || !!busy || !!uncertain} onClick={() => { setCart(undo); setUndo(null); setFeedback("Cart change undone"); }}><Undo2 size={18} /></Button></nav>
+  function undoChange() { setCart(undo); setUndo(null); setFeedback("Cart change undone"); }
+  return <section ref={root} className="fast-ordering" aria-label="Fast ordering" onKeyDown={event=>{
+    const typing=event.target.closest("input,textarea,select,[contenteditable=true]");
+    if(event.repeat||typing||busy||uncertain)return;
+    if(event.key==="/"&&!event.ctrlKey&&!event.metaKey&&!event.altKey){event.preventDefault();event.stopPropagation();root.current.querySelector('.fast-search input')?.focus();}
+    if(event.key.toLowerCase()==="z"&&(event.ctrlKey||event.metaKey)&&!event.shiftKey&&undo){event.preventDefault();event.stopPropagation();undoChange();}
+  }}>
+    <nav className="fast-categories" aria-label="Ordering view"><Button aria-pressed={view === "menu"} disabled={!!busy} onClick={() => { setView("menu"); layout.current?.scrollTo({ top: 0 }); }}>Menu</Button><Button aria-label={`Order (${count})`} disabled={!!busy} onClick={() => { setView("menu"); showCart(); }}>Order ({count})</Button><Button aria-label="Tickets & holds" title="Tickets & held orders" aria-pressed={view === "tickets"} disabled={!!busy} onClick={() => setView("tickets")}>Tickets</Button><Button native className="fast-icon" title="Undo last cart change (Ctrl+Z / Cmd+Z)" aria-label="Undo last cart change" disabled={!undo || !!busy || !!uncertain} onClick={undoChange}><Undo2 size={18} /></Button></nav>
     {error && <Alert tone="danger">{error}</Alert>}
     {feedback && <div className="fast-announcement" role="status">{feedback}</div>}
     {view === "tickets" ? <TicketBoard revision={revision} target={fixedTarget ? target : null} onResume={resume} onNew={() => setView("menu")} /> : <>
