@@ -105,6 +105,8 @@ class FoodCart(BaseModel):
     items: list[FoodItem] = Field(min_length=1, max_length=100)
     ticket_id: str | None = None
     ticket_version: int | None = Field(default=None, ge=1)
+    expected_total: int | None = Field(default=None, ge=0, le=100000000, strict=True)
+    submitted_at_ms: int | None = Field(default=None, ge=1, le=32503680000000, strict=True)
 
 
 class PauseState(BaseModel):
@@ -1559,10 +1561,13 @@ def add_food(
     return response
 
 
+@router.post("/{table_id}/send-saved-food")
 @router.post("/{table_id}/send-food")
 @router.post("/{table_id}/food-order")
 def add_food_cart(table_id: str, body: FoodCart, background_tasks: BackgroundTasks, request: Request,
     db: Session = Depends(get_mutation_db), user: dict = Depends(get_current_claims)):
+    from ordering import require_recovery_fields
+    require_recovery_fields(request, body)
     intent = MoneyRequest(db, request, user, request_payload(body))
     if intent.replay is not None:
         return intent.replay
@@ -1575,6 +1580,8 @@ def add_food_cart(table_id: str, body: FoodCart, background_tasks: BackgroundTas
     lines = [append_food_line(db, sess, FoodItem(**{
         **item.model_dump(), "session_key": body.session_key, "player_name": body.player_name,
     }), user["username"]) for item in body.items]
+    from ordering import validate_recovered_order
+    validate_recovered_order(body, sum(line["price"] for line in lines))
     ticket = sent_ticket(db, held, target="table", table_id=table_id, session_key=sess.session_key,
         player_name=body.player_name, items=lines, actor=user["username"])
     response = intent.remember({"ok": True, "food_total": sess.food_total, "items": lines, "ticket": ticket},
