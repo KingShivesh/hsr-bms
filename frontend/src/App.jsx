@@ -17,6 +17,8 @@ import { ToastProvider } from "./components/Toast.jsx";
 import SessionAlertsProvider from "./features/sessions/SessionAlertsProvider.jsx";
 import FeedbackProvider from "./features/counter/FeedbackProvider.jsx";
 import CounterAttention from "./features/counter/CounterAttention.jsx";
+import OrderRecoveryProvider from "./features/orders/OrderRecoveryProvider.jsx";
+import OrderRecoveryStatus from "./features/orders/OrderRecoveryStatus.jsx";
 import { ConfirmProvider } from "./components/ConfirmDialog.jsx";
 import { useConfirm } from "./components/confirmContext.js";
 import { getBackendHealth, getMe, getSummary, logout } from "./api/index.js";
@@ -419,7 +421,7 @@ function AppInner() {
   }
 
   return (
-    <FeedbackProvider><ToastProvider>
+    <FeedbackProvider><ToastProvider><OrderRecoveryProvider username={username} role={role}>
     <SessionAlertsProvider onNavigate={goToPage}>
     <ProductProvider role={role} username={username} onNavigate={goToPage} onLogout={handleLogout} onNewSession={openNewSession}>
       <div className="shell">
@@ -440,6 +442,7 @@ function AppInner() {
             onNavigate={goToPage}
           />
           <BackendStatusBanner backendStatus={backendStatus} onRetry={() => checkBackend({ showWakeDelay: true })} />
+          <OrderRecoveryStatus />
           <CounterAttention onNavigate={goToPage} />
           <TrustSignals />
           <RouteErrorBoundary key={`${location.pathname}:${page}`}>
@@ -514,7 +517,7 @@ function AppInner() {
       </div>
     </ProductProvider>
     </SessionAlertsProvider>
-    </ToastProvider></FeedbackProvider>
+    </OrderRecoveryProvider></ToastProvider></FeedbackProvider>
   );
 }
 

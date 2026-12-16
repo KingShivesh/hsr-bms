@@ -1,0 +1,14 @@
+.order-recovery-strip { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--border); background: var(--surface); color: var(--text-primary); font-size: var(--text-sm); }
+.order-recovery-strip > span { flex: 1; min-width: 140px; overflow-wrap: anywhere; }
+.order-recovery-strip button, .order-recovery-list button { min-height: 44px; min-width: 44px; }
+.order-recovery-list { display: grid; gap: var(--space-3); }
+.order-recovery-list section { border-bottom: 1px solid var(--border); padding-bottom: var(--space-3); overflow-wrap: anywhere; }
+.order-recovery-list section > div { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.order-recovery-list p { color: var(--text-secondary); margin-block: var(--space-2); }
+.fast-recovery { flex-shrink: 0; display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); color: var(--text-primary); font-size: var(--text-sm); }
+.fast-recovery > span { flex: 1; min-width: 100px; overflow-wrap: anywhere; }
+.fast-ordering { overflow: hidden; min-height: 320px; }
+.fast-workspace-scroll { display: flex; flex-direction: column; gap: var(--space-3); overflow-y: auto; min-height: 0; flex: 1; }
+.fast-ordering .fast-order-layout { min-height: 200px; }
+.fast-send-bar[data-resolution="true"] { grid-template-columns: minmax(0, 1fr) auto; }
+.fast-send-bar[data-resolution="true"] > .ui-button { grid-column: 2; }

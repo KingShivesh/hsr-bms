@@ -17,6 +17,11 @@ import App from "./App.jsx";
 import TooltipHost from "./components/ui/TooltipHost.jsx";
 
 window.HSRTheme.sync();
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/counter-sw.js", { updateViaCache: "none" }).catch(() => {
+    // Draft persistence still works; an uncached offline reload needs connectivity.
+  }), { once: true });
+}
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

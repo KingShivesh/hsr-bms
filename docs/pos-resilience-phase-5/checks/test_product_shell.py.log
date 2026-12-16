@@ -1,0 +1,73 @@
+/private/tmp/hsr-pos5-parity-venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+INFO:hsr-bms:request_id=62549f19-7131-49ad-9513-48afc367a4b0 method=PATCH path=/product/setup status=200 duration_ms=64
+INFO:httpx:HTTP Request: PATCH http://testserver/product/setup "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=dc9b38bd-f7aa-4850-b676-6794f08423a3 method=GET path=/product/context status=200 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/product/context "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=40b89124-09d6-4fe1-b743-e8cc69c03bae method=PUT path=/product/profile status=200 duration_ms=18
+INFO:httpx:HTTP Request: PUT http://testserver/product/profile "HTTP/1.1 200 OK"
+.INFO:hsr-bms:request_id=44a9a7a4-a1a1-4b4b-8ef5-bf53130eb653 method=GET path=/product/account status=200 duration_ms=10
+INFO:httpx:HTTP Request: GET http://testserver/product/account "HTTP/1.1 200 OK"
+.INFO:hsr-bms:request_id=f2095b2b-aba6-4609-94a9-255f10e75d6d method=PUT path=/product/profile status=409 duration_ms=10
+INFO:httpx:HTTP Request: PUT http://testserver/product/profile "HTTP/1.1 409 Conflict"
+INFO:hsr-bms:request_id=7302daf8-0ad3-4f8a-86bb-e6fdbf820923 method=GET path=/product/context status=200 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/product/context "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=3d8db717-afb8-47b2-a0b4-757575abb9e5 method=PUT path=/product/profile status=200 duration_ms=15
+INFO:httpx:HTTP Request: PUT http://testserver/product/profile "HTTP/1.1 200 OK"
+.INFO:hsr-bms:request_id=198efa07-b1bb-43ae-88f6-f3a0783dd33d method=GET path=/product/context status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/product/context "HTTP/1.1 200 OK"
+.INFO:hsr-bms:request_id=3f26d21e-2a9e-4766-be8c-02597936b883 method=PUT path=/product/profile status=422 duration_ms=8
+INFO:httpx:HTTP Request: PUT http://testserver/product/profile "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=71ffdd8e-adf4-4f55-a1bf-15941d43fa13 method=PUT path=/product/profile status=422 duration_ms=8
+INFO:httpx:HTTP Request: PUT http://testserver/product/profile "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=d17b69ea-423e-4d15-843a-7df8ed6d99f4 method=PUT path=/product/profile status=422 duration_ms=8
+INFO:httpx:HTTP Request: PUT http://testserver/product/profile "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=b885a833-9f7e-49e7-b7a7-d848c203e2c8 method=PUT path=/product/profile status=422 duration_ms=8
+INFO:httpx:HTTP Request: PUT http://testserver/product/profile "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=75da239f-b7b5-4972-bae3-67f9f1eb5ef2 method=PUT path=/product/profile status=422 duration_ms=8
+INFO:httpx:HTTP Request: PUT http://testserver/product/profile "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=4ad60513-b36c-4b8e-904e-136cc4bd21d9 method=PUT path=/product/profile status=422 duration_ms=9
+INFO:httpx:HTTP Request: PUT http://testserver/product/profile "HTTP/1.1 422 Unprocessable Entity"
+.INFO:hsr-bms:request_id=020d5487-1771-4ff6-aa36-0f61d928e8f2 method=PUT path=/product/profile status=200 duration_ms=14
+INFO:httpx:HTTP Request: PUT http://testserver/product/profile "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=995b4402-b9c3-460b-a114-f22fd19591cc method=PUT path=/product/profile status=409 duration_ms=9
+INFO:httpx:HTTP Request: PUT http://testserver/product/profile "HTTP/1.1 409 Conflict"
+.INFO:hsr-bms:request_id=9dcea7b8-8e50-4d0d-8627-9cf287762f4b method=GET path=/product/setup status=200 duration_ms=10
+INFO:httpx:HTTP Request: GET http://testserver/product/setup "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=9af368d5-dd57-4d26-af3c-7b59771db5f1 method=PUT path=/product/profile status=200 duration_ms=16
+INFO:httpx:HTTP Request: PUT http://testserver/product/profile "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=61af9d83-5b22-458f-8819-6b8c852497fc method=PATCH path=/product/setup status=200 duration_ms=15
+INFO:httpx:HTTP Request: PATCH http://testserver/product/setup "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=56785d68-bd9c-4b58-8262-7be9816148b9 method=PATCH path=/product/setup status=200 duration_ms=16
+INFO:httpx:HTTP Request: PATCH http://testserver/product/setup "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=a136dfc2-52f6-4121-8d6a-f6c660adc7bb method=GET path=/product/setup status=200 duration_ms=10
+INFO:httpx:HTTP Request: GET http://testserver/product/setup "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=8a98ec02-4672-4e1c-b425-0e34988380c5 method=GET path=/product/context status=200 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/product/context "HTTP/1.1 200 OK"
+.INFO:hsr-bms:request_id=7d9d97da-1819-4f5d-8875-f3f31fa55fc7 method=PUT path=/product/profile status=409 duration_ms=26
+INFO:httpx:HTTP Request: PUT http://testserver/product/profile "HTTP/1.1 409 Conflict"
+INFO:hsr-bms:request_id=67706b77-3e55-4d39-8f49-96dd4b1ffca1 method=PUT path=/product/profile status=200 duration_ms=28
+INFO:httpx:HTTP Request: PUT http://testserver/product/profile "HTTP/1.1 200 OK"
+.INFO:hsr-bms:request_id=59dfab02-78a3-4209-a51b-a16011e449e3 method=GET path=/product/context status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/product/context "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=7dfb66b7-b9dc-4ce8-87e7-24e395184976 method=GET path=/product/account status=403 duration_ms=5
+INFO:httpx:HTTP Request: GET http://testserver/product/account "HTTP/1.1 403 Forbidden"
+INFO:hsr-bms:request_id=d43bbcd3-c4c2-465e-b9a4-679d6576da05 method=GET path=/product/setup status=403 duration_ms=5
+INFO:httpx:HTTP Request: GET http://testserver/product/setup "HTTP/1.1 403 Forbidden"
+INFO:hsr-bms:request_id=6431f984-e682-4c38-998f-e97429878e64 method=PUT path=/product/profile status=403 duration_ms=8
+INFO:httpx:HTTP Request: PUT http://testserver/product/profile "HTTP/1.1 403 Forbidden"
+INFO:hsr-bms:request_id=a414629e-7db3-481d-b712-838a070f7e5b method=PATCH path=/product/setup status=403 duration_ms=7
+INFO:httpx:HTTP Request: PATCH http://testserver/product/setup "HTTP/1.1 403 Forbidden"
+INFO:hsr-bms:request_id=9f01bac6-f03f-4be6-9e7c-3f1026625377 method=GET path=/product/context status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/product/context "HTTP/1.1 401 Unauthorized"
+.INFO:hsr-bms:request_id=c0d8e5a7-ecb6-4f0b-b409-7f99d1d7ef5d method=PUT path=/product/profile status=200 duration_ms=15
+INFO:httpx:HTTP Request: PUT http://testserver/product/profile "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=37419b35-e32e-4ba2-b623-4da1ff6f70a9 method=GET path=/product/context status=200 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/product/context "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=4e4175c8-6d63-4356-be7d-262a744981d9 method=PUT path=/product/profile status=422 duration_ms=8
+INFO:httpx:HTTP Request: PUT http://testserver/product/profile "HTTP/1.1 422 Unprocessable Entity"
+.
+----------------------------------------------------------------------
+Ran 10 tests in 0.918s
+
+OK

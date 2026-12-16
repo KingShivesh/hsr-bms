@@ -1,0 +1,159 @@
+{
+  "stage": "after",
+  "scope": "Disposable local Phase 5 only; external requests blocked",
+  "checks": [
+    {
+      "acceptedLostReply": true,
+      "sameKey": true,
+      "posts": 2,
+      "ledger": {
+        "orders": 1,
+        "tickets": 1,
+        "receipts": 1
+      }
+    },
+    "Changed price: 409, no charge/ticket/receipt; explicit review required",
+    {
+      "twoRealTabs": true,
+      "requests": 1,
+      "ledger": {
+        "orders": 1,
+        "tickets": 1,
+        "receipts": 1
+      }
+    },
+    "Blocked persistence: clear warning; menu remains clickable; native refresh protection; SPA back restores memory fallback; retry saves and normal refresh restores; no financial POST"
+  ],
+  "captures": [
+    {
+      "name": "lost-reply-recovered",
+      "width": 375,
+      "theme": "dark",
+      "overflow": 0,
+      "contrast": []
+    },
+    {
+      "name": "price-rejected",
+      "width": 414,
+      "theme": "light",
+      "overflow": 0,
+      "contrast": []
+    },
+    {
+      "name": "storage-blocked",
+      "width": 375,
+      "theme": "light",
+      "overflow": 0,
+      "contrast": []
+    }
+  ],
+  "feedback": [
+    {
+      "name": "Cart add",
+      "ms": 63.900000005960464
+    },
+    {
+      "name": "Cart add",
+      "ms": 67.3999999910593
+    },
+    {
+      "name": "Cart add",
+      "ms": 70
+    },
+    {
+      "name": "Cart add",
+      "ms": 68.30000001192093
+    }
+  ],
+  "apiTimings": [
+    {
+      "path": "/ready",
+      "responseEndMs": 79.553
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 7.051
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 19.263
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 5.864
+    },
+    {
+      "path": "/food/send",
+      "responseEndMs": 9.279
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 26.545
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 6.307
+    },
+    {
+      "path": "/food/send",
+      "responseEndMs": 15.005
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 44.689
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 6.936
+    },
+    {
+      "path": "/food/send",
+      "responseEndMs": 17.952
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 39.523
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 14.93
+    }
+  ],
+  "errors": [],
+  "cleanup": {
+    "scope": "Disposable Phase 5 only",
+    "mode": "cleanup",
+    "rows": {
+      "active_sessions": 0,
+      "audit_logs": 0,
+      "bookings": 0,
+      "challenges": 0,
+      "closed_session_frames": 0,
+      "club_profile": 0,
+      "day_closes": 0,
+      "food_only_orders": 0,
+      "members": 0,
+      "menu_items": 0,
+      "mutation_receipts": 0,
+      "order_tickets": 0,
+      "peak_hour_rates": 0,
+      "revoked_tokens": 0,
+      "security_controls": 0,
+      "session_alerts": 0,
+      "session_events": 0,
+      "session_frames": 0,
+      "session_weekly_summaries": 0,
+      "settings": 0,
+      "staff_role_settings": 0,
+      "table_maintenance": 0,
+      "tournament_matches": 0,
+      "tournament_players": 0,
+      "tournaments": 0,
+      "transactions": 0,
+      "waitlist_entries": 0,
+      "credit_ledger": 0,
+      "payments": 0
+    },
+    "totalRows": 0
+  }
+}

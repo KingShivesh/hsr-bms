@@ -1,0 +1,37 @@
+/private/tmp/hsr-pos5-parity-venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_frame_and_package_have_no_time_projection (__main__.FloorDisplayTests.test_frame_and_package_have_no_time_projection) ... INFO:hsr-bms:request_id=8e8d8271-ec3b-456c-9ca0-f309f6c86e1e method=POST path=/settings/tariffs status=200 duration_ms=50
+INFO:httpx:HTTP Request: POST http://testserver/settings/tariffs "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=1ff384e9-e934-4d8e-b8ac-913289d49250 method=POST path=/sessions/start status=200 duration_ms=28
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+ok
+test_guarded_move_keeps_identity_food_and_existing_destination_rate_rule (__main__.FloorDisplayTests.test_guarded_move_keeps_identity_food_and_existing_destination_rate_rule) ... INFO:hsr-bms:request_id=872e28e0-e3de-40da-9519-5f6e215a0cdb method=POST path=/sessions/start status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=138f6b31-0240-4a23-816e-9187e359e86e method=POST path=/sessions/t1/food status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/food "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=cdd86303-3d32-4d15-baec-7eba1ad7d8d1 method=POST path=/sessions/transfer/t1 status=200 duration_ms=23
+INFO:httpx:HTTP Request: POST http://testserver/sessions/transfer/t1 "HTTP/1.1 200 OK"
+ok
+test_hourly_points_match_authoritative_rounding_tax_and_food (__main__.FloorDisplayTests.test_hourly_points_match_authoritative_rounding_tax_and_food) ... INFO:hsr-bms:request_id=6b3ad5b5-89d7-4a08-a76f-7940cb052769 method=POST path=/sessions/start status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=14902388-fb66-4615-b257-32e28aed16ab method=POST path=/sessions/t1/food status=200 duration_ms=14
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/food "HTTP/1.1 200 OK"
+ok
+test_minimum_duration_and_twelve_hour_cap_are_preserved (__main__.FloorDisplayTests.test_minimum_duration_and_twelve_hour_cap_are_preserved) ... INFO:hsr-bms:request_id=d80bc64a-49cd-4944-b8e2-b19331d0237e method=POST path=/sessions/start status=200 duration_ms=17
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+ok
+test_move_rejects_stale_source_without_mutating (__main__.FloorDisplayTests.test_move_rejects_stale_source_without_mutating) ... INFO:hsr-bms:request_id=7ab91ec3-0f3c-450d-92e2-12f7ba514412 method=POST path=/sessions/start status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=ba2ab5ca-4b51-41e1-bc5e-3c56e629bead method=POST path=/sessions/transfer/t1 status=409 duration_ms=9
+INFO:httpx:HTTP Request: POST http://testserver/sessions/transfer/t1 "HTTP/1.1 409 Conflict"
+ok
+test_paused_projection_does_not_advance (__main__.FloorDisplayTests.test_paused_projection_does_not_advance) ... INFO:hsr-bms:request_id=c42599d6-039a-4950-bde2-1de511500d37 method=POST path=/sessions/start status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=1983edc6-7cf8-4bf6-bf5b-2eafcd724980 method=POST path=/sessions/pause/t1 status=200 duration_ms=15
+INFO:httpx:HTTP Request: POST http://testserver/sessions/pause/t1 "HTTP/1.1 200 OK"
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.596s
+
+OK

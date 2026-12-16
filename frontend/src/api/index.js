@@ -127,7 +127,7 @@ api.interceptors.response.use(
     financialIntents.settle(res.config, res.status);
     const method = String(res.config?.method || "get").toLowerCase();
     const path = res.config?.url || "";
-    if (!SAFE_RETRY_METHODS.has(method) && !/checkout-preview|\/auth\/(login|logout)$/.test(path)) {
+    if (!res.config?.orderRecoveryKey && !SAFE_RETRY_METHODS.has(method) && !/checkout-preview|\/auth\/(login|logout)$/.test(path)) {
       window.dispatchEvent(new CustomEvent("hsr:mutation-saved", { detail: { path, at: Date.now() } }));
     }
     if (method === "get") window.dispatchEvent(new CustomEvent("hsr:resource-loaded", { detail: { path, at: Date.now() } }));
@@ -317,10 +317,10 @@ export const resetSession = (table_id, manager_pin = "") =>
   );
 export const addFood = (table_id, item, qty, mrp = null, player_name = "", session_key = null) =>
   api.post(`/sessions/${tableKey(table_id)}/food`, { item, qty, mrp, player_name, session_key });
-export const addSessionFoodOrder = (table_id, items, player_name, session_key, ticket = {}) =>
-  api.post(`/sessions/${tableKey(table_id)}/send-food`, {
+export const addSessionFoodOrder = (table_id, items, player_name, session_key, ticket = {}, config = {}) =>
+  api.post(`/sessions/${tableKey(table_id)}/${config.orderRecoveryKey ? "send-saved-food" : "send-food"}`, {
     items: items.map(({ item, qty, mrp, notes }) => ({ item, qty, mrp: mrp ?? null, ...(notes ? { notes } : {}) })), player_name, session_key, ...ticket,
-  });
+  }, config);
 export const updateSessionFood = (table_id, order_id, session_key, changes) =>
   api.patch(`/sessions/${tableKey(table_id)}/food/${encodeURIComponent(order_id)}`, { session_key, ...changes });
 export const cancelSessionFood = (table_id, order_id, session_key) =>
@@ -401,8 +401,8 @@ export const saveBookingGrace = (booking_grace_minutes) =>
   api.post("/settings/booking-grace", { booking_grace_minutes });
 
 // Food Orders
-export const placeFoodOrder = (customer_name, items, payment_method = "Cash", ticket = {}) =>
-  api.post("/food/send", { customer_name, items, payment_method, ...ticket });
+export const placeFoodOrder = (customer_name, items, payment_method = "Cash", ticket = {}, config = {}) =>
+  api.post(config.orderRecoveryKey ? "/food/send-saved" : "/food/send", { customer_name, items, payment_method, ...ticket }, config);
 export const getOrderTickets = params => api.get("/food/tickets", { params });
 export const holdOrder = body => api.post("/food/tickets/hold", body);
 export const updateOrderTicket = (id, status, version) => api.patch(`/food/tickets/${encodeURIComponent(id)}`, { status, version });

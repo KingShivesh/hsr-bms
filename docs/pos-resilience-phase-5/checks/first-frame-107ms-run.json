@@ -1,0 +1,64 @@
+{
+  "stage": "after",
+  "scope": "Disposable local Phase 5 only; external requests blocked",
+  "checks": [],
+  "captures": [],
+  "feedback": [
+    {
+      "name": "Cart add",
+      "firstVisibleFeedbackMs": 107,
+      "pressedFilter": {
+        "ms": 107,
+        "corroboratingFrameMs": 112.70000000298023,
+        "before": "none",
+        "after": "brightness(0.94)"
+      },
+      "fromPointerDownMs": 143.8999999910593,
+      "commitAfterClickMs": 26
+    }
+  ],
+  "apiTimings": [
+    {
+      "path": "/ready",
+      "responseEndMs": 102.035
+    }
+  ],
+  "errors": [],
+  "error": "AssertionError [ERR_ASSERTION]: Cart add: press feedback 107ms\n    at timedClick (file:///private/tmp/hsr-pos-flow-audit/frontend/scripts/test-pos-resilience.mjs:55:10)\n    at async prepare (file:///private/tmp/hsr-pos-flow-audit/frontend/scripts/test-pos-resilience.mjs:59:26)\n    at async file:///private/tmp/hsr-pos-flow-audit/frontend/scripts/test-pos-resilience.mjs:68:98",
+  "cleanup": {
+    "scope": "Disposable Phase 5 only",
+    "mode": "cleanup",
+    "rows": {
+      "active_sessions": 0,
+      "audit_logs": 0,
+      "bookings": 0,
+      "challenges": 0,
+      "closed_session_frames": 0,
+      "club_profile": 0,
+      "day_closes": 0,
+      "food_only_orders": 0,
+      "members": 0,
+      "menu_items": 0,
+      "mutation_receipts": 0,
+      "order_tickets": 0,
+      "peak_hour_rates": 0,
+      "revoked_tokens": 0,
+      "security_controls": 0,
+      "session_alerts": 0,
+      "session_events": 0,
+      "session_frames": 0,
+      "session_weekly_summaries": 0,
+      "settings": 0,
+      "staff_role_settings": 0,
+      "table_maintenance": 0,
+      "tournament_matches": 0,
+      "tournament_players": 0,
+      "tournaments": 0,
+      "transactions": 0,
+      "waitlist_entries": 0,
+      "credit_ledger": 0,
+      "payments": 0
+    },
+    "totalRows": 0
+  }
+}
