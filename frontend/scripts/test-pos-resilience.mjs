@@ -8,7 +8,9 @@ const stage = process.argv[2] || "after", base = `http://127.0.0.1:${stage === "
 assert.ok(["before", "after"].includes(stage));
 const out = "../docs/pos-resilience-phase-5", python = "/private/tmp/hsr-pos-audit-venv/bin/python";
 const selection = process.env.POS5_CASES || "all";
-const report = { stage, scope: "Disposable local Phase 5 only; external requests blocked", checks: [], captures: [], feedback: [], apiTimings: [], errors: [] };
+const widths = JSON.parse(process.env.POS5_WIDTHS || "[1440,375,414]"), themes = JSON.parse(process.env.POS5_THEMES || '["light","dark"]');
+const suffix = process.env.POS5_REPORT_SUFFIX || ""; assert.match(suffix, /^[a-z0-9-]*$/);
+const report = { stage, matrixRequested: { widths, themes }, scope: "Disposable local Phase 5 only; external requests blocked", checks: [], captures: [], feedback: [], apiTimings: [], errors: [] };
 await fs.mkdir(`${out}/${stage}`, { recursive: true });
 const seed = (mode = "seed") => { const result = spawnSync(python, ["-B", "scripts/seed-pos-resilience-qa.py", mode], { encoding: "utf8", env: { ...process.env, DATABASE_URL: "sqlite:////private/tmp/hsr-pos5-qa.db", APP_ENV: "development", SECRET_KEY: "local-only-pos-resilience-secret-at-least-32-characters" } }); assert.equal(result.status, 0, result.stderr); return JSON.parse(result.stdout); };
 const sql = query => execFileSync("sqlite3", ["-json", "/private/tmp/hsr-pos5-qa.db", query], { encoding: "utf8" });
@@ -28,7 +30,7 @@ async function session(width, theme, video = false) {
 }
 const quantity = () => page.getByRole("spinbutton", { name: "QA Tea quantity", exact: true });
 async function capture(name, width, theme) {
-  await page.evaluate(() => document.fonts.ready); await page.screenshot({ path: `${out}/${stage}/${name}-${theme}-${width}.png`, animations: "disabled" });
+  await page.evaluate(() => document.fonts.ready); await page.screenshot({ path: `${out}/${stage}/${name}-${theme}-${width}.png`, timeout: 60000 });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth); assert.equal(overflow, 0);
   const controls = await page.evaluate(() => [...document.querySelectorAll('.fast-recovery button,.fast-send-bar button,.order-recovery-strip button')].filter(node => { const r = node.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight; }).map(node => { const r = node.getBoundingClientRect(); return { label: node.getAttribute('aria-label') || node.textContent, width: r.width, height: r.height, hit: node.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)) }; }));
   for (const control of controls) { assert.ok(control.width >= 44 && control.height >= 44, JSON.stringify(control)); assert.ok(control.hit, JSON.stringify(control)); }
@@ -64,7 +66,7 @@ async function prepare() {
 async function assertDraft() { await quantity().waitFor(); assert.equal(await quantity().inputValue(), "2"); const notes = page.getByRole("textbox", { name: "Notes for QA Tea", exact: true }); if (!await notes.isVisible()) await page.locator(".fast-notes summary").click(); assert.equal(await notes.inputValue(), "Less sugar"); }
 try {
   browser = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true });
-  for (const width of selection === "extras" ? [] : [1440, 375, 414]) for (const theme of ["light", "dark"]) {
+  for (const width of selection === "extras" ? [] : widths) for (const theme of themes) {
     seed(); await session(width, theme, stage === "after" && width === 414 && theme === "dark"); await prepare(); await capture("draft", width, theme);
     await page.goto(base + "/live-floor"); await page.goBack();
     if (stage === "before") { await page.getByRole("button", { name: "Add QA Tea", exact: true }).waitFor(); assert.equal(await quantity().count(), 0); await capture("returned", width, theme); report.checks.push(`${width}/${theme}: baseline document navigation/back loses unsent cart, target and notes`); await context.close(); continue; }
@@ -116,4 +118,4 @@ try {
     assert.deepEqual(report.errors, []);
   }
 } catch (error) { report.error = error.stack; if (page && !page.isClosed()) await page.screenshot({ path: `${out}/${stage}/failure.png` }).catch(() => {}); throw error; }
-finally { await context?.close().catch(() => {}); await browser?.close(); report.cleanup = seed("cleanup"); report.timingBudget = { firstFeedbackLimitMs: 100, cartCommitLimitMs: 200, violations: report.feedback.filter(row => row.firstVisibleFeedbackMs >= 100 || row.commitAfterClickMs >= 200) }; if (!report.error && report.timingBudget.violations.length) process.exitCode = 2; await fs.writeFile(`${out}/${stage}${selection === "all" ? "" : `-${selection}`}-results.json`, JSON.stringify(report, null, 2) + "\n"); console.log(JSON.stringify({ stage, captures: report.captures.length, feedback: report.feedback, checks: report.checks, errors: report.errors, timingBudget: report.timingBudget, failure: report.error, cleanup: report.cleanup.totalRows })); }
+finally { await context?.close().catch(() => {}); await browser?.close(); report.cleanup = seed("cleanup"); report.timingBudget = { firstFeedbackLimitMs: 100, cartCommitLimitMs: 200, violations: report.feedback.filter(row => row.firstVisibleFeedbackMs >= 100 || row.commitAfterClickMs >= 200) }; if (!report.error && report.timingBudget.violations.length) process.exitCode = 2; await fs.writeFile(`${out}/${stage}${suffix || (selection === "all" ? "" : `-${selection}`)}-results.json`, JSON.stringify(report, null, 2) + "\n"); console.log(JSON.stringify({ stage, captures: report.captures.length, feedback: report.feedback, checks: report.checks, errors: report.errors, timingBudget: report.timingBudget, failure: report.error, cleanup: report.cleanup.totalRows })); }
