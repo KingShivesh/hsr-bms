@@ -100,17 +100,20 @@ session UUIDs, 3 AM guards and metadata-only events. Worker cache is static
 shell/assets only, never API/business responses. Close/reopen old tabs to install
 the worker; never clear site storage or re-enter unknown sends to roll back.
 No schema/dependency change or production business-record mutation was made.
-The owner requested POS Phase 6 staff testing on 16 December 2026. Review branch
-`codex/pos-staff-testing-phase-6` adds isolated test tooling and a timed staff
-script; runtime code, approved colors/fonts and SSE scope are unchanged.
+The owner requested POS Phase 6 staff testing on 16 December 2026 and approved
+merging/pushing the test tooling and report from `codex/pos-staff-testing-phase-6`.
+This adds isolated test tooling and a timed staff script; runtime code, approved
+colors/fonts and SSE scope are unchanged.
 Fresh local regressions: 74 frontend tests, 184 PostgreSQL tests plus 87-request
 soak, 24 payment/theme/mobile cases, 18 complete browser session cycles and a
 21-route strict contrast scan in both themes with zero violations/errors.
 Read-only production asset/readiness and six public offline-shell checks passed;
 initial public backend timeouts are retained, not called a confirmed cold start.
 See `docs/pos-staff-phase-6/README.md`. Actual staff task times/hesitations and
-human-led tuning remain pending. No Phase 6 merge/deployment approval has been
-given. **Report before merging any fix; do not mark staff testing complete.**
+human-led tuning remain pending until real staff results are available. Only the
+test tooling and report are approved for merge, not product tuning or fixes.
+**Stop after the tooling/report merge and push. Report before merging any product
+fix; do not mark actual staff testing or tuning complete.**
 Fast checkout continues to use
 `/sessions/checkout/{id}` and additive `payments.allocation_json`.
 Retain one aggregate Payment per transaction; Cash + UPI allocation lives in

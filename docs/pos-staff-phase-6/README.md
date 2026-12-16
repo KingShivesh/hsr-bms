@@ -1,8 +1,9 @@
 # POS Phase 6: Staff Testing And Tuning
 
 Date: 16 December 2026, IST. Branch `codex/pos-staff-testing-phase-6` from deployed
-main `f91b5a7`. Test tooling commit `ab7ecd9`. **Report for review, not merged or
-deployed. Actual staff timings and tuning remain pending.**
+main `f91b5a7`. Test tooling commit `ab7ecd9`. **Owner-approved merge/push of the
+test tooling and report only. Actual staff testing, timings and tuning remain
+pending until real staff results are available.**
 
 ## Staff Exercise
 
@@ -129,12 +130,15 @@ Current-release receipts, not before/after product changes:
   actual bank confirmation, printer and WhatsApp delivery were not verified.
   Merge/split-existing-session operations remain unbuilt; split tender is distinct.
 
-## Review Checkpoint
+## Approved Scope / Stop
 
-**No Phase 6 merge or deployment. Main remains `f91b5a7`.** Keep SSE expansion
-paused. Return real staff results; prioritize correctness first, then repeated
-slow/hesitant tasks. Keep colors/fonts/accounting rules unchanged, rerun relevant
-checks after each warranted fix, and report before requesting merge approval.
+**The owner approved merging and pushing the Phase 6 test tooling and report.**
+This is not completion of actual staff testing or approval of speculative UX
+changes. Runtime product code, colors, fonts and accounting rules are unchanged.
+Keep SSE expansion paused. **Stop after this merge/push; staff testing and tuning
+remain pending real staff results.** Prioritize correctness first, then repeated
+slow/hesitant tasks, rerun relevant checks after each warranted fix, and report
+before requesting approval to merge any product fixes.
 
 **Next question:** Can 1-2 staff run the script and return their timing sheet so
 we can choose evidence-backed tuning before merging any fixes?
