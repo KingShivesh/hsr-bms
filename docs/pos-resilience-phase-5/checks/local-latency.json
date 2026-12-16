@@ -1,0 +1,102 @@
+{
+  "scope": "Disposable local loopback HTTP, not production or physical-device API timings",
+  "samples": [
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200,
+      "elapsedMs": 406.6
+    },
+    {
+      "path": "/ready",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 2.7
+    },
+    {
+      "path": "/settings/menu",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 5.7
+    },
+    {
+      "path": "/sessions/start",
+      "method": "POST",
+      "status": 200,
+      "elapsedMs": 17.8
+    },
+    {
+      "path": "/sessions/pause/t2",
+      "method": "POST",
+      "status": 200,
+      "elapsedMs": 7.3
+    },
+    {
+      "path": "/sessions/pause/t2",
+      "method": "POST",
+      "status": 200,
+      "elapsedMs": 6.7
+    },
+    {
+      "path": "/sessions/t2/send-food",
+      "method": "POST",
+      "status": 200,
+      "elapsedMs": 10.4
+    },
+    {
+      "path": "/food/send",
+      "method": "POST",
+      "status": 200,
+      "elapsedMs": 8.1
+    },
+    {
+      "path": "/sessions/quote/t2",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 10.4
+    },
+    {
+      "path": "/sessions/checkout/t2",
+      "method": "POST",
+      "status": 200,
+      "elapsedMs": 21.7
+    }
+  ],
+  "localProcessColdStartMs": 886.4,
+  "cleanup": {
+    "scope": "Disposable Phase 5 only",
+    "mode": "cleanup",
+    "rows": {
+      "active_sessions": 0,
+      "audit_logs": 0,
+      "bookings": 0,
+      "challenges": 0,
+      "closed_session_frames": 0,
+      "club_profile": 0,
+      "day_closes": 0,
+      "food_only_orders": 0,
+      "members": 0,
+      "menu_items": 0,
+      "mutation_receipts": 0,
+      "order_tickets": 0,
+      "peak_hour_rates": 0,
+      "revoked_tokens": 0,
+      "security_controls": 0,
+      "session_alerts": 0,
+      "session_events": 0,
+      "session_frames": 0,
+      "session_weekly_summaries": 0,
+      "settings": 0,
+      "staff_role_settings": 0,
+      "table_maintenance": 0,
+      "tournament_matches": 0,
+      "tournament_players": 0,
+      "tournaments": 0,
+      "transactions": 0,
+      "waitlist_entries": 0,
+      "credit_ledger": 0,
+      "payments": 0
+    },
+    "totalRows": 0
+  }
+}

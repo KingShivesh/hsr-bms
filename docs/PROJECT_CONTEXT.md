@@ -82,7 +82,17 @@ backend source; this release changes no backend code or schema. See
 `docs/pos-feedback-phase-4/deployment/README.md` for receipts and limits, and
 `docs/pos-feedback-phase-4/README.md` for both-theme/mobile evidence. Attention uses 30-second
 visible REST polling, not SSE expansion; device sounds/haptics default muted.
-Preserve canonical table colors and Syne/DM Mono. Phase 5 remains unstarted.
+Preserve canonical table colors and Syne/DM Mono.
+POS Phase 5 is implemented and verified for review on `codex/pos-resilience-phase-5`,
+runtime `83d863a`, reviewed test head `4b922d3`, NOT merged/deployed. See
+`docs/pos-resilience-phase-5/README.md`. Saved-order routes require original
+total/time and advertise `order_recovery_version: 1`; never fall back to legacy
+sends. Draft UUIDs are lifetime idempotency keys. Persist validated receipts
+before clearing carts or emitting Saved. Keep actor/API isolation, original
+session UUIDs, 3 AM guards and metadata-only events. Worker cache is static
+shell/assets only, never API/business responses. Resolve old Phase 4 unknown
+sends before rollout. Phase 6 remains unstarted; merging/deploying needs explicit
+owner approval. Production/main remain Phase 4 at `80ad21f`.
 The production Phase 3 client uses
 `/sessions/checkout/{id}` and additive `payments.allocation_json`.
 Retain one aggregate Payment per transaction; Cash + UPI allocation lives in
@@ -98,7 +108,8 @@ so an old backend fails safely rather than silently ignoring notes. Preserve old
 receipt payload fingerprints on the retained legacy endpoints. New ticket/menu
 updates use 15-second visible polling, not additional SSE work. Low stock is an
 Owner-controlled menu flag, not an automatic quantity engine. Unsaved cart offline
-recovery is still POS Phase 5; saved holds are unbilled and session-UUID-bound.
+recovery is implemented on the unmerged Phase 5 review branch; saved holds remain
+unbilled and session-UUID-bound.
 Keep shared
 colors/fonts and canonical table states. Floor-only geometry must not bleed into
 other routes. Monetary display ticks select bounded server-calculated projection

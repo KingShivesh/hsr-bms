@@ -1,0 +1,40 @@
+{
+  "scope": "Public read-only readiness samples; no production records, authentication or forced idle/restart",
+  "samples": [
+    {
+      "at": "2026-12-15T20:33:04.766Z",
+      "elapsedMs": 24046,
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "service": "HSR Snooker Cafe BMS",
+        "database": "ok",
+        "financial_integrity_version": 2
+      }
+    },
+    {
+      "at": "2026-12-15T20:33:28.818Z",
+      "elapsedMs": 407,
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "service": "HSR Snooker Cafe BMS",
+        "database": "ok",
+        "financial_integrity_version": 2
+      }
+    },
+    {
+      "at": "2026-12-15T20:33:29.225Z",
+      "elapsedMs": 603,
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "service": "HSR Snooker Cafe BMS",
+        "database": "ok",
+        "financial_integrity_version": 2
+      }
+    }
+  ],
+  "coldStartVerified": false,
+  "limitation": "No platform start log or forced production sleep: first-hit latency cannot be labelled a proven Render cold start. Authenticated production flow latency is intentionally not measured."
+}

@@ -1,0 +1,1656 @@
+{
+  "stage": "after",
+  "scope": "Disposable local Phase 5 only; external requests blocked",
+  "checks": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "passed": "Draft/notes/target survive document back and fully offline refresh; offline submit persists before any POST; refresh while queued; reconnect auto-sync; confirmed refresh does not resend",
+      "posts": 1,
+      "ledger": {
+        "orders": 1,
+        "tickets": 1,
+        "receipts": 1
+      },
+      "caches": [
+        {
+          "key": "hsr-counter-shell-9377c360ad3e2370",
+          "paths": [
+            "/index.html",
+            "/assets/index-BL4UDiJ6.js",
+            "/assets/BookingsPage-Bt5scgvJ.js",
+            "/assets/ClosingTab-BtkmrPr7.js",
+            "/assets/ClubSuiteTab-BOgj_0Il.js",
+            "/assets/ContextHelp-DYCHbCjp.js",
+            "/assets/CustomersPage-DcZYUx0s.js",
+            "/assets/Dashboard-XPr7dPXv.js",
+            "/assets/FastOrderComposer-BI654ksd.js",
+            "/assets/FoodTab-Bz8u_n9C.js",
+            "/assets/FrameControls-CnytVyku.js",
+            "/assets/LiveFloor-DrZPhniF.js",
+            "/assets/OperationsTab-BG6tqdtE.js",
+            "/assets/Pagination-Qkr_N_0X.js",
+            "/assets/ReceiptPreview-M4MZ-PQe.js",
+            "/assets/ReportsTab-DdlDEM9F.js",
+            "/assets/SalesPage-BfPBj6RW.js",
+            "/assets/SettingsTab-vkyb7bW1.js",
+            "/assets/TableStateUI-B-P403LS.js",
+            "/assets/TablesTab-BfT_P4TG.js",
+            "/assets/TournamentTab-CqlIuPht.js",
+            "/assets/floorData-C1MFzQCY.js",
+            "/assets/tableStatus-BXmwxmnR.js",
+            "/assets/tariffs-B1h1B4KP.js",
+            "/assets/useCachedState-Dg_heaxA.js",
+            "/assets/FastOrderComposer-TPyHE2TA.css",
+            "/assets/LiveFloor-DCO6X3xR.css",
+            "/assets/ReceiptPreview-SCRLE2bJ.css",
+            "/assets/dm-mono-latin-400-normal--0xN8mdc.woff",
+            "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+            "/assets/dm-mono-latin-500-normal-CN8Miw6E.woff",
+            "/assets/dm-mono-latin-500-normal-DRMDZjhP.woff2",
+            "/assets/dm-mono-latin-ext-400-normal-1aZr6b2b.woff",
+            "/assets/dm-mono-latin-ext-400-normal-C2zvOubV.woff2",
+            "/assets/dm-mono-latin-ext-500-normal-BtRyHRi6.woff2",
+            "/assets/dm-mono-latin-ext-500-normal-Dw3M13d8.woff",
+            "/assets/index-2BlhkuOQ.css",
+            "/assets/syne-greek-wght-normal-5tOOQDeJ.woff2",
+            "/assets/syne-latin-ext-wght-normal-JjI8ZrW1.woff2",
+            "/assets/syne-latin-wght-normal-BVsvWWA4.woff2"
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "tableRecovery": "Closed drawer, full offline floor refresh, explicit saved-order recovery, same original session UUID, one table-food line and receipt",
+      "tableBill": 80,
+      "posts": 2
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "passed": "Draft/notes/target survive document back and fully offline refresh; offline submit persists before any POST; refresh while queued; reconnect auto-sync; confirmed refresh does not resend",
+      "posts": 1,
+      "ledger": {
+        "orders": 1,
+        "tickets": 1,
+        "receipts": 1
+      },
+      "caches": [
+        {
+          "key": "hsr-counter-shell-9377c360ad3e2370",
+          "paths": [
+            "/index.html",
+            "/assets/index-BL4UDiJ6.js",
+            "/assets/BookingsPage-Bt5scgvJ.js",
+            "/assets/ClosingTab-BtkmrPr7.js",
+            "/assets/ClubSuiteTab-BOgj_0Il.js",
+            "/assets/ContextHelp-DYCHbCjp.js",
+            "/assets/CustomersPage-DcZYUx0s.js",
+            "/assets/Dashboard-XPr7dPXv.js",
+            "/assets/FastOrderComposer-BI654ksd.js",
+            "/assets/FoodTab-Bz8u_n9C.js",
+            "/assets/FrameControls-CnytVyku.js",
+            "/assets/LiveFloor-DrZPhniF.js",
+            "/assets/OperationsTab-BG6tqdtE.js",
+            "/assets/Pagination-Qkr_N_0X.js",
+            "/assets/ReceiptPreview-M4MZ-PQe.js",
+            "/assets/ReportsTab-DdlDEM9F.js",
+            "/assets/SalesPage-BfPBj6RW.js",
+            "/assets/SettingsTab-vkyb7bW1.js",
+            "/assets/TableStateUI-B-P403LS.js",
+            "/assets/TablesTab-BfT_P4TG.js",
+            "/assets/TournamentTab-CqlIuPht.js",
+            "/assets/floorData-C1MFzQCY.js",
+            "/assets/tableStatus-BXmwxmnR.js",
+            "/assets/tariffs-B1h1B4KP.js",
+            "/assets/useCachedState-Dg_heaxA.js",
+            "/assets/FastOrderComposer-TPyHE2TA.css",
+            "/assets/LiveFloor-DCO6X3xR.css",
+            "/assets/ReceiptPreview-SCRLE2bJ.css",
+            "/assets/dm-mono-latin-400-normal--0xN8mdc.woff",
+            "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+            "/assets/dm-mono-latin-500-normal-CN8Miw6E.woff",
+            "/assets/dm-mono-latin-500-normal-DRMDZjhP.woff2",
+            "/assets/dm-mono-latin-ext-400-normal-1aZr6b2b.woff",
+            "/assets/dm-mono-latin-ext-400-normal-C2zvOubV.woff2",
+            "/assets/dm-mono-latin-ext-500-normal-BtRyHRi6.woff2",
+            "/assets/dm-mono-latin-ext-500-normal-Dw3M13d8.woff",
+            "/assets/index-2BlhkuOQ.css",
+            "/assets/syne-greek-wght-normal-5tOOQDeJ.woff2",
+            "/assets/syne-latin-ext-wght-normal-JjI8ZrW1.woff2",
+            "/assets/syne-latin-wght-normal-BVsvWWA4.woff2"
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "tableRecovery": "Closed drawer, full offline floor refresh, explicit saved-order recovery, same original session UUID, one table-food line and receipt",
+      "tableBill": 80,
+      "posts": 2
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "passed": "Draft/notes/target survive document back and fully offline refresh; offline submit persists before any POST; refresh while queued; reconnect auto-sync; confirmed refresh does not resend",
+      "posts": 1,
+      "ledger": {
+        "orders": 1,
+        "tickets": 1,
+        "receipts": 1
+      },
+      "caches": [
+        {
+          "key": "hsr-counter-shell-9377c360ad3e2370",
+          "paths": [
+            "/index.html",
+            "/assets/index-BL4UDiJ6.js",
+            "/assets/BookingsPage-Bt5scgvJ.js",
+            "/assets/ClosingTab-BtkmrPr7.js",
+            "/assets/ClubSuiteTab-BOgj_0Il.js",
+            "/assets/ContextHelp-DYCHbCjp.js",
+            "/assets/CustomersPage-DcZYUx0s.js",
+            "/assets/Dashboard-XPr7dPXv.js",
+            "/assets/FastOrderComposer-BI654ksd.js",
+            "/assets/FoodTab-Bz8u_n9C.js",
+            "/assets/FrameControls-CnytVyku.js",
+            "/assets/LiveFloor-DrZPhniF.js",
+            "/assets/OperationsTab-BG6tqdtE.js",
+            "/assets/Pagination-Qkr_N_0X.js",
+            "/assets/ReceiptPreview-M4MZ-PQe.js",
+            "/assets/ReportsTab-DdlDEM9F.js",
+            "/assets/SalesPage-BfPBj6RW.js",
+            "/assets/SettingsTab-vkyb7bW1.js",
+            "/assets/TableStateUI-B-P403LS.js",
+            "/assets/TablesTab-BfT_P4TG.js",
+            "/assets/TournamentTab-CqlIuPht.js",
+            "/assets/floorData-C1MFzQCY.js",
+            "/assets/tableStatus-BXmwxmnR.js",
+            "/assets/tariffs-B1h1B4KP.js",
+            "/assets/useCachedState-Dg_heaxA.js",
+            "/assets/FastOrderComposer-TPyHE2TA.css",
+            "/assets/LiveFloor-DCO6X3xR.css",
+            "/assets/ReceiptPreview-SCRLE2bJ.css",
+            "/assets/dm-mono-latin-400-normal--0xN8mdc.woff",
+            "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+            "/assets/dm-mono-latin-500-normal-CN8Miw6E.woff",
+            "/assets/dm-mono-latin-500-normal-DRMDZjhP.woff2",
+            "/assets/dm-mono-latin-ext-400-normal-1aZr6b2b.woff",
+            "/assets/dm-mono-latin-ext-400-normal-C2zvOubV.woff2",
+            "/assets/dm-mono-latin-ext-500-normal-BtRyHRi6.woff2",
+            "/assets/dm-mono-latin-ext-500-normal-Dw3M13d8.woff",
+            "/assets/index-2BlhkuOQ.css",
+            "/assets/syne-greek-wght-normal-5tOOQDeJ.woff2",
+            "/assets/syne-latin-ext-wght-normal-JjI8ZrW1.woff2",
+            "/assets/syne-latin-wght-normal-BVsvWWA4.woff2"
+          ]
+        }
+      ]
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "tableRecovery": "Closed drawer, full offline floor refresh, explicit saved-order recovery, same original session UUID, one table-food line and receipt",
+      "tableBill": 80,
+      "posts": 2
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "passed": "Draft/notes/target survive document back and fully offline refresh; offline submit persists before any POST; refresh while queued; reconnect auto-sync; confirmed refresh does not resend",
+      "posts": 1,
+      "ledger": {
+        "orders": 1,
+        "tickets": 1,
+        "receipts": 1
+      },
+      "caches": [
+        {
+          "key": "hsr-counter-shell-9377c360ad3e2370",
+          "paths": [
+            "/index.html",
+            "/assets/index-BL4UDiJ6.js",
+            "/assets/BookingsPage-Bt5scgvJ.js",
+            "/assets/ClosingTab-BtkmrPr7.js",
+            "/assets/ClubSuiteTab-BOgj_0Il.js",
+            "/assets/ContextHelp-DYCHbCjp.js",
+            "/assets/CustomersPage-DcZYUx0s.js",
+            "/assets/Dashboard-XPr7dPXv.js",
+            "/assets/FastOrderComposer-BI654ksd.js",
+            "/assets/FoodTab-Bz8u_n9C.js",
+            "/assets/FrameControls-CnytVyku.js",
+            "/assets/LiveFloor-DrZPhniF.js",
+            "/assets/OperationsTab-BG6tqdtE.js",
+            "/assets/Pagination-Qkr_N_0X.js",
+            "/assets/ReceiptPreview-M4MZ-PQe.js",
+            "/assets/ReportsTab-DdlDEM9F.js",
+            "/assets/SalesPage-BfPBj6RW.js",
+            "/assets/SettingsTab-vkyb7bW1.js",
+            "/assets/TableStateUI-B-P403LS.js",
+            "/assets/TablesTab-BfT_P4TG.js",
+            "/assets/TournamentTab-CqlIuPht.js",
+            "/assets/floorData-C1MFzQCY.js",
+            "/assets/tableStatus-BXmwxmnR.js",
+            "/assets/tariffs-B1h1B4KP.js",
+            "/assets/useCachedState-Dg_heaxA.js",
+            "/assets/FastOrderComposer-TPyHE2TA.css",
+            "/assets/LiveFloor-DCO6X3xR.css",
+            "/assets/ReceiptPreview-SCRLE2bJ.css",
+            "/assets/dm-mono-latin-400-normal--0xN8mdc.woff",
+            "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+            "/assets/dm-mono-latin-500-normal-CN8Miw6E.woff",
+            "/assets/dm-mono-latin-500-normal-DRMDZjhP.woff2",
+            "/assets/dm-mono-latin-ext-400-normal-1aZr6b2b.woff",
+            "/assets/dm-mono-latin-ext-400-normal-C2zvOubV.woff2",
+            "/assets/dm-mono-latin-ext-500-normal-BtRyHRi6.woff2",
+            "/assets/dm-mono-latin-ext-500-normal-Dw3M13d8.woff",
+            "/assets/index-2BlhkuOQ.css",
+            "/assets/syne-greek-wght-normal-5tOOQDeJ.woff2",
+            "/assets/syne-latin-ext-wght-normal-JjI8ZrW1.woff2",
+            "/assets/syne-latin-wght-normal-BVsvWWA4.woff2"
+          ]
+        }
+      ]
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "tableRecovery": "Closed drawer, full offline floor refresh, explicit saved-order recovery, same original session UUID, one table-food line and receipt",
+      "tableBill": 80,
+      "posts": 2
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "passed": "Draft/notes/target survive document back and fully offline refresh; offline submit persists before any POST; refresh while queued; reconnect auto-sync; confirmed refresh does not resend",
+      "posts": 1,
+      "ledger": {
+        "orders": 1,
+        "tickets": 1,
+        "receipts": 1
+      },
+      "caches": [
+        {
+          "key": "hsr-counter-shell-9377c360ad3e2370",
+          "paths": [
+            "/index.html",
+            "/assets/index-BL4UDiJ6.js",
+            "/assets/BookingsPage-Bt5scgvJ.js",
+            "/assets/ClosingTab-BtkmrPr7.js",
+            "/assets/ClubSuiteTab-BOgj_0Il.js",
+            "/assets/ContextHelp-DYCHbCjp.js",
+            "/assets/CustomersPage-DcZYUx0s.js",
+            "/assets/Dashboard-XPr7dPXv.js",
+            "/assets/FastOrderComposer-BI654ksd.js",
+            "/assets/FoodTab-Bz8u_n9C.js",
+            "/assets/FrameControls-CnytVyku.js",
+            "/assets/LiveFloor-DrZPhniF.js",
+            "/assets/OperationsTab-BG6tqdtE.js",
+            "/assets/Pagination-Qkr_N_0X.js",
+            "/assets/ReceiptPreview-M4MZ-PQe.js",
+            "/assets/ReportsTab-DdlDEM9F.js",
+            "/assets/SalesPage-BfPBj6RW.js",
+            "/assets/SettingsTab-vkyb7bW1.js",
+            "/assets/TableStateUI-B-P403LS.js",
+            "/assets/TablesTab-BfT_P4TG.js",
+            "/assets/TournamentTab-CqlIuPht.js",
+            "/assets/floorData-C1MFzQCY.js",
+            "/assets/tableStatus-BXmwxmnR.js",
+            "/assets/tariffs-B1h1B4KP.js",
+            "/assets/useCachedState-Dg_heaxA.js",
+            "/assets/FastOrderComposer-TPyHE2TA.css",
+            "/assets/LiveFloor-DCO6X3xR.css",
+            "/assets/ReceiptPreview-SCRLE2bJ.css",
+            "/assets/dm-mono-latin-400-normal--0xN8mdc.woff",
+            "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+            "/assets/dm-mono-latin-500-normal-CN8Miw6E.woff",
+            "/assets/dm-mono-latin-500-normal-DRMDZjhP.woff2",
+            "/assets/dm-mono-latin-ext-400-normal-1aZr6b2b.woff",
+            "/assets/dm-mono-latin-ext-400-normal-C2zvOubV.woff2",
+            "/assets/dm-mono-latin-ext-500-normal-BtRyHRi6.woff2",
+            "/assets/dm-mono-latin-ext-500-normal-Dw3M13d8.woff",
+            "/assets/index-2BlhkuOQ.css",
+            "/assets/syne-greek-wght-normal-5tOOQDeJ.woff2",
+            "/assets/syne-latin-ext-wght-normal-JjI8ZrW1.woff2",
+            "/assets/syne-latin-wght-normal-BVsvWWA4.woff2"
+          ]
+        }
+      ]
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "tableRecovery": "Closed drawer, full offline floor refresh, explicit saved-order recovery, same original session UUID, one table-food line and receipt",
+      "tableBill": 80,
+      "posts": 2
+    }
+  ],
+  "captures": [
+    {
+      "name": "draft",
+      "width": 1440,
+      "theme": "light",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Cash",
+          "width": 49.890625,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "UPI",
+          "width": 44,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Card",
+          "width": 48.578125,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Hold order",
+          "width": 122.96875,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Collect Cash & send",
+          "width": 180.625,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "returned",
+      "width": 1440,
+      "theme": "light",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Hold order",
+          "width": 122.96875,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Collect Cash & send",
+          "width": 180.625,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "offline-restored",
+      "width": 1440,
+      "theme": "light",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Saved orders",
+          "width": 114.015625,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Hold order",
+          "width": 122.96875,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Cash received · queue order",
+          "width": 228.953125,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "offline-queued",
+      "width": 1440,
+      "theme": "light",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Saved orders",
+          "width": 114.015625,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Hold order",
+          "width": 122.96875,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Offline · order saved",
+          "width": 180.3125,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "confirmed",
+      "width": 1440,
+      "theme": "light",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Next order",
+          "width": 99.171875,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "table-offline-queued",
+      "width": 1440,
+      "theme": "light",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Saved orders",
+          "width": 114.015625,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Hold order",
+          "width": 122.96875,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Offline · order saved",
+          "width": 180.3125,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "table-confirmed",
+      "width": 1440,
+      "theme": "light",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Saved orders",
+          "width": 114.015625,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Next order",
+          "width": 99.171875,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "draft",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Cash",
+          "width": 49.890625,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "UPI",
+          "width": 44,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Card",
+          "width": 48.578125,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Hold order",
+          "width": 122.96875,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Collect Cash & send",
+          "width": 180.625,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "returned",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Hold order",
+          "width": 122.96875,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Collect Cash & send",
+          "width": 180.625,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "offline-restored",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Saved orders",
+          "width": 114.015625,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Hold order",
+          "width": 122.96875,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Cash received · queue order",
+          "width": 228.953125,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "offline-queued",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Saved orders",
+          "width": 114.015625,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Hold order",
+          "width": 122.96875,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Offline · order saved",
+          "width": 180.3125,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "confirmed",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Next order",
+          "width": 99.171875,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "table-offline-queued",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Saved orders",
+          "width": 114.015625,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Hold order",
+          "width": 122.96875,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Offline · order saved",
+          "width": 180.3125,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "table-confirmed",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Saved orders",
+          "width": 114.015625,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Next order",
+          "width": 99.171875,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "draft",
+      "width": 375,
+      "theme": "light",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Cash",
+          "width": 49.890625,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "UPI",
+          "width": 44,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Card",
+          "width": 48.578125,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Hold order",
+          "width": 135.5,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Collect Cash & send",
+          "width": 135.5,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "returned",
+      "width": 375,
+      "theme": "light",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Hold order",
+          "width": 135.5,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Collect Cash & send",
+          "width": 135.5,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "offline-restored",
+      "width": 375,
+      "theme": "light",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Saved orders",
+          "width": 114.015625,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Hold order",
+          "width": 135.5,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Cash received · queue order",
+          "width": 135.5,
+          "height": 62,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "offline-queued",
+      "width": 375,
+      "theme": "light",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Saved orders",
+          "width": 114.015625,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "confirmed",
+      "width": 375,
+      "theme": "light",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Next order",
+          "width": 99.171875,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "table-offline-queued",
+      "width": 375,
+      "theme": "light",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Saved orders",
+          "width": 114.015625,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "table-confirmed",
+      "width": 375,
+      "theme": "light",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Saved orders",
+          "width": 114.015625,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Next order",
+          "width": 99.171875,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "draft",
+      "width": 375,
+      "theme": "dark",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Cash",
+          "width": 49.890625,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "UPI",
+          "width": 44,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Card",
+          "width": 48.578125,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Hold order",
+          "width": 135.5,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Collect Cash & send",
+          "width": 135.5,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "returned",
+      "width": 375,
+      "theme": "dark",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Hold order",
+          "width": 135.5,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Collect Cash & send",
+          "width": 135.5,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "offline-restored",
+      "width": 375,
+      "theme": "dark",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Saved orders",
+          "width": 114.015625,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Hold order",
+          "width": 135.5,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Cash received · queue order",
+          "width": 135.5,
+          "height": 62,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "offline-queued",
+      "width": 375,
+      "theme": "dark",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Saved orders",
+          "width": 114.015625,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "confirmed",
+      "width": 375,
+      "theme": "dark",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Next order",
+          "width": 99.171875,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "table-offline-queued",
+      "width": 375,
+      "theme": "dark",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Saved orders",
+          "width": 114.015625,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "table-confirmed",
+      "width": 375,
+      "theme": "dark",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Saved orders",
+          "width": 114.015625,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Next order",
+          "width": 99.171875,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "draft",
+      "width": 414,
+      "theme": "light",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Cash",
+          "width": 49.890625,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "UPI",
+          "width": 44,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Card",
+          "width": 48.578125,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Hold order",
+          "width": 155,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Collect Cash & send",
+          "width": 155,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "returned",
+      "width": 414,
+      "theme": "light",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Hold order",
+          "width": 155,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Collect Cash & send",
+          "width": 155,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "offline-restored",
+      "width": 414,
+      "theme": "light",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Saved orders",
+          "width": 114.015625,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Hold order",
+          "width": 155,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Cash received · queue order",
+          "width": 155,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "offline-queued",
+      "width": 414,
+      "theme": "light",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Saved orders",
+          "width": 114.015625,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Hold order",
+          "width": 155,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Offline · order saved",
+          "width": 155,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "confirmed",
+      "width": 414,
+      "theme": "light",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Next order",
+          "width": 99.171875,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "table-offline-queued",
+      "width": 414,
+      "theme": "light",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Saved orders",
+          "width": 114.015625,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Hold order",
+          "width": 155,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Offline · order saved",
+          "width": 155,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "table-confirmed",
+      "width": 414,
+      "theme": "light",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Saved orders",
+          "width": 114.015625,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Next order",
+          "width": 99.171875,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "draft",
+      "width": 414,
+      "theme": "dark",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Cash",
+          "width": 49.890625,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "UPI",
+          "width": 44,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Card",
+          "width": 48.578125,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Hold order",
+          "width": 155,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Collect Cash & send",
+          "width": 155,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "returned",
+      "width": 414,
+      "theme": "dark",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Hold order",
+          "width": 155,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Collect Cash & send",
+          "width": 155,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "offline-restored",
+      "width": 414,
+      "theme": "dark",
+      "overflow": 0,
+      "contrast": [],
+      "controls": [
+        {
+          "label": "Saved orders",
+          "width": 114.015625,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Hold order",
+          "width": 155,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "label": "Cash received · queue order",
+          "width": 155,
+          "height": 44,
+          "hit": true
+        }
+      ]
+    }
+  ],
+  "feedback": [
+    {
+      "name": "Cart add",
+      "firstVisibleFeedbackMs": 75.70000000298023,
+      "pressedFilter": {
+        "ms": 75.70000000298023,
+        "corroboratingFrameMs": 76.59999999403954,
+        "before": "none",
+        "after": "brightness(0.94)"
+      },
+      "fromPointerDownMs": 94,
+      "commitAfterClickMs": 14.400000005960464
+    },
+    {
+      "name": "Offline submit feedback",
+      "firstVisibleFeedbackMs": 31.900000005960464,
+      "pressedFilter": {
+        "ms": 31.900000005960464,
+        "corroboratingFrameMs": 65.30000001192093,
+        "before": "none",
+        "after": "brightness(0.94)"
+      },
+      "fromPointerDownMs": 100.70000000298023,
+      "commitAfterClickMs": 33.29999999701977
+    },
+    {
+      "name": "Offline table submit feedback",
+      "firstVisibleFeedbackMs": 31.80000001192093,
+      "pressedFilter": {
+        "ms": 31.80000001192093,
+        "corroboratingFrameMs": 65.1000000089407,
+        "before": "none",
+        "after": "brightness(0.94)"
+      },
+      "fromPointerDownMs": 101.70000000298023,
+      "commitAfterClickMs": 31.099999994039536
+    },
+    {
+      "name": "Cart add",
+      "firstVisibleFeedbackMs": 98.70000000298023,
+      "pressedFilter": {
+        "ms": 98.70000000298023,
+        "corroboratingFrameMs": 99.6000000089407,
+        "before": "none",
+        "after": "brightness(0.94)"
+      },
+      "fromPointerDownMs": 129.79999999701977,
+      "commitAfterClickMs": 27.19999998807907
+    },
+    {
+      "name": "Offline submit feedback",
+      "firstVisibleFeedbackMs": 32.20000000298023,
+      "pressedFilter": {
+        "ms": 32.20000000298023,
+        "corroboratingFrameMs": 65.3999999910593,
+        "before": "none",
+        "after": "brightness(0.94)"
+      },
+      "fromPointerDownMs": 100.59999999403954,
+      "commitAfterClickMs": 33.099999994039536
+    },
+    {
+      "name": "Offline table submit feedback",
+      "firstVisibleFeedbackMs": 28.700000002980232,
+      "pressedFilter": {
+        "ms": 28.700000002980232,
+        "corroboratingFrameMs": 62.099999994039536,
+        "before": "none",
+        "after": "brightness(0.94)"
+      },
+      "fromPointerDownMs": 98.09999999403954,
+      "commitAfterClickMs": 30.399999991059303
+    },
+    {
+      "name": "Cart add",
+      "firstVisibleFeedbackMs": 3,
+      "pressedFilter": {
+        "ms": 3,
+        "corroboratingFrameMs": 12.299999997019768,
+        "before": "none",
+        "after": "brightness(0.94)"
+      },
+      "fromPointerDownMs": 45.5,
+      "commitAfterClickMs": 28.5
+    },
+    {
+      "name": "Offline submit feedback",
+      "firstVisibleFeedbackMs": 32.1000000089407,
+      "pressedFilter": {
+        "ms": 32.1000000089407,
+        "corroboratingFrameMs": 65.40000000596046,
+        "before": "none",
+        "after": "brightness(0.94)"
+      },
+      "fromPointerDownMs": 100.90000000596046,
+      "commitAfterClickMs": 33.20000000298023
+    },
+    {
+      "name": "Offline table submit feedback",
+      "firstVisibleFeedbackMs": 32,
+      "pressedFilter": {
+        "ms": 32,
+        "corroboratingFrameMs": 65.40000000596046,
+        "before": "none",
+        "after": "brightness(0.94)"
+      },
+      "fromPointerDownMs": 101.40000000596046,
+      "commitAfterClickMs": 32.29999999701977
+    },
+    {
+      "name": "Cart add",
+      "firstVisibleFeedbackMs": 18.799999997019768,
+      "pressedFilter": {
+        "ms": 18.799999997019768,
+        "corroboratingFrameMs": 52.5,
+        "before": "none",
+        "after": "brightness(0.94)"
+      },
+      "fromPointerDownMs": 86.29999999701977,
+      "commitAfterClickMs": 31.400000005960464
+    },
+    {
+      "name": "Offline submit feedback",
+      "firstVisibleFeedbackMs": 31.299999997019768,
+      "pressedFilter": {
+        "ms": 31.299999997019768,
+        "corroboratingFrameMs": 64.79999999701977,
+        "before": "none",
+        "after": "brightness(0.94)"
+      },
+      "fromPointerDownMs": 99.79999999701977,
+      "commitAfterClickMs": 33
+    },
+    {
+      "name": "Offline table submit feedback",
+      "firstVisibleFeedbackMs": 31.700000002980232,
+      "pressedFilter": {
+        "ms": 31.700000002980232,
+        "corroboratingFrameMs": 65.1000000089407,
+        "before": "none",
+        "after": "brightness(0.94)"
+      },
+      "fromPointerDownMs": 100,
+      "commitAfterClickMs": 30.799999997019768
+    },
+    {
+      "name": "Cart add",
+      "firstVisibleFeedbackMs": 11.600000008940697,
+      "pressedFilter": {
+        "ms": 11.600000008940697,
+        "corroboratingFrameMs": 45.79999999701977,
+        "before": "none",
+        "after": "brightness(0.94)"
+      },
+      "fromPointerDownMs": 78.79999999701977,
+      "commitAfterClickMs": 27.5
+    },
+    {
+      "name": "Offline submit feedback",
+      "firstVisibleFeedbackMs": 32.29999999701977,
+      "pressedFilter": {
+        "ms": 32.29999999701977,
+        "corroboratingFrameMs": 66,
+        "before": "none",
+        "after": "brightness(0.94)"
+      },
+      "fromPointerDownMs": 101.29999999701977,
+      "commitAfterClickMs": 33.29999999701977
+    },
+    {
+      "name": "Offline table submit feedback",
+      "firstVisibleFeedbackMs": 32.099999994039536,
+      "pressedFilter": {
+        "ms": 32.099999994039536,
+        "corroboratingFrameMs": 65,
+        "before": "none",
+        "after": "brightness(0.94)"
+      },
+      "fromPointerDownMs": 100.29999999701977,
+      "commitAfterClickMs": 31.099999994039536
+    },
+    {
+      "name": "Cart add",
+      "firstVisibleFeedbackMs": 85.5,
+      "pressedFilter": {
+        "ms": 85.5,
+        "corroboratingFrameMs": 86.79999999701977,
+        "before": "none",
+        "after": "brightness(0.94)"
+      },
+      "fromPointerDownMs": 108.20000000298023,
+      "commitAfterClickMs": 16.799999997019768
+    },
+    {
+      "name": "Offline submit feedback",
+      "firstVisibleFeedbackMs": 15.599999994039536,
+      "pressedFilter": {
+        "ms": 15.599999994039536,
+        "corroboratingFrameMs": 32.20000000298023,
+        "before": "none",
+        "after": "brightness(0.94)"
+      },
+      "fromPointerDownMs": 49.099999994039536,
+      "commitAfterClickMs": 15.200000002980232
+    }
+  ],
+  "apiTimings": [
+    {
+      "path": "/ready",
+      "responseEndMs": 92.019
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 13.829
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 7.971
+    },
+    {
+      "path": "/food/send-saved",
+      "responseEndMs": 22.77
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 16.605
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 29.483
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 24.233
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 27.017
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 13.942
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 7.333
+    },
+    {
+      "path": "/food/send-saved",
+      "responseEndMs": 17.449
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 22.123
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 12.3
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 19.247
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 45.348
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 16.049
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 6.758
+    },
+    {
+      "path": "/food/send-saved",
+      "responseEndMs": 16.862
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 16.712
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 13.793
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 17.67
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 65.818
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 15.143
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 7.232
+    },
+    {
+      "path": "/food/send-saved",
+      "responseEndMs": 14.097
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 13.369
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 12.86
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 19.975
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 36.618
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 23.415
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 10.695
+    },
+    {
+      "path": "/food/send-saved",
+      "responseEndMs": 16.787
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 17.4
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 14.286
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 376.5
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 55.198
+    },
+    {
+      "path": "/ready",
+      "responseEndMs": 35.737
+    }
+  ],
+  "errors": [],
+  "error": "page.screenshot: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\n    at capture (/private/tmp/hsr-pos-flow-audit/frontend/scripts/test-pos-resilience.mjs:31:63)\n    at async file:///private/tmp/hsr-pos-flow-audit/frontend/scripts/test-pos-resilience.mjs:74:36",
+  "cleanup": {
+    "scope": "Disposable Phase 5 only",
+    "mode": "cleanup",
+    "rows": {
+      "active_sessions": 0,
+      "audit_logs": 0,
+      "bookings": 0,
+      "challenges": 0,
+      "closed_session_frames": 0,
+      "club_profile": 0,
+      "day_closes": 0,
+      "food_only_orders": 0,
+      "members": 0,
+      "menu_items": 0,
+      "mutation_receipts": 0,
+      "order_tickets": 0,
+      "peak_hour_rates": 0,
+      "revoked_tokens": 0,
+      "security_controls": 0,
+      "session_alerts": 0,
+      "session_events": 0,
+      "session_frames": 0,
+      "session_weekly_summaries": 0,
+      "settings": 0,
+      "staff_role_settings": 0,
+      "table_maintenance": 0,
+      "tournament_matches": 0,
+      "tournament_players": 0,
+      "tournaments": 0,
+      "transactions": 0,
+      "waitlist_entries": 0,
+      "credit_ledger": 0,
+      "payments": 0
+    },
+    "totalRows": 0
+  },
+  "timingBudget": {
+    "firstFeedbackLimitMs": 100,
+    "cartCommitLimitMs": 200,
+    "violations": []
+  }
+}

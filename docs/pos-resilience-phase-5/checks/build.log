@@ -1,0 +1,55 @@
+
+> frontend@0.1.0 build
+> node ./node_modules/vite/bin/vite.js build --outDir /private/tmp/hsr-pos5-dist
+
+vite v8.0.16 building client environment for production...
+[2Ktransforming...✓ 2596 modules transformed.
+
+(!) outDir /private/tmp/hsr-pos5-dist is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+rendering chunks...
+computing gzip size...
+../../hsr-pos5-dist/index.html                                            2.66 kB │ gzip:   1.01 kB
+../../hsr-pos5-dist/counter-sw.js                                         2.99 kB
+../../hsr-pos5-dist/assets/dm-mono-latin-ext-500-normal-Dw3M13d8.woff     7.48 kB
+../../hsr-pos5-dist/assets/dm-mono-latin-ext-400-normal-1aZr6b2b.woff     7.50 kB
+../../hsr-pos5-dist/assets/dm-mono-latin-ext-400-normal-C2zvOubV.woff2    9.55 kB
+../../hsr-pos5-dist/assets/dm-mono-latin-ext-500-normal-BtRyHRi6.woff2    9.61 kB
+../../hsr-pos5-dist/assets/syne-greek-wght-normal-5tOOQDeJ.woff2         11.20 kB
+../../hsr-pos5-dist/assets/dm-mono-latin-400-normal--0xN8mdc.woff        11.21 kB
+../../hsr-pos5-dist/assets/dm-mono-latin-500-normal-CN8Miw6E.woff        11.24 kB
+../../hsr-pos5-dist/assets/syne-latin-ext-wght-normal-JjI8ZrW1.woff2     14.72 kB
+../../hsr-pos5-dist/assets/dm-mono-latin-400-normal-4GdczIuU.woff2       14.82 kB
+../../hsr-pos5-dist/assets/dm-mono-latin-500-normal-DRMDZjhP.woff2       14.98 kB
+../../hsr-pos5-dist/assets/syne-latin-wght-normal-BVsvWWA4.woff2         34.60 kB
+../../hsr-pos5-dist/assets/ReceiptPreview-SCRLE2bJ.css                    5.74 kB │ gzip:   1.38 kB
+../../hsr-pos5-dist/assets/LiveFloor-DCO6X3xR.css                         6.33 kB │ gzip:   1.45 kB
+../../hsr-pos5-dist/assets/FastOrderComposer-TPyHE2TA.css                 7.00 kB │ gzip:   1.75 kB
+../../hsr-pos5-dist/assets/index-2BlhkuOQ.css                           719.37 kB │ gzip: 101.74 kB
+../../hsr-pos5-dist/assets/tariffs-B1h1B4KP.js                            0.21 kB │ gzip:   0.16 kB
+../../hsr-pos5-dist/assets/ContextHelp-DYCHbCjp.js                        0.30 kB │ gzip:   0.22 kB
+../../hsr-pos5-dist/assets/floorData-C1MFzQCY.js                          0.50 kB │ gzip:   0.29 kB
+../../hsr-pos5-dist/assets/Pagination-Qkr_N_0X.js                         0.68 kB │ gzip:   0.41 kB
+../../hsr-pos5-dist/assets/useCachedState-Dg_heaxA.js                     0.83 kB │ gzip:   0.42 kB
+../../hsr-pos5-dist/assets/TableStateUI-B-P403LS.js                       0.99 kB │ gzip:   0.44 kB
+../../hsr-pos5-dist/assets/tableStatus-BXmwxmnR.js                        2.25 kB │ gzip:   0.87 kB
+../../hsr-pos5-dist/assets/FrameControls-CnytVyku.js                      2.58 kB │ gzip:   1.22 kB
+../../hsr-pos5-dist/assets/ReceiptPreview-M4MZ-PQe.js                     6.60 kB │ gzip:   2.47 kB
+../../hsr-pos5-dist/assets/SalesPage-BfPBj6RW.js                          8.12 kB │ gzip:   2.96 kB
+../../hsr-pos5-dist/assets/OperationsTab-BG6tqdtE.js                     10.34 kB │ gzip:   3.29 kB
+../../hsr-pos5-dist/assets/CustomersPage-DcZYUx0s.js                     11.49 kB │ gzip:   3.88 kB
+../../hsr-pos5-dist/assets/FoodTab-Bz8u_n9C.js                           11.57 kB │ gzip:   3.86 kB
+../../hsr-pos5-dist/assets/BookingsPage-Bt5scgvJ.js                      14.04 kB │ gzip:   4.76 kB
+../../hsr-pos5-dist/assets/TournamentTab-CqlIuPht.js                     14.19 kB │ gzip:   4.66 kB
+../../hsr-pos5-dist/assets/Dashboard-XPr7dPXv.js                         14.27 kB │ gzip:   4.96 kB
+../../hsr-pos5-dist/assets/ClosingTab-BtkmrPr7.js                        14.87 kB │ gzip:   4.35 kB
+../../hsr-pos5-dist/assets/SettingsTab-vkyb7bW1.js                       18.09 kB │ gzip:   5.05 kB
+../../hsr-pos5-dist/assets/FastOrderComposer-BI654ksd.js                 23.15 kB │ gzip:   8.26 kB
+../../hsr-pos5-dist/assets/ReportsTab-DdlDEM9F.js                        32.68 kB │ gzip:   7.89 kB
+../../hsr-pos5-dist/assets/ClubSuiteTab-BOgj_0Il.js                      35.42 kB │ gzip:   9.72 kB
+../../hsr-pos5-dist/assets/TablesTab-BfT_P4TG.js                         42.85 kB │ gzip:  12.12 kB
+../../hsr-pos5-dist/assets/LiveFloor-DrZPhniF.js                         50.48 kB │ gzip:  15.49 kB
+../../hsr-pos5-dist/assets/index-BL4UDiJ6.js                            493.44 kB │ gzip: 158.69 kB
+
+✓ built in 1.14s
