@@ -1,9 +1,11 @@
 # POS Phase 5: Counter Resilience
 
 Branch: `codex/pos-resilience-phase-5`, based on deployed main `80ad21f`.
-**Ready for owner review. Not merged or deployed.** Phase 6 has not started.
-The owner requires the report before approving any merge. Approved palette,
-Syne/DM Mono and SSE scope remain unchanged.
+**Owner-approved, merged and verified live on 16 December 2026.** Backend-first
+stage `5cee6ba`, application merge `0afab63`. See [deployment evidence](deployment/README.md)
+for all 39 asset hashes plus the worker, readiness/ancestry, CI and six fresh-browser
+offline checks. **STOP before Phase 6.** Approved palette, Syne/DM Mono and SSE
+scope remain unchanged. The following is the reviewed implementation evidence.
 
 ## What Changed
 
@@ -185,7 +187,9 @@ default login is local-only `admin/admin123` or `staff/staff123`.
 
 ## Deployment Gate / Stop
 
-Do not merge without the owner's Phase 5 approval. Deploy backend first, confirm
+The owner approved the merge and confirmed no unconfirmed Phase 4 sends; tabs
+could close/reopen. The backend-first rollout is complete; retain this order
+for future compatible changes: deploy backend first, confirm
 the new capability/routes and readiness, then deploy the identical reviewed UI.
 Verify commit ancestry, all served asset hashes **and `counter-sw.js`**, plus a
 fresh browser's worker install/cache scope. Do not use real business mutations as
@@ -202,5 +206,5 @@ If rolling the UI back, retain compatible guarded endpoints and all receipt
 records until pending outboxes are resolved. Do not clear site storage to roll
 back: that destroys unsynced drafts. No schema or financial data needs removal.
 
-**Approval question:** Approve merging and deploying
-Phase 5, then stop before Phase 6 staff testing?
+**Approval recorded:** Phase 5 merge/deployment approved and verified.
+Phase 6 staff testing has not started; wait for the owner's next instruction.

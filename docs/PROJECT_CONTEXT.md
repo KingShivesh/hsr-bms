@@ -83,17 +83,26 @@ backend source; this release changes no backend code or schema. See
 `docs/pos-feedback-phase-4/README.md` for both-theme/mobile evidence. Attention uses 30-second
 visible REST polling, not SSE expansion; device sounds/haptics default muted.
 Preserve canonical table colors and Syne/DM Mono.
-POS Phase 5 is implemented and verified for review on `codex/pos-resilience-phase-5`,
-runtime `83d863a`, reviewed test head `4b922d3`, NOT merged/deployed. See
-`docs/pos-resilience-phase-5/README.md`. Saved-order routes require original
+POS Phase 5 was owner-approved, merged and verified live on 16 December 2026:
+backend-first stage `5cee6ba`, application merge `0afab63`, approved head `31b9de0`
+(runtime `83d863a`, test tooling `4b922d3`). All 39 served JS/CSS/font assets plus
+`counter-sw.js` match by SHA-256; DB readiness ok, financial protocol 2 and
+recovery protocol 1. Six fresh unauthenticated browsers verified static-cache
+scope and offline shell reload in both themes at 1440/375/414px. The owner
+confirmed no old Phase 4 unconfirmed sends and that counter tabs could reopen.
+See `docs/pos-resilience-phase-5/deployment/README.md` for deployment evidence
+and `docs/pos-resilience-phase-5/README.md` for local behavior/timing limits.
+Saved-order routes require original
 total/time and advertise `order_recovery_version: 1`; never fall back to legacy
 sends. Draft UUIDs are lifetime idempotency keys. Persist validated receipts
 before clearing carts or emitting Saved. Keep actor/API isolation, original
 session UUIDs, 3 AM guards and metadata-only events. Worker cache is static
-shell/assets only, never API/business responses. Resolve old Phase 4 unknown
-sends before rollout. Phase 6 remains unstarted; merging/deploying needs explicit
-owner approval. Production/main remain Phase 4 at `80ad21f`.
-The production Phase 3 client uses
+shell/assets only, never API/business responses. Close/reopen old tabs to install
+the worker; never clear site storage or re-enter unknown sends to roll back.
+No schema/dependency change or production business-record mutation was made.
+**STOP before Phase 6**; staff testing/tuning remains unstarted and requires the
+owner's next instruction.
+Fast checkout continues to use
 `/sessions/checkout/{id}` and additive `payments.allocation_json`.
 Retain one aggregate Payment per transaction; Cash + UPI allocation lives in
 receipt/payment metadata and must reconcile exactly. Member Credit remains an
@@ -108,7 +117,7 @@ so an old backend fails safely rather than silently ignoring notes. Preserve old
 receipt payload fingerprints on the retained legacy endpoints. New ticket/menu
 updates use 15-second visible polling, not additional SSE work. Low stock is an
 Owner-controlled menu flag, not an automatic quantity engine. Unsaved cart offline
-recovery is implemented on the unmerged Phase 5 review branch; saved holds remain
+recovery is deployed with Phase 5; saved holds remain
 unbilled and session-UUID-bound.
 Keep shared
 colors/fonts and canonical table states. Floor-only geometry must not bleed into

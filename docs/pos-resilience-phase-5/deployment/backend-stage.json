@@ -1,0 +1,639 @@
+{
+  "target": "5cee6bafbeb511921231abfa62ce05939d04e739",
+  "reviewed": "31b9de00974a08eeb6e33f65f244fcb55d894c8e",
+  "scope": "Public read-only health/readiness/static/HEAD probes; no production accounts or business mutations",
+  "observations": [
+    {
+      "at": "2026-12-16T06:49:07.068Z",
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "revision": "62948993911ff63e637267be8a6ba442d9c4c07c"
+        }
+      },
+      "ready": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "database": "ok",
+          "financial_integrity_version": 2
+        }
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js",
+      "containsStage": false,
+      "backendMatchesApproved": false,
+      "phase4UiUnchanged": true
+    },
+    {
+      "at": "2026-12-16T06:49:23.253Z",
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "revision": "62948993911ff63e637267be8a6ba442d9c4c07c"
+        }
+      },
+      "ready": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "database": "ok",
+          "financial_integrity_version": 2
+        }
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js",
+      "containsStage": false,
+      "backendMatchesApproved": false,
+      "phase4UiUnchanged": true
+    },
+    {
+      "at": "2026-12-16T06:49:39.198Z",
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "revision": "62948993911ff63e637267be8a6ba442d9c4c07c"
+        }
+      },
+      "ready": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "database": "ok",
+          "financial_integrity_version": 2
+        }
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js",
+      "containsStage": false,
+      "backendMatchesApproved": false,
+      "phase4UiUnchanged": true
+    },
+    {
+      "at": "2026-12-16T06:49:56.193Z",
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "revision": "62948993911ff63e637267be8a6ba442d9c4c07c"
+        }
+      },
+      "ready": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "database": "ok",
+          "financial_integrity_version": 2
+        }
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js",
+      "containsStage": false,
+      "backendMatchesApproved": false,
+      "phase4UiUnchanged": true
+    },
+    {
+      "at": "2026-12-16T06:50:12.437Z",
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "revision": "62948993911ff63e637267be8a6ba442d9c4c07c"
+        }
+      },
+      "ready": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "database": "ok",
+          "financial_integrity_version": 2
+        }
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js",
+      "containsStage": false,
+      "backendMatchesApproved": false,
+      "phase4UiUnchanged": true
+    },
+    {
+      "at": "2026-12-16T06:50:30.470Z",
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "revision": "62948993911ff63e637267be8a6ba442d9c4c07c"
+        }
+      },
+      "ready": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "database": "ok",
+          "financial_integrity_version": 2
+        }
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js",
+      "containsStage": false,
+      "backendMatchesApproved": false,
+      "phase4UiUnchanged": true
+    },
+    {
+      "at": "2026-12-16T06:50:46.946Z",
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "revision": "62948993911ff63e637267be8a6ba442d9c4c07c"
+        }
+      },
+      "ready": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "database": "ok",
+          "financial_integrity_version": 2
+        }
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js",
+      "containsStage": false,
+      "backendMatchesApproved": false,
+      "phase4UiUnchanged": true
+    },
+    {
+      "at": "2026-12-16T06:51:02.895Z",
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "revision": "62948993911ff63e637267be8a6ba442d9c4c07c"
+        }
+      },
+      "ready": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "database": "ok",
+          "financial_integrity_version": 2
+        }
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js",
+      "containsStage": false,
+      "backendMatchesApproved": false,
+      "phase4UiUnchanged": true
+    },
+    {
+      "at": "2026-12-16T06:51:18.824Z",
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "revision": "62948993911ff63e637267be8a6ba442d9c4c07c"
+        }
+      },
+      "ready": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "database": "ok",
+          "financial_integrity_version": 2
+        }
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js",
+      "containsStage": false,
+      "backendMatchesApproved": false,
+      "phase4UiUnchanged": true
+    },
+    {
+      "at": "2026-12-16T06:51:35.226Z",
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "revision": "62948993911ff63e637267be8a6ba442d9c4c07c"
+        }
+      },
+      "ready": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "database": "ok",
+          "financial_integrity_version": 2
+        }
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js",
+      "containsStage": false,
+      "backendMatchesApproved": false,
+      "phase4UiUnchanged": true
+    },
+    {
+      "at": "2026-12-16T06:51:50.920Z",
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "revision": "62948993911ff63e637267be8a6ba442d9c4c07c"
+        }
+      },
+      "ready": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "database": "ok",
+          "financial_integrity_version": 2
+        }
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js",
+      "containsStage": false,
+      "backendMatchesApproved": false,
+      "phase4UiUnchanged": true
+    },
+    {
+      "at": "2026-12-16T06:52:06.615Z",
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "revision": "62948993911ff63e637267be8a6ba442d9c4c07c"
+        }
+      },
+      "ready": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "database": "ok",
+          "financial_integrity_version": 2
+        }
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js",
+      "containsStage": false,
+      "backendMatchesApproved": false,
+      "phase4UiUnchanged": true
+    },
+    {
+      "at": "2026-12-16T06:52:22.518Z",
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "revision": "62948993911ff63e637267be8a6ba442d9c4c07c"
+        }
+      },
+      "ready": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "database": "ok",
+          "financial_integrity_version": 2
+        }
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js",
+      "containsStage": false,
+      "backendMatchesApproved": false,
+      "phase4UiUnchanged": true
+    },
+    {
+      "at": "2026-12-16T06:52:38.185Z",
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "revision": "62948993911ff63e637267be8a6ba442d9c4c07c"
+        }
+      },
+      "ready": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "database": "ok",
+          "financial_integrity_version": 2
+        }
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js",
+      "containsStage": false,
+      "backendMatchesApproved": false,
+      "phase4UiUnchanged": true
+    },
+    {
+      "at": "2026-12-16T06:52:53.975Z",
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "revision": "62948993911ff63e637267be8a6ba442d9c4c07c"
+        }
+      },
+      "ready": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "database": "ok",
+          "financial_integrity_version": 2
+        }
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js",
+      "containsStage": false,
+      "backendMatchesApproved": false,
+      "phase4UiUnchanged": true
+    },
+    {
+      "at": "2026-12-16T06:53:09.789Z",
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "revision": "62948993911ff63e637267be8a6ba442d9c4c07c"
+        }
+      },
+      "ready": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "database": "ok",
+          "financial_integrity_version": 2
+        }
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js",
+      "containsStage": false,
+      "backendMatchesApproved": false,
+      "phase4UiUnchanged": true
+    },
+    {
+      "at": "2026-12-16T06:53:25.518Z",
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "revision": "62948993911ff63e637267be8a6ba442d9c4c07c"
+        }
+      },
+      "ready": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "database": "ok",
+          "financial_integrity_version": 2
+        }
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js",
+      "containsStage": false,
+      "backendMatchesApproved": false,
+      "phase4UiUnchanged": true
+    },
+    {
+      "at": "2026-12-16T06:53:41.452Z",
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "revision": "62948993911ff63e637267be8a6ba442d9c4c07c"
+        }
+      },
+      "ready": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "database": "ok",
+          "financial_integrity_version": 2
+        }
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js",
+      "containsStage": false,
+      "backendMatchesApproved": false,
+      "phase4UiUnchanged": true
+    },
+    {
+      "at": "2026-12-16T06:53:57.139Z",
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "revision": "62948993911ff63e637267be8a6ba442d9c4c07c"
+        }
+      },
+      "ready": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "database": "ok",
+          "financial_integrity_version": 2
+        }
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js",
+      "containsStage": false,
+      "backendMatchesApproved": false,
+      "phase4UiUnchanged": true
+    },
+    {
+      "at": "2026-12-16T06:54:12.968Z",
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "revision": "62948993911ff63e637267be8a6ba442d9c4c07c"
+        }
+      },
+      "ready": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "database": "ok",
+          "financial_integrity_version": 2
+        }
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js",
+      "containsStage": false,
+      "backendMatchesApproved": false,
+      "phase4UiUnchanged": true
+    },
+    {
+      "at": "2026-12-16T06:54:28.642Z",
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "revision": "62948993911ff63e637267be8a6ba442d9c4c07c"
+        }
+      },
+      "ready": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "database": "ok",
+          "financial_integrity_version": 2
+        }
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js",
+      "containsStage": false,
+      "backendMatchesApproved": false,
+      "phase4UiUnchanged": true
+    },
+    {
+      "at": "2026-12-16T06:54:44.349Z",
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "revision": "62948993911ff63e637267be8a6ba442d9c4c07c"
+        }
+      },
+      "ready": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "database": "ok",
+          "financial_integrity_version": 2
+        }
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js",
+      "containsStage": false,
+      "backendMatchesApproved": false,
+      "phase4UiUnchanged": true
+    },
+    {
+      "at": "2026-12-16T06:55:00.020Z",
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "revision": "5cee6bafbeb511921231abfa62ce05939d04e739"
+        }
+      },
+      "ready": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "database": "ok",
+          "financial_integrity_version": 2,
+          "order_recovery_version": 1
+        }
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js",
+      "containsStage": true,
+      "backendMatchesApproved": true,
+      "routes": [
+        {
+          "path": "/food/send-saved",
+          "method": "HEAD",
+          "status": 405,
+          "allow": "POST"
+        },
+        {
+          "path": "/sessions/route-probe/send-saved-food",
+          "method": "HEAD",
+          "status": 405,
+          "allow": "POST"
+        }
+      ],
+      "phase4UiUnchanged": true
+    },
+    {
+      "at": "2026-12-16T06:55:16.943Z",
+      "health": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "revision": "5cee6bafbeb511921231abfa62ce05939d04e739"
+        }
+      },
+      "ready": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "service": "HSR Snooker Cafe BMS",
+          "database": "ok",
+          "financial_integrity_version": 2,
+          "order_recovery_version": 1
+        }
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js",
+      "containsStage": true,
+      "backendMatchesApproved": true,
+      "routes": [
+        {
+          "path": "/food/send-saved",
+          "method": "HEAD",
+          "status": 405,
+          "allow": "POST"
+        },
+        {
+          "path": "/sessions/route-probe/send-saved-food",
+          "method": "HEAD",
+          "status": 405,
+          "allow": "POST"
+        }
+      ],
+      "phase4UiUnchanged": true
+    }
+  ],
+  "verified": true,
+  "verifiedAt": "2026-12-16T06:55:17.856Z"
+}

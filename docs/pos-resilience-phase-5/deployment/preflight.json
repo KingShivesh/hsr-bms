@@ -1,0 +1,19 @@
+{
+  "target": "80ad21f",
+  "reviewed": "31b9de00974a08eeb6e33f65f244fcb55d894c8e",
+  "scope": "Public read-only health/readiness/static/HEAD probes; no production accounts or business mutations",
+  "observations": [
+    {
+      "at": "2026-12-16T06:43:20.151Z",
+      "health": {
+        "error": "The operation was aborted due to timeout"
+      },
+      "ready": {
+        "error": "The operation was aborted due to timeout"
+      },
+      "htmlStatus": 200,
+      "entry": "/assets/index-Bh7zFwSR.js"
+    }
+  ],
+  "verified": false
+}

@@ -1,0 +1,18 @@
+{
+  "applicationMerge": "0afab6313e8ee46f46688618ac5b4beb8121b66f",
+  "reviewed": "31b9de00974a08eeb6e33f65f244fcb55d894c8e",
+  "lint": true,
+  "themeGuard": true,
+  "frontend": {
+    "tests": 74,
+    "pass": 74,
+    "fail": 0
+  },
+  "productionBuild": true,
+  "pythonCompile": true,
+  "freshInstall": true,
+  "standalonePostgresImport": true,
+  "newRecoveryTestsOnLocalPostgres": 9,
+  "assetCount": 39,
+  "workerSha256": "54b00c07f0c09eebfffaf9bbb9e239e8146a616ccc0d6ea7a3b1c6a2e0fcc96f"
+}
