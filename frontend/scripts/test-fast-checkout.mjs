@@ -5,13 +5,17 @@ import { chromium } from "playwright";
 import { scanRenderedContrast } from "./rendered-contrast.mjs";
 import { PNG } from "pngjs";
 
-const base="http://127.0.0.1:5199",api="http://127.0.0.1:8019",out="../docs/pos-fast-checkout-phase-3/browser";
+const suite=process.env.POS_CHECKOUT_SUITE||"phase3";
+assert.ok(["phase3","phase6"].includes(suite));
+const phase6=suite==="phase6";
+const base=`http://127.0.0.1:${phase6?5206:5199}`,api=`http://127.0.0.1:${phase6?8026:8019}`,out=phase6?"../docs/pos-staff-phase-6/checkout":"../docs/pos-fast-checkout-phase-3/browser";
+const database=phase6?"/private/tmp/hsr-pos6-qa.db":"/private/tmp/hsr-pos3-qa.db";
 const python=process.env.POS_QA_PYTHON||"/private/tmp/hsr-pos-audit-venv/bin/python";
 await fs.mkdir(out,{recursive:true});
 const report={scope:"Disposable local QA only; production blocked",flows:[],captures:[],feedback:[],errors:[],checks:[]};
 const contexts=[];let browser,page;
-function seed(mode="standard"){const r=spawnSync(python,["-B","scripts/seed-fast-checkout-qa.py",mode],{encoding:"utf8",env:{...process.env,DATABASE_URL:"sqlite:////private/tmp/hsr-pos3-qa.db",PYTHONDONTWRITEBYTECODE:"1"}});assert.equal(r.status,0,r.stderr);return JSON.parse(r.stdout);}
-function counts(){return JSON.parse(execFileSync("sqlite3",["-json","/private/tmp/hsr-pos3-qa.db","SELECT (SELECT count(*) FROM transactions) AS transactions,(SELECT count(*) FROM payments) AS payments,(SELECT count(*) FROM credit_ledger) AS credits,(SELECT coalesce(sum(amount),0) FROM payments) AS collected,(SELECT coalesce(sum(current_balance),0) FROM members) AS debt;"],{encoding:"utf8"}))[0];}
+function seed(mode="standard"){const r=spawnSync(python,["-B","scripts/seed-fast-checkout-qa.py",mode],{encoding:"utf8",env:{...process.env,DATABASE_URL:`sqlite:///${database}`,PYTHONDONTWRITEBYTECODE:"1"}});assert.equal(r.status,0,r.stderr);return JSON.parse(r.stdout);}
+function counts(){return JSON.parse(execFileSync("sqlite3",["-json",database,"SELECT (SELECT count(*) FROM transactions) AS transactions,(SELECT count(*) FROM payments) AS payments,(SELECT count(*) FROM credit_ledger) AS credits,(SELECT coalesce(sum(amount),0) FROM payments) AS collected,(SELECT coalesce(sum(current_balance),0) FROM members) AS debt;"],{encoding:"utf8"}))[0];}
 async function session({width=1440,theme="light",role="staff",video=false}={}){
   const r=await fetch(api+"/auth/login",{method:"POST",headers:{"Content-Type":"application/json",Connection:"close"},body:JSON.stringify({username:role,password:role==="admin"?"admin123":"staff123"})});assert.ok(r.ok);const auth=await r.json();
   const context=await browser.newContext({viewport:{width,height:width===1440?1000:width===375?812:896},isMobile:width<768,hasTouch:width<768,reducedMotion:"reduce",timezoneId:"Asia/Kolkata",...(video?{recordVideo:{dir:out+"/recordings"}}:{})});contexts.push(context);
