@@ -1,0 +1,177 @@
+/private/tmp/hsr-pos6-parity-venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_audit_report_filters_csv_and_late_edit (__main__.SessionControlsTests.test_audit_report_filters_csv_and_late_edit) ... INFO:hsr-bms:request_id=4bbfbd79-13f7-4c1d-ac82-4d708a8931f3 method=POST path=/sessions/start status=200 duration_ms=50
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=f1032405-4225-45d0-a505-6204db2a46a3 method=GET path=/sessions/quote/t1 status=200 duration_ms=36
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=31263f2b-5f2f-4553-9eb5-ea40c88b1200 method=POST path=/sessions/stop/t1 status=200 duration_ms=48
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=4977d1cf-a39d-45e2-86d8-be08189efac5 method=GET path=/reports/session-edits status=200 duration_ms=21
+INFO:httpx:HTTP Request: GET http://testserver/reports/session-edits?category=adjustment&staff=qa-engine "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=df3440ba-ad34-403c-ab85-f38999f680d9 method=GET path=/reports/session-edits status=200 duration_ms=9
+INFO:httpx:HTTP Request: GET http://testserver/reports/session-edits?category=correction "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=4ddf2d5f-3c0a-4561-b81c-dd7791d384af method=GET path=/reports/session-edits status=200 duration_ms=10
+INFO:httpx:HTTP Request: GET http://testserver/reports/session-edits?export=true "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=84d76f42-0a86-4b9c-b5fc-e7b1c6f8d51d method=GET path=/reports/session-edits status=403 duration_ms=5
+INFO:httpx:HTTP Request: GET http://testserver/reports/session-edits "HTTP/1.1 403 Forbidden"
+ok
+test_close_has_one_payment_method_only (__main__.SessionControlsTests.test_close_has_one_payment_method_only) ... INFO:hsr-bms:request_id=03e12a31-59fe-4a83-b14a-b729f972686e method=POST path=/sessions/start status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=45a70393-0cf5-4683-a777-ed683a5e37cd method=GET path=/sessions/quote/t1 status=200 duration_ms=12
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=662837df-8ed8-403f-848e-728fedf94cd4 method=POST path=/sessions/stop/t1 status=422 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=c73e5b8d-3654-497d-84d3-f34f954bb728 method=POST path=/sessions/stop/t1 status=422 duration_ms=18
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=50d63a12-0b97-42a0-9522-4d0e3fef92ac method=POST path=/sessions/stop/t1 status=422 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=ce128dac-a1b7-4928-a278-570735b0f05d method=POST path=/sessions/stop/t1 status=422 duration_ms=17
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=54138506-657b-40c2-9221-63862d8e792f method=POST path=/sessions/stop/t1 status=200 duration_ms=28
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 200 OK"
+ok
+test_configured_member_rate_recalculates_from_scratch (__main__.SessionControlsTests.test_configured_member_rate_recalculates_from_scratch) ... INFO:hsr-bms:request_id=0c1272d2-ffe9-48ab-acb4-56eb57145311 method=POST path=/sessions/start status=200 duration_ms=17
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=04a173e9-e369-4885-99ad-bead365e06bc method=GET path=/sessions/quote/t1 status=200 duration_ms=13
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=7fea160e-f474-433e-91b4-10ff93629a36 method=POST path=/sessions/checkout-preview/t1 status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout-preview/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=32521a82-89f7-4db7-a7a9-e90ce7e96340 method=POST path=/sessions/stop/t1 status=200 duration_ms=31
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 200 OK"
+ok
+test_customer_preview_creates_nothing_and_skip_is_anonymous (__main__.SessionControlsTests.test_customer_preview_creates_nothing_and_skip_is_anonymous) ... INFO:hsr-bms:request_id=7d7b25c5-ef2a-42e9-bfe4-cb67c9311558 method=POST path=/sessions/start status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=c3a6d2eb-bbdc-4b2d-9838-8c659e680ae5 method=GET path=/sessions/quote/t1 status=200 duration_ms=13
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=dce266f9-be51-4098-95e0-3a8098e3f3fe method=POST path=/sessions/checkout-preview/t1 status=200 duration_ms=13
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout-preview/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=9deb9c2d-43f8-417e-bf08-8deaf4874fdb method=POST path=/sessions/stop/t1 status=200 duration_ms=26
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 200 OK"
+ok
+test_explicit_member_links_existing_without_downgrade (__main__.SessionControlsTests.test_explicit_member_links_existing_without_downgrade) ... INFO:hsr-bms:request_id=dc5b08b0-8ef3-47c1-a7aa-4f0228035387 method=POST path=/sessions/start status=200 duration_ms=17
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=d2a1744d-9062-4d80-aac4-3b27146b4ca7 method=GET path=/sessions/quote/t1 status=200 duration_ms=14
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=bda7d1bc-9b3e-40fd-9d32-481561adda52 method=POST path=/sessions/stop/t1 status=200 duration_ms=28
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 200 OK"
+ok
+test_invalid_times_reason_and_pause_rejected (__main__.SessionControlsTests.test_invalid_times_reason_and_pause_rejected) ... INFO:hsr-bms:request_id=7d037ac1-cbb9-4da3-9617-9bbfd3a4ee1f method=POST path=/sessions/start status=200 duration_ms=17
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=de3a6edf-6a17-4f49-b75a-c63515d14c60 method=GET path=/sessions/quote/t1 status=200 duration_ms=13
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=9af80fd1-f8ba-4a0f-bb96-f55e40881ac1 method=POST path=/sessions/checkout-preview/t1 status=422 duration_ms=17
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout-preview/t1 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=48068b97-58d2-40e8-a2d2-35068b52bfbc method=POST path=/sessions/checkout-preview/t1 status=422 duration_ms=22
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout-preview/t1 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=5c541336-bf8e-4e3e-a885-b36cb9d2294b method=POST path=/sessions/checkout-preview/t1 status=422 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout-preview/t1 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=a978c998-6799-4d87-9331-a41e31ef4706 method=POST path=/sessions/checkout-preview/t1 status=422 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout-preview/t1 "HTTP/1.1 422 Unprocessable Entity"
+ok
+test_large_edit_needs_pin_even_when_reset_pin_is_disabled (__main__.SessionControlsTests.test_large_edit_needs_pin_even_when_reset_pin_is_disabled) ... INFO:hsr-bms:request_id=0ae6b794-2bde-427e-a742-f4cfe7df47fa method=POST path=/sessions/start status=200 duration_ms=18
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=2d4a97cc-8f49-49ab-b77a-4af66d91a0f7 method=GET path=/sessions/quote/t1 status=200 duration_ms=12
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=261d3131-1683-4dbf-a226-d41ae0c1d9b5 method=POST path=/sessions/checkout-preview/t1 status=200 duration_ms=13
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout-preview/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=efdbfb73-343e-4aee-a019-fc44eb653ac2 method=POST path=/sessions/stop/t1 status=409 duration_ms=18
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 409 Conflict"
+INFO:hsr-bms:request_id=6582355e-42cd-4ec3-9542-14eb87148080 method=POST path=/sessions/stop/t1 status=403 duration_ms=403
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 403 Forbidden"
+INFO:hsr-bms:request_id=7507b7a3-80e9-4506-8d67-ce8f211894e3 method=POST path=/sessions/stop/t1 status=200 duration_ms=418
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 200 OK"
+ok
+test_name_only_never_creates_member_record (__main__.SessionControlsTests.test_name_only_never_creates_member_record) ... INFO:hsr-bms:request_id=5353302d-7ea6-45f3-a37b-9380a0fa978b method=POST path=/sessions/start status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=2e024163-02f7-4f2a-ac69-3938c3ae5be1 method=GET path=/sessions/quote/t1 status=200 duration_ms=13
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=b5852e0f-c417-4d26-9432-dae835b67112 method=POST path=/sessions/stop/t1 status=200 duration_ms=26
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=91f16b45-4870-4b90-8432-8fffe7f0c395 method=POST path=/sessions/start status=200 duration_ms=57
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=b6754de4-ea00-4892-bd2b-34dabe66e344 method=GET path=/sessions/quote/t1 status=200 duration_ms=12
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=6c261865-bc42-4c35-aa1b-b0af15f699e4 method=POST path=/sessions/stop/t1 status=200 duration_ms=24
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 200 OK"
+ok
+test_overtime_unique_urgent_and_no_auto_end (__main__.SessionControlsTests.test_overtime_unique_urgent_and_no_auto_end) ... INFO:hsr-bms:request_id=bb386c08-b76e-444e-a9a1-0840b3fa3107 method=POST path=/sessions/start status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=76f1d7b9-1158-49a4-b2ac-9a47b58866ab method=GET path=/sessions/alerts status=200 duration_ms=18
+INFO:httpx:HTTP Request: GET http://testserver/sessions/alerts "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=0014b5f9-e413-440d-ba7c-a1b0b57f82d6 method=GET path=/sessions/active status=200 duration_ms=12
+INFO:httpx:HTTP Request: GET http://testserver/sessions/active "HTTP/1.1 200 OK"
+ok
+test_phone_only_profile_delete_undo_preserves_type (__main__.SessionControlsTests.test_phone_only_profile_delete_undo_preserves_type) ... INFO:hsr-bms:request_id=9c76cbf1-3ef7-4ad2-9c01-c33395224252 method=DELETE path=/members/CUSQA status=200 duration_ms=12
+INFO:httpx:HTTP Request: DELETE http://testserver/members/CUSQA "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=30ff236a-f05e-4c63-8c78-f6d50d77b3bb method=POST path=/members/CUSQA/restore status=200 duration_ms=12
+INFO:httpx:HTTP Request: POST http://testserver/members/CUSQA/restore "HTTP/1.1 200 OK"
+ok
+test_staff_can_move_start_before_creation_preview_is_read_only (__main__.SessionControlsTests.test_staff_can_move_start_before_creation_preview_is_read_only) ... INFO:hsr-bms:request_id=a3cade32-4dff-4583-8104-7cf96d17edbd method=POST path=/sessions/start status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=549477a6-9d2a-474d-a8ca-766ce394a146 method=GET path=/sessions/quote/t1 status=200 duration_ms=12
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=a519d897-5d92-4b5e-af72-f5a2febb8e57 method=POST path=/sessions/checkout-preview/t1 status=200 duration_ms=14
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout-preview/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=782305a9-c33f-4b1e-b4fe-0fd0baf22c4d method=POST path=/sessions/stop/t1 status=200 duration_ms=27
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 200 OK"
+ok
+test_staff_permission_can_be_revoked_server_side (__main__.SessionControlsTests.test_staff_permission_can_be_revoked_server_side) ... INFO:hsr-bms:request_id=d1caa9eb-1529-440c-b1c0-6b5164c9dafb method=POST path=/sessions/start status=200 duration_ms=17
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=fdabcccc-c68a-45c4-94d7-e0a6730e0e48 method=GET path=/sessions/quote/t1 status=200 duration_ms=19
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=51fa4ea6-405e-4fa4-9a5f-f839e4065479 method=POST path=/sessions/checkout-preview/t1 status=403 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/sessions/checkout-preview/t1 "HTTP/1.1 403 Forbidden"
+INFO:hsr-bms:request_id=cce662ba-0deb-464a-95ec-27b4b0b87e99 method=POST path=/sessions/stop/t1 status=403 duration_ms=14
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 403 Forbidden"
+ok
+test_stale_proposal_and_unknown_credit_payment_are_rejected (__main__.SessionControlsTests.test_stale_proposal_and_unknown_credit_payment_are_rejected) ... INFO:hsr-bms:request_id=9631348d-5591-46fe-b945-525ff748249d method=POST path=/sessions/start status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=0e2c6849-3bdf-40be-b9b5-a90fd4b2fdf3 method=GET path=/sessions/quote/t1 status=200 duration_ms=13
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=fd3ea651-7a1d-4b68-bcd1-d8d8e902a67e method=POST path=/sessions/stop/t1 status=409 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 409 Conflict"
+INFO:hsr-bms:request_id=c009ecba-d37d-4a62-9954-523f11d95cf7 method=POST path=/sessions/stop/t1 status=422 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=73005f6c-f4a1-4015-9183-bb59fd623b49 method=POST path=/sessions/stop/t1 status=200 duration_ms=25
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=9b762782-c407-447d-8a6b-dc1ddaf6e2b1 method=POST path=/sessions/stop/t1 status=200 duration_ms=14
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 200 OK"
+ok
+test_start_has_no_identity_or_member_record (__main__.SessionControlsTests.test_start_has_no_identity_or_member_record) ... INFO:hsr-bms:request_id=d98ea41c-d242-4781-8645-a39c7f4604de method=POST path=/sessions/start status=200 duration_ms=17
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=87a82b3f-883d-4a59-bf61-2fe0fe7ca75a method=GET path=/sessions/active status=200 duration_ms=11
+INFO:httpx:HTTP Request: GET http://testserver/sessions/active "HTTP/1.1 200 OK"
+ok
+test_thresholds_are_exact_durable_and_suppressed_while_paused (__main__.SessionControlsTests.test_thresholds_are_exact_durable_and_suppressed_while_paused) ... INFO:hsr-bms:request_id=a3c19605-5556-410b-845d-40646c415dfe method=POST path=/sessions/start status=200 duration_ms=20
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=c8a3e400-ff42-468b-a73d-1b277d36fef8 method=GET path=/sessions/alerts status=200 duration_ms=13
+INFO:httpx:HTTP Request: GET http://testserver/sessions/alerts "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=7c01fab2-70e5-4dd8-9d25-cb5b997c5195 method=GET path=/sessions/alerts status=200 duration_ms=13
+INFO:httpx:HTTP Request: GET http://testserver/sessions/alerts "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=01ae6406-7790-4b03-8fd1-c3338b8339f4 method=GET path=/sessions/alerts status=200 duration_ms=14
+INFO:httpx:HTTP Request: GET http://testserver/sessions/alerts "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=421fbb99-fab9-4618-83ab-969ebafdb8c5 method=POST path=/sessions/pause/t1 status=200 duration_ms=15
+INFO:httpx:HTTP Request: POST http://testserver/sessions/pause/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=bc811020-ec05-44f6-8e2a-6d0b20b186f5 method=GET path=/sessions/alerts status=200 duration_ms=13
+INFO:httpx:HTTP Request: GET http://testserver/sessions/alerts "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=10f95634-2388-4867-92ee-e55c0c67ad30 method=POST path=/sessions/pause/t1 status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/sessions/pause/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=32d9b611-2fba-4b05-ac5c-a082d7a0958a method=GET path=/sessions/alerts status=200 duration_ms=13
+INFO:httpx:HTTP Request: GET http://testserver/sessions/alerts "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=25330f89-686d-475b-ad2a-7c967514d29b method=POST path=/sessions/alerts/16/acknowledge status=200 duration_ms=12
+INFO:httpx:HTTP Request: POST http://testserver/sessions/alerts/16/acknowledge "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=d8360246-a5da-4aa0-96b4-8ad26cdf0c51 method=GET path=/sessions/alerts status=200 duration_ms=13
+INFO:httpx:HTTP Request: GET http://testserver/sessions/alerts "HTTP/1.1 200 OK"
+ok
+test_weekly_summary_is_once_and_owner_only (__main__.SessionControlsTests.test_weekly_summary_is_once_and_owner_only) ... INFO:hsr-bms:request_id=58d73f12-c623-4210-a743-7e8656879245 method=GET path=/sessions/alerts status=200 duration_ms=9
+INFO:httpx:HTTP Request: GET http://testserver/sessions/alerts "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=79611ec6-70c4-440f-817d-fb3a0163d746 method=GET path=/sessions/alerts status=200 duration_ms=9
+INFO:httpx:HTTP Request: GET http://testserver/sessions/alerts "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=56031380-7273-4f39-b3bf-a446c2725742 method=POST path=/sessions/weekly-summary/2026-10-12/acknowledge status=403 duration_ms=9
+INFO:httpx:HTTP Request: POST http://testserver/sessions/weekly-summary/2026-10-12/acknowledge "HTTP/1.1 403 Forbidden"
+ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 3.551s
+
+OK

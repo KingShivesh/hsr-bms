@@ -1,0 +1,128 @@
+/private/tmp/hsr-pos6-parity-venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_cancel_restore_counter_updates_ticket_without_duplicate_charge (__main__.FastOrderingTests.test_cancel_restore_counter_updates_ticket_without_duplicate_charge) ... INFO:hsr-bms:request_id=b2ea8fc2-771e-448e-8feb-04a4d679682c method=POST path=/food/order status=200 duration_ms=72
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=9f9822ef-65ce-4400-bd68-4c3e3b70f89e method=DELETE path=/food/orders/9 status=200 duration_ms=16
+INFO:httpx:HTTP Request: DELETE http://testserver/food/orders/9 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=4db9bf08-0205-464d-a1fb-87fa2d951df0 method=GET path=/food/tickets status=200 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/food/tickets "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=b1e0e55c-d270-4598-9144-ffec6f87136d method=POST path=/food/orders/9/restore status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/food/orders/9/restore "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=8ed76a8d-af24-4ab1-9457-25f2df3fc395 method=GET path=/food/tickets status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/food/tickets "HTTP/1.1 200 OK"
+ok
+test_counter_send_replay_is_one_charge_and_one_ticket (__main__.FastOrderingTests.test_counter_send_replay_is_one_charge_and_one_ticket) ... INFO:hsr-bms:request_id=d41445f7-bfed-400d-8380-d7b9f415201c method=POST path=/food/order status=200 duration_ms=14
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=eac6eb62-be6e-4d3a-89b6-2ad3c5eda814 method=POST path=/food/order status=200 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=6950be87-9bfd-4587-8d92-228e201b1c6f method=POST path=/food/order status=200 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+ok
+test_discard_held_draft_cannot_cancel_a_sent_bill (__main__.FastOrderingTests.test_discard_held_draft_cannot_cancel_a_sent_bill) ... INFO:hsr-bms:request_id=f2c1f041-8922-4653-a4d7-b578e882ce18 method=POST path=/food/tickets/hold status=200 duration_ms=13
+INFO:httpx:HTTP Request: POST http://testserver/food/tickets/hold "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=99f2493d-3b5c-4818-a930-6cbb217c5dd9 method=DELETE path=/food/tickets/143ae7e44ca14617ac23ed469c3a347d status=200 duration_ms=11
+INFO:httpx:HTTP Request: DELETE http://testserver/food/tickets/143ae7e44ca14617ac23ed469c3a347d?version=1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=22adc232-0919-4fd1-88e1-939dcb076f0a method=POST path=/food/order status=200 duration_ms=14
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=eb1270bd-eae6-4409-8017-e5b0d46a3ccf method=DELETE path=/food/tickets/b28c403166724c0fada2cc24df382bbc status=409 duration_ms=9
+INFO:httpx:HTTP Request: DELETE http://testserver/food/tickets/b28c403166724c0fada2cc24df382bbc?version=1 "HTTP/1.1 409 Conflict"
+ok
+test_held_table_follows_transfer_but_not_a_replacement_session (__main__.FastOrderingTests.test_held_table_follows_transfer_but_not_a_replacement_session) ... INFO:hsr-bms:request_id=8073ad75-06ec-4536-8b68-7331c1bea6ac method=POST path=/sessions/start status=200 duration_ms=28
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=76cae7c0-3dca-48fd-8d2a-cb66be7da131 method=POST path=/food/tickets/hold status=200 duration_ms=13
+INFO:httpx:HTTP Request: POST http://testserver/food/tickets/hold "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=6a282494-c854-4e00-b612-7c494b1bf6cb method=POST path=/sessions/transfer/t1 status=200 duration_ms=24
+INFO:httpx:HTTP Request: POST http://testserver/sessions/transfer/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=f14c45f6-d8c0-4efd-bb63-db736625840f method=GET path=/food/tickets status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/food/tickets "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=18576333-f7e2-4827-8eda-1a7d00010562 method=POST path=/sessions/t1/food-order status=409 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/food-order "HTTP/1.1 409 Conflict"
+ok
+test_hold_is_durable_and_has_no_financial_side_effects (__main__.FastOrderingTests.test_hold_is_durable_and_has_no_financial_side_effects) ... INFO:hsr-bms:request_id=45014a92-cb15-4206-9b9e-4224871bc9fd method=POST path=/food/tickets/hold status=200 duration_ms=11
+INFO:httpx:HTTP Request: POST http://testserver/food/tickets/hold "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=1b9d6019-6c8e-48e6-abaf-74fd3cbd6730 method=GET path=/food/tickets status=200 duration_ms=6
+INFO:httpx:HTTP Request: GET http://testserver/food/tickets "HTTP/1.1 200 OK"
+ok
+test_hold_update_and_send_guard_versions (__main__.FastOrderingTests.test_hold_update_and_send_guard_versions) ... INFO:hsr-bms:request_id=1e91d97a-8e82-43a5-b2fe-60d65d99428a method=POST path=/food/tickets/hold status=200 duration_ms=11
+INFO:httpx:HTTP Request: POST http://testserver/food/tickets/hold "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=746ccca4-9ac0-4da0-9c1d-0391bbf42aff method=POST path=/food/tickets/hold status=200 duration_ms=12
+INFO:httpx:HTTP Request: POST http://testserver/food/tickets/hold "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=2a51b052-a495-46d1-98aa-7c4ab626fda0 method=POST path=/food/order status=409 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 409 Conflict"
+INFO:hsr-bms:request_id=3fc88f1f-3efc-4a67-a122-f32612348482 method=POST path=/food/order status=200 duration_ms=15
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+ok
+test_legacy_counter_receipt_still_replays_after_optional_fields_added (__main__.FastOrderingTests.test_legacy_counter_receipt_still_replays_after_optional_fields_added) ... INFO:hsr-bms:request_id=f9f1e4af-4b57-4bfa-bb37-959164bf0eab method=POST path=/food/order status=200 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+ok
+test_legacy_menu_upgrade_adds_false_flag_without_replacing_items (__main__.FastOrderingTests.test_legacy_menu_upgrade_adds_false_flag_without_replacing_items) ... INFO:hsr-bms:request_id=e9b9eb00-96e8-40c4-b420-e726267975b5 method=GET path=/settings/menu status=200 duration_ms=12
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+ok
+test_notes_limits_and_low_stock_owner_boundary (__main__.FastOrderingTests.test_notes_limits_and_low_stock_owner_boundary) ... INFO:hsr-bms:request_id=6c2ebf4a-8268-4b52-9d33-ff28eb9286bb method=POST path=/food/order status=422 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=8cb04eec-14fd-4a18-afa9-75c91aa89c75 method=POST path=/settings/menu/update status=403 duration_ms=6
+INFO:httpx:HTTP Request: POST http://testserver/settings/menu/update "HTTP/1.1 403 Forbidden"
+INFO:hsr-bms:request_id=c0e95602-5728-4695-afd1-981bf6d6aa71 method=POST path=/settings/menu/update status=200 duration_ms=9
+INFO:httpx:HTTP Request: POST http://testserver/settings/menu/update "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=350a7692-073a-4a52-88ef-dd8b25b5755c method=GET path=/settings/menu status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=5db0e383-263e-46c4-9c20-f67c74a0026c method=POST path=/food/order status=200 duration_ms=14
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+ok
+test_out_of_stock_rejects_whole_batch_and_leaves_hold_unbilled (__main__.FastOrderingTests.test_out_of_stock_rejects_whole_batch_and_leaves_hold_unbilled) ... INFO:hsr-bms:request_id=5746739f-29e8-470b-94e8-db1ffc04d8bb method=POST path=/sessions/start status=200 duration_ms=61
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=7e6052d1-7f50-420a-8ce6-bd61b9042ee0 method=POST path=/food/tickets/hold status=200 duration_ms=11
+INFO:httpx:HTTP Request: POST http://testserver/food/tickets/hold "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=9c1d73d0-5dae-4dbf-8074-5f13bfe23b18 method=POST path=/sessions/t1/food-order status=400 duration_ms=12
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/food-order "HTTP/1.1 400 Bad Request"
+ok
+test_status_conflict_does_not_skip_or_charge (__main__.FastOrderingTests.test_status_conflict_does_not_skip_or_charge) ... INFO:hsr-bms:request_id=0613ac3e-510a-4dd4-b753-40dd5422919e method=POST path=/food/order status=200 duration_ms=13
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=9b977288-a815-4769-8d1e-ca886ac0778b method=PATCH path=/food/tickets/0c82b1477bfe448caf05f4a86481140d status=409 duration_ms=9
+INFO:httpx:HTTP Request: PATCH http://testserver/food/tickets/0c82b1477bfe448caf05f4a86481140d "HTTP/1.1 409 Conflict"
+INFO:hsr-bms:request_id=cdb99e7d-1fcf-4ba5-9a1d-76614508c2bf method=PATCH path=/food/tickets/0c82b1477bfe448caf05f4a86481140d status=200 duration_ms=10
+INFO:httpx:HTTP Request: PATCH http://testserver/food/tickets/0c82b1477bfe448caf05f4a86481140d "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=cae1b60c-3250-4412-a534-8f5ec8f52aab method=PATCH path=/food/tickets/0c82b1477bfe448caf05f4a86481140d status=409 duration_ms=8
+INFO:httpx:HTTP Request: PATCH http://testserver/food/tickets/0c82b1477bfe448caf05f4a86481140d "HTTP/1.1 409 Conflict"
+ok
+test_table_batch_notes_atomicity_and_ticket_service (__main__.FastOrderingTests.test_table_batch_notes_atomicity_and_ticket_service) ... INFO:hsr-bms:request_id=84fc6846-4f7c-4fda-9d57-1e5292d94daf method=POST path=/sessions/start status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=5843b2e7-d1ee-4ac9-a855-a33e675095ff method=POST path=/sessions/t1/food-order status=200 duration_ms=19
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/food-order "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=1c5e0362-4dc0-4232-859c-cf8dd0c5599e method=PATCH path=/food/tickets/aa4ee0d003754cddae98f1c08e43989d status=200 duration_ms=10
+INFO:httpx:HTTP Request: PATCH http://testserver/food/tickets/aa4ee0d003754cddae98f1c08e43989d "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=eeaf75ee-011f-462d-9aff-7caadb445aca method=PATCH path=/food/tickets/aa4ee0d003754cddae98f1c08e43989d status=200 duration_ms=11
+INFO:httpx:HTTP Request: PATCH http://testserver/food/tickets/aa4ee0d003754cddae98f1c08e43989d "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=78f4dac2-0309-4037-a63c-776303de4695 method=PATCH path=/food/tickets/aa4ee0d003754cddae98f1c08e43989d status=200 duration_ms=13
+INFO:httpx:HTTP Request: PATCH http://testserver/food/tickets/aa4ee0d003754cddae98f1c08e43989d "HTTP/1.1 200 OK"
+ok
+test_ticket_aware_aliases_share_atomic_handlers_and_replay (__main__.FastOrderingTests.test_ticket_aware_aliases_share_atomic_handlers_and_replay) ... INFO:hsr-bms:request_id=e41ca91c-d37d-4c0c-a871-b9db3142ae72 method=POST path=/food/send status=200 duration_ms=15
+INFO:httpx:HTTP Request: POST http://testserver/food/send "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=cebe1475-418a-4f22-91cc-c20453fd2f16 method=POST path=/food/send status=200 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/food/send "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=8192a47a-cd41-4d2c-9873-16142ada971f method=POST path=/sessions/start status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=86ab1a42-b7a0-47ba-9bf9-479aeb0b94bb method=POST path=/sessions/t1/send-food status=200 duration_ms=18
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/send-food "HTTP/1.1 200 OK"
+ok
+test_ticket_listing_scopes_pages_and_statuses (__main__.FastOrderingTests.test_ticket_listing_scopes_pages_and_statuses) ... INFO:hsr-bms:request_id=23ac6a16-8d4b-4f86-be70-7ec9cfd962b5 method=POST path=/food/tickets/hold status=200 duration_ms=11
+INFO:httpx:HTTP Request: POST http://testserver/food/tickets/hold "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=fe4b7b90-34b0-46cb-b1ee-3c38671555c7 method=POST path=/food/tickets/hold status=200 duration_ms=12
+INFO:httpx:HTTP Request: POST http://testserver/food/tickets/hold "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=393d2124-e0ea-4286-8361-4903dd22a094 method=GET path=/food/tickets status=200 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/food/tickets?status=held&limit=1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=1a7f59be-2c5a-431f-8c79-c577576547fa method=GET path=/food/tickets status=200 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/food/tickets?status=held&limit=1&offset=1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=26ecfb0d-b247-4030-b5fc-123d874c934c method=GET path=/food/tickets status=200 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/food/tickets?session_key=not-this-session "HTTP/1.1 200 OK"
+ok
+test_uncertain_hold_retry_is_one_draft (__main__.FastOrderingTests.test_uncertain_hold_retry_is_one_draft) ... INFO:hsr-bms:request_id=f65d4162-a880-4c22-a99d-1eaf7efb8765 method=POST path=/food/tickets/hold status=200 duration_ms=12
+INFO:httpx:HTTP Request: POST http://testserver/food/tickets/hold "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=c388b014-4ea1-4279-be39-4cf17451ae1d method=POST path=/food/tickets/hold status=200 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/food/tickets/hold "HTTP/1.1 200 OK"
+ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.554s
+
+OK

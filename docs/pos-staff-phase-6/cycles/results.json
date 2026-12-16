@@ -1,0 +1,2960 @@
+{
+  "scope": "Automated warm-local browser times, not human task timings. Disposable Phase 6 database only; external requests blocked; SSE forced unavailable with REST up.",
+  "cases": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "Cash",
+      "flows": [
+        {
+          "name": "start-session",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 192,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "pause",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 100,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "resume",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 97,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "add-food-two-items",
+          "targetTaps": 4,
+          "taps": 4,
+          "warmLocalMs": 520,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "move-table",
+          "targetTaps": 3,
+          "taps": 3,
+          "warmLocalMs": 378,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "checkout-cash",
+          "targetTaps": 3,
+          "taps": 3,
+          "warmLocalMs": 190,
+          "excludedInspectionMs": 95,
+          "targetMet": true
+        }
+      ],
+      "requests": [
+        {
+          "path": "/sessions/start",
+          "key": "039caa18933b614632e46ae244c193bc"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "fb50931851b44e4cc975e2f36b91ec58"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "42650d36d33d0b431961484dfd96e98d"
+        },
+        {
+          "path": "/sessions/t1/send-saved-food",
+          "key": "3491b331e45943f68629bd431c51a38a"
+        },
+        {
+          "path": "/sessions/transfer/t1",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout/t2",
+          "key": "0ffb9943c78cc005bb61d834e8bc5579"
+        }
+      ],
+      "passed": true,
+      "receipt": {
+        "sessionKey": "t1:8559bf15d3354c138319ee6ebe9141fe",
+        "total": 65,
+        "food": 60,
+        "method": "Cash",
+        "status": "paid"
+      },
+      "receiptContrast": [],
+      "ledger": {
+        "transactions": 1,
+        "payments": 1,
+        "credits": 0,
+        "open_sessions": 0,
+        "debt": 0
+      },
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "UPI",
+      "flows": [
+        {
+          "name": "start-session",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 145,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "pause",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 90,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "resume",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 85,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "add-food-two-items",
+          "targetTaps": 4,
+          "taps": 4,
+          "warmLocalMs": 464,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "move-table",
+          "targetTaps": 3,
+          "taps": 3,
+          "warmLocalMs": 345,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "checkout-upi",
+          "targetTaps": 4,
+          "taps": 4,
+          "warmLocalMs": 283,
+          "excludedInspectionMs": 103,
+          "targetMet": true
+        }
+      ],
+      "requests": [
+        {
+          "path": "/sessions/start",
+          "key": "4e4324c893c36719ebefb25124272379"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "e6f78d72923ce3e8108c6a8eb2f84e5b"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "f8a05beedf43b2def6796d5f667cbdda"
+        },
+        {
+          "path": "/sessions/t1/send-saved-food",
+          "key": "eb830db5ac1547fabf073239abc19c81"
+        },
+        {
+          "path": "/sessions/transfer/t1",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout/t2",
+          "key": "ec76baeaa6a1125914b1ecef95825819"
+        }
+      ],
+      "passed": true,
+      "receipt": {
+        "sessionKey": "t1:aeedc1f792184e919709363c91e07f26",
+        "total": 65,
+        "food": 60,
+        "method": "UPI",
+        "status": "paid"
+      },
+      "receiptContrast": [],
+      "ledger": {
+        "transactions": 1,
+        "payments": 1,
+        "credits": 0,
+        "open_sessions": 0,
+        "debt": 0
+      },
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "Credit",
+      "flows": [
+        {
+          "name": "start-session",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 187,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "pause",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 87,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "resume",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 86,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "add-food-two-items",
+          "targetTaps": 4,
+          "taps": 4,
+          "warmLocalMs": 485,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "move-table",
+          "targetTaps": 3,
+          "taps": 3,
+          "warmLocalMs": 356,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "checkout-credit",
+          "targetTaps": 5,
+          "taps": 5,
+          "warmLocalMs": 537,
+          "excludedInspectionMs": 100,
+          "targetMet": true
+        }
+      ],
+      "requests": [
+        {
+          "path": "/sessions/start",
+          "key": "04c80341d66c8ccc865b624e8263cf67"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "d33c99f1631c8dad907cb7eabcca651c"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "f8f1546057fd61546811a37be63a5bf1"
+        },
+        {
+          "path": "/sessions/t1/send-saved-food",
+          "key": "249d7bf940d840048fe9281e40f00c06"
+        },
+        {
+          "path": "/sessions/transfer/t1",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout/t2",
+          "key": "212ec6a9518e9029919e7342e53b5e2f"
+        }
+      ],
+      "passed": true,
+      "receipt": {
+        "sessionKey": "t1:fe29770bfe1944579d213072ec4783f0",
+        "total": 64,
+        "food": 60,
+        "method": "Credit",
+        "status": "credit"
+      },
+      "receiptContrast": [],
+      "ledger": {
+        "transactions": 1,
+        "payments": 0,
+        "credits": 1,
+        "open_sessions": 0,
+        "debt": 64
+      },
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "Cash",
+      "flows": [
+        {
+          "name": "start-session",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 115,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "pause",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 80,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "resume",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 70,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "add-food-two-items",
+          "targetTaps": 4,
+          "taps": 4,
+          "warmLocalMs": 479,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "move-table",
+          "targetTaps": 3,
+          "taps": 3,
+          "warmLocalMs": 347,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "checkout-cash",
+          "targetTaps": 3,
+          "taps": 3,
+          "warmLocalMs": 186,
+          "excludedInspectionMs": 96,
+          "targetMet": true
+        }
+      ],
+      "requests": [
+        {
+          "path": "/sessions/start",
+          "key": "4f68ad6470f212ade81645dc7379a240"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "faf20ae4e9262a2a66e3aa7fffcfd279"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "c8a43fa6f327aee5d28ee7593fd5f73b"
+        },
+        {
+          "path": "/sessions/t1/send-saved-food",
+          "key": "8c7aa0375da44cadb2b978b8466a26a1"
+        },
+        {
+          "path": "/sessions/transfer/t1",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout/t2",
+          "key": "46c99616b51b775cd511172beefcca60"
+        }
+      ],
+      "passed": true,
+      "receipt": {
+        "sessionKey": "t1:59b94b55e86a40a49c63e03901350648",
+        "total": 65,
+        "food": 60,
+        "method": "Cash",
+        "status": "paid"
+      },
+      "receiptContrast": [],
+      "ledger": {
+        "transactions": 1,
+        "payments": 1,
+        "credits": 0,
+        "open_sessions": 0,
+        "debt": 0
+      },
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "UPI",
+      "flows": [
+        {
+          "name": "start-session",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 108,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "pause",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 78,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "resume",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 71,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "add-food-two-items",
+          "targetTaps": 4,
+          "taps": 4,
+          "warmLocalMs": 472,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "move-table",
+          "targetTaps": 3,
+          "taps": 3,
+          "warmLocalMs": 417,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "checkout-upi",
+          "targetTaps": 4,
+          "taps": 4,
+          "warmLocalMs": 292,
+          "excludedInspectionMs": 114,
+          "targetMet": true
+        }
+      ],
+      "requests": [
+        {
+          "path": "/sessions/start",
+          "key": "2f096dd022de5beb6bb488bb999dbc96"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "9381a8d86c089457986b6422325d83e6"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "569893b77bbf70b48234acd56595beb3"
+        },
+        {
+          "path": "/sessions/t1/send-saved-food",
+          "key": "00a26d7de9f543a59aaa95de09a6cc29"
+        },
+        {
+          "path": "/sessions/transfer/t1",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout/t2",
+          "key": "f905af66aa412a97150b332f86efe801"
+        }
+      ],
+      "passed": true,
+      "receipt": {
+        "sessionKey": "t1:a9f37544fdfa4c57a2225df94944f07a",
+        "total": 65,
+        "food": 60,
+        "method": "UPI",
+        "status": "paid"
+      },
+      "receiptContrast": [],
+      "ledger": {
+        "transactions": 1,
+        "payments": 1,
+        "credits": 0,
+        "open_sessions": 0,
+        "debt": 0
+      },
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "Credit",
+      "flows": [
+        {
+          "name": "start-session",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 145,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "pause",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 80,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "resume",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 92,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "add-food-two-items",
+          "targetTaps": 4,
+          "taps": 4,
+          "warmLocalMs": 457,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "move-table",
+          "targetTaps": 3,
+          "taps": 3,
+          "warmLocalMs": 362,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "checkout-credit",
+          "targetTaps": 5,
+          "taps": 5,
+          "warmLocalMs": 519,
+          "excludedInspectionMs": 101,
+          "targetMet": true
+        }
+      ],
+      "requests": [
+        {
+          "path": "/sessions/start",
+          "key": "3275210a2f581372efeec5fe3eadbb2e"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "7d23e9c590a2d6fb06b700478d9a9409"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "17d11c3c39105f53e5e6bb5d524995c1"
+        },
+        {
+          "path": "/sessions/t1/send-saved-food",
+          "key": "48c948a1b7aa432596ce7e0d426d28b4"
+        },
+        {
+          "path": "/sessions/transfer/t1",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout/t2",
+          "key": "525e0457cbf7bae6d7b860edf2622ae7"
+        }
+      ],
+      "passed": true,
+      "receipt": {
+        "sessionKey": "t1:d5dd33af95da4f37a0973691ba479a58",
+        "total": 64,
+        "food": 60,
+        "method": "Credit",
+        "status": "credit"
+      },
+      "receiptContrast": [],
+      "ledger": {
+        "transactions": 1,
+        "payments": 0,
+        "credits": 1,
+        "open_sessions": 0,
+        "debt": 64
+      },
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "Cash",
+      "flows": [
+        {
+          "name": "start-session",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 135,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "pause",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 80,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "resume",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 72,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "add-food-two-items",
+          "targetTaps": 4,
+          "taps": 4,
+          "warmLocalMs": 465,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "move-table",
+          "targetTaps": 3,
+          "taps": 3,
+          "warmLocalMs": 354,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "checkout-cash",
+          "targetTaps": 3,
+          "taps": 3,
+          "warmLocalMs": 251,
+          "excludedInspectionMs": 53,
+          "targetMet": true
+        }
+      ],
+      "requests": [
+        {
+          "path": "/sessions/start",
+          "key": "39b0cc3084a283ccb1198579d223ebc2"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "7463d0c8b2b8b3e2d749de95aeadfd1e"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "0b89af00a067faa70ff477ea3a77f1a5"
+        },
+        {
+          "path": "/sessions/t1/send-saved-food",
+          "key": "99e22689e5544cd18b61e1269334b129"
+        },
+        {
+          "path": "/sessions/transfer/t1",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout/t2",
+          "key": "bde02c486bca1b88f52e1112ef3c9a28"
+        }
+      ],
+      "passed": true,
+      "receipt": {
+        "sessionKey": "t1:e1391030ccbb4bbda8906a53f3f1e8ec",
+        "total": 65,
+        "food": 60,
+        "method": "Cash",
+        "status": "paid"
+      },
+      "receiptContrast": [],
+      "ledger": {
+        "transactions": 1,
+        "payments": 1,
+        "credits": 0,
+        "open_sessions": 0,
+        "debt": 0
+      },
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "UPI",
+      "flows": [
+        {
+          "name": "start-session",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 158,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "pause",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 84,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "resume",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 84,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "add-food-two-items",
+          "targetTaps": 4,
+          "taps": 4,
+          "warmLocalMs": 457,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "move-table",
+          "targetTaps": 3,
+          "taps": 3,
+          "warmLocalMs": 360,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "checkout-upi",
+          "targetTaps": 4,
+          "taps": 4,
+          "warmLocalMs": 281,
+          "excludedInspectionMs": 56,
+          "targetMet": true
+        }
+      ],
+      "requests": [
+        {
+          "path": "/sessions/start",
+          "key": "17bf8e05a4aaf39b5ca4407ba61aaad4"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "9295090e78b1067a0d9d9d953196887c"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "f17d2c8e563b05e5d83bdbd387b58a4b"
+        },
+        {
+          "path": "/sessions/t1/send-saved-food",
+          "key": "1f33d48b52b04d1891b5ea3c4c546869"
+        },
+        {
+          "path": "/sessions/transfer/t1",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout/t2",
+          "key": "a9e4d90ce221b434d7852e8cf995cf89"
+        }
+      ],
+      "passed": true,
+      "receipt": {
+        "sessionKey": "t1:d2881f951cf24eb8bf8795121801d02e",
+        "total": 65,
+        "food": 60,
+        "method": "UPI",
+        "status": "paid"
+      },
+      "receiptContrast": [],
+      "ledger": {
+        "transactions": 1,
+        "payments": 1,
+        "credits": 0,
+        "open_sessions": 0,
+        "debt": 0
+      },
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "Credit",
+      "flows": [
+        {
+          "name": "start-session",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 101,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "pause",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 78,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "resume",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 69,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "add-food-two-items",
+          "targetTaps": 4,
+          "taps": 4,
+          "warmLocalMs": 450,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "move-table",
+          "targetTaps": 3,
+          "taps": 3,
+          "warmLocalMs": 361,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "checkout-credit",
+          "targetTaps": 5,
+          "taps": 5,
+          "warmLocalMs": 528,
+          "excludedInspectionMs": 39,
+          "targetMet": true
+        }
+      ],
+      "requests": [
+        {
+          "path": "/sessions/start",
+          "key": "488d27fce6a752fc40608ccc944eb486"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "c773470f9790bbef34776788b85ed37d"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "6c5c8fcfa3d026efa8e0e043000a12e5"
+        },
+        {
+          "path": "/sessions/t1/send-saved-food",
+          "key": "839ce07a9ae643439060c7bd1f51e5d1"
+        },
+        {
+          "path": "/sessions/transfer/t1",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout/t2",
+          "key": "1cf3548168fc17cd0f58b07ef8349664"
+        }
+      ],
+      "passed": true,
+      "receipt": {
+        "sessionKey": "t1:531cdbbebc5540409d653a8117ffb3e3",
+        "total": 64,
+        "food": 60,
+        "method": "Credit",
+        "status": "credit"
+      },
+      "receiptContrast": [],
+      "ledger": {
+        "transactions": 1,
+        "payments": 0,
+        "credits": 1,
+        "open_sessions": 0,
+        "debt": 64
+      },
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "Cash",
+      "flows": [
+        {
+          "name": "start-session",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 144,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "pause",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 89,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "resume",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 86,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "add-food-two-items",
+          "targetTaps": 4,
+          "taps": 4,
+          "warmLocalMs": 505,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "move-table",
+          "targetTaps": 3,
+          "taps": 3,
+          "warmLocalMs": 355,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "checkout-cash",
+          "targetTaps": 3,
+          "taps": 3,
+          "warmLocalMs": 220,
+          "excludedInspectionMs": 67,
+          "targetMet": true
+        }
+      ],
+      "requests": [
+        {
+          "path": "/sessions/start",
+          "key": "626d6d730b72212775ef9ce6449c74e3"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "032e7faafcfb8b7fd3d2154719ff06a2"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "b9fd7b61c3f7bad3f3d21cbfb7238d4b"
+        },
+        {
+          "path": "/sessions/t1/send-saved-food",
+          "key": "b42a4d9a5c7d4b86b255ca171ff74449"
+        },
+        {
+          "path": "/sessions/transfer/t1",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout/t2",
+          "key": "e4013c490ff87943abaf8b937c8a503f"
+        }
+      ],
+      "passed": true,
+      "receipt": {
+        "sessionKey": "t1:ab8af57d28ee4f209acb7eef14f00e5a",
+        "total": 65,
+        "food": 60,
+        "method": "Cash",
+        "status": "paid"
+      },
+      "receiptContrast": [],
+      "ledger": {
+        "transactions": 1,
+        "payments": 1,
+        "credits": 0,
+        "open_sessions": 0,
+        "debt": 0
+      },
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "UPI",
+      "flows": [
+        {
+          "name": "start-session",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 124,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "pause",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 76,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "resume",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 94,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "add-food-two-items",
+          "targetTaps": 4,
+          "taps": 4,
+          "warmLocalMs": 450,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "move-table",
+          "targetTaps": 3,
+          "taps": 3,
+          "warmLocalMs": 351,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "checkout-upi",
+          "targetTaps": 4,
+          "taps": 4,
+          "warmLocalMs": 308,
+          "excludedInspectionMs": 59,
+          "targetMet": true
+        }
+      ],
+      "requests": [
+        {
+          "path": "/sessions/start",
+          "key": "6eb70c6a85716918b074eb8f74be48bb"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "6c6fd4e8f06cc6d6abc694a5319dfb5b"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "3147b0a83dd5eb3653da4015e22ddf19"
+        },
+        {
+          "path": "/sessions/t1/send-saved-food",
+          "key": "ccfb0c5100e1442fb008bb1faa03fa35"
+        },
+        {
+          "path": "/sessions/transfer/t1",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout/t2",
+          "key": "0d67f5c0e9b3e153ce4f3df8606ede03"
+        }
+      ],
+      "passed": true,
+      "receipt": {
+        "sessionKey": "t1:f9f2e9e80c5745dfb1777834606c836e",
+        "total": 65,
+        "food": 60,
+        "method": "UPI",
+        "status": "paid"
+      },
+      "receiptContrast": [],
+      "ledger": {
+        "transactions": 1,
+        "payments": 1,
+        "credits": 0,
+        "open_sessions": 0,
+        "debt": 0
+      },
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "Credit",
+      "flows": [
+        {
+          "name": "start-session",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 124,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "pause",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 91,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "resume",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 102,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "add-food-two-items",
+          "targetTaps": 4,
+          "taps": 4,
+          "warmLocalMs": 602,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "move-table",
+          "targetTaps": 3,
+          "taps": 3,
+          "warmLocalMs": 343,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "checkout-credit",
+          "targetTaps": 5,
+          "taps": 5,
+          "warmLocalMs": 564,
+          "excludedInspectionMs": 40,
+          "targetMet": true
+        }
+      ],
+      "requests": [
+        {
+          "path": "/sessions/start",
+          "key": "87d9e88aa10e04e5f1416f3bb32e87a9"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "e1329bb09dd73cb42bbce333c0cd238e"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "9a04f1b0184f059d5c8734b2962f4e8b"
+        },
+        {
+          "path": "/sessions/t1/send-saved-food",
+          "key": "4d12120e3e8942069cdc772e5eb10664"
+        },
+        {
+          "path": "/sessions/transfer/t1",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout/t2",
+          "key": "e7ab55ddb04d0f7c555adf1d20304a52"
+        }
+      ],
+      "passed": true,
+      "receipt": {
+        "sessionKey": "t1:3b50c2d828f54191b29392612956c0ad",
+        "total": 64,
+        "food": 60,
+        "method": "Credit",
+        "status": "credit"
+      },
+      "receiptContrast": [],
+      "ledger": {
+        "transactions": 1,
+        "payments": 0,
+        "credits": 1,
+        "open_sessions": 0,
+        "debt": 64
+      },
+      "overflow": 0
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "Cash",
+      "flows": [
+        {
+          "name": "start-session",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 113,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "pause",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 77,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "resume",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 72,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "add-food-two-items",
+          "targetTaps": 4,
+          "taps": 4,
+          "warmLocalMs": 477,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "move-table",
+          "targetTaps": 3,
+          "taps": 3,
+          "warmLocalMs": 376,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "checkout-cash",
+          "targetTaps": 3,
+          "taps": 3,
+          "warmLocalMs": 211,
+          "excludedInspectionMs": 59,
+          "targetMet": true
+        }
+      ],
+      "requests": [
+        {
+          "path": "/sessions/start",
+          "key": "574727afc3116168268dac4bc40a6fb1"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "f4fd0b4a6bd3bad0c00be7d9f3532f6c"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "9ce03164d4a306145d276b7b0e0bdfea"
+        },
+        {
+          "path": "/sessions/t1/send-saved-food",
+          "key": "8b3815ae0afe42328457c8949a259d71"
+        },
+        {
+          "path": "/sessions/transfer/t1",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout/t2",
+          "key": "864cff246518ba6584e0bf96cd3f0f54"
+        }
+      ],
+      "passed": true,
+      "receipt": {
+        "sessionKey": "t1:1b90c6f4ed454f1da89ca0de26393ade",
+        "total": 65,
+        "food": 60,
+        "method": "Cash",
+        "status": "paid"
+      },
+      "receiptContrast": [],
+      "ledger": {
+        "transactions": 1,
+        "payments": 1,
+        "credits": 0,
+        "open_sessions": 0,
+        "debt": 0
+      },
+      "overflow": 0
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "UPI",
+      "flows": [
+        {
+          "name": "start-session",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 144,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "pause",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 77,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "resume",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 84,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "add-food-two-items",
+          "targetTaps": 4,
+          "taps": 4,
+          "warmLocalMs": 456,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "move-table",
+          "targetTaps": 3,
+          "taps": 3,
+          "warmLocalMs": 344,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "checkout-upi",
+          "targetTaps": 4,
+          "taps": 4,
+          "warmLocalMs": 275,
+          "excludedInspectionMs": 62,
+          "targetMet": true
+        }
+      ],
+      "requests": [
+        {
+          "path": "/sessions/start",
+          "key": "c0a6499cbf8bab1e14488c3a777ff0e0"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "f9121aed4b0e0955eae8c0d4d376f543"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "1d7aaf476868522f55ccc09ebace39aa"
+        },
+        {
+          "path": "/sessions/t1/send-saved-food",
+          "key": "e7c0a5b91033485181d5f8bf4a449334"
+        },
+        {
+          "path": "/sessions/transfer/t1",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout/t2",
+          "key": "cafb5292ddd616f8227e212ceb98b9a8"
+        }
+      ],
+      "passed": true,
+      "receipt": {
+        "sessionKey": "t1:a3869a2fa8464e72a3634f64061d4843",
+        "total": 65,
+        "food": 60,
+        "method": "UPI",
+        "status": "paid"
+      },
+      "receiptContrast": [],
+      "ledger": {
+        "transactions": 1,
+        "payments": 1,
+        "credits": 0,
+        "open_sessions": 0,
+        "debt": 0
+      },
+      "overflow": 0
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "Credit",
+      "flows": [
+        {
+          "name": "start-session",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 136,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "pause",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 78,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "resume",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 91,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "add-food-two-items",
+          "targetTaps": 4,
+          "taps": 4,
+          "warmLocalMs": 469,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "move-table",
+          "targetTaps": 3,
+          "taps": 3,
+          "warmLocalMs": 366,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "checkout-credit",
+          "targetTaps": 5,
+          "taps": 5,
+          "warmLocalMs": 528,
+          "excludedInspectionMs": 41,
+          "targetMet": true
+        }
+      ],
+      "requests": [
+        {
+          "path": "/sessions/start",
+          "key": "19bab7b1ab9c9795d5e1fea3aba87382"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "7ca06b72a68ce2a8cdcb45020085d57c"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "51c172a053b40a882e5d1e1cc0fdb1d7"
+        },
+        {
+          "path": "/sessions/t1/send-saved-food",
+          "key": "deca476968ec49039b322cb4eed242fd"
+        },
+        {
+          "path": "/sessions/transfer/t1",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout/t2",
+          "key": "037e7de2b59172e4ea12ba553ab52b6e"
+        }
+      ],
+      "passed": true,
+      "receipt": {
+        "sessionKey": "t1:ae0f42aa3913492e875866d76de75833",
+        "total": 64,
+        "food": 60,
+        "method": "Credit",
+        "status": "credit"
+      },
+      "receiptContrast": [],
+      "ledger": {
+        "transactions": 1,
+        "payments": 0,
+        "credits": 1,
+        "open_sessions": 0,
+        "debt": 64
+      },
+      "overflow": 0
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "Cash",
+      "flows": [
+        {
+          "name": "start-session",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 144,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "pause",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 79,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "resume",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 74,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "add-food-two-items",
+          "targetTaps": 4,
+          "taps": 4,
+          "warmLocalMs": 467,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "move-table",
+          "targetTaps": 3,
+          "taps": 3,
+          "warmLocalMs": 337,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "checkout-cash",
+          "targetTaps": 3,
+          "taps": 3,
+          "warmLocalMs": 248,
+          "excludedInspectionMs": 38,
+          "targetMet": true
+        }
+      ],
+      "requests": [
+        {
+          "path": "/sessions/start",
+          "key": "dbf55aa5c6845d26b81993af8e169aa0"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "f30ce500b16e4f8e3929c8c3e9610261"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "460366944ccfc5e9de64c365fc948019"
+        },
+        {
+          "path": "/sessions/t1/send-saved-food",
+          "key": "3ea30a7ced1948dc8af03359f17493ee"
+        },
+        {
+          "path": "/sessions/transfer/t1",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout/t2",
+          "key": "8c3487cfabe7ca9e4edeeebdf46e264c"
+        }
+      ],
+      "passed": true,
+      "receipt": {
+        "sessionKey": "t1:cefe45e8d7c24feaa01563c3c2c25983",
+        "total": 65,
+        "food": 60,
+        "method": "Cash",
+        "status": "paid"
+      },
+      "receiptContrast": [],
+      "ledger": {
+        "transactions": 1,
+        "payments": 1,
+        "credits": 0,
+        "open_sessions": 0,
+        "debt": 0
+      },
+      "overflow": 0
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "UPI",
+      "flows": [
+        {
+          "name": "start-session",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 126,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "pause",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 81,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "resume",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 71,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "add-food-two-items",
+          "targetTaps": 4,
+          "taps": 4,
+          "warmLocalMs": 476,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "move-table",
+          "targetTaps": 3,
+          "taps": 3,
+          "warmLocalMs": 348,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "checkout-upi",
+          "targetTaps": 4,
+          "taps": 4,
+          "warmLocalMs": 315,
+          "excludedInspectionMs": 56,
+          "targetMet": true
+        }
+      ],
+      "requests": [
+        {
+          "path": "/sessions/start",
+          "key": "09aee009def0fd08c1bf7e45f6a61e99"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "a6b56ea0c2379cfc8334327e1b5318b6"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "98700d5b823e416f657351b9c0eaf4c8"
+        },
+        {
+          "path": "/sessions/t1/send-saved-food",
+          "key": "416c92deecf44d3297bc99f34a284e33"
+        },
+        {
+          "path": "/sessions/transfer/t1",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout/t2",
+          "key": "02c5e05910599e843c37625ecee96afb"
+        }
+      ],
+      "passed": true,
+      "receipt": {
+        "sessionKey": "t1:1d517d3bf91e458b9af68d6b2d49e3b8",
+        "total": 65,
+        "food": 60,
+        "method": "UPI",
+        "status": "paid"
+      },
+      "receiptContrast": [],
+      "ledger": {
+        "transactions": 1,
+        "payments": 1,
+        "credits": 0,
+        "open_sessions": 0,
+        "debt": 0
+      },
+      "overflow": 0
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "Credit",
+      "flows": [
+        {
+          "name": "start-session",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 124,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "pause",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 78,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "resume",
+          "targetTaps": 1,
+          "taps": 1,
+          "warmLocalMs": 76,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "add-food-two-items",
+          "targetTaps": 4,
+          "taps": 4,
+          "warmLocalMs": 440,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "move-table",
+          "targetTaps": 3,
+          "taps": 3,
+          "warmLocalMs": 348,
+          "excludedInspectionMs": 0,
+          "targetMet": true
+        },
+        {
+          "name": "checkout-credit",
+          "targetTaps": 5,
+          "taps": 5,
+          "warmLocalMs": 557,
+          "excludedInspectionMs": 59,
+          "targetMet": true
+        }
+      ],
+      "requests": [
+        {
+          "path": "/sessions/start",
+          "key": "5f784d2cb2ad1ac7ad7d39b5fb76f840"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "05e8227b039da51acd9e5f6eb2766e02"
+        },
+        {
+          "path": "/sessions/pause/t1",
+          "key": "73dcf5532391ed780b69c38866c8b452"
+        },
+        {
+          "path": "/sessions/t1/send-saved-food",
+          "key": "63eae2aff94d4b6685b83137167c8ec0"
+        },
+        {
+          "path": "/sessions/transfer/t1",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout-preview/t2",
+          "key": null
+        },
+        {
+          "path": "/sessions/checkout/t2",
+          "key": "d63e4caf4d3dab2e5553e1e91a9be4d9"
+        }
+      ],
+      "passed": true,
+      "receipt": {
+        "sessionKey": "t1:58d97dc9690949d0a4b155b50573faa8",
+        "total": 64,
+        "food": 60,
+        "method": "Credit",
+        "status": "credit"
+      },
+      "receiptContrast": [],
+      "ledger": {
+        "transactions": 1,
+        "payments": 0,
+        "credits": 1,
+        "open_sessions": 0,
+        "debt": 64
+      },
+      "overflow": 0
+    }
+  ],
+  "errors": [],
+  "apiTimings": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "Cash",
+      "path": "/sessions/start",
+      "responseEndMs": 49.698
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "Cash",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 16.284
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "Cash",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 15.616
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "Cash",
+      "path": "/sessions/t1/send-saved-food",
+      "responseEndMs": 15.129
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "Cash",
+      "path": "/sessions/transfer/t1",
+      "responseEndMs": 10.796
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "Cash",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 11.23
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "Cash",
+      "path": "/sessions/checkout/t2",
+      "responseEndMs": 14.879
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "UPI",
+      "path": "/sessions/start",
+      "responseEndMs": 19.284
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "UPI",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 15.278
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "UPI",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 20.485
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "UPI",
+      "path": "/sessions/t1/send-saved-food",
+      "responseEndMs": 10.542
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "UPI",
+      "path": "/sessions/transfer/t1",
+      "responseEndMs": 10.894
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "UPI",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 18.395
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "UPI",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 10.116
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "UPI",
+      "path": "/sessions/checkout/t2",
+      "responseEndMs": 13.699
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/start",
+      "responseEndMs": 27.281
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 18.557
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 20.705
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/t1/send-saved-food",
+      "responseEndMs": 11.121
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/transfer/t1",
+      "responseEndMs": 11.362
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 17.021
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 8.887
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 11.05
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/checkout/t2",
+      "responseEndMs": 15.685
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "Cash",
+      "path": "/sessions/start",
+      "responseEndMs": 13.684
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "Cash",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 11.949
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "Cash",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 11.571
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "Cash",
+      "path": "/sessions/t1/send-saved-food",
+      "responseEndMs": 11.028
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "Cash",
+      "path": "/sessions/transfer/t1",
+      "responseEndMs": 10.662
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "Cash",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 19.977
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "Cash",
+      "path": "/sessions/checkout/t2",
+      "responseEndMs": 13.894
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "UPI",
+      "path": "/sessions/start",
+      "responseEndMs": 14.886
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "UPI",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 11.486
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "UPI",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 10.794
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "UPI",
+      "path": "/sessions/t1/send-saved-food",
+      "responseEndMs": 11.048
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "UPI",
+      "path": "/sessions/transfer/t1",
+      "responseEndMs": 11.893
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "UPI",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 8.82
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "UPI",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 16.031
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "UPI",
+      "path": "/sessions/checkout/t2",
+      "responseEndMs": 22.236
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/start",
+      "responseEndMs": 16.965
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 13.249
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 16.938
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/t1/send-saved-food",
+      "responseEndMs": 10.918
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/transfer/t1",
+      "responseEndMs": 10.297
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 16.674
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 8.935
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 14.088
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/checkout/t2",
+      "responseEndMs": 15.497
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "Cash",
+      "path": "/sessions/start",
+      "responseEndMs": 18.299
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "Cash",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 13.198
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "Cash",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 12.719
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "Cash",
+      "path": "/sessions/t1/send-saved-food",
+      "responseEndMs": 10.871
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "Cash",
+      "path": "/sessions/transfer/t1",
+      "responseEndMs": 10.483
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "Cash",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 16.585
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "Cash",
+      "path": "/sessions/checkout/t2",
+      "responseEndMs": 15.773
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "UPI",
+      "path": "/sessions/start",
+      "responseEndMs": 23.68
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "UPI",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 15.447
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "UPI",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 17.635
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "UPI",
+      "path": "/sessions/t1/send-saved-food",
+      "responseEndMs": 11.153
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "UPI",
+      "path": "/sessions/transfer/t1",
+      "responseEndMs": 10.68
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "UPI",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 12.361
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "UPI",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 11.544
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "UPI",
+      "path": "/sessions/checkout/t2",
+      "responseEndMs": 15.655
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/start",
+      "responseEndMs": 15.079
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 11.846
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 10.757
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/t1/send-saved-food",
+      "responseEndMs": 10.9
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/transfer/t1",
+      "responseEndMs": 12.283
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 16.847
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 9.26
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 10.357
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/checkout/t2",
+      "responseEndMs": 16.044
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "Cash",
+      "path": "/sessions/start",
+      "responseEndMs": 19.813
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "Cash",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 11.849
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "Cash",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 17.336
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "Cash",
+      "path": "/sessions/t1/send-saved-food",
+      "responseEndMs": 11
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "Cash",
+      "path": "/sessions/transfer/t1",
+      "responseEndMs": 10.362
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "Cash",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 17.146
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "Cash",
+      "path": "/sessions/checkout/t2",
+      "responseEndMs": 15.776
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "UPI",
+      "path": "/sessions/start",
+      "responseEndMs": 15.184
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "UPI",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 13.944
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "UPI",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 24.189
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "UPI",
+      "path": "/sessions/t1/send-saved-food",
+      "responseEndMs": 11.61
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "UPI",
+      "path": "/sessions/transfer/t1",
+      "responseEndMs": 14.284
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "UPI",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 15.205
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "UPI",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 9.856
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "UPI",
+      "path": "/sessions/checkout/t2",
+      "responseEndMs": 14.33
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/start",
+      "responseEndMs": 14.706
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 18.134
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 33.327
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/t1/send-saved-food",
+      "responseEndMs": 17.722
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/transfer/t1",
+      "responseEndMs": 10.481
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 17.915
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 8.558
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 11.026
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/checkout/t2",
+      "responseEndMs": 15.582
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "Cash",
+      "path": "/sessions/start",
+      "responseEndMs": 15.857
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "Cash",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 11.813
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "Cash",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 10.36
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "Cash",
+      "path": "/sessions/t1/send-saved-food",
+      "responseEndMs": 14.46
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "Cash",
+      "path": "/sessions/transfer/t1",
+      "responseEndMs": 10.486
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "Cash",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 17.542
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "Cash",
+      "path": "/sessions/checkout/t2",
+      "responseEndMs": 14.686
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "UPI",
+      "path": "/sessions/start",
+      "responseEndMs": 27.651
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "UPI",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 14.055
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "UPI",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 20.983
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "UPI",
+      "path": "/sessions/t1/send-saved-food",
+      "responseEndMs": 11.038
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "UPI",
+      "path": "/sessions/transfer/t1",
+      "responseEndMs": 10.185
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "UPI",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 16.203
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "UPI",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 9.485
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "UPI",
+      "path": "/sessions/checkout/t2",
+      "responseEndMs": 13.719
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/start",
+      "responseEndMs": 19.041
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 13.535
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 17.508
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/t1/send-saved-food",
+      "responseEndMs": 11.299
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/transfer/t1",
+      "responseEndMs": 11.211
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 15.349
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 8.363
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 10.366
+    },
+    {
+      "width": 414,
+      "theme": "light",
+      "method": "Credit",
+      "path": "/sessions/checkout/t2",
+      "responseEndMs": 19.675
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "Cash",
+      "path": "/sessions/start",
+      "responseEndMs": 16.547
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "Cash",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 12.321
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "Cash",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 10.775
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "Cash",
+      "path": "/sessions/t1/send-saved-food",
+      "responseEndMs": 10.727
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "Cash",
+      "path": "/sessions/transfer/t1",
+      "responseEndMs": 10.909
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "Cash",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 16.718
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "Cash",
+      "path": "/sessions/checkout/t2",
+      "responseEndMs": 15.977
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "UPI",
+      "path": "/sessions/start",
+      "responseEndMs": 14.366
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "UPI",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 12.233
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "UPI",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 10.63
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "UPI",
+      "path": "/sessions/t1/send-saved-food",
+      "responseEndMs": 10.922
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "UPI",
+      "path": "/sessions/transfer/t1",
+      "responseEndMs": 11.729
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "UPI",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 20.113
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "UPI",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 10.357
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "UPI",
+      "path": "/sessions/checkout/t2",
+      "responseEndMs": 18.733
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/start",
+      "responseEndMs": 14.135
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 12.738
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/pause/t1",
+      "responseEndMs": 11.457
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/t1/send-saved-food",
+      "responseEndMs": 11.162
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/transfer/t1",
+      "responseEndMs": 14.633
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 21.259
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 8.898
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/checkout-preview/t2",
+      "responseEndMs": 11.289
+    },
+    {
+      "width": 414,
+      "theme": "dark",
+      "method": "Credit",
+      "path": "/sessions/checkout/t2",
+      "responseEndMs": 15.314
+    }
+  ],
+  "cleanup": {
+    "scope": "Disposable local Phase 3/6 QA only",
+    "mode": "cleanup",
+    "rows": {
+      "active_sessions": 0,
+      "audit_logs": 0,
+      "bookings": 0,
+      "challenges": 0,
+      "closed_session_frames": 0,
+      "club_profile": 0,
+      "day_closes": 0,
+      "food_only_orders": 0,
+      "members": 0,
+      "menu_items": 0,
+      "mutation_receipts": 0,
+      "order_tickets": 0,
+      "peak_hour_rates": 0,
+      "revoked_tokens": 0,
+      "security_controls": 0,
+      "session_alerts": 0,
+      "session_events": 0,
+      "session_frames": 0,
+      "session_weekly_summaries": 0,
+      "settings": 0,
+      "staff_role_settings": 0,
+      "table_maintenance": 0,
+      "tournament_matches": 0,
+      "tournament_players": 0,
+      "tournaments": 0,
+      "transactions": 0,
+      "waitlist_entries": 0,
+      "credit_ledger": 0,
+      "payments": 0
+    },
+    "totalRows": 0
+  }
+}

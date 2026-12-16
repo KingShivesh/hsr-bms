@@ -1,0 +1,14 @@
+{"name":"fresh-postgres-import","exitCode":0,"durationMs":7579,"tests":0}
+{"name":"test_database_reliability.py","exitCode":0,"durationMs":36771,"tests":10}
+{"name":"test_session_engine.py","exitCode":0,"durationMs":6574,"tests":34}
+{"name":"test_full_stack.py","exitCode":0,"durationMs":33738,"tests":16}
+{"name":"test_session_controls.py","exitCode":0,"durationMs":4808,"tests":16}
+{"name":"test_session_food_credit.py","exitCode":0,"durationMs":7299,"tests":29}
+{"name":"test_identity_migrations.py","exitCode":0,"durationMs":488,"tests":1}
+{"name":"test_product_shell.py","exitCode":0,"durationMs":1980,"tests":10}
+{"name":"test_money_integrity.py","exitCode":0,"durationMs":4095,"tests":26}
+{"name":"test_floor_display.py","exitCode":0,"durationMs":1622,"tests":6}
+{"name":"test_fast_ordering.py","exitCode":0,"durationMs":2666,"tests":15}
+{"name":"test_fast_checkout.py","exitCode":0,"durationMs":3085,"tests":12}
+{"name":"test_order_recovery.py","exitCode":0,"durationMs":1789,"tests":9}
+{"name":"postgres-soak","exitCode":0,"durationMs":6002,"tests":0,"result":"PASS","requests":87}

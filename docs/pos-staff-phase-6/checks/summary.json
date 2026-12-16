@@ -1,0 +1,152 @@
+{
+  "source": "ab7ecd992f0f3fa2280e33194077cf649c273ee6",
+  "staffTesting": "Pending actual staff timings; no human participants or physical-phone testing claimed",
+  "sessionCycles": {
+    "requested": 18,
+    "passed": 18,
+    "errors": [],
+    "cleanup": 0
+  },
+  "flows": [
+    {
+      "name": "start-session",
+      "samples": 18,
+      "taps": [
+        1
+      ],
+      "target": 1,
+      "medianWarmLocalMs": 135.5,
+      "minMs": 101,
+      "maxMs": 192,
+      "allTargetsMet": true
+    },
+    {
+      "name": "pause",
+      "samples": 18,
+      "taps": [
+        1
+      ],
+      "target": 1,
+      "medianWarmLocalMs": 80,
+      "minMs": 76,
+      "maxMs": 100,
+      "allTargetsMet": true
+    },
+    {
+      "name": "resume",
+      "samples": 18,
+      "taps": [
+        1
+      ],
+      "target": 1,
+      "medianWarmLocalMs": 84,
+      "minMs": 69,
+      "maxMs": 102,
+      "allTargetsMet": true
+    },
+    {
+      "name": "add-food-two-items",
+      "samples": 18,
+      "taps": [
+        4
+      ],
+      "target": 4,
+      "medianWarmLocalMs": 468,
+      "minMs": 440,
+      "maxMs": 602,
+      "allTargetsMet": true
+    },
+    {
+      "name": "move-table",
+      "samples": 18,
+      "taps": [
+        3
+      ],
+      "target": 3,
+      "medianWarmLocalMs": 354.5,
+      "minMs": 337,
+      "maxMs": 417,
+      "allTargetsMet": true
+    },
+    {
+      "name": "checkout-cash",
+      "samples": 6,
+      "taps": [
+        3
+      ],
+      "target": 3,
+      "medianWarmLocalMs": 215.5,
+      "minMs": 186,
+      "maxMs": 251,
+      "allTargetsMet": true
+    },
+    {
+      "name": "checkout-upi",
+      "samples": 6,
+      "taps": [
+        4
+      ],
+      "target": 4,
+      "medianWarmLocalMs": 287.5,
+      "minMs": 275,
+      "maxMs": 315,
+      "allTargetsMet": true
+    },
+    {
+      "name": "checkout-credit",
+      "samples": 6,
+      "taps": [
+        5
+      ],
+      "target": 5,
+      "medianWarmLocalMs": 532.5,
+      "minMs": 519,
+      "maxMs": 564,
+      "allTargetsMet": true
+    }
+  ],
+  "apiTimings": [
+    {
+      "path": "/sessions/start",
+      "samples": 18,
+      "medianMs": 16.8,
+      "minMs": 13.7,
+      "maxMs": 49.7
+    },
+    {
+      "path": "/sessions/pause/t1",
+      "samples": 36,
+      "medianMs": 13.4,
+      "minMs": 10.4,
+      "maxMs": 33.3
+    },
+    {
+      "path": "/sessions/t1/send-saved-food",
+      "samples": 18,
+      "medianMs": 11,
+      "minMs": 10.5,
+      "maxMs": 17.7
+    },
+    {
+      "path": "/sessions/transfer/t1",
+      "samples": 18,
+      "medianMs": 10.8,
+      "minMs": 10.2,
+      "maxMs": 14.6
+    },
+    {
+      "path": "/sessions/checkout-preview/t2",
+      "samples": 36,
+      "medianMs": 12,
+      "minMs": 8.4,
+      "maxMs": 21.3
+    },
+    {
+      "path": "/sessions/checkout/t2",
+      "samples": 18,
+      "medianMs": 15.6,
+      "minMs": 13.7,
+      "maxMs": 22.2
+    }
+  ]
+}

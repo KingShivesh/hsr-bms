@@ -1,0 +1,22 @@
+{"flows":3,"captures":6,"feedback":[51,46.7,45.4],"checks":[],"error":"browserContext.newPage: Executable doesn't exist at /Users/shivanshgupta/Library/Caches/ms-playwright/ffmpeg-1013/ffmpeg-mac\n╔═════════════════════════════════════════════════════════════════╗\n║ Video rendering requires ffmpeg binary.                         ║\n║ Downloading it will not affect any of the system-wide settings. ║\n║ Please run the following command:                               ║\n║                                                                 ║\n║     npx playwright install ffmpeg                               ║\n║                                                                 ║\n║ <3 Playwright Team                                              ║\n╚═════════════════════════════════════════════════════════════════╝\n    at session (/private/tmp/hsr-pos-flow-audit/frontend/scripts/test-fast-checkout.mjs:24:25)\n    at async file:///private/tmp/hsr-pos-flow-audit/frontend/scripts/test-fast-checkout.mjs:46:20","cleanup":0}
+node:internal/modules/run_main:105
+    triggerUncaughtException(
+    ^
+
+browserContext.newPage: Executable doesn't exist at /Users/shivanshgupta/Library/Caches/ms-playwright/ffmpeg-1013/ffmpeg-mac
+╔═════════════════════════════════════════════════════════════════╗
+║ Video rendering requires ffmpeg binary.                         ║
+║ Downloading it will not affect any of the system-wide settings. ║
+║ Please run the following command:                               ║
+║                                                                 ║
+║     npx playwright install ffmpeg                               ║
+║                                                                 ║
+║ <3 Playwright Team                                              ║
+╚═════════════════════════════════════════════════════════════════╝
+    at session (/private/tmp/hsr-pos-flow-audit/frontend/scripts/test-fast-checkout.mjs:24:25)
+    at async file:///private/tmp/hsr-pos-flow-audit/frontend/scripts/test-fast-checkout.mjs:46:20 {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v24.4.1

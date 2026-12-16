@@ -1,0 +1,56 @@
+/private/tmp/hsr-pos6-parity-venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_business_cutoff_future_and_old_submissions_reject (__main__.OrderRecoveryTests.test_business_cutoff_future_and_old_submissions_reject) ... INFO:hsr-bms:request_id=a1fd6f8c-6988-4c82-b412-921ff47299fe method=POST path=/food/send-saved status=409 duration_ms=58
+INFO:httpx:HTTP Request: POST http://testserver/food/send-saved "HTTP/1.1 409 Conflict"
+INFO:hsr-bms:request_id=17f3499e-2ed6-4e25-96f3-210a72556a5f method=POST path=/food/send-saved status=409 duration_ms=11
+INFO:httpx:HTTP Request: POST http://testserver/food/send-saved "HTTP/1.1 409 Conflict"
+INFO:hsr-bms:request_id=18cc3e86-a7b1-4ea2-bb8a-949c897a5873 method=POST path=/food/send-saved status=409 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/food/send-saved "HTTP/1.1 409 Conflict"
+ok
+test_counter_replay_before_price_and_business_day_guards (__main__.OrderRecoveryTests.test_counter_replay_before_price_and_business_day_guards) ... INFO:hsr-bms:request_id=503155c1-7c1d-4c74-84d4-ba0dfa0f96b4 method=POST path=/food/send-saved status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/food/send-saved "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=e8eb3bb1-9ef4-41fa-a29c-dba421af6994 method=POST path=/food/send-saved status=200 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/food/send-saved "HTTP/1.1 200 OK"
+ok
+test_legacy_fingerprint_still_replays_with_default_optional_fields (__main__.OrderRecoveryTests.test_legacy_fingerprint_still_replays_with_default_optional_fields) ... INFO:hsr-bms:request_id=3c99d315-4812-4352-b34f-6278a9048cbd method=POST path=/food/send status=200 duration_ms=14
+INFO:httpx:HTTP Request: POST http://testserver/food/send "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=8fefe5b1-904c-4260-90fd-0e84e21f5abc method=POST path=/food/send status=200 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/food/send "HTTP/1.1 200 OK"
+ok
+test_price_change_rejects_without_records (__main__.OrderRecoveryTests.test_price_change_rejects_without_records) ... INFO:hsr-bms:request_id=d07b4a4d-10b8-4e58-9d18-54ad4f3d5ca0 method=POST path=/food/send-saved status=409 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/food/send-saved "HTTP/1.1 409 Conflict"
+ok
+test_protocol_advertised (__main__.OrderRecoveryTests.test_protocol_advertised) ... INFO:hsr-bms:request_id=e5de996e-127c-447c-afd5-27a3128955bd method=GET path=/ready status=200 duration_ms=16
+INFO:httpx:HTTP Request: GET http://testserver/ready "HTTP/1.1 200 OK"
+ok
+test_saved_endpoints_require_both_safety_fields (__main__.OrderRecoveryTests.test_saved_endpoints_require_both_safety_fields) ... INFO:hsr-bms:request_id=4e7fc196-2411-425f-a09b-1291595f8fad method=POST path=/food/send-saved status=428 duration_ms=7
+INFO:httpx:HTTP Request: POST http://testserver/food/send-saved "HTTP/1.1 428 Precondition Required"
+INFO:hsr-bms:request_id=c345ab0c-cc95-401b-b711-7681358e4f8a method=POST path=/sessions/t1/send-saved-food status=428 duration_ms=9
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/send-saved-food "HTTP/1.1 428 Precondition Required"
+ok
+test_stale_tab_cannot_turn_old_draft_into_a_new_sale (__main__.OrderRecoveryTests.test_stale_tab_cannot_turn_old_draft_into_a_new_sale) ... INFO:hsr-bms:request_id=17ce869a-2394-425d-8188-3c9fe05c6944 method=POST path=/food/send-saved status=200 duration_ms=13
+INFO:httpx:HTTP Request: POST http://testserver/food/send-saved "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=7d50bf0d-4b94-4fda-b815-62d87da88e67 method=POST path=/food/send-saved status=409 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/food/send-saved "HTTP/1.1 409 Conflict"
+ok
+test_table_guard_rolls_back_all_appended_lines (__main__.OrderRecoveryTests.test_table_guard_rolls_back_all_appended_lines) ... INFO:hsr-bms:request_id=0c54733c-5f88-4451-8bbb-fd09fdea4b4e method=POST path=/sessions/start status=200 duration_ms=22
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=5f294dff-23eb-4191-b3d8-907d31156809 method=POST path=/sessions/t1/send-saved-food status=409 duration_ms=12
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/send-saved-food "HTTP/1.1 409 Conflict"
+ok
+test_table_replay_is_bound_to_original_session_and_one_ticket (__main__.OrderRecoveryTests.test_table_replay_is_bound_to_original_session_and_one_ticket) ... INFO:hsr-bms:request_id=ca5ba242-e103-4087-b23c-6e89c448cfd6 method=POST path=/sessions/start status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=b47c168a-ecf7-468d-bff8-2434aee01765 method=POST path=/sessions/t1/send-saved-food status=200 duration_ms=19
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/send-saved-food "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=474b43e6-273e-4ba2-b7d0-c3a57846d809 method=POST path=/sessions/t1/send-saved-food status=200 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/send-saved-food "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=980b7c65-0578-479e-ab24-f8d1a5c7362e method=POST path=/sessions/t1/send-saved-food status=200 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/send-saved-food "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=ff0ad2fe-2525-435e-b504-b2690747d0bc method=POST path=/sessions/t2/send-saved-food status=409 duration_ms=13
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t2/send-saved-food "HTTP/1.1 409 Conflict"
+ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.745s
+
+OK
