@@ -1,19 +1,17 @@
-import { Card as HsrCard, Panel as HsrPanel } from "../../components/ui/index.js";
-import { Icon as HsrIcon, Button as HsrButton, Input as HsrInput, Select as HsrSelect, Textarea as HsrTextarea, EmptyState, Button, MetricCard, Modal } from "../../components/ui/index.js";
+import { Button as HsrButton, Input as HsrInput, Select as HsrSelect, Textarea as HsrTextarea, EmptyState, Button, Modal } from "../../components/ui/index.js";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useCachedState, hasCachedState } from "../../hooks/useCachedState.js";
 import {
   cancelBooking,
   createBooking,
   getBookings,
-  getTableState,
   restoreBooking,
   startSession,
 } from "../../api/index.js";
 import RetryNotice from "../../components/RetryNotice.jsx";
 import { useToast } from "../../components/toastContext.js";
 import { HSR_TABLES, getTableRate } from "../../config/hsrTables.js";
-import { getTableStatus } from "../../config/tableStatus.js";
+import { seatingTargets } from "../live-floor/seating.js";
 import { useRealtimeSubscription } from "../../realtime/useRealtimeSubscription.js";
 import { useSearchParams } from "react-router-dom";
 import { formatDateTime } from "../../utils/format.js";
@@ -169,11 +167,10 @@ function BookingModal({ form, setForm, saving, onClose, onSubmit, error }) {
   );
 }
 
-export default function BookingsPage({ onNavigate }) {
+export default function BookingsPage({ tables = [], onFloorChanged, onInspectTable }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const { showToast } = useToast();
   const [bookings, setBookings] = useCachedState("bookings", []);
-  const [tableState, setTableState] = useCachedState("bookings-tables", []);
   const [loading, setLoading] = useState(() => !hasCachedState("bookings"));
   const [error, setError] = useState("");
   const [filter, setFilter] = useState("booked");
@@ -188,15 +185,14 @@ export default function BookingsPage({ onNavigate }) {
     if (showLoading && !hasCachedState("bookings")) setLoading(true);
     setError("");
     try {
-      const [bookingRes, tableRes] = await Promise.all([getBookings(), getTableState()]);
+      const bookingRes = await getBookings();
       setBookings(asArray(bookingRes.data));
-      setTableState(asArray(tableRes.data?.tables || tableRes.data));
     } catch (err) {
       setError(err.userMessage || "Bookings could not load.");
     } finally {
       if (showLoading) setLoading(false);
     }
-  }, [setBookings, setTableState]);
+  }, [setBookings]);
 
   useEffect(() => {
     loadBookings({ showLoading: true });
@@ -240,12 +236,6 @@ export default function BookingsPage({ onNavigate }) {
     return () => window.removeEventListener("bookings:new", handleNewBookingRequest);
   }, []);
 
-  const booked = bookings.filter((booking) => booking.status === "booked");
-  const missed = bookings.filter((booking) => booking.status === "missed");
-  const nextHour = booked.filter((booking) => {
-    const time = new Date(booking.booking_time).getTime();
-    return Number.isFinite(time) && time >= Date.now() && time <= Date.now() + 60 * 60 * 1000;
-  });
   const visibleBookings = useMemo(() => {
     const cleanQuery = query.trim().toLowerCase();
     return bookings
@@ -258,31 +248,9 @@ export default function BookingsPage({ onNavigate }) {
       .sort((a, b) => new Date(a.booking_time).getTime() - new Date(b.booking_time).getTime());
   }, [bookings, filter, query]);
 
-  const tableBookings = HSR_TABLES.map((table) => ({
-    table,
-    state: tableState.find((row) => String(row.id || row.table_id || "").toLowerCase() === table.id),
-    bookings: booked.filter((booking) => String(booking.table_id || "").toLowerCase() === table.id),
-  }));
-
-  function tableAvailability(table, state) {
-    return getTableStatus({
-      session: state?.session,
-      maintenance: state?.maintenance,
-    });
-  }
-
   function targetForBooking(booking) {
-    const requestedId = String(booking.table_id || "").toLowerCase();
-    const requestedType = String(booking.table_type || "ANY").toUpperCase();
-    const candidates = HSR_TABLES
-      .filter((table) => requestedId && requestedId !== "any" ? table.id === requestedId : true)
-      .filter((table) => requestedType === "ANY" || table.type === requestedType)
-      .map((table) => ({
-        table,
-        state: tableState.find((row) => String(row.id || row.table_id || "").toLowerCase() === table.id),
-      }))
-      .filter(row => row.state);
-    return candidates.find(({ table, state }) => tableAvailability(table, state).key === "available") || null;
+    if (error || booking.status !== "booked" || booking.pending) return null;
+    return seatingTargets(tables, { ...booking, booking_id: booking.id })[0] || null;
   }
 
   async function submitBooking(event) {
@@ -297,6 +265,7 @@ export default function BookingsPage({ onNavigate }) {
       setForm(defaultForm());
       setShowModal(false);
       await loadBookings();
+      await onFloorChanged?.();
     } catch (err) {
       setBookings(current => current.filter(row => row.id !== pendingId));
       setFormError(err.userMessage || "Could not create booking");
@@ -320,6 +289,7 @@ export default function BookingsPage({ onNavigate }) {
             await restoreBooking(booking.id);
             showToast("Booking restored", "success");
             await loadBookings();
+            await onFloorChanged?.();
           } catch (err) {
             showToast(err.response?.data?.detail || err.userMessage || "Could not restore booking", "error");
           } finally {
@@ -328,6 +298,7 @@ export default function BookingsPage({ onNavigate }) {
         },
       });
       await loadBookings();
+      await onFloorChanged?.();
     } catch (err) {
       setBookings(current => current.map(row => row.id === booking.id ? booking : row));
       showToast(err.response?.data?.detail || "Could not cancel booking", "error");
@@ -356,6 +327,8 @@ export default function BookingsPage({ onNavigate }) {
       );
       showToast(`${booking.customer_name} checked in to T${target.table.num}`, "success");
       await loadBookings();
+      await onFloorChanged?.();
+      onInspectTable?.(target.table.id);
     } catch (err) {
       showToast(err.response?.data?.detail || err.userMessage || "Could not check in booking", "error");
     } finally {
@@ -366,34 +339,12 @@ export default function BookingsPage({ onNavigate }) {
   if (loading) return <div data-realtime-state={realtimeState}><BookingSkeleton /></div>;
 
   return (
-    <section className="op2-page" data-realtime-state={realtimeState}>
+    <section className="op2-page floor-bookings" data-realtime-state={realtimeState} aria-label="Booking desk">
       {error && <RetryNotice message={error} detail="Booking data may be stale until this loads." onRetry={() => loadBookings({ showLoading: true })} />}
 
-      <div className="op2-hero">
-        <div>
-          <span className="lf-eyebrow">Bookings</span>
-          <h1>Reservation desk</h1>
-          <p>Plan table commitments, protect peak hours and spot no-shows before they become counter confusion.</p>
-        </div>
-        <HsrButton native type="button" className="lf-primary-button" onClick={() => setShowModal(true)}>
-          <HsrIcon className="ti ti-calendar-plus" aria-hidden="true" />
-          New booking
-        </HsrButton>
-      </div>
-
-      <div className="op2-metric-grid">
-        <MetricCard label="Active bookings" value={booked.length} context={`${nextHour.length} due within 1 hour`} />
-        <MetricCard label="Tables covered" value={tableBookings.filter((row) => row.bookings.length).length} context={`of ${HSR_TABLES.length} tables`} />
-        <MetricCard label="Missed bookings" value={missed.length} context="needs review before close" />
-      </div>
-
-      <div className="navigation-context-actions"><Button icon="ti-layout-grid" variant="secondary" onClick={() => onNavigate?.("live-floor")}>View table availability on Floor</Button></div>
-      <HsrPanel as="section" className="op2-panel">
+      <Button icon="ti-calendar-plus" onClick={() => setShowModal(true)}>New booking</Button>
+      <section className="floor-booking-register" aria-label="Booking list">
         <div className="op2-panel-head">
-          <div>
-            <span className="lf-eyebrow">Register</span>
-            <h2>Booking list</h2>
-          </div>
           <div className="op2-controls">
             <HsrInput value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search booking..." aria-label="Search bookings" />
             {["booked", "missed", "all"].map((status) => (
@@ -413,15 +364,15 @@ export default function BookingsPage({ onNavigate }) {
                   <div>
                     <strong>{booking.customer_name}{booking.pending ? " · Saving…" : ""}</strong>
                     <span>{booking.phone || "No phone"} · {booking.table_id || "ANY"} · {booking.duration_mins || 60} min</span>
-                    <small>{target ? `Can seat at T${target.table.num} now` : "No matching free table right now"}</small>
+                    {booking.status === "booked" && <small>{target ? `Can seat at T${target.table.num} now` : "No matching free table right now"}</small>}
                   </div>
-                  <time>{shortDate(booking.booking_time)}</time>
+                  <time dateTime={booking.booking_time}>{shortDate(booking.booking_time)}</time>
                   <em data-status={booking.status}>{booking.status}</em>
                   <div className="op2-row-actions">
                     <HsrButton native
                       type="button"
                       className="lf-primary-button"
-                      disabled={busy === `checkin-${booking.id}` || booking.status !== "booked" || !target}
+                      disabled={!!busy || !target}
                       onClick={() => checkInBooking(booking)}
                     >
                       {busy === `checkin-${booking.id}` ? "Checking in..." : target ? `Check in T${target.table.num}` : "No table"}
@@ -429,7 +380,7 @@ export default function BookingsPage({ onNavigate }) {
                     <HsrButton native
                       type="button"
                       className="lf-danger-button"
-                      disabled={busy === `cancel-${booking.id}` || booking.status !== "booked"}
+                      disabled={!!busy || booking.pending || booking.status !== "booked"}
                       onClick={() => cancelExistingBooking(booking)}
                     >
                       {busy === `cancel-${booking.id}` ? "Cancelling..." : "Cancel Booking"}
@@ -453,7 +404,7 @@ export default function BookingsPage({ onNavigate }) {
             )}
           />
         )}
-      </HsrPanel>
+      </section>
 
       {showModal && (
         <BookingModal

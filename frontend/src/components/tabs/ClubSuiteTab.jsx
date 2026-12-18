@@ -27,7 +27,7 @@ import {
   updateMenuItem,
 } from "../../api/index.js";
 import { HSR_TABLES } from "../../config/hsrTables.js";
-import { getTableStatus, TABLE_STATUS } from "../../config/tableStatus.js";
+import { getTableStatus } from "../../config/tableStatus.js";
 import { MetricCard } from "../ui/index.js";
 import { useToast } from "../toastContext.js";
 import { useConfirm } from "../confirmContext.js";
@@ -35,6 +35,7 @@ import { useRealtimeSubscription } from "../../realtime/useRealtimeSubscription.
 import RetryNotice from "../RetryNotice.jsx";
 import { readableFloorSnapshot } from "../../features/live-floor/floorData.js";
 import { Activity } from "../../product/ProductSettings.jsx";
+import { completeSeatingSnapshot, seatingTargets } from "../../features/live-floor/seating.js";
 
 function money(value = 0) { return polishCurrency(value); }
 
@@ -100,7 +101,8 @@ function menuItemRestorePayload(item = {}) {
   };
 }
 
-function Section({ eyebrow, title, action, children }) {
+function Section({ eyebrow, title, action, children, unframed = false }) {
+  if (unframed) return <section className="floor-queue-section" aria-label={title}>{children}</section>;
   return (
     <HsrPanel as="section" className="cf-panel">
       <div className="cf-section-head">
@@ -247,7 +249,7 @@ function RowList({ rows, emptyTitle = "Nothing pending", emptyDetail = "New acti
   );
 }
 
-function WaitlistView({ waitlist, bookings, tableState, known, onRetry, actions, busy, activeAction, showToast, onNavigate }) {
+function WaitlistView({ waitlist, bookings, tableState, known, onRetry, actions, busy, activeAction, showToast, onNavigate, compact = false }) {
   const [showAdd, setShowAdd] = useState(false);
   const [seatTarget, setSeatTarget] = useState({});
   const [form, setForm] = useState({
@@ -259,7 +261,7 @@ function WaitlistView({ waitlist, bookings, tableState, known, onRetry, actions,
   });
   const missed = bookings.filter((booking) => booking.status === "missed");
   const upcoming = bookings.filter((booking) => booking.status === "booked");
-  const tableDataComplete = HSR_TABLES.every((table) => tableState.some((row) => String(row.id).toLowerCase() === table.id && Object.hasOwn(TABLE_STATUS, row.status_key)));
+  const tableDataComplete = completeSeatingSnapshot(tableState);
   const availableTables = tableDataComplete ? HSR_TABLES.filter(
     (table) => tableState.some(row => String(row.id).toLowerCase() === table.id && row.status_key === "available"),
   ) : [];
@@ -273,9 +275,10 @@ function WaitlistView({ waitlist, bookings, tableState, known, onRetry, actions,
   }
 
   async function seatEntry(entry) {
-    const recommended = availableTables.find(table => table.id === entry.recommended_table?.id);
-    const tableId = seatTarget[entry.id] || recommended?.id || availableTables[0]?.id || "";
-    if (!availableTables.some(table => table.id === tableId)) {
+    const eligibleTables = compact ? seatingTargets(tableState, { table_type: entry.preferred_type }).map(row => row.table) : availableTables;
+    const recommended = eligibleTables.find(table => table.id === entry.recommended_table?.id);
+    const tableId = seatTarget[entry.id] || recommended?.id || eligibleTables[0]?.id || "";
+    if (!eligibleTables.some(table => table.id === tableId)) {
       showToast("No available table to seat this customer.", "error");
       return;
     }
@@ -284,28 +287,30 @@ function WaitlistView({ waitlist, bookings, tableState, known, onRetry, actions,
 
   return (
     <div className="cf-page cf-page-queue">
-      <div className="cf-toolbar">
+      <div className={compact ? "floor-queue-toolbar" : "cf-toolbar"}>
         <div>
-          <strong>Queue desk</strong>
+          {!compact && <strong>Queue desk</strong>}
           <span>{tableDataComplete ? `${availableTables.length} tables available for seating` : "Table availability unavailable"}</span>
         </div>
         <ActionButton tone="primary" icon="ti-user-plus" onClick={() => setShowAdd(true)}>
           Add Walk-in Guest
         </ActionButton>
       </div>
-      <div className="cf-stat-grid">
+      {!compact && <div className="cf-stat-grid">
         <Stat label="Waiting" value={waitlist.length} />
         <Stat label="Upcoming Bookings" value={known.bookings ? upcoming.length : "—"} />
         <Stat label="Missed Bookings" value={known.bookings ? missed.length : "—"} />
-      </div>
+      </div>}
       <div className="cf-two-col">
-        <Section eyebrow="Queue" title="Walk-ins Waiting">
+        <Section eyebrow="Queue" title="Walk-ins Waiting" unframed={compact}>
           <RowList
             emptyIcon="ti-clock"
             emptyTitle="Ready for the next walk-in"
             emptyDetail="Add a waiting guest to keep their place in the queue."
             emptyAction={<Button icon="ti-user-plus" disabled={busy} onClick={() => setShowAdd(true)}>Add Walk-in Guest</Button>}
-            rows={waitlist.map((entry) => ({
+            rows={waitlist.map((entry) => {
+              const eligibleTables = compact ? seatingTargets(tableState, { table_type: entry.preferred_type }).map(row => row.table) : availableTables;
+              return ({
               id: `wait-${entry.id}`,
               icon: "ti-clock",
               title: `${entry.position == null ? "" : `${entry.position}. `}${entry.customer_name || "Name unavailable"}${entry.pending ? " · Saving…" : ""}`,
@@ -314,18 +319,18 @@ function WaitlistView({ waitlist, bookings, tableState, known, onRetry, actions,
                 <div className="cf-row-actions">
                   <HsrSelect
                     aria-label={`Table for ${entry.customer_name || "waiting guest"}`}
-                    value={seatTarget[entry.id] || availableTables.find(table => table.id === entry.recommended_table?.id)?.id || availableTables[0]?.id || ""}
+                    value={seatTarget[entry.id] || eligibleTables.find(table => table.id === entry.recommended_table?.id)?.id || eligibleTables[0]?.id || ""}
                     onChange={(event) => setSeatTarget((prev) => ({ ...prev, [entry.id]: event.target.value }))}
                     disabled={busy}
                   >
                     <option value="">Select table</option>
-                    {availableTables.map((table) => (
+                    {eligibleTables.map((table) => (
                       <option value={table.id} key={table.id}>
                         T{table.num} · {table.label}
                       </option>
                     ))}
                   </HsrSelect>
-                  <ActionButton tone="success" icon="ti-armchair" onClick={() => seatEntry(entry)} disabled={busy || !availableTables.length}>
+                  <ActionButton tone="success" icon="ti-armchair" onClick={() => seatEntry(entry)} disabled={busy || entry.pending || !eligibleTables.length}>
                     {activeAction === `wait-seat-${entry.id}` ? "Seating..." : "Seat"}
                   </ActionButton>
                   <ActionButton tone="danger" icon="ti-x" onClick={() => actions.cancelWaitlist(entry.id)} disabled={busy}>
@@ -333,13 +338,13 @@ function WaitlistView({ waitlist, bookings, tableState, known, onRetry, actions,
                   </ActionButton>
                 </div>
               ),
-            }))}
+            }); })}
           />
         </Section>
-        <Section eyebrow="Bookings" title="Upcoming / Missed">
+        {!compact && <Section eyebrow="Bookings" title="Upcoming / Missed">
           {!known.bookings && <RetryNotice message="Booking details are unavailable." onRetry={onRetry} />}
           <Button variant="secondary" icon="ti-calendar-event" onClick={() => onNavigate?.("reservations")}>Open booking register</Button>
-        </Section>
+        </Section>}
       </div>
       {showAdd && (
         <Modal title="Add Walk-in Guest" onClose={() => setShowAdd(false)} busy={busy}>
@@ -1100,7 +1105,7 @@ function StaffView({ auditLogs, onRetry }) {
   );
 }
 
-export default function ClubSuiteTab({ view, onNavigate }) {
+export default function ClubSuiteTab({ view, onNavigate, compact = false, sharedTables, onFloorChanged, onInspectTable }) {
   const { showToast } = useToast();
   const { requestConfirm } = useConfirm();
   const [data, setData] = useCachedState(`workspace:${view}`, () => emptyWorkspaceData());
@@ -1115,7 +1120,7 @@ export default function ClubSuiteTab({ view, onNavigate }) {
     if (showLoading && !hasCachedState(`workspace:${view}`)) setLoading(true);
     setLoadError("");
     try {
-      const loaders = WORKSPACE_LOADERS[view] || WORKSPACE_LOADERS.waitlist;
+      const loaders = compact && view === "waitlist" ? WORKSPACE_LOADERS.waitlist.slice(0, 1) : WORKSPACE_LOADERS[view] || WORKSPACE_LOADERS.waitlist;
       const results = await Promise.allSettled(loaders.map((loader) => loader.request()));
       if (!shouldCommit()) return;
       const failed = results
@@ -1157,7 +1162,7 @@ export default function ClubSuiteTab({ view, onNavigate }) {
     } finally {
       if (shouldCommit()) setLoading(false);
     }
-  }, [view, setData]);
+  }, [view, compact, setData]);
 
   const scheduleRealtimeRefresh = useCallback(() => {
     window.clearTimeout(realtimeRefreshTimerRef.current);
@@ -1223,6 +1228,7 @@ export default function ClubSuiteTab({ view, onNavigate }) {
     try {
       await action();
       await loadData();
+      if (compact) await onFloorChanged?.();
       if (successMessage && onUndo) {
         showToast(successMessage, "success", {
           actionLabel: undoLabel || "Undo",
@@ -1254,7 +1260,7 @@ export default function ClubSuiteTab({ view, onNavigate }) {
       setBusy(false);
       setActiveAction("");
     }
-  }, [loadData, requestConfirm, showToast]);
+  }, [loadData, requestConfirm, showToast, compact, onFloorChanged]);
 
   const actions = useMemo(() => ({
     addWaitlist: (body) => runAction(() => addWaitlistEntry(body), {
@@ -1262,11 +1268,15 @@ export default function ClubSuiteTab({ view, onNavigate }) {
       successMessage: "Guest added to queue",
       optimisticUpdate: current => ({ ...current, waitlist: [...current.waitlist, { ...body, id: "pending-walk-in", position: current.waitlist.length + 1, wait_mins: 0, pending: true }] }),
     }),
-    seatWaitlist: (entryId, tableId) => runAction(() => seatWaitlistEntry(entryId, tableId), {
+    seatWaitlist: async (entryId, tableId) => {
+      const success = await runAction(() => seatWaitlistEntry(entryId, tableId), {
       actionKey: `wait-seat-${entryId}`,
       successMessage: "Guest seated",
       optimisticUpdate: current => ({ ...current, waitlist: current.waitlist.filter(row => row.id !== entryId) }),
-    }),
+      });
+      if (success && compact) onInspectTable?.(tableId);
+      return success;
+    },
     cancelWaitlist: (entryId) => runAction(
       () => cancelWaitlistEntry(entryId),
       {
@@ -1366,12 +1376,12 @@ export default function ClubSuiteTab({ view, onNavigate }) {
       actionKey: `maintenance-clear-${tableId}`,
       successMessage: "Maintenance cleared",
     }),
-  }), [loadData, runAction, showToast]);
+  }), [loadData, runAction, showToast, compact, onInspectTable]);
 
   const props = useMemo(() => {
     const rows = Object.fromEntries(Object.keys(emptyWorkspaceData()).filter(key => key !== "known").map((key) => [key, asArray(data?.[key])]));
-    return { ...(optimistic ? optimistic(rows) : rows), known: data.known || {}, onRetry: () => loadData(), actions, busy, activeAction, showToast, onNavigate };
-  }, [data, optimistic, loadData, actions, busy, activeAction, showToast, onNavigate]);
+    return { ...(optimistic ? optimistic(rows) : rows), ...(compact ? { tableState: loadError ? [] : sharedTables || [], compact } : {}), known: data.known || {}, onRetry: () => loadData(), actions, busy, activeAction, showToast, onNavigate };
+  }, [data, optimistic, loadData, actions, busy, activeAction, showToast, onNavigate, compact, sharedTables, loadError]);
 
   if (loading) {
     return <div data-realtime-state={realtimeState}><WorkspaceLoading /></div>;

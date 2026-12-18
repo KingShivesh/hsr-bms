@@ -1,0 +1,46 @@
+[
+  {
+    "test": "375 light: create booking, cancel, undo",
+    "pass": true
+  },
+  {
+    "test": "375 light: reserved booking checks in to T4; canonical card becomes running and shared drawer opens",
+    "pass": true
+  },
+  {
+    "test": "375 light: Seat removes waiting entry and opens selected T3 drawer; existing backend seating does not start billing",
+    "pass": true
+  },
+  {
+    "test": "375 dark: add queue guest, dismiss cancel retains entry, confirm cancels and empty state appears",
+    "pass": true
+  },
+  {
+    "test": "375 dark: booking search empty state, Clear search, cancel",
+    "pass": true
+  },
+  {
+    "test": "Back closes panel; Forward restores it without a second grid",
+    "pass": true
+  },
+  {
+    "test": "Legacy /bookings?action=new redirects to compact Floor and opens booking modal",
+    "pass": true
+  },
+  {
+    "test": "Legacy /waitlist redirects to shared Floor queue panel",
+    "pass": true
+  },
+  {
+    "test": "375 Staff: local login returns to Waitlist panel, Bookings accessible, Owner-only groups absent",
+    "pass": true
+  },
+  {
+    "test": "414 dark Staff: booking check-in creates running T4 and opens shared drawer",
+    "pass": true
+  },
+  {
+    "test": "414 dark Staff: Seat opens selected T3 drawer without silently starting billing",
+    "pass": true
+  }
+]

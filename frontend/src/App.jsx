@@ -11,7 +11,7 @@ import {
 import Login from "./components/Login.jsx";
 import Sidebar from "./components/Sidebar.jsx";
 import WorkspaceNav from "./components/WorkspaceNav.jsx";
-import { ADMIN_ONLY_PAGES, PAGE_TO_ROUTE, ROUTE_TO_PAGE, LEGACY_ROUTES, canonicalLocation } from "./navigation.js";
+import { ADMIN_ONLY_PAGES, FLOOR_PAGES, PAGE_TO_ROUTE, ROUTE_TO_PAGE, LEGACY_ROUTES, canonicalLocation } from "./navigation.js";
 import Topbar from "./components/Topbar.jsx";
 import CommandBar from "./components/CommandBar.jsx";
 import RouteErrorBoundary from "./components/RouteErrorBoundary.jsx";
@@ -32,7 +32,6 @@ import TrustSignals from "./product/TrustSignals.jsx";
 
 const Dashboard = lazy(() => loadPage("dashboard"));
 const LiveFloor = lazy(() => loadPage("live-floor"));
-const BookingsPage = lazy(() => loadPage("reservations"));
 const CustomersPage = lazy(() => loadPage("members"));
 const SalesPage = lazy(() => loadPage("billing"));
 const TablesTab = lazy(() => loadPage("tables"));
@@ -407,9 +406,9 @@ function AppInner() {
           activeTables={metrics.active_tables}
           role={role}
         />
-        <div className={`main-content page-${page}`}>
+        <div className={`main-content page-${FLOOR_PAGES.has(page) ? "live-floor" : page}`}>
           <Topbar
-            title={PAGE_TITLES[page]}
+            title={FLOOR_PAGES.has(page) ? PAGE_TITLES["live-floor"] : PAGE_TITLES[page]}
             role={role}
             username={username}
             activeTables={metrics.active_tables}
@@ -421,7 +420,7 @@ function AppInner() {
           <OrderRecoveryStatus />
           <CounterAttention onNavigate={goToPage} />
           <TrustSignals />
-          <RouteErrorBoundary key={`${location.pathname}:${page}`}>
+          <RouteErrorBoundary key={FLOOR_PAGES.has(page) ? "floor-workspace" : `${location.pathname}:${page}`}>
           <Suspense
             fallback={
               <div className="page">
@@ -429,12 +428,13 @@ function AppInner() {
               </div>
             }
           >
-            <div className="page route-page" key={`${location.pathname}:${page}`}>
+            <div className="page route-page" key={FLOOR_PAGES.has(page) ? "floor-workspace" : `${location.pathname}:${page}`}>
               {page === "dashboard" && (
                 <><SetupChecklist /><Dashboard metrics={metrics} onNavigate={goToPage} role={role} /></>
               )}
-              {page === "live-floor" && (
+              {FLOOR_PAGES.has(page) && (
                 <LiveFloor
+                  panel={page}
                   username={username}
                   role={role}
                   onNavigate={goToPage}
@@ -468,11 +468,9 @@ function AppInner() {
               {page === "operations" && role === "admin" && <OperationsTab />}
               {page === "billing" && role === "admin" && <SalesPage />}
               {[
-                "waitlist",
                 "inventory",
                 "staff",
               ].includes(page) && <ClubSuiteTab view={page} onNavigate={goToPage} />}
-              {page === "reservations" && <BookingsPage onNavigate={goToPage} />}
               {page === "settings" && (
                 <ProductSettings><SettingsTab
                   role={role}
