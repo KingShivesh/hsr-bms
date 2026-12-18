@@ -12,6 +12,8 @@ import StartSessionModal from "../sessions/StartSessionModal.jsx";
 import ProductSelector from "../orders/ProductSelector.jsx";
 import SessionOrders from "../orders/SessionOrders.jsx";
 import CheckoutPanel from "../checkout/CheckoutPanel.jsx";
+import BookingsPage from "../bookings/BookingsPage.jsx";
+import ClubSuiteTab from "../../components/tabs/ClubSuiteTab.jsx";
 import { useCachedState, hasCachedState } from "../../hooks/useCachedState.js";
 import { changeFood, pauseTable } from "./optimistic.js";
 import { readableFloorSnapshot } from "./floorData.js";
@@ -43,7 +45,7 @@ function LiveFloorSkeleton() {
   );
 }
 
-export default function LiveFloor({ role = "admin", onNavigate, newSessionRequest = 0 }) {
+export default function LiveFloor({ role = "admin", onNavigate, newSessionRequest = 0, panel = "live-floor" }) {
   const { showToast } = useToast();
   const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
@@ -207,7 +209,6 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
     return () => setOptimistic(current => { const next = { ...current }; delete next[key]; return next; });
   }, []);
   const beginFoodChange = useCallback((tableId, sessionKey, key, update) => beginChange(key, tableId, sessionKey, table => changeFood(table, update)), [beginChange]);
-  const summary = floor?.summary || {};
   const selectedTable = useMemo(
     () => tables.find((table) => table.id === selectedTableId) || null,
     [tables, selectedTableId],
@@ -257,6 +258,10 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
   const food = useCallback(table => { clearTableRequest(); setSelectedTableId(""); setFoodTableId(table.id); }, [clearTableRequest]);
   const orders = useCallback(table => setOrdersTableId(table.id), []);
   const booking = useCallback(() => { setSelectedTableId(""); onNavigate?.("reservations"); }, [onNavigate]);
+  const inspectTable = useCallback(tableId => {
+    setSelectedTableId(tableId);
+    setCheckoutTableId("");
+  }, []);
   const invalidRate = useCallback(message => showToast(message, "error"), [showToast]);
   const closing = useCallback((tableId, pending) => {
     setBusyTables(current => ({ ...current, [tableId]: pending }));
@@ -267,25 +272,17 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
       return next;
     });
   }, []);
-  const liveEstimate = tables.reduce((sum, table) => sum + sessionDisplay(table.session, tick).total, 0);
+  const panelOpen = panel === "reservations" || panel === "waitlist";
 
   return (
     <section className="live-floor-page pos-floor-page" data-realtime-state={realtimeState}>
       <div className="pos-floor-toolbar" aria-label="Floor controls">
         <div className="pos-floor-summary" aria-label="Live floor summary">
-          <span><strong>{summary.active_tables || 0}</strong> running</span>
-          <span><strong>{summary.idle_tables || 0}</strong> available</span>
-          <span>Est. <strong>₹{liveEstimate.toLocaleString("en-IN")}</strong></span>
+          <span><strong>{tables.filter(table => table.status_key === "running").length}</strong> running</span>
+          <span><strong>{tables.filter(table => table.status_key === "paused").length}</strong> paused</span>
+          <span><strong>{tables.filter(table => table.status_key === "available").length}</strong> available</span>
         </div>
         <div className="pos-floor-toolbar-actions">
-          <HsrButton native type="button" className="lf-secondary-button" onClick={() => onNavigate?.("reservations")}>
-            <HsrIcon className="ti ti-calendar-plus" aria-hidden="true" />
-            New Booking
-          </HsrButton>
-          {role === "admin" && <HsrButton native type="button" className="lf-secondary-button" onClick={() => onNavigate?.("members")}>
-            <HsrIcon className="ti ti-user-plus" aria-hidden="true" />
-            Customers
-          </HsrButton>}
           <HsrButton native type="button" className="lf-primary-button" onClick={() => openNewSession()}>
             <HsrIcon className="ti ti-plus" aria-hidden="true" />
             Start Table
@@ -309,7 +306,7 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
             </div>
           )}
 
-          <div className="lf-workbench">
+          <div className={`lf-workbench floor-operations ${panelOpen ? "has-desk" : ""}`}>
             <div className="lf-floor-panel">
               <TableGrid
                 tables={tables}
@@ -328,7 +325,14 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
                 onReload={() => loadFloor({ showLoading: true })}
               />
             </div>
-
+            {panelOpen && <aside className="floor-desk" aria-label={panel === "reservations" ? "Bookings panel" : "Waitlist panel"}>
+              <div className="floor-desk-heading">
+                <h2>{panel === "reservations" ? "Bookings" : "Waitlist"}</h2>
+                <HsrButton variant="ghost" icon="ti-x" aria-label="Close floor panel" onClick={() => onNavigate?.("live-floor")} />
+              </div>
+              {panel === "reservations" ? <BookingsPage tables={tables} onFloorChanged={loadFloor} onInspectTable={inspectTable} />
+                : <ClubSuiteTab view="waitlist" compact sharedTables={tables} onFloorChanged={loadFloor} onInspectTable={inspectTable} />}
+            </aside>}
           </div>
 
           <Drawer open={!!selectedTable} portal title={`Session details · ${String(selectedTable?.id || "").toUpperCase()}`} onClose={() => { setSelectedTableId(""); clearTableRequest(); }} className="lf-detail-drawer">

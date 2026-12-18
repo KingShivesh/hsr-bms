@@ -10,7 +10,7 @@
     "check:theme": "node ./scripts/check-theme-contrast.mjs",
     "check:ui-contract": "node ./scripts/audit-deployment-source.mjs --check",
     "scan:contrast": "node ./scripts/scan-contrast.mjs",
-    "test:navigation": "node --test ./scripts/test-navigation.mjs ./scripts/test-counter-shell-routes.mjs",
+    "test:navigation": "node --test ./scripts/test-navigation.mjs ./scripts/test-counter-shell-routes.mjs ./scripts/test-floor-workspace.mjs",
     "test:realtime-manager": "node ./scripts/test-realtime-manager.mjs",
     "test:request-recovery": "node --test ./scripts/test-request-recovery.mjs",
     "test:financial-intents": "node --test ./scripts/test-financial-intents.mjs",

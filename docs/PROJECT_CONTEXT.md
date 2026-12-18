@@ -25,7 +25,12 @@ JS/CSS/font assets plus the worker match the production-configured build;
 backend code, colors/fonts and live credentials are unchanged. See
 `docs/navigation-phase-1/deployment/README.md` for final CI/hosting receipts and
 `docs/navigation-phase-1/README.md` for screenshots and remaining check limits.
-STOP before Phase 2; it requires the owner's separate instruction.
+Navigation Phase 2 (operations-only Floor with compact Bookings/Waitlist panels)
+was separately authorized on 18 December 2026. It is on
+`codex/navigation-phase-2`, locally verified and awaiting merge/deployment
+approval. See `docs/navigation-phase-2/README.md` for before/after screenshots,
+36 responsive cases, 141 regression tests and explicit remaining limits.
+Do not merge/deploy Phase 2 or start Phase 3 without the owner's approval.
 The owner approved Owner management of BOTH shared logins for the later account
 phase; current-password verification and safe session reissue are not built by
 this navigation change. Do not change live credentials while testing it.

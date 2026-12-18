@@ -1,7 +1,6 @@
 const loaders = {
   dashboard: () => import("./components/Dashboard.jsx"),
   "live-floor": () => import("./features/live-floor/LiveFloor.jsx"),
-  reservations: () => import("./features/bookings/BookingsPage.jsx"),
   members: () => import("./features/customers/CustomersPage.jsx"),
   billing: () => import("./features/sales/SalesPage.jsx"),
   tables: () => import("./components/tabs/TablesTab.jsx"),
@@ -15,7 +14,7 @@ const loaders = {
 };
 const pending = new Map();
 export function loadPage(page) {
-  const key = ["waitlist", "staff"].includes(page) ? "inventory" : ["food-stats", "food-history"].includes(page) ? "food" : page;
+  const key = ["waitlist", "reservations"].includes(page) ? "live-floor" : page === "staff" ? "inventory" : ["food-stats", "food-history"].includes(page) ? "food" : page;
   if (!loaders[key]) return Promise.resolve();
   if (!pending.has(key)) pending.set(key, loaders[key]().catch(error => { pending.delete(key); throw error; }));
   return pending.get(key);

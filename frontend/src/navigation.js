@@ -56,3 +56,4 @@ export function canonicalLocation(pathname, search = "", hash = "") {
   const query = params.toString();
   return `${PAGE_TO_ROUTE[page]}${query ? `?${query}` : ""}${hash}`;
 }
+export const FLOOR_PAGES = new Set(["live-floor", "reservations", "waitlist"]);

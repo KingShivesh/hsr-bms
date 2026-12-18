@@ -45,3 +45,41 @@
   .workspace-nav .workspace-nav-item { padding: var(--space-2) calc(var(--space-5) / 2); }
   .navigation-destination { align-items: flex-start; flex-direction: column; }
 }
+/* One operational floor; desk panels never own another table snapshot or grid. */
+.pos-floor-page .floor-operations.has-desk { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--space-4); align-items: start; }
+.pos-floor-page .floor-operations.has-desk .lf-table-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.floor-desk { min-width: 0; max-height: calc(100dvh - 210px); overflow: auto; scrollbar-gutter: stable; border-left: 1px solid var(--border); padding-left: var(--space-4); }
+.floor-desk-heading { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding-bottom: var(--space-2); background: var(--surface); }
+.floor-desk-heading h2 { margin: 0; font-size: var(--text-lg); }
+.floor-desk :is(button, input, select) { min-height: 44px; }
+.floor-desk button { white-space: normal; }
+.floor-desk .floor-bookings { gap: var(--space-3); }
+.floor-desk .op2-panel-head { margin: 0 0 var(--space-2); }
+.floor-desk .op2-controls { display: flex; flex-direction: row; flex-wrap: wrap; gap: var(--space-2); width: 100%; }
+.floor-desk .op2-controls input { width: 100%; min-width: 0; flex: 1 0 100%; }
+.floor-desk .op2-controls button { flex: 1; }
+.floor-desk .op2-register-list { gap: 0; }
+.floor-desk .op2-register-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); padding: var(--space-3) 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: transparent; box-shadow: none; }
+.floor-desk .op2-register-row em { justify-self: start; }
+.floor-desk .op2-row-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.floor-desk .op2-register-row .op2-row-actions button { flex: 1; min-width: 0; min-height: 44px; }
+.floor-desk :is(.cf-page, .cf-two-col, .cf-row-list) { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.floor-desk .cf-toolbar { align-items: stretch; flex-direction: column; gap: var(--space-2); }
+.floor-queue-toolbar { display: grid; gap: var(--space-2); font-size: var(--text-sm); color: var(--text-secondary); }
+.floor-desk .cf-panel { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none !important; }
+.floor-desk .cf-section-head { margin-bottom: var(--space-2); }
+.floor-desk .cf-section-head > div > span { display: none; }
+.floor-desk .cf-section-head h2 { font-size: var(--text-base); }
+.floor-desk .cf-row { padding: var(--space-3) 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: transparent; }
+.floor-desk .cf-row-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: stretch; }
+.floor-desk .cf-row-actions select { width: 100%; min-width: 0; flex: 1 0 100%; }
+.floor-desk .cf-row-actions .ui-select-wrap { width: 100%; min-width: 0; flex: 1 0 100%; }
+.floor-desk .cf-row-actions button { flex: 1; min-width: 0; }
+.floor-desk .ui-empty-state { padding: var(--space-3) 0; }
+@media (max-width: 1279px) {
+  .pos-floor-page .floor-operations.has-desk { grid-template-columns: minmax(0, 1fr); }
+  .floor-desk { grid-row: 1; border-left: 0; border-bottom: 1px solid var(--border); padding: 0 0 var(--space-3); max-height: min(360px, 50dvh); }
+}
+@media (max-width: 760px) {
+  .pos-floor-page .floor-operations.has-desk .lf-table-grid { grid-template-columns: minmax(0, 1fr); }
+}
