@@ -5,6 +5,7 @@ import { holdOrder } from "../../api/index.js";
 import { formatCurrency as money } from "../../utils/format.js";
 import { addCartLine, cartAmount, cartPayload, cigaretteItem, menuRows } from "./cartModel.js";
 import TicketBoard from "./TicketBoard.jsx";
+import MenuPhoto from "../menu-photos/MenuPhoto.jsx";
 import "./fast-ordering.css";
 import { useCounterFeedback } from "../counter/feedbackContext.js";
 import useOrderDraft, { usePersistedOrder } from "./useOrderDraft.js";
@@ -131,6 +132,7 @@ export default function FastOrderComposer({ menu: liveMenu, popular = [], loadin
         {menuError && <Alert tone="danger">{menuError}<Button onClick={onRefresh}>Refresh menu</Button></Alert>}
         {loading ? <SkeletonGrid count={6} label="Loading menu" /> : !visible.length ? <EmptyState secondaryAction={false} icon="ti-search" title="No matching items" action={<Button onClick={() => { setQuery(""); setCategory("All"); }}>Show all items</Button>} /> : <div className="fast-menu-grid">{visible.map(row => <div key={row.name} className="fast-menu-item">
           <Button native className="fast-product" disabled={!!busy || !row.available} aria-label={`Add ${row.name}`} onClick={() => { if (cigaretteItem(row.name)) { setMrp({ name: row.name, value: "" }); showCart(); } else add(row.name); }}>
+            <MenuPhoto photoId={row.photoId} name={row.name} />
             <strong>{row.name}</strong><b>{!row.valid ? "Price unavailable" : cigaretteItem(row.name) ? "Enter MRP" : money(row.price)}</b>
             <span>{!row.available ? "Out of stock" : row.lowStock ? <><AlertTriangle size={14} />Low stock</> : counts.get(row.name) ? "Most ordered" : row.category}</span>
             {cart.some(line => line.item === row.name) && <small>{cart.filter(line => line.item === row.name).reduce((sum, line) => sum + line.qty, 0)} in order</small>}

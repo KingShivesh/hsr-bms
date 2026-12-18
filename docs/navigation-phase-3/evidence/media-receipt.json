@@ -1,0 +1,19 @@
+{
+  "input_jpeg_bytes": 96503,
+  "photos": [
+    {
+      "item_id": 1,
+      "bytes": 3532,
+      "dimensions": [
+        232,
+        320
+      ]
+    },
+    {
+      "item_id": 2,
+      "bytes": 28,
+      "dimensions": "deliberately corrupt QA fixture"
+    }
+  ],
+  "confirmed_local_order_tickets": 3
+}

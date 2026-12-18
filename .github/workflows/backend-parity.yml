@@ -42,6 +42,7 @@ jobs:
       - run: npm run test:request-recovery
       - run: node --test scripts/test-floor-display.mjs
       - run: node --test scripts/test-order-cart.mjs
+      - run: node --test scripts/test-menu-photos.mjs
       - run: node --test scripts/test-checkout-payments.mjs
       - run: node --test scripts/test-counter-feedback.mjs
       - run: node --test scripts/test-order-recovery.mjs
@@ -102,6 +103,9 @@ jobs:
       - name: Verify product-shell permissions and profile integrity on Postgres
         working-directory: backend
         run: HSR_TEST_DATABASE_URL="$DATABASE_URL" python test_product_shell.py
+      - name: Verify bounded menu photos, permissions, undo and concurrent changes
+        working-directory: backend
+        run: HSR_TEST_DATABASE_URL="$DATABASE_URL" python test_menu_photos.py
       - name: Verify idempotency, 3 AM business days and closing reconciliation
         working-directory: backend
         run: HSR_TEST_DATABASE_URL="$DATABASE_URL" python test_money_integrity.py

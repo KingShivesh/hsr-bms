@@ -34,6 +34,15 @@ backend and live credentials are unchanged. See
 `docs/navigation-phase-2/README.md` for 36 responsive cases, 141 regression
 tests, before/after screenshots and explicit limits. STOP before Phase 3;
 menu photos require the owner's separate instruction.
+Navigation Phase 3 menu photos was separately authorized on 18 December 2026.
+Implementation is on `codex/navigation-phase-3-menu-photos`, NOT merged/deployed.
+See `docs/navigation-phase-3/README.md`: 145 frontend tests, 62 PostgreSQL tests,
+18 responsive cases, authenticated bounded database thumbnails and unchanged
+colors/fonts/credentials. Mobile replacement file selection remains unverified
+because browser file-chooser automation stalled; do not silently count it passed.
+Owner approval is required before merging; backup/idle window, quota headroom,
+backend/Pillow/additive photo table must precede frontend deployment. STOP before
+Phase 4. No production data was used during this feature's verification.
 The owner approved Owner management of BOTH shared logins for the later account
 phase; current-password verification and safe session reissue are not built by
 this navigation change. Do not change live credentials while testing it.
