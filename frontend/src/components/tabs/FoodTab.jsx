@@ -12,7 +12,7 @@ import Pagination from "../ui/Pagination.jsx";
 
 const tableKey = (tableId) => String(tableId || "").trim().toLowerCase();
 
-export default function FoodTab({ onNavigate, role = "admin", orderContext, onOrderContextHandled }) {
+export default function FoodTab({ onNavigate, role = "admin", orderContext, onOrderContextHandled, view = "order" }) {
   const { showToast } = useToast();
   const [menu, setMenu] = useCachedState("cafe-menu", {});
   const [stats, setStats] = useCachedState("cafe-stats", []);
@@ -24,7 +24,8 @@ export default function FoodTab({ onNavigate, role = "admin", orderContext, onOr
   const [failedSections, setFailedSections] = useState([]);
   const [loadError, setLoadError] = useState("");
 
-  const [activeTab, setActiveTab] = useState("order");
+  const activeTab = view;
+  const setActiveTab = next => onNavigate?.(next === "stats" ? "food-stats" : next === "history" ? "food-history" : "food");
   const [statsPage, setStatsPage] = useState(1);
   const [historyPage, setHistoryPage] = useState(1);
 
@@ -209,26 +210,9 @@ export default function FoodTab({ onNavigate, role = "admin", orderContext, onOr
       )}
 
       {/* Tab switcher */}
-      <div className="segmented-control page-tabs cafe-pos-tabs">
-        {[
-          ["order", "New Order"],
-          ["stats", "Food Stats"],
-          ["history", "Order History"],
-        ].map(([id, label]) => (
-          <HsrButton native
-            key={id}
-            onClick={() => setActiveTab(id)}
-            className={activeTab === id ? "active" : ""}
-          >
-            {label}
-          </HsrButton>
-        ))}
-        {role === "admin" && (
-          <HsrButton native type="button" onClick={() => onNavigate?.("inventory")}>
-            Manage Menu
-          </HsrButton>
-        )}
-      </div>
+      {role === "admin" && activeTab === "order" && <div className="navigation-context-actions">
+        <HsrButton icon="ti-package" variant="secondary" onClick={() => onNavigate?.("inventory")}>Manage catalog</HsrButton>
+      </div>}
 
       {/* ── New Order ── */}
       {activeTab === "order" && <CafeOrderPanel menu={menu} popular={stats} loading={loading}

@@ -1,0 +1,52 @@
+[
+  {
+    "requested": "/analytics/overview",
+    "groups": [
+      "Floor",
+      "Menu",
+      "Club"
+    ],
+    "path": "/floor",
+    "pass": true
+  },
+  {
+    "requested": "/analytics/food",
+    "groups": [
+      "Floor",
+      "Menu",
+      "Club"
+    ],
+    "path": "/floor",
+    "pass": true
+  },
+  {
+    "requested": "/club/settings",
+    "groups": [
+      "Floor",
+      "Menu",
+      "Club"
+    ],
+    "path": "/floor",
+    "pass": true
+  },
+  {
+    "requested": "/menu/catalog",
+    "groups": [
+      "Floor",
+      "Menu",
+      "Club"
+    ],
+    "path": "/floor",
+    "pass": true
+  },
+  {
+    "requested": "/people",
+    "groups": [
+      "Floor",
+      "Menu",
+      "Club"
+    ],
+    "path": "/floor",
+    "pass": true
+  }
+]

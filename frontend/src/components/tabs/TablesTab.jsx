@@ -1248,7 +1248,7 @@ function TableCard({
   );
 }
 
-export default function TablesTab({ onSessionEnd, newSessionRequest = 0, onOpenFoodOrder, onNavigate }) {
+export default function TablesTab({ onSessionEnd, newSessionRequest = 0, onOpenFoodOrder, onNavigate, detailsOnly = false, tableId = "" }) {
   const { showToast } = useToast();
   const [initialLoading, setInitialLoading] = useState(true);
   const [floorReady, setFloorReady] = useState(false);
@@ -1272,7 +1272,8 @@ export default function TablesTab({ onSessionEnd, newSessionRequest = 0, onOpenF
   const [queue, setQueue] = useState([]);
   const [bookings, setBookings] = useState([]);
   const [quickSessionOpen, setQuickSessionOpen] = useState(false);
-  const [selectedTableId, setSelectedTableId] = useState(TABLES[0]?.id || "t1");
+  const [selectedTableId, setSelectedTableId] = useState(TABLES.some(table => table.id === tableId) ? tableId : TABLES[0]?.id || "t1");
+  useEffect(() => { if (TABLES.some(table => table.id === tableId)) setSelectedTableId(tableId); }, [tableId]);
   const [busyActions, setBusyActions] = useState({});
   const busyActionsRef = useRef({});
   const detailPanelRef = useRef(null);
@@ -1848,7 +1849,11 @@ export default function TablesTab({ onSessionEnd, newSessionRequest = 0, onOpenF
 
       <div className="advanced-table-controls-page">
         {!!Object.keys(readErrors).length && <RetryNotice message="Some table controls could not load" detail={Object.values(readErrors).join(" ")} onRetry={refreshControls} />}
-        <LiveFloorCommand
+        {detailsOnly && <div className="navigation-context-actions">
+          <HsrButton icon="ti-arrow-left" variant="secondary" onClick={() => onNavigate?.("live-floor", { tableId: selectedTableId })}>Back to Floor</HsrButton>
+          <label>Table <HsrSelect aria-label="Table controls for" value={selectedTableId} onChange={event => { selectTable(event.target.value); onNavigate?.("tables", { tableId: event.target.value }); }}>{TABLES.map(table => <option key={table.id} value={table.id}>{table.id.toUpperCase()} · {getTableLabel(table)}</option>)}</HsrSelect></label>
+        </div>}
+        {!detailsOnly && <LiveFloorCommand
           tables={TABLES}
           tableStates={tableStates}
           sessions={sessions}
@@ -1862,10 +1867,10 @@ export default function TablesTab({ onSessionEnd, newSessionRequest = 0, onOpenF
           onViewModeChange={changeViewMode}
           peakRate={peakRate}
           gstPercent={gstPercent}
-        />
+        />}
 
-        <div className="table-floor-layout">
-          <div
+        <div className={detailsOnly ? "table-controls-detail" : "table-floor-layout"}>
+          {!detailsOnly && <div
             ref={tableGridRef}
             className={`tables-grid table-floor-grid ${compact ? "compact" : ""}`}
             role="region"
@@ -1891,7 +1896,7 @@ export default function TablesTab({ onSessionEnd, newSessionRequest = 0, onOpenF
                 gstPercent={gstPercent}
               />
             ))}
-          </div>
+          </div>}
 
           {selectedTable && (
             <aside
@@ -1978,7 +1983,7 @@ export default function TablesTab({ onSessionEnd, newSessionRequest = 0, onOpenF
           )}
         </div>
 
-        <div className="tables-support-tools">
+        {!detailsOnly && <div className="tables-support-tools">
           <QueuePanel
             queue={queue}
             loading={queueLoading}
@@ -2002,7 +2007,7 @@ export default function TablesTab({ onSessionEnd, newSessionRequest = 0, onOpenF
             busyActions={busyActions}
             showToast={showToast}
           />
-        </div>
+        </div>}
       </div>
     </>
   );

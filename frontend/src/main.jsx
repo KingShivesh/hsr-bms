@@ -13,6 +13,7 @@ import "./perceived-speed.css";
 import "./product/product-shell.css";
 import "./legacy-presentation.css";
 import "./interaction-polish.css";
+import "./navigation.css";
 import App from "./App.jsx";
 import TooltipHost from "./components/ui/TooltipHost.jsx";
 

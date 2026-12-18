@@ -21,13 +21,9 @@ import {
 } from "recharts";
 import {
   getDashboardLive,
-  startGuestSession,
 } from "../api/index.js";
-import { TableAttentionBadge, TableStateBadge } from "./TableStateUI.jsx";
-import { HSR_TABLES, TOTAL_TABLES, getTableLabel } from "../config/hsrTables.js";
-import { tableActionNavigation, tableStateAttributes, getTableAttention, getTableStatusByKey } from "../config/tableStatus.js";
+import { HSR_TABLES, TOTAL_TABLES } from "../config/hsrTables.js";
 import { useRealtimeSubscription } from "../realtime/useRealtimeSubscription.js";
-import { useToast } from "./toastContext.js";
 
 const TABLES = HSR_TABLES;
 const tableKey = (tableId) => String(tableId || "").trim().toLowerCase();
@@ -210,7 +206,8 @@ function QuickOperations({ onNavigate }) {
     {
       label: "Start Table",
       icon: "ti-player-play",
-      page: "tables",
+      page: "live-floor",
+      options: { tableAction: "start" },
     },
     {
       label: "Food POS",
@@ -242,7 +239,7 @@ function QuickOperations({ onNavigate }) {
             type="button"
             key={action.label}
             className="ops-quick-action"
-            onClick={() => onNavigate(action.page)}
+            onClick={() => onNavigate(action.page, action.options)}
           >
             <HsrIcon className={`ti ${action.icon}`} aria-hidden="true" />
             <span>{action.label}</span>
@@ -335,105 +332,6 @@ function KeyMetricsSection({
         />
       </div>
     </section>
-  );
-}
-
-function LiveFloor({ tables, elapsed, onNavigate }) {
-  const { showToast } = useToast();
-  const [starting, setStarting] = useState({});
-  const pending = useRef(new Set());
-  async function start(table) {
-    if (pending.current.has(table.id)) return;
-    pending.current.add(table.id);
-    setStarting(current => ({ ...current, [table.id]: true }));
-    try {
-      await startGuestSession(table.id);
-      showToast(`${table.id.toUpperCase()} session started`, "success");
-    } catch (error) { showToast(error.userMessage || "Could not start session.", "error"); }
-    finally { pending.current.delete(table.id); setStarting(current => ({ ...current, [table.id]: false })); }
-  }
-  const activeCount = tables.filter((table) => Boolean(table.session)).length;
-  const idleCount = Math.max(TOTAL_TABLES - activeCount, 0);
-  const pausedCount = tables.filter((table) => table.session?.paused).length;
-  const longRunningCount = tables.filter((table) => (elapsed[table.id] ?? table.elapsed_seconds ?? 0) >= 90 * 60).length;
-  const floorSignal = pausedCount
-      ? `${pausedCount} paused`
-      : longRunningCount
-        ? `${longRunningCount} long running`
-        : activeCount
-          ? "Floor active"
-          : "Ready";
-  return (
-    <HsrPanel as="section" className="ops-panel ops-floor-panel">
-      <SectionHead
-        title={`Live Floor — ${!tables.length ? "no tables" : activeCount ? `${activeCount} running / ${idleCount} idle` : `${idleCount} idle`}`}
-        action={
-          <div className="ops-floor-actions">
-            <span className={`ops-floor-health-pill ${pausedCount || longRunningCount ? "warning" : "ok"}`}>
-              {floorSignal}
-            </span>
-            <HsrButton native type="button" className="ops-link-btn" onClick={() => onNavigate("tables")}>
-              Manage tables
-            </HsrButton>
-          </div>
-        }
-      />
-      {!tables.length && <EmptyState icon="ti-layout-grid" title="No table data" description="Open Live Floor to reload the club's table status." action={<HsrButton onClick={() => onNavigate("live-floor")}>Open Live Floor</HsrButton>} />}
-      <div className="ops-floor-grid">
-        {tables.map((table) => {
-          const session = table.session;
-          const elapsedSecs = elapsed[table.id] ?? table.elapsed_seconds ?? 0;
-          const active = Boolean(session);
-          const status = getTableStatusByKey(table.status_key);
-          const attention = getTableAttention({ session, elapsedSeconds: elapsedSecs });
-          const runningTotal = table.running_total || session?.running_total || 0;
-          return (
-            <HsrCard as={HsrButton} native
-              type="button"
-              key={table.id}
-              className="ops-table-card table-state-card"
-              {...tableStateAttributes(status.key)}
-              data-attention={attention ? "true" : "false"}
-              onClick={() => status.key === "available" ? start(table) : onNavigate(...tableActionNavigation(table.id, status.key))}
-              disabled={status.key === "maintenance" || !!starting[table.id]}
-              loading={!!starting[table.id]}
-            >
-              <div className="ops-table-top">
-                <strong>T{table.num}</strong>
-                <span title={getTableLabel(table)}>{getTableLabel(table)}</span>
-              </div>
-              <div className="table-state-card-flags">
-                <TableAttentionBadge attention={attention} />
-                <TableStateBadge statusKey={status.key} />
-              </div>
-              <div className="ops-table-main">
-                <span className={active ? "table-state-timer" : ""} data-timer={status.timerStyle}>
-                  {active ? fmtTime(elapsedSecs) : status.key === "reserved" ? "Reserved" : money(table.rate || 0) + "/hr"}
-                </span>
-                <strong>{active ? money(runningTotal) : status.label}</strong>
-              </div>
-              <div className="ops-table-meta">
-                {active ? (
-                  <>
-                    <span title={session.customer_name || "Guest"}>{session.customer_name || "Guest"}</span>
-                    <span>{session.billing_mode || "single"} · Food {money(session.food_total || 0)}</span>
-                  </>
-                ) : (
-                  <span>{status.key === "reserved"
-                    ? `${fmtShortDateTime(table.booking?.booking_time)} · ${table.booking?.customer_name || "Reserved guest"}`
-                    : status.key === "maintenance" ? table.maintenance?.reason || "Unavailable"
-                    : "Ready to start"}</span>
-                )}
-              </div>
-              <span className="table-state-primary table-state-primary-static">
-                <HsrIcon className={`ti ${status.primaryAction.icon}`} aria-hidden="true" />
-                {status.key === "available" ? "Start Session" : status.primaryAction.label}
-              </span>
-            </HsrCard>
-          );
-        })}
-      </div>
-    </HsrPanel>
   );
 }
 
@@ -1309,7 +1207,10 @@ export default function Dashboard({ metrics, onNavigate, role = "admin" }) {
       )}
 
       <div className="ops-dashboard-workspace">
-        <LiveFloor tables={liveTables} elapsed={elapsed} onNavigate={onNavigate} />
+        <section className="navigation-destination">
+          <div><h3>Table operations</h3><p>{runningTables.length} running · {TOTAL_TABLES - runningTables.length} not running</p></div>
+          <HsrButton variant="secondary" icon="ti-layout-grid" onClick={() => onNavigate("live-floor")}>Open Floor</HsrButton>
+        </section>
         <AttentionPanel
           actions={actionItems}
           onNavigate={onNavigate}

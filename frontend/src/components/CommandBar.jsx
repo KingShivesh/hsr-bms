@@ -13,6 +13,7 @@ import {
 import { HSR_TABLES, getTableLabel } from "../config/hsrTables.js";
 import { formatCurrency } from "../utils/format.js";
 import { topDialog } from "./ui/useDialogFocus.js";
+import { visibleGroups } from "../navigation.js";
 
 const numberText = value => value != null && value !== "" && Number.isFinite(Number(value)) ? Number(value).toLocaleString("en-IN") : "-";
 const moneyText = value => numberText(value) === "-" ? "-" : formatCurrency(value);
@@ -104,8 +105,8 @@ export default function CommandBar({ page, setPage, onNewSession, role = "admin"
       {
         id: "tables",
         label: "Advanced table controls",
-        hint: "Detailed checkout, booking and exception controls",
-        aliases: "advanced table controls checkout legacy exceptions",
+        hint: "Floor · selected-table maintenance, notes and history",
+        aliases: "advanced table controls checkout legacy exceptions maintenance notes history",
         icon: "ti-layout-board",
         action: () => setPage("tables"),
       },
@@ -140,6 +141,7 @@ export default function CommandBar({ page, setPage, onNewSession, role = "admin"
         hint: "Matches and winners",
         icon: "ti-trophy",
         action: () => setPage("tournaments"),
+        adminOnly: true,
       },
       {
         id: "waitlist",
@@ -151,8 +153,8 @@ export default function CommandBar({ page, setPage, onNewSession, role = "admin"
       },
       {
         id: "reports",
-        label: "Analytics",
-        hint: "Revenue and table performance",
+        label: "Reports",
+        hint: "Analytics · revenue and table performance",
         aliases: "report reports analytics performance revenue",
         icon: "ti-chart-bar",
         action: () => setPage("reports"),
@@ -186,9 +188,9 @@ export default function CommandBar({ page, setPage, onNewSession, role = "admin"
       },
       {
         id: "inventory",
-        label: "Inventory & Stocks",
-        hint: "Menu items, stock and maintenance",
-        aliases: "inventory stock stocks menu items item availability out of stock maintenance",
+        label: "Catalog & stock",
+        hint: "Menu · items, prices and availability",
+        aliases: "inventory stock stocks menu items item availability out of stock",
         icon: "ti-package",
         action: () => setPage("inventory"),
         adminOnly: true,
@@ -220,6 +222,16 @@ export default function CommandBar({ page, setPage, onNewSession, role = "admin"
         action: () => setPage("dashboard"),
         adminOnly: true,
       },
+      {
+        id: "food-stats", label: "Food performance", hint: "Analytics · units and revenue",
+        aliases: "food stats cafe performance", icon: "ti-chart-bar", adminOnly: true,
+        action: () => setPage("food-stats"),
+      },
+      {
+        id: "food-history", label: "Counter orders", hint: "Analytics · cafe order history",
+        aliases: "food history cafe orders receipts", icon: "ti-receipt", adminOnly: true,
+        action: () => setPage("food-history"),
+      },
     ],
     [onNewSession, setPage],
   );
@@ -230,14 +242,14 @@ export default function CommandBar({ page, setPage, onNewSession, role = "admin"
       label: `${String(session.table_id || "").toUpperCase()} running table`,
       hint: `${session.customer_name || "Guest"} · ${getTableLabel(HSR_TABLES.find((table) => table.id === String(session.table_id || "").toLowerCase())) || "Table"} · open workspace`,
       icon: "ti-player-play",
-      action: () => setPage("live-floor"),
+      action: () => setPage("live-floor", { tableId: session.table_id }),
     }));
     const tableCommands = searchData.tables.map((table) => ({
       id: `table-${table.id}`,
       label: `${String(table.id || "").toUpperCase()} · ${table.label || "Table"}`,
       hint: `${table.status_label || "Status unavailable"} · ${moneyText(table.rate)}/hr · Live Floor`,
       icon: table.status_key === "running" ? "ti-player-play" : "ti-layout-board",
-      action: () => setPage("live-floor"),
+      action: () => setPage("live-floor", { tableId: table.id }),
     }));
     const waitlistCommands = searchData.waitlist.slice(0, 8).map((entry) => ({
       id: `wait-${entry.id}`,
@@ -258,14 +270,15 @@ export default function CommandBar({ page, setPage, onNewSession, role = "admin"
       label: `${order.customer_name || "Counter"} food order`,
       hint: `${moneyText(order.total)} · ${order.payment_method || "Payment method unavailable"}`,
       icon: "ti-tools-kitchen-2",
-      action: () => setPage("food"),
+      action: () => setPage("food-history"),
+      adminOnly: true,
     }));
     const auditCommands = searchData.auditLogs.slice(0, 6).map((log) => ({
       id: `audit-${log.id}`,
       label: log.action?.replaceAll("_", " ") || "Audit event",
       hint: `${log.staff || "Unknown actor"} · ${log.detail || log.date || ""}`,
       icon: log.severity === "danger" ? "ti-alert-triangle" : "ti-activity",
-      action: () => setPage("reports"),
+      action: () => setPage("staff"),
       adminOnly: true,
     }));
     const memberCommands = searchData.members.slice(0, 10).map((member) => ({
@@ -279,7 +292,7 @@ export default function CommandBar({ page, setPage, onNewSession, role = "admin"
     const menuCommands = searchData.menuItems.slice(0, 24).map((item) => ({
       id: `menu-${item.name}`,
       label: item.name || "Menu item",
-      hint: `${item.category || "Menu"} · ${moneyText(item.price)} · ${item.available === false ? "Out of stock" : item.available === true ? "In stock" : "Stock unavailable"} · Inventory`,
+      hint: `${item.category || "Menu"} · ${moneyText(item.price)} · ${item.available === false ? "Out of stock" : item.available === true ? "In stock" : "Stock unavailable"} · Menu catalog`,
       icon: "ti-tools-kitchen-2",
       action: () => setPage("inventory"),
       adminOnly: true,
@@ -287,7 +300,12 @@ export default function CommandBar({ page, setPage, onNewSession, role = "admin"
     return [...sessionCommands, ...tableCommands, ...waitlistCommands, ...bookingCommands, ...foodCommands, ...auditCommands, ...memberCommands, ...menuCommands];
   }, [searchData, setPage]);
 
-  const allowedCommands = [...commands, ...dynamicCommands].filter((cmd) => role === "admin" || !cmd.adminOnly);
+  const aliases = { floor: "live floor tables running", menu: "cafe pos food order counter", people: "customers members crm loyalty", analytics: "dashboard executive overview", club: "daily closing eod shift" };
+  const groupCommands = visibleGroups(role).map(group => ({ id: `group-${group.id}`, label: group.label,
+    hint: group.items.find(item => item.page === group.page)?.label, aliases: aliases[group.id],
+    icon: group.icon, action: () => setPage(group.page) }));
+  const specificCommands = commands.filter(command => !["live-floor", "food", "customers", "closing", "dashboard"].includes(command.id));
+  const allowedCommands = [...groupCommands, ...specificCommands, ...dynamicCommands].filter((cmd) => role === "admin" || !cmd.adminOnly);
   const filtered = allowedCommands.filter((cmd) => {
     const q = query.trim().toLowerCase();
     if (!q) return true;

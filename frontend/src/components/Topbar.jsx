@@ -149,7 +149,7 @@ export default function Topbar({
 
   const notificationRows = useMemo(() => buildNotificationRows(notificationData), [notificationData]);
   const primaryAction = title === "Club Settings" ? null : PAGE_PRIMARY_ACTIONS[title];
-  const requestedSection = location.pathname === "/settings" ? new URLSearchParams(location.search).get("section") : "";
+  const requestedSection = location.pathname.endsWith("/settings") ? new URLSearchParams(location.search).get("section") : "";
   const section = ["operations", "club", "team", "activity", "account", "billing"].includes(requestedSection) ? requestedSection : "";
 
   function runPrimaryAction() {

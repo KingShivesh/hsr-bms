@@ -1,12 +1,12 @@
 import { chromium } from "playwright";
 import fs from "node:fs/promises";
 import { scanRenderedContrast } from "./rendered-contrast.mjs";
+import { ROUTE_TO_PAGE } from "../src/navigation.js";
 
 const appUrl = process.env.CONTRAST_APP_URL || "http://127.0.0.1:5173";
 const apiUrl = process.env.CONTRAST_API_URL || process.env.VITE_API_URL || "http://127.0.0.1:8000";
 const strictPilot = process.env.CONTRAST_STRICT_PILOT === "true";
-const source = await fs.readFile("src/App.jsx", "utf8");
-const discoveredRoutes = [...new Set([...source.matchAll(/<Route\s+path="([^"*][^"]*)"/g)].map(m => m[1]).concat(JSON.parse(process.env.CONTRAST_EXTRA_ROUTES || "[]")))];
+const discoveredRoutes = [...new Set(["/", "/login", ...Object.keys(ROUTE_TO_PAGE), ...JSON.parse(process.env.CONTRAST_EXTRA_ROUTES || "[]")])];
 const onlyRoutes = JSON.parse(process.env.CONTRAST_ONLY_ROUTES || "null");
 if (onlyRoutes && (!Array.isArray(onlyRoutes) || onlyRoutes.some(route => !discoveredRoutes.includes(route)))) throw new Error("Contrast route filter must contain reviewed routes");
 const routes = onlyRoutes || discoveredRoutes;
@@ -37,7 +37,7 @@ try {
       await page.goto(appUrl + route, { waitUntil: "domcontentloaded" });
       await page.waitForTimeout(1000);
       await page.waitForFunction(() => ![...document.querySelectorAll(".page-skeleton,.ui-skeleton-stack,.ui-skeleton-grid,.lf-skeleton")].some(node => node.getClientRects().length));
-      if (route === "/live-floor") await page.locator(".lf-table-card").last().waitFor();
+      if (route === "/floor") await page.locator(".lf-table-card").last().waitFor();
       await page.evaluate(() => document.fonts.ready);
       const check = async state => {
         // A lazy route can mount its modal after the click wait; sample settled pixels.

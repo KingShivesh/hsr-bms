@@ -346,6 +346,7 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
               onMoved={() => { setSelectedTableId(""); clearTableRequest(); }}
               onRefresh={() => loadFloor()}
             />
+            <div className="navigation-context-actions"><HsrButton variant="secondary" icon="ti-adjustments" onClick={() => onNavigate?.("tables", { tableId: selectedTableId })}>More table controls</HsrButton></div>
           </Drawer>
         </>
       )}

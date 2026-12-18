@@ -6,7 +6,7 @@ import RetryNotice from "../components/RetryNotice.jsx";
 import { useToast } from "../components/toastContext.js";
 import { useProduct, APP_VERSION, supportLink } from "./context.js";
 
-const SECTIONS = [{ value: "operations", label: "Operations & security" }, { value: "club", label: "Club profile" }, { value: "team", label: "Team" }, { value: "activity", label: "Activity" }, { value: "account", label: "Account" }, { value: "billing", label: "Billing" }];
+const SECTIONS = [{ value: "operations", label: "Operations & security" }, { value: "club", label: "Club profile" }, { value: "team", label: "Team" }, { value: "account", label: "Account" }, { value: "billing", label: "Billing" }];
 
 function ClubProfile() {
   const p = useProduct();
@@ -80,7 +80,7 @@ function AccountSection({ section }) {
   </section>;
 }
 
-function Activity() {
+export function Activity() {
   const [rows, setRows] = useState(null);
   const [error, setError] = useState("");
   const [filters, setFilters] = useState({ actor: "", action: "", date: "" });
