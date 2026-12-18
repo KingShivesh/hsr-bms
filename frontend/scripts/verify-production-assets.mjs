@@ -21,6 +21,11 @@ for (const file of (await fs.readdir("dist/assets")).filter(f => /\.(js|css|woff
   assets.push({ path: "/assets/" + file, bytes: local.length, sha256: hash(local) });
 }
 assert.ok(assets.some(a => a.path === entry), "Production still serves another entry");
+const workerBytes = await fs.readFile("dist/counter-sw.js");
+const workerResponse = await fetch(site + "/counter-sw.js", { cache: "no-store" });
+assert.ok(workerResponse.ok, "Production offline worker unavailable");
+assert.equal(hash(Buffer.from(await workerResponse.arrayBuffer())), hash(workerBytes), "Production offline worker mismatch");
+const worker = { path: "/counter-sw.js", bytes: workerBytes.length, sha256: hash(workerBytes), matches: true };
 assert.ok(html.includes("window.HSRTheme"), "Early theme bootstrap missing in production");
 assert.equal(spawnSync("git", ["merge-base", "--is-ancestor", release, "origin/main"]).status, 0);
 const health = await (await fetch(backend + "/health")).json();
@@ -29,7 +34,7 @@ assert.equal(health.status, "ok"); assert.equal(ready.database, "ok");
 if (process.env.VERIFY_FINANCIAL_PROTOCOL) assert.equal(ready.financial_integrity_version, Number(process.env.VERIFY_FINANCIAL_PROTOCOL));
 assert.equal(spawnSync("git", ["merge-base", "--is-ancestor", health.revision, release]).status, 0);
 assert.equal(spawnSync("git", ["diff", "--quiet", health.revision, release, "--", "backend"]).status, 0);
-const report = { verifiedAt: new Date().toISOString(), release, site, entry, allAssetsMatch: true, assetCount: assets.length, earlyThemeBootstrapPresent: true, releaseOnOriginMain: true, health, ready, backendRevisionIsAncestor: true, backendCodeUnchanged: true, productionMutations: 0, assets };
+const report = { verifiedAt: new Date().toISOString(), release, site, entry, allAssetsMatch: true, assetCount: assets.length, worker, earlyThemeBootstrapPresent: true, releaseOnOriginMain: true, health, ready, backendRevisionIsAncestor: true, backendCodeUnchanged: true, productionMutations: 0, assets };
 const output = process.env.PRODUCTION_REPORT_PATH || "../docs/theme-contrast-audit/production.json";
 await fs.mkdir(path.dirname(output), { recursive: true });
 await fs.writeFile(output, JSON.stringify(report, null, 2));

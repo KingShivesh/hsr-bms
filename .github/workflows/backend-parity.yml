@@ -37,6 +37,7 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npm run lint
+      - run: npm run test:navigation
       - run: npm run test:financial-intents
       - run: npm run test:request-recovery
       - run: node --test scripts/test-floor-display.mjs
