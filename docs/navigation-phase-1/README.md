@@ -2,7 +2,9 @@
 
 Date: 18 December 2026 (IST).
 Branch: `codex/navigation-phase-1`. Base: `ad9be9c`.
-Status: implementation and local verification complete; NOT merged or deployed.
+Original review status: implementation/local verification complete before approval.
+The owner subsequently approved deployment. See [deployment receipts](deployment/README.md)
+for the live release, compatibility correction and final verification status.
 
 ## Approved scope and account decision
 
@@ -81,6 +83,11 @@ available through Help on phones, where the old sidebar footer is absent.
 Login defaults to Floor; a valid original destination takes priority.
 
 ## Evidence
+
+The table below retains the original review counts. Deployment subsequently
+added 39 offline-worker cases: `npm run test:navigation` now runs 59 cases,
+and the expanded local deployment regression suite passed 134 cases. See
+the [deployment receipt](deployment/README.md) for exact live hashes and CI.
 
 All screenshots are real local browser captures, not mockups. Fixture scope:
 `sqlite:////private/tmp/hsr-navigation-phase1-qa.db`, API port 8107, UI port 5180.

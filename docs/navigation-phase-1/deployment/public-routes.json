@@ -1,0 +1,198 @@
+{
+  "method": "Unauthenticated GETs only; no page scripts executed and no sign-in or business requests",
+  "entry": "/assets/index-CsKoNawb.js",
+  "paths": [
+    {
+      "path": "/",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/floor",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/floor/bookings",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/floor/waitlist",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/floor/controls",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/menu",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/menu/catalog",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/people",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/people/tournaments",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/analytics/overview",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/analytics/sales",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/analytics/food",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/analytics/orders",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/analytics/reports",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/analytics/audit",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/club",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/club/pricing",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/club/settings",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/help",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/status",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/changelog",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/demo",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/live-floor",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/inventory",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/bookings",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/customers",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/sales",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/analytics",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/cafe-pos",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/waitlist",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/legacy-table-controls",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/tournaments",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/daily-closing",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/pricing-rules",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/audit-log",
+      "status": 200,
+      "entryMatches": true
+    },
+    {
+      "path": "/settings",
+      "status": 200,
+      "entryMatches": true
+    }
+  ],
+  "passed": 38,
+  "productionMutations": 0
+}

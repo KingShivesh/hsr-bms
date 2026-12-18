@@ -17,10 +17,15 @@ speed of new features.
   setup; admin/admin123 is the seeded default login
 
 ## Product shell and truthful account boundaries
-Navigation restructuring Phase 1 is staged on `codex/navigation-phase-1` from
-`ad9be9c`, not yet approved for merge or deployment. The approved five groups
-are Floor, Menu, People, Analytics and Club. See `docs/navigation-phase-1/README.md`
-for route compatibility, screenshots, measurements and remaining check limits.
+Navigation restructuring Phase 1 was owner-approved for merge/deployment on
+18 December 2026: original implementation `a7bad2c`, main merge `5b6fac5`,
+offline-route compatibility correction `d8026cd`, runtime merge `9b4c90d`.
+The five groups are Floor, Menu, People, Analytics and Club. Production's 39
+JS/CSS/font assets plus the worker match the production-configured build;
+backend code, colors/fonts and live credentials are unchanged. See
+`docs/navigation-phase-1/deployment/README.md` for final CI/hosting receipts and
+`docs/navigation-phase-1/README.md` for screenshots and remaining check limits.
+STOP before Phase 2; it requires the owner's separate instruction.
 The owner approved Owner management of BOTH shared logins for the later account
 phase; current-password verification and safe session reissue are not built by
 this navigation change. Do not change live credentials while testing it.

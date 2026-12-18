@@ -1,0 +1,19 @@
+{
+  "runtime_release": "9b4c90d328a1d5542c2058c27bbbef26edb2d4f4",
+  "approved_ui": "a7bad2c579f52d0f3ac95459294c84df93628993",
+  "offline_compatibility_fix": "d8026cd",
+  "local_frontend_regressions": { "passed": 134, "failed": 0 },
+  "navigation_route_cases": 20,
+  "offline_worker_cases": 39,
+  "lint": "passed",
+  "theme_guard": "passed",
+  "production_configured_build": "passed",
+  "backend_syntax_files_passed": 60,
+  "backend_code_unchanged_from_pre_release": true,
+  "approved_palette_and_type_sources_unchanged": true,
+  "dependency_lockfile_unchanged": true,
+  "production_authentication_requests": 0,
+  "production_record_or_credential_mutations": 0,
+  "phase_2_started": false,
+  "previously_disclosed_source_style_and_dependency_findings": "unchanged; not claimed resolved"
+}
