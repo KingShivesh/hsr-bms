@@ -34,6 +34,7 @@ import { useConfirm } from "../confirmContext.js";
 import { useRealtimeSubscription } from "../../realtime/useRealtimeSubscription.js";
 import RetryNotice from "../RetryNotice.jsx";
 import { readableFloorSnapshot } from "../../features/live-floor/floorData.js";
+import { Activity } from "../../product/ProductSettings.jsx";
 
 function money(value = 0) { return polishCurrency(value); }
 
@@ -246,7 +247,7 @@ function RowList({ rows, emptyTitle = "Nothing pending", emptyDetail = "New acti
   );
 }
 
-function WaitlistView({ waitlist, bookings, tableState, known, onRetry, actions, busy, activeAction, showToast }) {
+function WaitlistView({ waitlist, bookings, tableState, known, onRetry, actions, busy, activeAction, showToast, onNavigate }) {
   const [showAdd, setShowAdd] = useState(false);
   const [seatTarget, setSeatTarget] = useState({});
   const [form, setForm] = useState({
@@ -336,16 +337,8 @@ function WaitlistView({ waitlist, bookings, tableState, known, onRetry, actions,
           />
         </Section>
         <Section eyebrow="Bookings" title="Upcoming / Missed">
-          {!known.bookings ? <RetryNotice message="Booking details are unavailable." onRetry={onRetry} /> : <RowList
-            emptyTitle="No bookings to review"
-            emptyDetail="Upcoming and missed bookings will appear here."
-            rows={[...upcoming, ...missed].slice(0, 10).map((booking) => ({
-              id: `booking-${booking.id}`,
-              icon: booking.status === "missed" ? "ti-alert-triangle" : "ti-calendar",
-              title: booking.customer_name,
-              detail: `${booking.table_id || "ANY"} · ${shortDate(booking.booking_time)} · ${booking.status}`,
-            }))}
-          />}
+          {!known.bookings && <RetryNotice message="Booking details are unavailable." onRetry={onRetry} />}
+          <Button variant="secondary" icon="ti-calendar-event" onClick={() => onNavigate?.("reservations")}>Open booking register</Button>
         </Section>
       </div>
       {showAdd && (
@@ -691,12 +684,11 @@ function restorableMenuItem(item) {
   return typeof item.price === "number" && Number.isFinite(item.price) && item.price >= 0 && typeof item.available === "boolean";
 }
 
-function InventoryView({ menu, maintenance, known, onRetry, actions, busy, activeAction, showToast }) {
+function InventoryView({ menu, actions, busy, activeAction, showToast, onNavigate, onRetry }) {
   const [showAdd, setShowAdd] = useState(false);
   const [editing, setEditing] = useState(null);
   const [selectedItems, setSelectedItems] = useState(() => new Set());
   const [bulkResult, setBulkResult] = useState(null);
-  const [maintenanceForm, setMaintenanceForm] = useState({ table_id: "t1", reason: "Under maintenance" });
   const [menuForm, setMenuForm] = useState({
     name: "",
     price: "",
@@ -828,19 +820,12 @@ function InventoryView({ menu, maintenance, known, onRetry, actions, busy, activ
     setEditing(null);
   }
 
-  async function submitMaintenance(event) {
-    event.preventDefault();
-    const success = await actions.setMaintenance(maintenanceForm.table_id, maintenanceForm.reason);
-    if (!success) return;
-    setMaintenanceForm({ table_id: maintenanceForm.table_id, reason: "Under maintenance" });
-  }
-
   return (
     <div className="cf-page cf-page-inventory">
       <div className="cf-toolbar">
         <div>
-          <strong>Inventory command</strong>
-          <span>Edit cafe menu stock and manage tables under maintenance.</span>
+          <strong>Catalog & stock</strong>
+          <span>Menu items, prices and availability.</span>
         </div>
         <ActionButton tone="primary" icon="ti-package-plus" onClick={() => setShowAdd(true)}>
           Add Menu Item
@@ -987,60 +972,7 @@ function InventoryView({ menu, maintenance, known, onRetry, actions, busy, activ
           </div>
         </Section>
 
-        <Section
-          eyebrow="Floor"
-          title="Table Maintenance"
-          action={
-            <form className="cf-inline-form" onSubmit={submitMaintenance}>
-              <HsrSelect
-                aria-label="Table for maintenance"
-                disabled={busy || !known.tableState}
-                value={maintenanceForm.table_id}
-                onChange={(event) => setMaintenanceForm((prev) => ({ ...prev, table_id: event.target.value }))}
-              >
-                {HSR_TABLES.map((table) => (
-                  <option value={table.id} key={table.id}>
-                    T{table.num}
-                  </option>
-                ))}
-              </HsrSelect>
-              <HsrInput
-                aria-label="Maintenance reason"
-                disabled={busy || !known.tableState}
-                value={maintenanceForm.reason}
-                onChange={(event) => setMaintenanceForm((prev) => ({ ...prev, reason: event.target.value }))}
-                placeholder="Reason"
-              />
-              <HsrButton native className="cf-action-btn warning" type="submit" loading={busy} disabled={!known.tableState}>
-                <HsrIcon className="ti ti-tool" aria-hidden="true" />
-                <span>{activeAction === "maintenance-set" ? "Saving..." : "Mark"}</span>
-              </HsrButton>
-            </form>
-          }
-        >
-          {!known.tableState ? <RetryNotice message="Table maintenance details are unavailable." onRetry={onRetry} /> : <RowList
-            emptyTitle="No tables in maintenance"
-            emptyDetail="Tables marked unavailable will show here until cleared."
-            rows={maintenance.map((row) => ({
-              id: `maint-${row.table_id}`,
-              icon: "ti-tool",
-              title: String(row.table_id || "").toUpperCase(),
-              detail: `${row.reason || "Marked for maintenance"} · ${row.since || "No time"}`,
-              action: (
-                <div className="cf-row-actions">
-                  <ActionButton
-                    tone="success"
-                    icon="ti-tool-off"
-                    onClick={() => actions.clearMaintenance(row.table_id)}
-                    disabled={busy}
-                  >
-                    {activeAction === `maintenance-clear-${row.table_id}` ? "Clearing..." : "Mark Table Available"}
-                  </ActionButton>
-                </div>
-              ),
-            }))}
-          />}
-        </Section>
+        <div className="navigation-destination"><h3>Table maintenance</h3><Button variant="secondary" icon="ti-tool" onClick={() => onNavigate?.("tables")}>Open Floor controls</Button></div>
       </div>
       {showAdd && (
         <Modal title="Add Menu Item" onClose={() => setShowAdd(false)} busy={busy}>
@@ -1163,11 +1095,12 @@ function StaffView({ auditLogs, onRetry }) {
           rows={rows}
         />
       </Section>
+      <Activity />
     </div>
   );
 }
 
-export default function ClubSuiteTab({ view }) {
+export default function ClubSuiteTab({ view, onNavigate }) {
   const { showToast } = useToast();
   const { requestConfirm } = useConfirm();
   const [data, setData] = useCachedState(`workspace:${view}`, () => emptyWorkspaceData());
@@ -1437,8 +1370,8 @@ export default function ClubSuiteTab({ view }) {
 
   const props = useMemo(() => {
     const rows = Object.fromEntries(Object.keys(emptyWorkspaceData()).filter(key => key !== "known").map((key) => [key, asArray(data?.[key])]));
-    return { ...(optimistic ? optimistic(rows) : rows), known: data.known || {}, onRetry: () => loadData(), actions, busy, activeAction, showToast };
-  }, [data, optimistic, loadData, actions, busy, activeAction, showToast]);
+    return { ...(optimistic ? optimistic(rows) : rows), known: data.known || {}, onRetry: () => loadData(), actions, busy, activeAction, showToast, onNavigate };
+  }, [data, optimistic, loadData, actions, busy, activeAction, showToast, onNavigate]);
 
   if (loading) {
     return <div data-realtime-state={realtimeState}><WorkspaceLoading /></div>;

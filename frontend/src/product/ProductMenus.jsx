@@ -21,6 +21,8 @@ export function HelpMenu() {
     <Button native role="menuitem" onClick={() => p.openDialog("shortcuts")}><Icon name="command" />Keyboard shortcuts</Button>
     <a role="menuitem" href={supportLink()}><Icon name="user-check" />Contact support</a>
     <Button native role="menuitem" onClick={() => p.onNavigate("changelog")}><Icon name="history" />What’s new</Button>
+    <Button native role="menuitem" onClick={() => p.onNavigate("status")}><Icon name="activity" />Service status</Button>
+    <Button native role="menuitem" onClick={() => p.onNavigate("demo")}><Icon name="layout-dashboard" />Sample workspace</Button>
   </Menu>;
 }
 

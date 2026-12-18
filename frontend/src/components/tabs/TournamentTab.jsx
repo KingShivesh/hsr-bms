@@ -5,18 +5,13 @@ import { useEffect, useMemo, useState } from "react";
 import {
   closeTournament,
   createTournament,
-  getTableState,
   getTournament,
   getTournaments,
   recordTournamentWinner,
 } from "../../api/index.js";
-import { HSR_TABLES } from "../../config/hsrTables.js";
-import { tableActionNavigation, TABLE_STATUS } from "../../config/tableStatus.js";
-import TableStatusCard from "../TableStatusCard.jsx";
 import { useToast } from "../toastContext.js";
 import { useConfirm } from "../confirmContext.js";
 import RetryNotice from "../RetryNotice.jsx";
-import { readableFloorSnapshot } from "../../features/live-floor/floorData.js";
 
 const GAME_TYPES = ["8 Ball", "9 Ball", "10 Ball", "Snooker", "Straight Pool"];
 const clippedText = { display: "block", minWidth: 0, maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" };
@@ -48,39 +43,6 @@ function StatusPill({ status }) {
   );
 }
 
-function TournamentTableFloor({ gameType, rates, tableStateById, onNavigate }) {
-  const preferredType = recommendedTypeForGame(gameType);
-
-  return (
-    <div className="tournament-table-grid">
-      {HSR_TABLES.map((table) => {
-        const tableState = tableStateById[table.id];
-        const session = tableState?.session;
-        const occupied = !!session;
-        const recommended = table.type === preferredType;
-        const detail = occupied
-          ? `${session.customer_name || "Guest"} · ₹${Number(session.running_total || 0).toLocaleString("en-IN")} running`
-          : recommended
-            ? `Best fit for ${gameType}`
-            : "Backup table";
-        return (
-          <TableStatusCard
-            key={table.id}
-            table={table}
-            session={session}
-            rates={rates}
-            tableState={tableState}
-            recommended={recommended}
-            recommendedLabel={`Best fit for ${gameType}`}
-            detail={detail}
-            onAction={() => onNavigate?.(...tableActionNavigation(table.id, tableState?.status_key || "available"))}
-          />
-        );
-      })}
-    </div>
-  );
-}
-
 export default function TournamentTab({ onNavigate }) {
   const { showToast } = useToast();
   const { requestConfirm } = useConfirm();
@@ -92,18 +54,11 @@ export default function TournamentTab({ onNavigate }) {
   const [playersText, setPlayersText] = useState("");
   const [loading, setLoading] = useState(true);
   const [flash, setFlash] = useState("");
-  const [rates, setRates] = useState({ wr: 320, pr: 170, sr: 270 });
-  const [tableState, setTableState] = useState([]);
   const [activeAction, setActiveAction] = useState("");
   const [loadError, setLoadError] = useState("");
-  const [tableLoadError, setTableLoadError] = useState("");
-  const [tableLoading, setTableLoading] = useState(true);
 
   useEffect(() => {
     fetchAll();
-    fetchTableState();
-    const iv = setInterval(fetchTableState, 10000);
-    return () => clearInterval(iv);
     // Run once on mount; later refreshes pass the intended selected tournament explicitly.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -126,21 +81,6 @@ export default function TournamentTab({ onNavigate }) {
       setLoadError(e.userMessage || "Tournaments could not load.");
     } finally {
       setLoading(false);
-    }
-  }
-
-  async function fetchTableState() {
-    try {
-      setTableLoadError("");
-      const res = await getTableState();
-      if (!Array.isArray(res.data?.tables)) throw new Error("Live table status unavailable");
-      setTableState(readableFloorSnapshot(res.data).tables);
-      setRates(res.data.rates || { wr: 320, pr: 170, sr: 270 });
-    } catch (e) {
-      console.error(e);
-      setTableLoadError(e.userMessage || "Live table status could not load.");
-    } finally {
-      setTableLoading(false);
     }
   }
 
@@ -235,14 +175,7 @@ export default function TournamentTab({ onNavigate }) {
     return Object.entries(grouped).sort(([a], [b]) => Number(a) - Number(b));
   }, [selected]);
 
-  const tableStateById = useMemo(() => (
-    tableState.reduce((acc, row) => {
-      acc[String(row.id || "").toLowerCase()] = row;
-      return acc;
-    }, Object.create(null))
-  ), [tableState]);
   const playerCount = Array.isArray(selected?.players) ? selected.players.filter(Boolean).length : null;
-  const tableDataComplete = HSR_TABLES.every((table) => Object.hasOwn(TABLE_STATUS, tableStateById[table.id]?.status_key));
 
   if (loading) {
     return (
@@ -355,12 +288,10 @@ export default function TournamentTab({ onNavigate }) {
           <div className="tournament-floor-note">
             Live table status uses the HSR setup: T1/T2 Wiraka, T3/T4 English, T5 Pool.
           </div>
-          {tableLoading ? <SkeletonBlock label="Loading live table status" rows={3} /> : tableLoadError || !tableDataComplete ? <RetryNotice message={tableLoadError || "Some live table statuses are unavailable"} detail="Reload before choosing a tournament table." onRetry={fetchTableState} /> : <TournamentTableFloor
-            gameType={selected?.game_type || gameType}
-            rates={rates}
-            tableStateById={tableStateById}
-            onNavigate={onNavigate}
-          />}
+          <div className="navigation-destination">
+            <p>{recommendedTypeForGame(selected?.game_type || gameType) === "SNOOKER" ? "Snooker tables: T1-T4" : "Pool table: T5"}</p>
+            <HsrButton icon="ti-layout-grid" variant="secondary" onClick={() => onNavigate?.("live-floor")}>Choose table on Floor</HsrButton>
+          </div>
         </Panel>
 
         {!selected ? (

@@ -1,0 +1,22 @@
+[
+  {
+    "action": "back",
+    "path": "/menu",
+    "expected": "/menu"
+  },
+  {
+    "action": "back",
+    "path": "/floor",
+    "expected": "/floor"
+  },
+  {
+    "action": "forward",
+    "path": "/menu",
+    "expected": "/menu"
+  },
+  {
+    "action": "reload",
+    "path": "/menu",
+    "expected": "/menu"
+  }
+]

@@ -1,0 +1,212 @@
+[
+  {
+    "oldPath": "/dashboard",
+    "expected": "/analytics/overview",
+    "error": false,
+    "mainItems": [
+      "Floor",
+      "Menu",
+      "People",
+      "Analytics",
+      "Club"
+    ],
+    "path": "/analytics/overview",
+    "pass": true
+  },
+  {
+    "oldPath": "/live-floor",
+    "expected": "/floor",
+    "error": false,
+    "mainItems": [
+      "Floor",
+      "Menu",
+      "People",
+      "Analytics",
+      "Club"
+    ],
+    "path": "/floor",
+    "pass": true
+  },
+  {
+    "oldPath": "/inventory",
+    "expected": "/menu/catalog",
+    "error": false,
+    "mainItems": [
+      "Floor",
+      "Menu",
+      "People",
+      "Analytics",
+      "Club"
+    ],
+    "path": "/menu/catalog",
+    "pass": true
+  },
+  {
+    "oldPath": "/bookings",
+    "expected": "/floor/bookings",
+    "error": false,
+    "mainItems": [
+      "Floor",
+      "Menu",
+      "People",
+      "Analytics",
+      "Club"
+    ],
+    "path": "/floor/bookings",
+    "pass": true
+  },
+  {
+    "oldPath": "/customers",
+    "expected": "/people",
+    "error": false,
+    "mainItems": [
+      "Floor",
+      "Menu",
+      "People",
+      "Analytics",
+      "Club"
+    ],
+    "path": "/people",
+    "pass": true
+  },
+  {
+    "oldPath": "/sales",
+    "expected": "/analytics/sales",
+    "error": false,
+    "mainItems": [
+      "Floor",
+      "Menu",
+      "People",
+      "Analytics",
+      "Club"
+    ],
+    "path": "/analytics/sales",
+    "pass": true
+  },
+  {
+    "oldPath": "/analytics",
+    "expected": "/analytics/reports",
+    "error": false,
+    "mainItems": [
+      "Floor",
+      "Menu",
+      "People",
+      "Analytics",
+      "Club"
+    ],
+    "path": "/analytics/reports",
+    "pass": true
+  },
+  {
+    "oldPath": "/cafe-pos",
+    "expected": "/menu",
+    "error": false,
+    "mainItems": [
+      "Floor",
+      "Menu",
+      "People",
+      "Analytics",
+      "Club"
+    ],
+    "path": "/menu",
+    "pass": true
+  },
+  {
+    "oldPath": "/waitlist",
+    "expected": "/floor/waitlist",
+    "error": false,
+    "mainItems": [
+      "Floor",
+      "Menu",
+      "People",
+      "Analytics",
+      "Club"
+    ],
+    "path": "/floor/waitlist",
+    "pass": true
+  },
+  {
+    "oldPath": "/legacy-table-controls",
+    "expected": "/floor/controls",
+    "error": false,
+    "mainItems": [
+      "Floor",
+      "Menu",
+      "People",
+      "Analytics",
+      "Club"
+    ],
+    "path": "/floor/controls",
+    "pass": true
+  },
+  {
+    "oldPath": "/tournaments",
+    "expected": "/people/tournaments",
+    "error": false,
+    "mainItems": [
+      "Floor",
+      "Menu",
+      "People",
+      "Analytics",
+      "Club"
+    ],
+    "path": "/people/tournaments",
+    "pass": true
+  },
+  {
+    "oldPath": "/daily-closing",
+    "expected": "/club",
+    "error": false,
+    "mainItems": [
+      "Floor",
+      "Menu",
+      "People",
+      "Analytics",
+      "Club"
+    ],
+    "path": "/club",
+    "pass": true
+  },
+  {
+    "oldPath": "/pricing-rules",
+    "expected": "/club/pricing",
+    "error": false,
+    "mainItems": [
+      "Floor",
+      "Menu",
+      "People",
+      "Analytics",
+      "Club"
+    ],
+    "path": "/club/pricing",
+    "pass": true
+  },
+  {
+    "oldPath": "/audit-log",
+    "expected": "/analytics/audit",
+    "error": false,
+    "mainItems": [
+      "Floor",
+      "Menu",
+      "People",
+      "Analytics",
+      "Club"
+    ],
+    "path": "/analytics/audit",
+    "pass": true
+  },
+  {
+    "oldPath": "/settings",
+    "expected": "/club/settings",
+    "error": false,
+    "mainItems": [
+      "Floor",
+      "Menu",
+      "People",
+      "Analytics",
+      "Club"
+    ],
+    "path": "/club/settings",
+    "pass": true
+  }
+]

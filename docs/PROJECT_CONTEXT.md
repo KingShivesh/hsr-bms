@@ -17,6 +17,14 @@ speed of new features.
   setup; admin/admin123 is the seeded default login
 
 ## Product shell and truthful account boundaries
+Navigation restructuring Phase 1 is staged on `codex/navigation-phase-1` from
+`ad9be9c`, not yet approved for merge or deployment. The approved five groups
+are Floor, Menu, People, Analytics and Club. See `docs/navigation-phase-1/README.md`
+for route compatibility, screenshots, measurements and remaining check limits.
+The owner approved Owner management of BOTH shared logins for the later account
+phase; current-password verification and safe session reissue are not built by
+this navigation change. Do not change live credentials while testing it.
+
 - `/product/context` exposes only club identity/payment configuration to authenticated
   users. Profile/setup/account writes and account metadata require Owner access.
   `club_profile` is a new additive singleton table; existing credential/session/

@@ -28,10 +28,19 @@ export default function FastOrderComposer({ menu: liveMenu, popular = [], loadin
   const root = useRef(null), layout = useRef(null), cartRegion = useRef(null), priceField = useRef(null);
   useLayoutEffect(() => {
     if (root.current.closest(".ui-modal")) return undefined;
-    const resize = () => root.current?.style.setProperty("--fast-height", `${Math.max(240, (window.visualViewport?.height || innerHeight) - root.current.getBoundingClientRect().top - 16)}px`);
+    const counterNav = document.querySelector(".navigation-five");
+    const resize = () => {
+      if (!root.current) return;
+      const viewportBottom = window.visualViewport?.height || innerHeight;
+      const navBounds = counterNav?.getBoundingClientRect();
+      const bottom = navBounds?.top > 0 && getComputedStyle(counterNav).position === "fixed"
+        ? Math.min(viewportBottom, navBounds.top) : viewportBottom;
+      root.current.style.setProperty("--fast-height", `${Math.max(240, bottom - root.current.getBoundingClientRect().top - 16)}px`);
+    };
     resize(); const observer = new ResizeObserver(resize); observer.observe(root.current);
     const topbar = document.querySelector(".topbar"); if (topbar) observer.observe(topbar);
     const trust = document.querySelector(".product-trust"); if (trust) observer.observe(trust);
+    if (counterNav) observer.observe(counterNav);
     const main = root.current.closest(".main-content");
     const chrome = new MutationObserver(() => { resize(); const banner = document.querySelector(".backend-status-banner"); if (banner) observer.observe(banner); });
     if (main) chrome.observe(main, { childList: true });

@@ -10,6 +10,8 @@ import {
 } from "react-router-dom";
 import Login from "./components/Login.jsx";
 import Sidebar from "./components/Sidebar.jsx";
+import WorkspaceNav from "./components/WorkspaceNav.jsx";
+import { ADMIN_ONLY_PAGES, PAGE_TO_ROUTE, ROUTE_TO_PAGE, LEGACY_ROUTES, canonicalLocation } from "./navigation.js";
 import Topbar from "./components/Topbar.jsx";
 import CommandBar from "./components/CommandBar.jsx";
 import RouteErrorBoundary from "./components/RouteErrorBoundary.jsx";
@@ -43,31 +45,6 @@ const OperationsTab = lazy(() => loadPage("operations"));
 const ClubSuiteTab = lazy(() => loadPage("inventory"));
 
 const DEFAULT_PAGE = "live-floor";
-const ROUTE_TO_PAGE = {
-  "/dashboard": "dashboard",
-  "/live-floor": "live-floor",
-  "/inventory": "inventory",
-  "/bookings": "reservations",
-  "/customers": "members",
-  "/sales": "billing",
-  "/analytics": "reports",
-  "/cafe-pos": "food",
-  "/waitlist": "waitlist",
-  "/legacy-table-controls": "tables",
-  "/tournaments": "tournaments",
-  "/daily-closing": "closing",
-  "/pricing-rules": "operations",
-  "/audit-log": "staff",
-  "/settings": "settings",
-  "/help": "help",
-  "/status": "status",
-  "/changelog": "changelog",
-  "/demo": "demo",
-};
-const PAGE_TO_ROUTE = Object.fromEntries(
-  Object.entries(ROUTE_TO_PAGE).map(([route, page]) => [page, route]),
-);
-
 const PAGE_TITLES = {
   "live-floor": "Live Floor",
   dashboard: "Executive Overview",
@@ -75,6 +52,8 @@ const PAGE_TITLES = {
   waitlist: "Smart Waitlist",
   reservations: "Bookings",
   food: "Food & Cafe POS",
+  "food-stats": "Food Performance",
+  "food-history": "Counter Order History",
   billing: "Sales",
   members: "Customers",
   tournaments: "Tournament Hub",
@@ -91,20 +70,9 @@ const PAGE_TITLES = {
   "not-found": "Page Not Found",
 };
 
-const ADMIN_ONLY_PAGES = new Set([
-  "reports",
-  "settings",
-  "operations",
-  "members",
-  "staff",
-  "billing",
-  "inventory",
-  "tournaments",
-  "dashboard",
-]);
-
 function routeForLoginRedirect(pathname) {
-  if (ROUTE_TO_PAGE[pathname]) {
+  const parsed = new URL(pathname, "https://hsr.invalid");
+  if (ROUTE_TO_PAGE[parsed.pathname] || LEGACY_ROUTES[parsed.pathname]) {
     return `/login?from=${encodeURIComponent(pathname)}`;
   }
   return "/login";
@@ -112,7 +80,9 @@ function routeForLoginRedirect(pathname) {
 
 function safeRouteFromSearch(search) {
   const from = new URLSearchParams(search).get("from");
-  return from && ROUTE_TO_PAGE[from] ? from : "";
+  if (!from || !from.startsWith("/") || from.startsWith("//")) return "";
+  const parsed = new URL(from, "https://hsr.invalid");
+  return canonicalLocation(parsed.pathname, parsed.search, parsed.hash) || "";
 }
 
 function BackendStatusBanner({ backendStatus, onRetry }) {
@@ -224,7 +194,7 @@ function AppInner() {
     };
   }, [loggedIn]);
 
-  const routedPage = ROUTE_TO_PAGE[location.pathname] || null;
+  const routedPage = ROUTE_TO_PAGE[location.pathname] || LEGACY_ROUTES[location.pathname] || null;
   const page = routedPage || (location.pathname === "/" || location.pathname === "/login" ? legacyPage : "not-found");
 
   useEffect(() => {
@@ -394,7 +364,7 @@ function AppInner() {
   if (!loggedIn) {
     if (location.pathname === "/status") return <main className="product-public"><ProductPages page="status" /></main>;
     if (location.pathname !== "/login") {
-      return <Navigate to={routeForLoginRedirect(location.pathname)} replace />;
+      return <Navigate to={routeForLoginRedirect(`${location.pathname}${location.search}${location.hash}`)} replace />;
     }
     return (
       <>
@@ -405,7 +375,7 @@ function AppInner() {
             setUsername(nextUsername || "");
             setLoggedIn(true);
             const from = safeRouteFromSearch(location.search);
-            navigate(from || (nextRole === "admin" ? "/dashboard" : "/"), {
+            navigate(from || PAGE_TO_ROUTE[DEFAULT_PAGE], {
               replace: true,
               state: from ? undefined : { page: DEFAULT_PAGE },
             });
@@ -417,8 +387,13 @@ function AppInner() {
 
   if (location.pathname === "/login") {
     const from = safeRouteFromSearch(location.search);
-    return <Navigate to={from || (role === "admin" ? "/dashboard" : "/")} replace state={from ? undefined : { page: legacyPage }} />;
+    return <Navigate to={from || PAGE_TO_ROUTE[DEFAULT_PAGE]} replace state={from ? undefined : { page: legacyPage }} />;
   }
+
+  if (role !== "admin" && ADMIN_ONLY_PAGES.has(page)) return <Navigate to={PAGE_TO_ROUTE[DEFAULT_PAGE]} replace />;
+  const canonical = canonicalLocation(location.pathname, location.search, location.hash);
+  if (canonical && canonical !== `${location.pathname}${location.search}${location.hash}`) return <Navigate to={canonical} replace />;
+  if (location.pathname === "/") return <Navigate to={PAGE_TO_ROUTE[page] || PAGE_TO_ROUTE[DEFAULT_PAGE]} replace />;
 
   return (
     <FeedbackProvider><ToastProvider><OrderRecoveryProvider username={username} role={role}>
@@ -441,6 +416,7 @@ function AppInner() {
             totalTables={5}
             onNavigate={goToPage}
           />
+          <WorkspaceNav page={page} role={role} onNavigate={goToPage} />
           <BackendStatusBanner backendStatus={backendStatus} onRetry={() => checkBackend({ showWakeDelay: true })} />
           <OrderRecoveryStatus />
           <CounterAttention onNavigate={goToPage} />
@@ -467,6 +443,8 @@ function AppInner() {
               )}
               {page === "tables" && (
                 <TablesTab
+                  detailsOnly
+                  tableId={new URLSearchParams(location.search).get("table") || ""}
                   onNavigate={goToPage}
                   onSessionEnd={fetchMetrics}
                   newSessionRequest={newSessionRequest}
@@ -475,8 +453,10 @@ function AppInner() {
               )}
               {page === "reports" && role === "admin" && <ReportsTab onNavigate={goToPage} />}
               {page === "closing" && <ClosingTab />}
-              {page === "food" && (
+              {["food", "food-stats", "food-history"].includes(page) && (
                 <FoodTab
+                  key={page}
+                  view={page === "food-stats" ? "stats" : page === "food-history" ? "history" : "order"}
                   onNavigate={goToPage}
                   role={role}
                   orderContext={foodOrderContext}
@@ -491,7 +471,7 @@ function AppInner() {
                 "waitlist",
                 "inventory",
                 "staff",
-              ].includes(page) && <ClubSuiteTab view={page} />}
+              ].includes(page) && <ClubSuiteTab view={page} onNavigate={goToPage} />}
               {page === "reservations" && <BookingsPage onNavigate={goToPage} />}
               {page === "settings" && (
                 <ProductSettings><SettingsTab
@@ -525,6 +505,7 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<AppInner />} />
+      {Object.keys(ROUTE_TO_PAGE).filter(path => !["/help", "/status", "/changelog", "/demo"].includes(path)).map(path => <Route key={path} path={path} element={<AppInner />} />)}
       <Route path="/login" element={<AppInner />} />
       <Route path="/dashboard" element={<AppInner />} />
       <Route path="/live-floor" element={<AppInner />} />
