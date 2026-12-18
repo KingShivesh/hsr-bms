@@ -4,6 +4,12 @@ Status: implemented on `codex/navigation-phase-3-menu-photos`, based on deployed
 main `f8a139f`. Not merged, pushed or deployed. Review checkpoint remains open.
 Date: 18 December 2026 (IST).
 
+Photo-set addendum: [31 proposed food and drink images](photo-review/README.md)
+are now available as a local review pack, with full-size previews, bounded
+upload candidates and exact menu-name mapping. They are AI-generated
+representatives, not actual HSR food photography. None are assigned or uploaded;
+the live catalog was not queried and production remains unchanged.
+
 ## Delivered
 
 - Owner catalog rows show a thumbnail and a named, tooltip-equipped photo action.

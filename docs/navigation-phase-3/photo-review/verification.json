@@ -1,0 +1,17 @@
+{
+  "menu_source": "backend/hsr_config.py::MENU_ITEMS",
+  "live_catalog_verified": false,
+  "expected_food_and_drink_items": 31,
+  "covered": 31,
+  "missing": [],
+  "unique_source_images": 31,
+  "thumbnails_within_320px_and_64KiB": 31,
+  "maximum_thumbnail_bytes": 15918,
+  "total_thumbnail_bytes": 337294,
+  "total_review_image_bytes": 2347202,
+  "contact_sheets": 3,
+  "production_requests": 0,
+  "production_writes": 0,
+  "excluded_non_food_item": "Cigarettes",
+  "status": "review-only; approval required before assignment or deployment"
+}
