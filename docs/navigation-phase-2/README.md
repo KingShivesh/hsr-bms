@@ -1,7 +1,8 @@
 # Navigation Phase 2: Operations-only Floor
 
-Status: implemented and locally verified on `codex/navigation-phase-2`.
-Awaiting owner approval. Not merged, pushed or deployed.
+Status: owner-approved, merged, pushed and verified live on 18 December 2026.
+Runtime main merge: `6b64f323f6b189916927601eccafbd0810a45827`.
+See [deployment evidence](deployment/README.md). STOP before Phase 3.
 Base: main `a55d67cd58cf9f88c6af91ff67bbb5e5b44d1077`.
 Verification date: 18 December 2026 (IST).
 
@@ -101,8 +102,9 @@ first-viewport visibility of all tables.
 
 ## Limits and remaining risks
 
-- No production login, data or credential requests/mutations were used. No
-  hosting/CI deployment is claimed for this unmerged branch.
+- No production login, data or credential requests/mutations were used.
+  Deployment was subsequently approved and verified using static-file hashes,
+  commit ancestry, public shell routes and read-only health checks; see receipt.
 - Browser viewport emulation, not physical-phone or real-staff usability testing.
 - Full rendered-pixel contrast scan and a new end-to-end payment cycle were not
   run in this layout-only phase. The token guard, financial/recovery tests and
@@ -112,5 +114,5 @@ first-viewport visibility of all tables.
 - Owner management of both shared logins remains the separately approved later
   account phase. No account controls or permissions were changed here.
 
-Approval requested: merge and deploy navigation Phase 2, verify it is live,
-then stop before Phase 3 (menu photos)?
+Owner approved merging/deploying navigation Phase 2. It is verified live;
+Phase 3 (menu photos) has not started and requires a separate instruction.
