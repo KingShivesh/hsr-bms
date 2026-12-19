@@ -455,7 +455,7 @@ def delta(current: int | float, previous: int | float, noun: str = "usual") -> d
     }
 
 
-def dashboard_payload(db: Session, period: str = "today") -> dict:
+def dashboard_payload(db: Session, period: str = "today", scope=None) -> dict:
     period = period if period in {"today", "week", "all"} else "today"
     table_state = build_table_state(db)
     today = business_date()
@@ -466,7 +466,14 @@ def dashboard_payload(db: Session, period: str = "today") -> dict:
     yesterday_food_orders = food_only_for_day(db, yesterday_dt.strftime("%d/%m/%Y"))
     today_summary = summarize_day(today_txns, today_food_orders)
     yesterday_summary = summarize_day(yesterday_txns, yesterday_food_orders)
-    if period == "week":
+    if scope is not None and scope.active:
+        period_txns = scope.rows([txn for txn in db.query(models.Transaction).all() if valid_transaction(txn)])
+        period_food_orders = scope.rows(food_only_all(db))
+        if scope.from_date == scope.to_date == datetime.strptime(today, "%d/%m/%Y").strftime("%Y-%m-%d"):
+            period, period_label = "today", "Today"
+        else:
+            period, period_label = "custom", scope.label
+    elif period == "week":
         period_txns = recent_transactions(db, 7)
         period_food_orders = food_only_recent(db, 7)
         period_label = "Last 7 days"
@@ -554,6 +561,10 @@ def dashboard_payload(db: Session, period: str = "today") -> dict:
     if period != "today":
         revenue_trend = {"direction": "flat", "percent": 0, "label": f"{period_label.lower()} selected"}
         food_attach_trend = {"direction": "flat", "percent": 0, "label": f"{period_label.lower()} selected"}
+    sessions_trend = delta(metrics["sessions"], avg_recent_sessions, "7-day average")
+    average_trend = delta(metrics["total_revenue"], avg_recent_revenue, "7-day average")
+    if scope is not None and scope.active and period != "today":
+        sessions_trend = average_trend = {"direction": "flat", "percent": 0, "label": "selected period total"}
 
     return {
         "date": today,
@@ -571,8 +582,8 @@ def dashboard_payload(db: Session, period: str = "today") -> dict:
             },
             "active_tables": delta(active_tables, yesterday_summary["tables_used"], "tables used yesterday"),
             "food_attach": food_attach_trend,
-            "sessions": delta(metrics["sessions"], avg_recent_sessions, "7-day average"),
-            "revenue_vs_average": delta(metrics["total_revenue"], avg_recent_revenue, "7-day average"),
+            "sessions": sessions_trend,
+            "revenue_vs_average": average_trend,
         },
         "tables": table_state["tables"],
         "active_sessions": table_state["active_sessions"],

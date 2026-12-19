@@ -10,6 +10,7 @@ from realtime import queue_realtime_event
 from audit import log_action
 from deps import get_current_claims
 from money import MoneyRequest, assert_day_open
+from report_scope import ReportScope, report_scope
 from ordering import HeldOrder, save_hold, payload as ticket_payload, locked_held, sent_ticket, change_status, request_payload
 
 router = APIRouter()
@@ -116,9 +117,9 @@ def place_food_order(
     return response
 
 @router.get("/orders")
-def get_food_orders(db: Session = Depends(get_db)):
+def get_food_orders(db: Session = Depends(get_db), scope: ReportScope = Depends(report_scope)):
     orders = db.query(models.FoodOnlyOrder).filter(models.FoodOnlyOrder.cancelled_at == 0).order_by(models.FoodOnlyOrder.ts.desc()).all()
-    return [_food_order_payload(o) for o in orders]
+    return [_food_order_payload(o) for o in scope.rows(orders)]
 
 @router.delete("/orders/{order_id}")
 def cancel_food_order(
@@ -221,13 +222,13 @@ def discard_held_ticket(ticket_id: str, version: int, db: Session = Depends(get_
     return {"ok": True}
 
 @router.get("/stats")
-def get_food_stats(db: Session = Depends(get_db)):
+def get_food_stats(db: Session = Depends(get_db), scope: ReportScope = Depends(report_scope)):
     # Count item sales from both session transactions and food-only orders
     counter = Counter()
     revenue_counter = defaultdict(int)
 
     # From session transactions
-    txns = db.query(models.Transaction).all()
+    txns = scope.rows(db.query(models.Transaction).all())
     for t in txns:
         try:
             items = json.loads(t.food_json or "[]")
@@ -237,7 +238,7 @@ def get_food_stats(db: Session = Depends(get_db)):
         except: pass
 
     # From food-only orders
-    orders = db.query(models.FoodOnlyOrder).filter(models.FoodOnlyOrder.cancelled_at == 0).all()
+    orders = scope.rows(db.query(models.FoodOnlyOrder).filter(models.FoodOnlyOrder.cancelled_at == 0).all())
     for o in orders:
         try:
             items = json.loads(o.items or "[]")
