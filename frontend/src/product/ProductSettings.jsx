@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { getAuditLogs, getProductAccount, saveClubProfile } from "../api/index.js";
 import { Button, DataTable, EmptyState, Field, Input, SkeletonBlock, Tabs, Textarea } from "../components/ui/index.js";
 import RetryNotice from "../components/RetryNotice.jsx";
 import { useToast } from "../components/toastContext.js";
 import { useProduct, APP_VERSION, supportLink } from "./context.js";
+import { useAnalyticsRange } from "../features/analytics/rangeContext.js";
 
 const SECTIONS = [{ value: "operations", label: "Operations & security" }, { value: "club", label: "Club profile" }, { value: "team", label: "Team" }, { value: "account", label: "Account" }, { value: "billing", label: "Billing" }];
 
@@ -81,14 +82,16 @@ function AccountSection({ section }) {
 }
 
 export function Activity() {
+  const range = useAnalyticsRange();
   const [rows, setRows] = useState(null);
   const [error, setError] = useState("");
   const [filters, setFilters] = useState({ actor: "", action: "", date: "" });
-  const load = async () => { setError(""); try { const data = (await getAuditLogs(200)).data; setRows(Array.isArray(data) ? data.filter(Boolean) : []); } catch (e) { setError(e.userMessage || "Activity could not load."); } };
-  useEffect(() => { load(); }, []);
+  const load = useCallback(async () => { setError(""); try { const data = (await getAuditLogs(200, range?.params)).data; setRows(Array.isArray(data) ? data.filter(Boolean) : []); } catch (e) { setError(e.userMessage || "Activity could not load."); } }, [range]);
+  useEffect(() => { load(); }, [load]);
   if (!rows) return error ? <RetryNotice message={error} onRetry={load} /> : <SkeletonBlock rows={5} label="Loading activity" />;
   const shown = rows.filter(row => (!filters.actor || (row.staff || "").toLowerCase().includes(filters.actor.toLowerCase())) && (!filters.action || (row.action || "").toLowerCase().includes(filters.action.toLowerCase().replaceAll(" ", "_"))) && (!filters.date || new Date(row.ts).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }) === filters.date));
-  return <section className="product-settings-section"><div className="product-section-heading"><h2>Activity</h2><Button icon="ti-refresh" onClick={load}>Refresh activity</Button></div><p>Filter the latest 200 audit events. Dates use club time (India). Shared logins and legacy default actor labels are not individual employee attribution.</p><div className="product-filter-grid">{[["actor", "Actor"], ["action", "Action"], ["date", "Date"]].map(([key, label]) => <Field key={key} label={label}><Input type={key === "date" ? "date" : "search"} value={filters[key]} onChange={event => setFilters({ ...filters, [key]: event.target.value })} /></Field>)}<Button onClick={() => setFilters({ actor: "", action: "", date: "" })}>Clear filters</Button></div>{error && <p role="alert">{error}</p>}<DataTable rows={shown} columns={[{ key: "date", label: "Time" }, { key: "staff", label: "Actor" }, { key: "action", label: "Action", render: row => String(row.action ?? "").replaceAll("_", " ") || "—" }, { key: "detail", label: "Details" }]} empty={<EmptyState title="No matching activity" description="Change the filters, or return after a club action has been recorded." action={<Button onClick={() => setFilters({ actor: "", action: "", date: "" })}>Clear filters</Button>} />} /></section>;
+  const filterFields = range ? [["actor", "Actor"], ["action", "Action"]] : [["actor", "Actor"], ["action", "Action"], ["date", "Date"]];
+  return <section className="product-settings-section"><div className="product-section-heading"><h2>Activity</h2><Button icon="ti-refresh" onClick={load}>Refresh activity</Button></div><p>Filter the latest 200 audit events. Dates use club time (India). Shared logins and legacy default actor labels are not individual employee attribution.</p><div className="product-filter-grid">{filterFields.map(([key, label]) => <Field key={key} label={label}><Input type={key === "date" ? "date" : "search"} value={filters[key]} onChange={event => setFilters({ ...filters, [key]: event.target.value })} /></Field>)}<Button onClick={() => setFilters({ actor: "", action: "", date: "" })}>Clear filters</Button></div>{error && <p role="alert">{error}</p>}<DataTable rows={shown} columns={[{ key: "date", label: "Time" }, { key: "staff", label: "Actor" }, { key: "action", label: "Action", render: row => String(row.action ?? "").replaceAll("_", " ") || "—" }, { key: "detail", label: "Details" }]} empty={<EmptyState title="No matching activity" description="Change the filters, or return after a club action has been recorded." action={<Button onClick={() => setFilters({ actor: "", action: "", date: "" })}>Clear filters</Button>} />} /></section>;
 }
 
 export default function ProductSettings({ children }) {

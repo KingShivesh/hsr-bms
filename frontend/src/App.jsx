@@ -11,7 +11,9 @@ import {
 import Login from "./components/Login.jsx";
 import Sidebar from "./components/Sidebar.jsx";
 import WorkspaceNav from "./components/WorkspaceNav.jsx";
-import { ADMIN_ONLY_PAGES, FLOOR_PAGES, PAGE_TO_ROUTE, ROUTE_TO_PAGE, LEGACY_ROUTES, canonicalLocation } from "./navigation.js";
+import { ADMIN_ONLY_PAGES, FLOOR_PAGES, PAGE_TO_ROUTE, ROUTE_TO_PAGE, LEGACY_ROUTES, canonicalLocation, groupForPage } from "./navigation.js";
+import AnalyticsFrame from "./features/analytics/AnalyticsFrame.jsx";
+import { carryAnalyticsRange } from "./features/analytics/rangeModel.js";
 import Topbar from "./components/Topbar.jsx";
 import CommandBar from "./components/CommandBar.jsx";
 import RouteErrorBoundary from "./components/RouteErrorBoundary.jsx";
@@ -53,6 +55,9 @@ const PAGE_TITLES = {
   food: "Food & Cafe POS",
   "food-stats": "Food Performance",
   "food-history": "Counter Order History",
+  "analytics-tables": "Table Reports",
+  "analytics-members": "Member & Customer Reports",
+  "analytics-shifts": "Shift Reports",
   billing: "Sales",
   members: "Customers",
   tournaments: "Tournament Hub",
@@ -217,7 +222,7 @@ function AppInner() {
   function goToPage(nextPage, options = {}) {
     const route = PAGE_TO_ROUTE[nextPage];
     if (route) {
-      const query = new URLSearchParams();
+      const query = groupForPage(page)?.id === "analytics" && groupForPage(nextPage)?.id === "analytics" ? carryAnalyticsRange(location.search) : new URLSearchParams();
       if (options.tableId) query.set("table", options.tableId);
       if (options.tableAction) query.set("action", options.tableAction);
       if (options.section) query.set("section", options.section);
@@ -429,6 +434,7 @@ function AppInner() {
             }
           >
             <div className="page route-page" key={FLOOR_PAGES.has(page) ? "floor-workspace" : `${location.pathname}:${page}`}>
+              <AnalyticsFrame enabled={groupForPage(page)?.id === "analytics" && role === "admin"}>
               {page === "dashboard" && (
                 <><SetupChecklist /><Dashboard metrics={metrics} onNavigate={goToPage} role={role} /></>
               )}
@@ -452,6 +458,7 @@ function AppInner() {
                 />
               )}
               {page === "reports" && role === "admin" && <ReportsTab onNavigate={goToPage} />}
+              {page.startsWith("analytics-") && role === "admin" && <ReportsTab section={page.slice(10)} onNavigate={goToPage} />}
               {page === "closing" && <ClosingTab />}
               {["food", "food-stats", "food-history"].includes(page) && (
                 <FoodTab
@@ -482,6 +489,7 @@ function AppInner() {
                 /></ProductSettings>
               )}
               {["help", "status", "changelog", "demo", "not-found"].includes(page) && <ProductPages page={page} />}
+              </AnalyticsFrame>
             </div>
           </Suspense>
           </RouteErrorBoundary>

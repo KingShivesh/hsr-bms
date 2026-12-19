@@ -1,0 +1,740 @@
+{
+  "/reports/summary": {
+    "sale": 600,
+    "total_revenue": 660,
+    "food": 180,
+    "sessions": 2,
+    "cust": 2,
+    "food_attach": 27,
+    "avg_bill": 330,
+    "avg_time": 60,
+    "tables_used": 2,
+    "active_tables": 2,
+    "idle_tables": 3,
+    "total_tables": 5,
+    "occupancy": 40,
+    "live_floor_value": 1408,
+    "top_table": "T1",
+    "recent_average": 310,
+    "yesterday": {
+      "sale": 320,
+      "total_revenue": 360,
+      "food": 60,
+      "sessions": 2,
+      "cust": 2,
+      "food_attach": 17,
+      "avg_bill": 180,
+      "avg_time": 45,
+      "tables_used": 2
+    },
+    "trends": {
+      "today_revenue": {
+        "direction": "up",
+        "percent": 83,
+        "label": "+83% vs yesterday"
+      },
+      "live_floor_value": {
+        "direction": "flat",
+        "percent": 0,
+        "label": "live estimate now"
+      },
+      "active_tables": {
+        "direction": "flat",
+        "percent": 0,
+        "label": "same as tables used yesterday"
+      },
+      "food_attach": {
+        "direction": "up",
+        "percent": 59,
+        "label": "+59% vs yesterday"
+      },
+      "sessions": {
+        "direction": "flat",
+        "percent": 0,
+        "label": "same as 7-day average"
+      },
+      "revenue_vs_average": {
+        "direction": "up",
+        "percent": 113,
+        "label": "+113% vs 7-day average"
+      }
+    }
+  },
+  "/reports/history": [
+    {
+      "id": 2,
+      "date": "19/12/2026, 12:00:00",
+      "ts": 1797661800000.0,
+      "tbl": "T3",
+      "nm": "QA Analytics Guest",
+      "time_edit": null,
+      "customer_phone": null,
+      "player_type": "guest",
+      "member_id": null,
+      "booking_id": null,
+      "dur": 60,
+      "tariff_mode": "hourly",
+      "tariff_price": null,
+      "tariff_label": "",
+      "frame_count": 0,
+      "package_id": "",
+      "ply": 160,
+      "famt": 80,
+      "food": "None",
+      "food_items": [
+        {
+          "item": "QA Tea",
+          "qty": 4,
+          "price": 80
+        }
+      ],
+      "tot": 240,
+      "notes": "",
+      "billing_mode": "single",
+      "players": [
+        "QA Analytics Guest"
+      ],
+      "payer_name": "",
+      "split_names": "",
+      "payment_method": "UPI",
+      "payment_status": "paid",
+      "payment_reference": "",
+      "payment_split": [],
+      "payment_details": [],
+      "discount_reason": "",
+      "session_key": "qa-analytics-2",
+      "session_started_at": 0,
+      "session_ended_at": 0,
+      "frames": []
+    },
+    {
+      "id": 1,
+      "date": "19/12/2026, 11:00:00",
+      "ts": 1797658200000.0,
+      "tbl": "T1",
+      "nm": "QA Analytics Regular",
+      "time_edit": null,
+      "customer_phone": null,
+      "player_type": "guest",
+      "member_id": null,
+      "booking_id": null,
+      "dur": 60,
+      "tariff_mode": "hourly",
+      "tariff_price": null,
+      "tariff_label": "",
+      "frame_count": 0,
+      "package_id": "",
+      "ply": 320,
+      "famt": 40,
+      "food": "None",
+      "food_items": [
+        {
+          "item": "QA Tea",
+          "qty": 2,
+          "price": 40
+        }
+      ],
+      "tot": 360,
+      "notes": "",
+      "billing_mode": "single",
+      "players": [
+        "QA Analytics Regular"
+      ],
+      "payer_name": "",
+      "split_names": "",
+      "payment_method": "Cash",
+      "payment_status": "paid",
+      "payment_reference": "",
+      "payment_split": [],
+      "payment_details": [],
+      "discount_reason": "",
+      "session_key": "qa-analytics-1",
+      "session_started_at": 0,
+      "session_ended_at": 0,
+      "frames": []
+    },
+    {
+      "id": 6,
+      "date": "19/12/2026, 02:59:59",
+      "ts": 1797629399999.0,
+      "tbl": "T5",
+      "nm": "QA Cutoff Guest",
+      "time_edit": null,
+      "customer_phone": null,
+      "player_type": "guest",
+      "member_id": null,
+      "booking_id": null,
+      "dur": 30,
+      "tariff_mode": "hourly",
+      "tariff_price": null,
+      "tariff_label": "",
+      "frame_count": 0,
+      "package_id": "",
+      "ply": 100,
+      "famt": 0,
+      "food": "None",
+      "food_items": [],
+      "tot": 100,
+      "notes": "",
+      "billing_mode": "single",
+      "players": [
+        "QA Cutoff Guest"
+      ],
+      "payer_name": "",
+      "split_names": "",
+      "payment_method": "Cash",
+      "payment_status": "paid",
+      "payment_reference": "",
+      "payment_split": [],
+      "payment_details": [],
+      "discount_reason": "",
+      "session_key": "qa-cutoff",
+      "session_started_at": 0,
+      "session_ended_at": 0,
+      "frames": []
+    },
+    {
+      "id": 3,
+      "date": "18/12/2026, 15:00:00",
+      "ts": 1797586200000.0,
+      "tbl": "T1",
+      "nm": "QA Analytics Regular",
+      "time_edit": null,
+      "customer_phone": null,
+      "player_type": "guest",
+      "member_id": null,
+      "booking_id": null,
+      "dur": 60,
+      "tariff_mode": "hourly",
+      "tariff_price": null,
+      "tariff_label": "",
+      "frame_count": 0,
+      "package_id": "",
+      "ply": 200,
+      "famt": 20,
+      "food": "None",
+      "food_items": [
+        {
+          "item": "QA Tea",
+          "qty": 1,
+          "price": 20
+        }
+      ],
+      "tot": 220,
+      "notes": "",
+      "billing_mode": "single",
+      "players": [
+        "QA Analytics Regular"
+      ],
+      "payer_name": "",
+      "split_names": "",
+      "payment_method": "Cash",
+      "payment_status": "paid",
+      "payment_reference": "",
+      "payment_split": [],
+      "payment_details": [],
+      "discount_reason": "",
+      "session_key": "qa-analytics-3",
+      "session_started_at": 0,
+      "session_ended_at": 0,
+      "frames": []
+    },
+    {
+      "id": 4,
+      "date": "16/12/2026, 14:00:00",
+      "ts": 1797409800000.0,
+      "tbl": "T3",
+      "nm": "QA Analytics Guest",
+      "time_edit": null,
+      "customer_phone": null,
+      "player_type": "guest",
+      "member_id": null,
+      "booking_id": null,
+      "dur": 60,
+      "tariff_mode": "hourly",
+      "tariff_price": null,
+      "tariff_label": "",
+      "frame_count": 0,
+      "package_id": "",
+      "ply": 300,
+      "famt": 0,
+      "food": "None",
+      "food_items": [],
+      "tot": 300,
+      "notes": "",
+      "billing_mode": "single",
+      "players": [
+        "QA Analytics Guest"
+      ],
+      "payer_name": "",
+      "split_names": "",
+      "payment_method": "UPI",
+      "payment_status": "paid",
+      "payment_reference": "",
+      "payment_split": [],
+      "payment_details": [],
+      "discount_reason": "",
+      "session_key": "qa-analytics-4",
+      "session_started_at": 0,
+      "session_ended_at": 0,
+      "frames": []
+    },
+    {
+      "id": 5,
+      "date": "09/11/2026, 16:00:00",
+      "ts": 1794220200000.0,
+      "tbl": "T1",
+      "nm": "QA Analytics Regular",
+      "time_edit": null,
+      "customer_phone": null,
+      "player_type": "guest",
+      "member_id": null,
+      "booking_id": null,
+      "dur": 60,
+      "tariff_mode": "hourly",
+      "tariff_price": null,
+      "tariff_label": "",
+      "frame_count": 0,
+      "package_id": "",
+      "ply": 500,
+      "famt": 50,
+      "food": "None",
+      "food_items": [
+        {
+          "item": "QA Tea",
+          "qty": 2,
+          "price": 50
+        }
+      ],
+      "tot": 550,
+      "notes": "",
+      "billing_mode": "single",
+      "players": [
+        "QA Analytics Regular"
+      ],
+      "payer_name": "",
+      "split_names": "",
+      "payment_method": "Cash",
+      "payment_status": "paid",
+      "payment_reference": "",
+      "payment_split": [],
+      "payment_details": [],
+      "discount_reason": "",
+      "session_key": "qa-analytics-5",
+      "session_started_at": 0,
+      "session_ended_at": 0,
+      "frames": []
+    }
+  ],
+  "/reports/table-utilization": [
+    {
+      "table": "T1",
+      "type": "SNOOKER",
+      "label": "Wiraka",
+      "sessions": 3,
+      "revenue": 1130,
+      "avg_dur": 60,
+      "food_rev": 110,
+      "utilization_pct": 50
+    },
+    {
+      "table": "T3",
+      "type": "SNOOKER",
+      "label": "English",
+      "sessions": 2,
+      "revenue": 540,
+      "avg_dur": 60,
+      "food_rev": 80,
+      "utilization_pct": 33
+    },
+    {
+      "table": "T5",
+      "type": "POOL",
+      "label": "Pool",
+      "sessions": 1,
+      "revenue": 100,
+      "avg_dur": 30,
+      "food_rev": 0,
+      "utilization_pct": 17
+    },
+    {
+      "table": "T2",
+      "type": "SNOOKER",
+      "label": "Wiraka",
+      "sessions": 0,
+      "revenue": 0,
+      "avg_dur": 0,
+      "food_rev": 0,
+      "utilization_pct": 0
+    },
+    {
+      "table": "T4",
+      "type": "SNOOKER",
+      "label": "English",
+      "sessions": 0,
+      "revenue": 0,
+      "avg_dur": 0,
+      "food_rev": 0,
+      "utilization_pct": 0
+    }
+  ],
+  "/reports/advanced-analytics": {
+    "retention_rate": 67,
+    "repeat_customers": 2,
+    "total_customers": 3,
+    "food_attachment_rate": 67,
+    "avg_spend_per_customer": 590,
+    "table_profitability": [
+      {
+        "table": "T1",
+        "sessions": 3,
+        "revenue": 1130,
+        "avg_duration": 60,
+        "revenue_per_session": 377
+      },
+      {
+        "table": "T3",
+        "sessions": 2,
+        "revenue": 540,
+        "avg_duration": 60,
+        "revenue_per_session": 270
+      },
+      {
+        "table": "T5",
+        "sessions": 1,
+        "revenue": 100,
+        "avg_duration": 30,
+        "revenue_per_session": 100
+      }
+    ],
+    "quiet_hours": [
+      {
+        "hour": 10,
+        "sessions": 0,
+        "revenue": 0
+      },
+      {
+        "hour": 13,
+        "sessions": 0,
+        "revenue": 0
+      },
+      {
+        "hour": 17,
+        "sessions": 0,
+        "revenue": 0
+      }
+    ]
+  },
+  "/food/stats": [
+    {
+      "name": "QA Tea",
+      "qty": 14,
+      "revenue": 290
+    }
+  ],
+  "/food/orders": [
+    {
+      "id": 1,
+      "date": "19/12/2026, 13:00:00",
+      "ts": 1797665400000.0,
+      "customer_name": "QA Analytics Counter",
+      "items": [
+        {
+          "item": "QA Tea",
+          "qty": 3,
+          "price": 60
+        }
+      ],
+      "total": 60,
+      "payment_method": "Cash"
+    },
+    {
+      "id": 2,
+      "date": "18/12/2026, 13:00:00",
+      "ts": 1797579000000.0,
+      "customer_name": "QA Analytics Counter",
+      "items": [
+        {
+          "item": "QA Tea",
+          "qty": 2,
+          "price": 40
+        }
+      ],
+      "total": 40,
+      "payment_method": "Cash"
+    }
+  ],
+  "/reports/dashboard?period=today": {
+    "metrics": {
+      "sale": 600,
+      "total_revenue": 660,
+      "food": 180,
+      "sessions": 2,
+      "cust": 2,
+      "food_attach": 27,
+      "avg_bill": 330,
+      "avg_time": 60,
+      "tables_used": 2,
+      "active_tables": 2,
+      "idle_tables": 3,
+      "total_tables": 5,
+      "occupancy": 40,
+      "live_floor_value": 1408,
+      "top_table": "T1",
+      "recent_average": 310
+    },
+    "yesterday": {
+      "sale": 320,
+      "total_revenue": 360,
+      "food": 60,
+      "sessions": 2,
+      "cust": 2,
+      "food_attach": 17,
+      "avg_bill": 180,
+      "avg_time": 45,
+      "tables_used": 2
+    },
+    "trends": {
+      "today_revenue": {
+        "direction": "up",
+        "percent": 83,
+        "label": "+83% vs yesterday"
+      },
+      "live_floor_value": {
+        "direction": "flat",
+        "percent": 0,
+        "label": "live estimate now"
+      },
+      "active_tables": {
+        "direction": "flat",
+        "percent": 0,
+        "label": "same as tables used yesterday"
+      },
+      "food_attach": {
+        "direction": "up",
+        "percent": 59,
+        "label": "+59% vs yesterday"
+      },
+      "sessions": {
+        "direction": "flat",
+        "percent": 0,
+        "label": "same as 7-day average"
+      },
+      "revenue_vs_average": {
+        "direction": "up",
+        "percent": 113,
+        "label": "+113% vs 7-day average"
+      }
+    },
+    "period": "today",
+    "period_label": "Today"
+  },
+  "/reports/dashboard?period=week": {
+    "metrics": {
+      "sale": 1220,
+      "total_revenue": 1320,
+      "food": 240,
+      "sessions": 5,
+      "cust": 5,
+      "food_attach": 18,
+      "avg_bill": 264,
+      "avg_time": 54,
+      "tables_used": 3,
+      "active_tables": 2,
+      "idle_tables": 3,
+      "total_tables": 5,
+      "occupancy": 40,
+      "live_floor_value": 1408,
+      "top_table": "T3",
+      "recent_average": 310
+    },
+    "yesterday": {
+      "sale": 320,
+      "total_revenue": 360,
+      "food": 60,
+      "sessions": 2,
+      "cust": 2,
+      "food_attach": 17,
+      "avg_bill": 180,
+      "avg_time": 45,
+      "tables_used": 2
+    },
+    "trends": {
+      "today_revenue": {
+        "direction": "flat",
+        "percent": 0,
+        "label": "last 7 days selected"
+      },
+      "live_floor_value": {
+        "direction": "flat",
+        "percent": 0,
+        "label": "live estimate now"
+      },
+      "active_tables": {
+        "direction": "flat",
+        "percent": 0,
+        "label": "same as tables used yesterday"
+      },
+      "food_attach": {
+        "direction": "flat",
+        "percent": 0,
+        "label": "last 7 days selected"
+      },
+      "sessions": {
+        "direction": "up",
+        "percent": 150,
+        "label": "+150% vs 7-day average"
+      },
+      "revenue_vs_average": {
+        "direction": "up",
+        "percent": 326,
+        "label": "+326% vs 7-day average"
+      }
+    },
+    "period": "week",
+    "period_label": "Last 7 days"
+  },
+  "/reports/dashboard?period=all": {
+    "metrics": {
+      "sale": 1770,
+      "total_revenue": 1870,
+      "food": 290,
+      "sessions": 6,
+      "cust": 6,
+      "food_attach": 16,
+      "avg_bill": 312,
+      "avg_time": 55,
+      "tables_used": 3,
+      "active_tables": 2,
+      "idle_tables": 3,
+      "total_tables": 5,
+      "occupancy": 40,
+      "live_floor_value": 1408,
+      "top_table": "T1",
+      "recent_average": 310
+    },
+    "yesterday": {
+      "sale": 320,
+      "total_revenue": 360,
+      "food": 60,
+      "sessions": 2,
+      "cust": 2,
+      "food_attach": 17,
+      "avg_bill": 180,
+      "avg_time": 45,
+      "tables_used": 2
+    },
+    "trends": {
+      "today_revenue": {
+        "direction": "flat",
+        "percent": 0,
+        "label": "all time selected"
+      },
+      "live_floor_value": {
+        "direction": "flat",
+        "percent": 0,
+        "label": "live estimate now"
+      },
+      "active_tables": {
+        "direction": "flat",
+        "percent": 0,
+        "label": "same as tables used yesterday"
+      },
+      "food_attach": {
+        "direction": "flat",
+        "percent": 0,
+        "label": "all time selected"
+      },
+      "sessions": {
+        "direction": "up",
+        "percent": 200,
+        "label": "+200% vs 7-day average"
+      },
+      "revenue_vs_average": {
+        "direction": "up",
+        "percent": 503,
+        "label": "+503% vs 7-day average"
+      }
+    },
+    "period": "all",
+    "period_label": "All time"
+  },
+  "/reports/top-customers?period=month": {
+    "label": "December 2026",
+    "customers": [
+      {
+        "name": "QA Analytics Regular",
+        "visits": 2,
+        "spent": 580,
+        "play": 520,
+        "food": 60
+      },
+      {
+        "name": "QA Analytics Guest",
+        "visits": 2,
+        "spent": 540,
+        "play": 460,
+        "food": 80
+      },
+      {
+        "name": "QA Cutoff Guest",
+        "visits": 1,
+        "spent": 100,
+        "play": 100,
+        "food": 0
+      }
+    ]
+  },
+  "/reports/top-customers?period=week": {
+    "label": "Last 7 days",
+    "customers": [
+      {
+        "name": "QA Analytics Regular",
+        "visits": 2,
+        "spent": 580,
+        "play": 520,
+        "food": 60
+      },
+      {
+        "name": "QA Analytics Guest",
+        "visits": 2,
+        "spent": 540,
+        "play": 460,
+        "food": 80
+      },
+      {
+        "name": "QA Cutoff Guest",
+        "visits": 1,
+        "spent": 100,
+        "play": 100,
+        "food": 0
+      }
+    ]
+  },
+  "/reports/top-customers?period=all": {
+    "label": "All time",
+    "customers": [
+      {
+        "name": "QA Analytics Regular",
+        "visits": 3,
+        "spent": 1130,
+        "play": 1020,
+        "food": 110
+      },
+      {
+        "name": "QA Analytics Guest",
+        "visits": 2,
+        "spent": 540,
+        "play": 460,
+        "food": 80
+      },
+      {
+        "name": "QA Cutoff Guest",
+        "visits": 1,
+        "spent": 100,
+        "play": 100,
+        "food": 0
+      }
+    ]
+  }
+}

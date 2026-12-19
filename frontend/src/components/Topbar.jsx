@@ -16,7 +16,7 @@ const PAGE_DESCRIPTIONS = {
   "Smart Waitlist": "For the front desk: manage walk-ins, seating pressure and booking conflicts.",
   "Bookings": "For reservations: create table commitments, check guests in and catch no-shows early.",
   "Food & Cafe POS": "For cafe staff: build orders, attach food to tables and collect counter payments.",
-  "Sales": "For cashiers: settle bills and review today's completed transactions.",
+  "Sales": "Review sales, payment mix and completed receipts.",
   "Customers": "For relationship tracking: manage profiles, visits, spend and duplicate customer records.",
   "Tournament Hub": "For events: build knockouts, manage entries and track prize flow.",
   "Daily Closing": "For shift leads: verify cash, exceptions and table closure before locking the day.",

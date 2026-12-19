@@ -9,18 +9,23 @@ import { useToast } from "../toastContext.js";
 import { useRealtimeSubscription } from "../../realtime/useRealtimeSubscription.js";
 import { formatCurrency, formatDateTime } from "../../utils/format.js";
 import Pagination from "../ui/Pagination.jsx";
+import { useAnalyticsRange } from "../../features/analytics/rangeContext.js";
 
 const tableKey = (tableId) => String(tableId || "").trim().toLowerCase();
 
 export default function FoodTab({ onNavigate, role = "admin", orderContext, onOrderContextHandled, view = "order" }) {
+  const range = useAnalyticsRange();
+  const reportParams = range?.params;
+  const statsKey = `cafe-stats:${range?.key || "ordering"}`;
+  const ordersKey = `cafe-orders:${range?.key || "ordering"}`;
   const { showToast } = useToast();
   const [menu, setMenu] = useCachedState("cafe-menu", {});
-  const [stats, setStats] = useCachedState("cafe-stats", []);
-  const [orders, setOrders] = useCachedState("cafe-orders", []);
+  const [stats, setStats] = useCachedState(statsKey, []);
+  const [orders, setOrders] = useCachedState(ordersKey, []);
   const [activeSessions, setActiveSessions] = useCachedState("cafe-sessions", []);
   const [loading, setLoading] = useState(() => !hasCachedState("cafe-menu"));
-  const [statsLoading, setStatsLoading] = useState(() => !hasCachedState("cafe-stats"));
-  const [ordersLoading, setOrdersLoading] = useState(() => !hasCachedState("cafe-orders"));
+  const [statsLoading, setStatsLoading] = useState(() => !hasCachedState(statsKey));
+  const [ordersLoading, setOrdersLoading] = useState(() => !hasCachedState(ordersKey));
   const [failedSections, setFailedSections] = useState([]);
   const [loadError, setLoadError] = useState("");
 
@@ -36,31 +41,30 @@ export default function FoodTab({ onNavigate, role = "admin", orderContext, onOr
 
   const fetchAll = useCallback(async ({ showLoading = false } = {}) => {
     if (showLoading && !hasCachedState("cafe-menu")) setLoading(true);
-    if (showLoading && !hasCachedState("cafe-stats")) setStatsLoading(true);
-    if (showLoading && !hasCachedState("cafe-orders")) setOrdersLoading(true);
+    if (showLoading && !hasCachedState(statsKey)) setStatsLoading(true);
+    if (showLoading && !hasCachedState(ordersKey)) setOrdersLoading(true);
     setLoadError("");
     setFailedSections([]);
     try {
-      const labels = ["menu items", "food stats", "order history", "active tables"];
-      const requests = [
-        getMenu().then(response => { setMenu(response.data || {}); return response; }),
-        getFoodStats().then(response => { setStats(Array.isArray(response.data) ? response.data.filter(row => row && typeof row === "object") : []); return response; }).finally(() => setStatsLoading(false)),
-        getFoodOrders().then(response => { setOrders(Array.isArray(response.data) ? response.data.filter(row => row && typeof row === "object") : []); return response; }).finally(() => setOrdersLoading(false)),
-        getLiveFloor().then(response => {
+      const jobs = [];
+      if (view === "order") jobs.push(["menu items", getMenu().then(response => { setMenu(response.data || {}); return response; })], ["active tables", getLiveFloor().then(response => {
           const sessions = response.data?.floor?.sessions || response.data?.active_sessions || [];
           setActiveSessions((Array.isArray(sessions) ? sessions : []).filter(session => session?.table_id).map(session => ({ ...session, table_id: tableKey(session.table_id) })));
           return response;
-        }),
-      ].map((request, index) => request.catch(error => {
+        })]);
+      if (view !== "history") jobs.push(["food stats", getFoodStats(reportParams).then(response => { setStats(Array.isArray(response.data) ? response.data.filter(Boolean) : []); return response; }).finally(() => setStatsLoading(false))]);
+      if (view === "history") jobs.push(["order history", getFoodOrders(reportParams).then(response => { setOrders(Array.isArray(response.data) ? response.data.filter(Boolean) : []); return response; }).finally(() => setOrdersLoading(false))]);
+      const labels = jobs.map(([label]) => label);
+      const requests = jobs.map(([, request], index) => request.catch(error => {
         const label = labels[index];
         setFailedSections(current => current.includes(label) ? current : [...current, label]);
         setLoadError(`Could not load ${label}. Retry once the backend responds.`);
         throw error;
       }));
       // Counter readiness must not wait for the history and performance reads.
-      Promise.allSettled([requests[0], requests[3]]).then(() => setLoading(false));
-      const [menuRes, statsRes, ordersRes, activeRes] = await Promise.allSettled(requests);
-      const failed = [menuRes, statsRes, ordersRes, activeRes]
+      Promise.allSettled(requests.slice(0, view === "order" ? 2 : 0)).then(() => setLoading(false));
+      const results = await Promise.allSettled(requests);
+      const failed = results
         .map((result, index) => (result.status === "rejected" ? labels[index] : ""))
         .filter(Boolean);
 
@@ -76,7 +80,7 @@ export default function FoodTab({ onNavigate, role = "admin", orderContext, onOr
     } finally {
       if (showLoading) setLoading(false);
     }
-  }, [showToast, setActiveSessions, setMenu, setOrders, setStats]);
+  }, [showToast, setActiveSessions, setMenu, setOrders, setStats, view, reportParams, statsKey, ordersKey]);
 
   useEffect(() => {
     fetchAll({ showLoading: true });
@@ -93,13 +97,17 @@ export default function FoodTab({ onNavigate, role = "admin", orderContext, onOr
 
   const refreshOrders = useCallback(async () => {
     try {
-      const [ordersRes, statsRes] = await Promise.all([getFoodOrders(), getFoodStats()]);
-      setOrders(Array.isArray(ordersRes.data) ? ordersRes.data.filter(row => row && typeof row === "object") : []);
-      setStats(Array.isArray(statsRes.data) ? statsRes.data.filter(row => row && typeof row === "object") : []);
+      if (view === "history") {
+        const ordersRes = await getFoodOrders(reportParams);
+        setOrders(Array.isArray(ordersRes.data) ? ordersRes.data.filter(Boolean) : []);
+      } else {
+        const statsRes = await getFoodStats(reportParams);
+        setStats(Array.isArray(statsRes.data) ? statsRes.data.filter(Boolean) : []);
+      }
     } catch {
       // The realtime hook keeps polling while disconnected; the global API banner handles failures.
     }
-  }, [setOrders, setStats]);
+  }, [setOrders, setStats, reportParams, view]);
 
   const scheduleMenuRefresh = useCallback(() => {
     window.clearTimeout(menuRefreshTimerRef.current);
@@ -112,9 +120,9 @@ export default function FoodTab({ onNavigate, role = "admin", orderContext, onOr
   }, [refreshOrders]);
 
   const refreshRealtimeData = useCallback(() => {
-    refreshMenu();
+    if (view === "order") refreshMenu();
     refreshOrders();
-  }, [refreshMenu, refreshOrders]);
+  }, [refreshMenu, refreshOrders, view]);
 
   const realtimeState = useRealtimeSubscription({
     topics: ["inventory", "orders"],
@@ -198,6 +206,7 @@ export default function FoodTab({ onNavigate, role = "admin", orderContext, onOr
 
   return (
     <div className="cafe-pos-page" data-realtime-state={realtimeState}>
+      {activeTab !== "order" && <div className="analytics-section-actions"><HsrButton aria-pressed={activeTab === "stats"} onClick={() => setActiveTab("stats")}>Item performance</HsrButton><HsrButton aria-pressed={activeTab === "history"} onClick={() => setActiveTab("history")}>Counter orders</HsrButton></div>}
 
       {loadError && (
         <div className="load-error-banner" role="alert">

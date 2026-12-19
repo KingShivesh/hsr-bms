@@ -1,0 +1,95 @@
+[
+  {
+    "check": "Reversed custom range rejected",
+    "pass": true
+  },
+  {
+    "check": "Custom range applies and empty state shown",
+    "url": "http://localhost:5180/analytics/shifts?period=custom&from=2027-01-01&to=2027-01-01",
+    "pass": true
+  },
+  {
+    "check": "Custom dates persist between sections",
+    "url": "http://localhost:5180/analytics/members?period=custom&from=2027-01-01&to=2027-01-01",
+    "pass": true
+  },
+  {
+    "check": "Back retains dates",
+    "url": "http://localhost:5180/analytics/shifts?period=custom&from=2027-01-01&to=2027-01-01",
+    "pass": true
+  },
+  {
+    "check": "Shared dates apply to Overview",
+    "url": "http://localhost:5180/analytics/overview?period=all",
+    "pass": true
+  },
+  {
+    "check": "Audit uses one shared range, no extra date inputs",
+    "url": "http://localhost:5180/analytics/audit?period=all",
+    "pass": true
+  },
+  {
+    "check": "Old Reports link reaches Tables preserving dates",
+    "url": "http://localhost:5180/analytics/tables?period=all",
+    "pass": true
+  },
+  {
+    "check": "Receipt drawer preserved",
+    "text": "HSR BMS\nReceipt #2 · T3\n19/12/2026, 12:00:00\nQA Analytics Guest\nTable time · 60 min\n₹160\n4 × QA Tea\n₹80\nTotal\n₹240\n\nPaid · UPI",
+    "pass": true
+  },
+  {
+    "check": "Session edits retained",
+    "pass": true
+  },
+  {
+    "check": "Saved shift snapshot preserved",
+    "text": "Shift 16/12/2026\n\n17/12/2026, 03:00:00 · QA Owner\n\nRECORDED TABLE REVENUE\n₹300\nSESSIONS\n1\nOPENING FLOAT\n₹100\nVARIANCE\n₹0\nPAYMENT\tRECORDED AMOUNT\nCash\t₹0\nUPI\t₹300\nPrint report"
+  },
+  {
+    "check": "Staff cannot open Owner Analytics Shifts",
+    "url": "http://127.0.0.1:5180/floor",
+    "pass": true
+  },
+  {
+    "check": "All-time Sales metrics",
+    "text": [
+      "Total sales₹1,8706 table session(s)",
+      "Table revenue₹1,580Time-based sales",
+      "Food revenue₹2902 counter order(s)",
+      "Cash₹1,330Collected in cash",
+      "UPI₹540Digital payments",
+      "Card₹0Card payments",
+      "Credit₹0Outstanding, not collected"
+    ]
+  },
+  {
+    "check": "Today uses 3 AM business-day cutoff",
+    "text": [
+      "Total sales₹6602 table session(s)",
+      "Table revenue₹480Time-based sales",
+      "Food revenue₹1801 counter order(s)",
+      "Cash₹420Collected in cash",
+      "UPI₹240Digital payments",
+      "Card₹0Card payments",
+      "Credit₹0Outstanding, not collected"
+    ],
+    "receiptRows": 2
+  },
+  {
+    "check": "Shifts uses mapped receipt icon, not fallback",
+    "pass": true
+  },
+  {
+    "check": "Floor remains operations-only",
+    "url": "http://localhost:5180/floor",
+    "reportDateForms": 0,
+    "analyticsSections": 0
+  },
+  {
+    "check": "Menu remains operational ordering",
+    "url": "http://localhost:5180/menu",
+    "reportDateForms": 0,
+    "analyticsSections": 0
+  }
+]

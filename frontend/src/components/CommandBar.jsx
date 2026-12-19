@@ -157,9 +157,10 @@ export default function CommandBar({ page, setPage, onNewSession, role = "admin"
         hint: "Analytics · revenue and table performance",
         aliases: "report reports analytics performance revenue",
         icon: "ti-chart-bar",
-        action: () => setPage("reports"),
+        action: () => setPage("dashboard"),
         adminOnly: true,
       },
+      ...[["analytics-tables", "Table reports", "table utilization performance insights"], ["analytics-members", "Member reports", "member customer ranking visits spend"], ["analytics-shifts", "Shift reports", "closed shifts variance reconciliation"]].map(([id, label, aliases]) => ({ id, label, aliases, icon: "ti-chart-bar", adminOnly: true, action: () => setPage(id) })),
       {
         id: "sales",
         label: "Sales",
