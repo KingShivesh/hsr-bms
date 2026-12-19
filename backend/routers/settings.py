@@ -12,6 +12,7 @@ from deps import require_admin
 from money import business_date, day_rows, assert_day_open
 from realtime import queue_realtime_event
 from session_controls import controls, DEFAULTS
+from menu_photos import detach_photo, restore_photo
 
 router = APIRouter()
 
@@ -102,6 +103,7 @@ class MenuItemBody(BaseModel):
 class RestoreMenuItemBody(MenuItemBody):
     available: bool = True
     low_stock: bool = False
+    photo_id: str | None = Field(default=None, pattern=r"^[a-f0-9]{32}$")
 
 class RenameItem(BaseModel):
     old_name: str = Field(min_length=1, max_length=80)
@@ -172,9 +174,12 @@ def save_booking_grace(
 @router.get("/menu")
 def get_menu(db: Session = Depends(get_db)):
     items = db.query(models.MenuItem).all()
+    photos = dict(db.query(models.MenuPhoto.menu_item_id, models.MenuPhoto.id).filter(models.MenuPhoto.menu_item_id.is_not(None)).all())
     # Return as dict for backward compat + full objects for new features
     return {
         item.name: {
+            "id": item.id,
+            "photo_id": photos.get(item.id),
             "price":     item.price,
             "category":  item.category or "Snacks",
             "available": item.available if item.available is not None else True,
@@ -223,7 +228,7 @@ def update_menu_item(
 def restore_menu_item(
     body: RestoreMenuItemBody,
     background_tasks: BackgroundTasks,
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_mutation_db),
     _: dict = Depends(require_admin),
 ):
     name = " ".join(body.name.strip().split())
@@ -235,13 +240,17 @@ def restore_menu_item(
         existing.available = body.available
         existing.low_stock = body.low_stock
     else:
-        db.add(models.MenuItem(
+        existing = models.MenuItem(
             name=name,
             price=body.price,
             category=category,
             available=body.available,
             low_stock=body.low_stock,
-        ))
+        )
+        db.add(existing)
+        db.flush()
+    if body.photo_id:
+        restore_photo(db, existing.id, body.photo_id)
     db.commit()
     queue_realtime_event(background_tasks, "inventory.updated", "inventory", "menu")
     return {"ok": True}
@@ -266,12 +275,13 @@ def set_availability(
 def delete_menu_item(
     item_name: str,
     background_tasks: BackgroundTasks,
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_mutation_db),
     _: dict = Depends(require_admin),
 ):
     item = db.query(models.MenuItem).filter(models.MenuItem.name == item_name).first()
     if not item:
         raise HTTPException(status_code=404, detail="Item not found")
+    detach_photo(db, item.id)
     db.delete(item)
     db.commit()
     queue_realtime_event(background_tasks, "inventory.updated", "inventory", "menu")

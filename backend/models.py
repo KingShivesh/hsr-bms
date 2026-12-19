@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Boolean, Float, Text, UniqueConstraint, ForeignKey, false
+from sqlalchemy import Column, Integer, String, Boolean, Float, Text, LargeBinary, UniqueConstraint, ForeignKey, false, event, DDL
 from database import Base
 
 class ClubProfile(Base):
@@ -217,6 +217,17 @@ class MenuItem(Base):
     category  = Column(String,  default="Snacks")
     available = Column(Boolean, default=True)
     low_stock = Column(Boolean, default=False, server_default=false(), nullable=False)
+
+class MenuPhoto(Base):
+    __tablename__ = "menu_photos"
+    id = Column(String(32), primary_key=True)
+    menu_item_id = Column(Integer, ForeignKey("menu_items.id", ondelete="SET NULL"), unique=True, nullable=True)
+    image = Column(LargeBinary, nullable=False)
+    detached_at = Column(Float, nullable=True, index=True)
+
+event.listen(MenuPhoto.__table__, "after_create", DDL(
+    "ALTER TABLE menu_photos ENABLE ROW LEVEL SECURITY"
+).execute_if(dialect="postgresql"))
 
 class FoodOnlyOrder(Base):
     __tablename__ = "food_only_orders"
