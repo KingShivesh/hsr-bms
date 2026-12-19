@@ -34,15 +34,27 @@ backend and live credentials are unchanged. See
 `docs/navigation-phase-2/README.md` for 36 responsive cases, 141 regression
 tests, before/after screenshots and explicit limits. STOP before Phase 3;
 menu photos require the owner's separate instruction.
-Navigation Phase 3 menu photos was separately authorized on 18 December 2026.
-Implementation is on `codex/navigation-phase-3-menu-photos`, NOT merged/deployed.
-See `docs/navigation-phase-3/README.md`: 145 frontend tests, 62 PostgreSQL tests,
-18 responsive cases, authenticated bounded database thumbnails and unchanged
-colors/fonts/credentials. Mobile replacement file selection remains unverified
-because browser file-chooser automation stalled; do not silently count it passed.
-Owner approval is required before merging; backup/idle window, quota headroom,
-backend/Pillow/additive photo table must precede frontend deployment. STOP before
-Phase 4. No production data was used during this feature's verification.
+Navigation Phase 3 menu photos was Owner-approved, merged and verified live on
+19 December 2026: backend-first `bc56751`, runtime merge `a4a65bf`. All 39 served
+assets and the worker matched; 31 approved representative food/drink photos were
+assigned and fetched back successfully, with all non-photo menu fields unchanged.
+See `docs/navigation-phase-3/deployment/README.md` for the exact write boundary,
+unassigned water-bottle items, mobile-picker limit and deployment receipts.
+Navigation Phase 4 Analytics consolidation was subsequently Owner-approved,
+merged and verified live on 19 December 2026: backend-first `22378b9`, runtime
+merge `9449c3b`, conflict-free and tree-identical to approved head `998a434`.
+Sales, Food/Cafe, Tables, Members and Shifts share 3 AM IST business-date filters;
+old report links, receipts, exports and audit remain accessible. Closed shift
+reports read saved snapshots and never recalculate them; actual closing stays
+in Club. Floor/Menu retain operational figures only. All 40 served JS/CSS/font
+assets and the worker match the production build; all 11 font files are unchanged.
+Exact-merge Python 3.11.9/PostgreSQL CI passed, as did 155 merged frontend tests,
+lint/build/theme guards and 30 live theme/viewport cases. Production smoke used
+empty future reporting dates and performed no business/credential mutations.
+See `docs/navigation-phase-4/deployment/README.md` for hash/ancestry, readiness,
+Owner-session/Settings evidence and verification limits. Colors, fonts, auth
+sources and SSE transport are unchanged. STOP before Phase 5 Account/Login work;
+the Owner has not authorized starting that phase yet.
 The owner approved Owner management of BOTH shared logins for the later account
 phase; current-password verification and safe session reissue are not built by
 this navigation change. Do not change live credentials while testing it.

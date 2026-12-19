@@ -1,0 +1,28 @@
+[
+  {
+    "check": "Applied custom date persists between sections",
+    "url": "https://hsr-bms.vercel.app/analytics/members?period=custom&from=2099-01-02&to=2099-01-02"
+  },
+  {
+    "check": "Refresh preserves custom date and Owner access",
+    "url": "https://hsr-bms.vercel.app/analytics/members?period=custom&from=2099-01-02&to=2099-01-02",
+    "selected": "2099-01-02"
+  },
+  {
+    "check": "Old report link redirects preserving scope",
+    "url": "https://hsr-bms.vercel.app/analytics/tables?period=custom&from=2099-01-02&to=2099-01-02"
+  },
+  {
+    "check": "Counter-order history retained and scoped",
+    "observedHeading": "No standalone food orders yet",
+    "passed": true
+  },
+  {
+    "check": "Existing Owner session and Settings load",
+    "url": "https://hsr-bms.vercel.app/club/settings",
+    "adminControlVisible": true,
+    "staffControlVisible": true,
+    "credentialFieldsEdited": false,
+    "credentialUpdatesSubmitted": false
+  }
+]

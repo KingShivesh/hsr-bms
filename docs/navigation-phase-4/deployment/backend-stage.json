@@ -1,0 +1,60 @@
+{
+  "expected": "22378b9755bbd6ed49d8cafb3e5822096e4d5c97",
+  "verified": true,
+  "productionMutations": 0,
+  "observations": [
+    {
+      "at": "2026-12-19T16:47:30.867Z",
+      "healthStatus": 200,
+      "health": {
+        "status": "ok",
+        "service": "HSR Snooker Cafe BMS",
+        "revision": "a4a65bfe761543ae091e723b590df9b5ee6e08a5"
+      }
+    },
+    {
+      "at": "2026-12-19T16:48:02.072Z",
+      "healthStatus": 200,
+      "health": {
+        "status": "ok",
+        "service": "HSR Snooker Cafe BMS",
+        "revision": "a4a65bfe761543ae091e723b590df9b5ee6e08a5"
+      }
+    },
+    {
+      "at": "2026-12-19T16:48:32.230Z",
+      "healthStatus": 200,
+      "health": {
+        "status": "ok",
+        "service": "HSR Snooker Cafe BMS",
+        "revision": "a4a65bfe761543ae091e723b590df9b5ee6e08a5"
+      }
+    },
+    {
+      "at": "2026-12-19T16:49:02.605Z",
+      "healthStatus": 200,
+      "health": {
+        "status": "ok",
+        "service": "HSR Snooker Cafe BMS",
+        "revision": "a4a65bfe761543ae091e723b590df9b5ee6e08a5"
+      }
+    },
+    {
+      "at": "2026-12-19T16:49:33.455Z",
+      "healthStatus": 200,
+      "health": {
+        "status": "ok",
+        "service": "HSR Snooker Cafe BMS",
+        "revision": "22378b9755bbd6ed49d8cafb3e5822096e4d5c97"
+      },
+      "readyStatus": 200,
+      "ready": {
+        "status": "ok",
+        "service": "HSR Snooker Cafe BMS",
+        "database": "ok",
+        "financial_integrity_version": 2,
+        "order_recovery_version": 1
+      }
+    }
+  ]
+}
