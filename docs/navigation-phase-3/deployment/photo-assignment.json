@@ -1,0 +1,362 @@
+{
+  "revision": "bc5675116a8c0fdf194ca07095eb6affb7d1fde9",
+  "applied": true,
+  "before_non_photo_sha256": "2305a2395f576594819e0274112a4e41e5fcb674218f98e154c9267685b5d705",
+  "plan": [
+    {
+      "name": "Veg Nuggets",
+      "status": "ready",
+      "id": 1
+    },
+    {
+      "name": "Veg Cutlet",
+      "status": "ready",
+      "id": 2
+    },
+    {
+      "name": "Veg Spring Roll",
+      "status": "ready",
+      "id": 3
+    },
+    {
+      "name": "Onion Rings",
+      "status": "ready",
+      "id": 4
+    },
+    {
+      "name": "Veg Fingers",
+      "status": "ready",
+      "id": 5
+    },
+    {
+      "name": "Chilli Garlic Potato Bites",
+      "status": "ready",
+      "id": 6
+    },
+    {
+      "name": "Punjabi Samosa",
+      "status": "ready",
+      "id": 7
+    },
+    {
+      "name": "French Fries",
+      "status": "ready",
+      "id": 8
+    },
+    {
+      "name": "Peri Peri French Fries",
+      "status": "ready",
+      "id": 9
+    },
+    {
+      "name": "Chicken Samosa",
+      "status": "ready",
+      "id": 10
+    },
+    {
+      "name": "Chicken Nuggets",
+      "status": "ready",
+      "id": 11
+    },
+    {
+      "name": "Chicken Cutlet",
+      "status": "ready",
+      "id": 12
+    },
+    {
+      "name": "Chicken Spring Roll",
+      "status": "ready",
+      "id": 13
+    },
+    {
+      "name": "Chicken Fingers",
+      "status": "ready",
+      "id": 14
+    },
+    {
+      "name": "Chicken Pop Corn",
+      "status": "ready",
+      "id": 15
+    },
+    {
+      "name": "Single Egg Omelette",
+      "status": "ready",
+      "id": 16
+    },
+    {
+      "name": "Double Egg Omelette",
+      "status": "ready",
+      "id": 17
+    },
+    {
+      "name": "Double Egg Bread Omelette",
+      "status": "ready",
+      "id": 18
+    },
+    {
+      "name": "Boiled Egg",
+      "status": "ready",
+      "id": 19
+    },
+    {
+      "name": "Bulls Eye",
+      "status": "ready",
+      "id": 20
+    },
+    {
+      "name": "Plain Maggie",
+      "status": "ready",
+      "id": 21
+    },
+    {
+      "name": "Double Egg Maggie",
+      "status": "ready",
+      "id": 22
+    },
+    {
+      "name": "Cheese Maggie",
+      "status": "ready",
+      "id": 23
+    },
+    {
+      "name": "Coffee",
+      "status": "ready",
+      "id": 24
+    },
+    {
+      "name": "Tea",
+      "status": "ready",
+      "id": 25
+    },
+    {
+      "name": "Ginger Tea",
+      "status": "ready",
+      "id": 26
+    },
+    {
+      "name": "Elaichi Tea",
+      "status": "ready",
+      "id": 27
+    },
+    {
+      "name": "Lemon Tea",
+      "status": "ready",
+      "id": 28
+    },
+    {
+      "name": "Cool Drinks 200ml",
+      "status": "ready",
+      "id": 29
+    },
+    {
+      "name": "Golli Soda",
+      "status": "ready",
+      "id": 30
+    },
+    {
+      "name": "Scoop Ice Cream",
+      "status": "ready",
+      "id": 31
+    }
+  ],
+  "extra_live_items": [
+    "Cigarettes",
+    "Water Bottle 0.5L",
+    "Water Bottle 1L"
+  ],
+  "uploaded": [
+    {
+      "name": "Veg Nuggets",
+      "photo_id": "cbd866893a1d4b94825ca1155df6deb8",
+      "stored_bytes": 13224,
+      "sha256": "b52319b7dc85c00a9e9edb991eb264f2865176c583812b85d4a21125cabe8855"
+    },
+    {
+      "name": "Veg Cutlet",
+      "photo_id": "7f0ee01a449d4373832e93f1b5d8c92d",
+      "stored_bytes": 14656,
+      "sha256": "3bdc5fe7b230fe72b19b4ff760b13d00c0b876198bbe42e0cc10c91aba94baed"
+    },
+    {
+      "name": "Veg Spring Roll",
+      "photo_id": "4610103f86fb4acc915f35120f6b2471",
+      "stored_bytes": 11086,
+      "sha256": "c8fe209385f400534912172a02e1621258ad92ad923fb6b04b5e282a426a1ac2"
+    },
+    {
+      "name": "Onion Rings",
+      "photo_id": "8f76676dd08b4640bcf863279c59a31f",
+      "stored_bytes": 12794,
+      "sha256": "54941a1e649425143496ff7bafdd30347b26203df14948ab91b91fa14da4ba1f"
+    },
+    {
+      "name": "Veg Fingers",
+      "photo_id": "c60be600d98c4405b1227a74e4802358",
+      "stored_bytes": 13538,
+      "sha256": "e3776abaf440b115154c208d695e9de3324075ad667a692a225e51dd98ba7ec2"
+    },
+    {
+      "name": "Chilli Garlic Potato Bites",
+      "photo_id": "0a5ace40246443acb094711699d7d08c",
+      "stored_bytes": 12530,
+      "sha256": "20cd20ba8aad734de8df8d3acc4f36389b6d9bc77e27d93ac87a78b712774a7e"
+    },
+    {
+      "name": "Punjabi Samosa",
+      "photo_id": "0fec27cad9e04fee998eefdbfb51ac0d",
+      "stored_bytes": 11564,
+      "sha256": "fa26f51f1ae7f28592b5d04734246a45f99d4cc276b18c4161ddb2073301a049"
+    },
+    {
+      "name": "French Fries",
+      "photo_id": "f01e8aee22b84fa59a352992e4a5dbd6",
+      "stored_bytes": 9282,
+      "sha256": "08ee93cdbd52b2fd1881bfe06c996b1c4248ed79431324d9ddb8a92d736d0cc0"
+    },
+    {
+      "name": "Peri Peri French Fries",
+      "photo_id": "b2516366a20248b28973f1c97bab0f09",
+      "stored_bytes": 15194,
+      "sha256": "535b1732c981dfaf8dd8320007e822c38c96ef9aa2f6cce5beaae63a08fd7abf"
+    },
+    {
+      "name": "Chicken Samosa",
+      "photo_id": "3892908003c84a5ebc20f78af6dacafd",
+      "stored_bytes": 9994,
+      "sha256": "485ac39d1930b6f9ae58560625b78744bc0602f38f15c44d9c66b537cbc859cd"
+    },
+    {
+      "name": "Chicken Nuggets",
+      "photo_id": "9c2ec55889a24bbca7c32bf92e46a16b",
+      "stored_bytes": 11832,
+      "sha256": "5553341c400083f5ae0e748fc6a1ef889ae534f188d42231b15e8032fc6f0a84"
+    },
+    {
+      "name": "Chicken Cutlet",
+      "photo_id": "767def6837f041748204d6418df40b56",
+      "stored_bytes": 14470,
+      "sha256": "848591b8f5b91b47d717805d28521509df0e90966dea9766e1e5a616db092d15"
+    },
+    {
+      "name": "Chicken Spring Roll",
+      "photo_id": "b79e510e17804aa08850b093258b14ad",
+      "stored_bytes": 11706,
+      "sha256": "8fac8cc27218962ef4877751d5684c99e66d015c4fa6a49a12a8cc5bddda34c1"
+    },
+    {
+      "name": "Chicken Fingers",
+      "photo_id": "59d96b15349445bcba7c7420c75b0c8e",
+      "stored_bytes": 11994,
+      "sha256": "8f8abc0dd2eabb81c9d4c3f99d284835d236d26f054412341dee2ba729be163c"
+    },
+    {
+      "name": "Chicken Pop Corn",
+      "photo_id": "00981285610a4c73a362dcb5844b39fb",
+      "stored_bytes": 11964,
+      "sha256": "2d11674228cbee420364eb7a5f38d8e50ba3e18c84a51a80425630969c9ea7a4"
+    },
+    {
+      "name": "Single Egg Omelette",
+      "photo_id": "6edc15aa81bc49a3919a9ba7f4109203",
+      "stored_bytes": 8526,
+      "sha256": "3b18bb732e60cc3e5082f26a125e5d328bf3104cf1d80d21b57d5592935e09e9"
+    },
+    {
+      "name": "Double Egg Omelette",
+      "photo_id": "d1f3eaaf6c8b4476af31df3d41d037dc",
+      "stored_bytes": 13294,
+      "sha256": "61d43ffdc1b3613ed4a4676a14192f93acfea49a10cb742743dc7ade06a7b0d0"
+    },
+    {
+      "name": "Double Egg Bread Omelette",
+      "photo_id": "4512ef6f71da4365a8c671240e9efac3",
+      "stored_bytes": 13602,
+      "sha256": "7b78f322575e6bdbe1753d156e84f5e31633fffdcbd45b2fdb349d9d89067b0a"
+    },
+    {
+      "name": "Boiled Egg",
+      "photo_id": "d179c970c91a4afe8c640470210f25ad",
+      "stored_bytes": 9828,
+      "sha256": "3b5fefd1894531a09d42ad2706e584c9effb56d878c2689840e12050b614ba7e"
+    },
+    {
+      "name": "Bulls Eye",
+      "photo_id": "e9bb2cdad2424ef29f444e13bf7b420e",
+      "stored_bytes": 8522,
+      "sha256": "7a9de1f1b02e20280b05001437b0021574b90fe299b7cb2d3bc8a6eef85b6302"
+    },
+    {
+      "name": "Plain Maggie",
+      "photo_id": "52c6b8e1ecda480a92760ce756c3a2e4",
+      "stored_bytes": 7348,
+      "sha256": "c8989547cb2e8071134933809f788c09791bb6ba8093daa33275b376782d7a4a"
+    },
+    {
+      "name": "Double Egg Maggie",
+      "photo_id": "812980d297e7445b991572028ec1f7f5",
+      "stored_bytes": 10780,
+      "sha256": "31081a69a9fb5f7cc8483803cd2944f43119d271b65beb9617bdd37224e2136e"
+    },
+    {
+      "name": "Cheese Maggie",
+      "photo_id": "77176f4e29ad4c349b42c6fc9be85843",
+      "stored_bytes": 7782,
+      "sha256": "1e975c73a13704e71b70ba772d8dac97582f9698e291b2f2e11af5081c002493"
+    },
+    {
+      "name": "Coffee",
+      "photo_id": "93934efbf51f417184fc63e53eacde63",
+      "stored_bytes": 6654,
+      "sha256": "a812a74ec9ae71a8bef9a2e8632ac1ed4e3719b815104ae4da307f07221b64cb"
+    },
+    {
+      "name": "Tea",
+      "photo_id": "00e5e1ded1494cdda4804bfa554fbc75",
+      "stored_bytes": 5512,
+      "sha256": "aca34cad3871a748f37db63913f90f7866fc4fd1d387e27fc65e207e54e03447"
+    },
+    {
+      "name": "Ginger Tea",
+      "photo_id": "204cfb69673a4e00a6d43451ed4724df",
+      "stored_bytes": 7286,
+      "sha256": "02373d5cf75a6c8612e9d023d2a80e7bf96de771796a21ceb41541b5343e3a71"
+    },
+    {
+      "name": "Elaichi Tea",
+      "photo_id": "499dfe97fe2e405d881949c1e3709b62",
+      "stored_bytes": 6492,
+      "sha256": "be99fe077df5682625d3ca46326bc7c4fd1da85915bf2f1414c0bbfe1f6ea1c4"
+    },
+    {
+      "name": "Lemon Tea",
+      "photo_id": "4cf75936dd5b44a7b60e4b15e79c1a5d",
+      "stored_bytes": 8120,
+      "sha256": "4640ff9b25b98d9b9c28e10d3b9744113b2baf436d96601b214b489ae9860bc1"
+    },
+    {
+      "name": "Cool Drinks 200ml",
+      "photo_id": "218c68faf7fc4b408856716e252165d8",
+      "stored_bytes": 6428,
+      "sha256": "3e9a19e5fad824cd4bff8122cdaa4dd7ed59b5235f0f440d7c6541b58e870c10"
+    },
+    {
+      "name": "Golli Soda",
+      "photo_id": "97fe3b904a1447f5b83da291f5d71a34",
+      "stored_bytes": 5612,
+      "sha256": "5c83c0f8466cb6b383a8665ffcd0828905a3dd89e7cc0e4b72e711e77e737854"
+    },
+    {
+      "name": "Scoop Ice Cream",
+      "photo_id": "949b38b27597439794934bd5310f9270",
+      "stored_bytes": 3924,
+      "sha256": "33919f92f1e756c307b5793557e5f25fdc5f8d222c5a42d546e136f631d854c9"
+    }
+  ],
+  "already_matching": [],
+  "preserved_existing": [],
+  "after_non_photo_sha256": "2305a2395f576594819e0274112a4e41e5fcb674218f98e154c9267685b5d705",
+  "non_photo_menu_unchanged": true,
+  "food_and_drink_with_photos": 31,
+  "total_menu_items": 34,
+  "completed": true
+}

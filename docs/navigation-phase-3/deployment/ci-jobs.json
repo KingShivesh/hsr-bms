@@ -1,0 +1,413 @@
+{
+  "total_count": 2,
+  "jobs": [
+    {
+      "id": 155737945583,
+      "run_id": 50472947007,
+      "workflow_name": "Backend production parity",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/KingShivesh/hsr-bms/actions/runs/50472947007",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOTTrHkc8AAAAkQrR17w",
+      "head_sha": "a4a65bfe761543ae091e723b590df9b5ee6e08a5",
+      "url": "https://api.github.com/repos/KingShivesh/hsr-bms/actions/jobs/155737945583",
+      "html_url": "https://github.com/KingShivesh/hsr-bms/actions/runs/50472947007/job/155737945583",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-19T09:51:45Z",
+      "started_at": "2026-12-19T09:51:48Z",
+      "completed_at": "2026-12-19T09:53:17Z",
+      "name": "financial-client",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-19T09:51:49Z",
+          "completed_at": "2026-12-19T09:51:49Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-19T09:51:49Z",
+          "completed_at": "2026-12-19T09:52:48Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-19T09:52:48Z",
+          "completed_at": "2026-12-19T09:52:51Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-19T09:52:51Z",
+          "completed_at": "2026-12-19T09:53:00Z"
+        },
+        {
+          "name": "Run npm run lint",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-19T09:53:00Z",
+          "completed_at": "2026-12-19T09:53:09Z"
+        },
+        {
+          "name": "Run npm run test:navigation",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-19T09:53:09Z",
+          "completed_at": "2026-12-19T09:53:10Z"
+        },
+        {
+          "name": "Run npm run test:financial-intents",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-19T09:53:10Z",
+          "completed_at": "2026-12-19T09:53:10Z"
+        },
+        {
+          "name": "Run npm run test:request-recovery",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-19T09:53:10Z",
+          "completed_at": "2026-12-19T09:53:10Z"
+        },
+        {
+          "name": "Run node --test scripts/test-floor-display.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-19T09:53:10Z",
+          "completed_at": "2026-12-19T09:53:10Z"
+        },
+        {
+          "name": "Run node --test scripts/test-order-cart.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-19T09:53:10Z",
+          "completed_at": "2026-12-19T09:53:10Z"
+        },
+        {
+          "name": "Run node --test scripts/test-menu-photos.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-19T09:53:10Z",
+          "completed_at": "2026-12-19T09:53:11Z"
+        },
+        {
+          "name": "Run node --test scripts/test-checkout-payments.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-19T09:53:11Z",
+          "completed_at": "2026-12-19T09:53:11Z"
+        },
+        {
+          "name": "Run node --test scripts/test-counter-feedback.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-19T09:53:11Z",
+          "completed_at": "2026-12-19T09:53:11Z"
+        },
+        {
+          "name": "Run node --test scripts/test-order-recovery.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-19T09:53:11Z",
+          "completed_at": "2026-12-19T09:53:11Z"
+        },
+        {
+          "name": "Run npm run build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-19T09:53:11Z",
+          "completed_at": "2026-12-19T09:53:12Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-19T09:53:12Z",
+          "completed_at": "2026-12-19T09:53:12Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30,
+          "started_at": "2026-12-19T09:53:12Z",
+          "completed_at": "2026-12-19T09:53:13Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-19T09:53:13Z",
+          "completed_at": "2026-12-19T09:53:13Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/KingShivesh/hsr-bms/check-runs/155737945583",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000000537,
+      "runner_name": "GitHub Actions 1000000537",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 155737945832,
+      "run_id": 50472947007,
+      "workflow_name": "Backend production parity",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/KingShivesh/hsr-bms/actions/runs/50472947007",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOTTrHkc8AAAAkQrR26A",
+      "head_sha": "a4a65bfe761543ae091e723b590df9b5ee6e08a5",
+      "url": "https://api.github.com/repos/KingShivesh/hsr-bms/actions/jobs/155737945832",
+      "html_url": "https://github.com/KingShivesh/hsr-bms/actions/runs/50472947007/job/155737945832",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-19T09:51:45Z",
+      "started_at": "2026-12-19T09:51:47Z",
+      "completed_at": "2026-12-19T09:54:56Z",
+      "name": "postgres-parity",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-19T09:51:48Z",
+          "completed_at": "2026-12-19T09:51:49Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-19T09:51:49Z",
+          "completed_at": "2026-12-19T09:52:03Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-19T09:52:03Z",
+          "completed_at": "2026-12-19T09:53:01Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-19T09:53:01Z",
+          "completed_at": "2026-12-19T09:53:11Z"
+        },
+        {
+          "name": "Install backend requirements in fresh environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-19T09:53:11Z",
+          "completed_at": "2026-12-19T09:53:22Z"
+        },
+        {
+          "name": "Import production-shaped application",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-19T09:53:22Z",
+          "completed_at": "2026-12-19T09:53:23Z"
+        },
+        {
+          "name": "Verify database idle recovery and bounded waits",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-19T09:53:23Z",
+          "completed_at": "2026-12-19T09:54:00Z"
+        },
+        {
+          "name": "Verify session engine and additive schema upgrade on Postgres",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-19T09:54:00Z",
+          "completed_at": "2026-12-19T09:54:05Z"
+        },
+        {
+          "name": "Verify authentication and financial integrity on Postgres",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-19T09:54:05Z",
+          "completed_at": "2026-12-19T09:54:26Z"
+        },
+        {
+          "name": "Verify session-close controls and reminders on Postgres",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-19T09:54:26Z",
+          "completed_at": "2026-12-19T09:54:29Z"
+        },
+        {
+          "name": "Verify session order visibility and atomic credit checkout on Postgres",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-19T09:54:29Z",
+          "completed_at": "2026-12-19T09:54:34Z"
+        },
+        {
+          "name": "Verify staged identity migration upgrade and rollback",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-19T09:54:34Z",
+          "completed_at": "2026-12-19T09:54:35Z"
+        },
+        {
+          "name": "Verify product-shell permissions and profile integrity on Postgres",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-19T09:54:35Z",
+          "completed_at": "2026-12-19T09:54:36Z"
+        },
+        {
+          "name": "Verify bounded menu photos, permissions, undo and concurrent changes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-19T09:54:36Z",
+          "completed_at": "2026-12-19T09:54:39Z"
+        },
+        {
+          "name": "Verify idempotency, 3 AM business days and closing reconciliation",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-19T09:54:39Z",
+          "completed_at": "2026-12-19T09:54:42Z"
+        },
+        {
+          "name": "Verify floor display projections and guarded transfer",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-19T09:54:42Z",
+          "completed_at": "2026-12-19T09:54:44Z"
+        },
+        {
+          "name": "Verify fast-ordering holds, notes, tickets and safe replay",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-19T09:54:44Z",
+          "completed_at": "2026-12-19T09:54:46Z"
+        },
+        {
+          "name": "Verify fast-checkout allocation, cash change and guarded close",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-19T09:54:46Z",
+          "completed_at": "2026-12-19T09:54:48Z"
+        },
+        {
+          "name": "Verify durable order replay and guarded offline recovery",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-19T09:54:48Z",
+          "completed_at": "2026-12-19T09:54:50Z"
+        },
+        {
+          "name": "Run one full Postgres soak cycle",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-19T09:54:50Z",
+          "completed_at": "2026-12-19T09:54:53Z"
+        },
+        {
+          "name": "Publish Postgres soak diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-19T09:54:53Z",
+          "completed_at": "2026-12-19T09:54:53Z"
+        },
+        {
+          "name": "Enforce Postgres soak result",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 22,
+          "started_at": "2026-12-19T09:54:53Z",
+          "completed_at": "2026-12-19T09:54:53Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 42,
+          "started_at": "2026-12-19T09:54:53Z",
+          "completed_at": "2026-12-19T09:54:53Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 43,
+          "started_at": "2026-12-19T09:54:53Z",
+          "completed_at": "2026-12-19T09:54:54Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 44,
+          "started_at": "2026-12-19T09:54:54Z",
+          "completed_at": "2026-12-19T09:54:54Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 45,
+          "started_at": "2026-12-19T09:54:54Z",
+          "completed_at": "2026-12-19T09:54:54Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/KingShivesh/hsr-bms/check-runs/155737945832",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000000538,
+      "runner_name": "GitHub Actions 1000000538",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

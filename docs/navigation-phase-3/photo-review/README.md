@@ -1,7 +1,10 @@
 # Proposed Menu Photo Set
 
-Status: **review only, not assigned, not merged or deployed**.
-Prepared for the Phase 3 photo-review checkpoint.
+Status: **approved; 31 photos assigned in production on 19 December 2026**.
+See the [deployment receipt](../deployment/README.md) for verified assignments
+and the two live-only water-bottle exclusions. The sections below preserve the
+initial review snapshot. Manifest proposed statuses describe that snapshot,
+not the subsequently approved production assignment.
 
 ## Scope And Authenticity
 
