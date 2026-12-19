@@ -36,6 +36,9 @@ import RetryNotice from "../RetryNotice.jsx";
 import { readableFloorSnapshot } from "../../features/live-floor/floorData.js";
 import { Activity } from "../../product/ProductSettings.jsx";
 import { completeSeatingSnapshot, seatingTargets } from "../../features/live-floor/seating.js";
+import { ImagePlus } from "lucide-react";
+import MenuPhoto from "../../features/menu-photos/MenuPhoto.jsx";
+import PhotoEditor from "../../features/menu-photos/PhotoEditor.jsx";
 
 function money(value = 0) { return polishCurrency(value); }
 
@@ -98,6 +101,7 @@ function menuItemRestorePayload(item = {}) {
     category: item.category || "Snacks",
     available: item.available !== false,
     low_stock: !!item.low_stock,
+    photo_id: item.photo_id || null,
   };
 }
 
@@ -690,6 +694,7 @@ function restorableMenuItem(item) {
 }
 
 function InventoryView({ menu, actions, busy, activeAction, showToast, onNavigate, onRetry }) {
+  const [photoItem, setPhotoItem] = useState(null);
   const [showAdd, setShowAdd] = useState(false);
   const [editing, setEditing] = useState(null);
   const [selectedItems, setSelectedItems] = useState(() => new Set());
@@ -921,11 +926,15 @@ function InventoryView({ menu, actions, busy, activeAction, showToast, onNavigat
                     aria-label={`Select ${item.name}`}
                   />
                 </label>
-                <div style={{ minWidth: 0 }}>
+                <div className="catalog-item-identity">
+                  <MenuPhoto photoId={item.photo_id} name={item.name} />
+                  <div>
                   <strong title={item.name} style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.name}</strong>
                   <span title={inventoryDetail(item)} style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{inventoryDetail(item)}</span>
+                  </div>
                 </div>
                 <div className="cf-row-actions">
+                  <Button native type="button" className="cf-action-btn cf-icon-action menu-photo-manage" aria-label={`Manage photo for ${item.name}`} title="Manage photo" disabled={busy || !item.id} onClick={() => setPhotoItem(item)}><ImagePlus size={18} /></Button>
                   <ActionButton
                     className="cf-icon-action"
                     icon="ti-pencil"
@@ -1063,6 +1072,7 @@ function InventoryView({ menu, actions, busy, activeAction, showToast, onNavigat
           </form>
         </Modal>
       )}
+      {photoItem && <PhotoEditor item={menu.find(row => row.id === photoItem.id) || photoItem} onChanged={onRetry} onClose={() => setPhotoItem(null)} />}
     </div>
   );
 }

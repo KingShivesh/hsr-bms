@@ -4,7 +4,7 @@ export function menuRows(menu = {}) {
     const price = typeof value === "number" ? value : value?.price;
     const valid = Number.isInteger(price) && price >= 0 && (typeof value === "number" || typeof value?.available === "boolean");
     return { name, price: valid ? price : 0, valid, available: valid && (typeof value === "number" || value.available),
-      category: typeof value?.category === "string" && value.category || "Snacks", lowStock: !!value?.low_stock };
+      category: typeof value?.category === "string" && value.category || "Snacks", lowStock: !!value?.low_stock, photoId: value?.photo_id || null };
   });
 }
 export function addCartLine(cart, name, mrp = null) {

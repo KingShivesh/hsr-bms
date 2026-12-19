@@ -1,0 +1,31 @@
+[
+  {
+    "test": "Desktop dark: file picker selected a 96,503-byte JPEG; client preview reported 5 KB; Save photo succeeded",
+    "pass": true
+  },
+  {
+    "test": "Desktop dark: Remove photo then Undo restored the saved image",
+    "pass": true
+  },
+  {
+    "test": "Desktop dark: corrupt image fallback remained addable and local T1 order confirmed",
+    "pass": true
+  },
+  {
+    "test": "375 light: file-picker replacement automation timed out before a verified selection/save",
+    "pass": false,
+    "limitation": "Automation timeout, not counted as an application test pass"
+  },
+  {
+    "test": "375 light: Remove and Undo restore photo; modal fits viewport",
+    "pass": true
+  },
+  {
+    "test": "375 light: search, failed-image fallback, add and confirmed T1 order",
+    "pass": true
+  },
+  {
+    "test": "375 dark: failed-image fallback, add and confirmed T1 order",
+    "pass": true
+  }
+]

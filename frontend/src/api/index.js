@@ -124,6 +124,7 @@ api.interceptors.request.use(async (cfg) => {
 
 api.interceptors.response.use(
   (res) => {
+    if (res.config?.optionalMedia) return res;
     financialIntents.settle(res.config, res.status);
     const method = String(res.config?.method || "get").toLowerCase();
     const path = res.config?.url || "";
@@ -135,6 +136,7 @@ api.interceptors.response.use(
     return res;
   },
   (err) => {
+    if (err.config?.optionalMedia) return Promise.reject(err);
     if (axios.isCancel(err)) return Promise.reject(err);
     if (err.safeMutationBlocked) return Promise.reject(err);
     financialIntents.settle(err.config, err.response?.status || 0);
@@ -373,6 +375,8 @@ export const saveTariffs = (catalog) => api.post("/settings/tariffs", catalog);
 export const saveRates = (wr, pr, sr) => api.post("/settings/rates", { wr, pr, sr });
 export const getMenu = () => getResource("/settings/menu");
 export const getMenuFull = () => getResource("/settings/menu");
+export const getMenuPhoto = photoId => api.get(`/settings/photos/${photoId}`, { responseType: "blob", timeout: 4000, noRetry: true, optionalMedia: true });
+export const changeMenuPhoto = (itemId, body) => api.put(`/settings/menu/${itemId}/photo`, body);
 export const addMenuItem = (name, price, category = "Snacks") =>
   api.post("/settings/menu", { name, price, category });
 export const updateMenuItem = (
