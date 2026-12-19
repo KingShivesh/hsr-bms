@@ -1,6 +1,6 @@
 # Navigation Phase 4: Analytics consolidation
 
-Status: implemented on `codex/navigation-phase-4-analytics`, awaiting Owner approval to merge/deploy. Base main: `55225f4f009a6bc533e058505f78736e204c9c38`. This phase makes no production requests or record/credential changes. Phase 5 has not started.
+Status: implemented on `codex/navigation-phase-4-analytics`, awaiting Owner approval to merge/deploy. Implementation: `6ae61616ca9558fdd9c592d44d10fee0ca8f22aa`; subsequent changes only finalize screenshot/report tooling and evidence. Base main: `55225f4f009a6bc533e058505f78736e204c9c38`. This phase makes no production requests or record/credential changes. Phase 5 has not started.
 
 ## What changed
 
@@ -76,7 +76,7 @@ Visible navigation steps within Analytics (structural count from before/after co
 - Mobile checks are browser viewports, not physical iOS/Android hardware. No new full rendered contrast scan was completed; the token guard passes and both themes were inspected.
 - The whole-repo source UI contract remains red on seven unchanged existing findings: three spacing literals in fast-ordering CSS and four print-only color declarations in fast-checkout CSS. Phase 4 introduces no remaining icon fallback, raw-control, type-literal or new color finding.
 - Existing all-history report endpoints still aggregate in Python; this phase does not claim large-dataset query optimization or change their financial formulas. Audit retains the visible latest-200 cap (summary latest-50), now filtered by range before limiting.
-- The SQLite fixture and local preview are intentionally retained for review; they are disposable, local-only QA records. The named throwaway PostgreSQL test container can be removed after verification; no production cleanup is needed because no production mutation occurred.
+- The SQLite fixture and local preview are intentionally retained for review; they are disposable, local-only QA records. The throwaway PostgreSQL container `hsr-phase4-analytics-qa` has been removed after verification. No production cleanup is needed because no production mutation occurred.
 
 ## Approval checkpoint
 

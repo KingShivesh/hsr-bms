@@ -34,9 +34,9 @@ sheet("comparison-desktop.jpg", [
 ], 720)
 sheet("comparison-mobile.jpg", [
     ("BEFORE - light / 375px", "before-reports-light-375.jpg"),
-    ("AFTER - light / 375px", "after-sales-light-375.jpg"),
+    ("AFTER - light / 375px", "after-sales-today-light-375.jpg"),
     ("BEFORE - dark / 375px", "before-reports-dark-375.jpg"),
-    ("AFTER - dark / 375px", "after-sales-dark-375.jpg"),
+    ("AFTER - dark / 375px", "after-sales-today-dark-375.jpg"),
 ], 375)
 sheet("report-sections.jpg", [
     ("Food / light", "after-food-light-1440.jpg"),
