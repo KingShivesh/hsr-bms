@@ -1,0 +1,55 @@
+{
+  "method": "Same disposable QA database, legacy endpoints before and after; excludes only wall-clock live_floor_value",
+  "passed": 12,
+  "failed": 0,
+  "results": [
+    {
+      "endpoint": "/reports/summary",
+      "equal": true
+    },
+    {
+      "endpoint": "/reports/history",
+      "equal": true
+    },
+    {
+      "endpoint": "/reports/table-utilization",
+      "equal": true
+    },
+    {
+      "endpoint": "/reports/advanced-analytics",
+      "equal": true
+    },
+    {
+      "endpoint": "/food/stats",
+      "equal": true
+    },
+    {
+      "endpoint": "/food/orders",
+      "equal": true
+    },
+    {
+      "endpoint": "/reports/dashboard?period=today",
+      "equal": true
+    },
+    {
+      "endpoint": "/reports/dashboard?period=week",
+      "equal": true
+    },
+    {
+      "endpoint": "/reports/dashboard?period=all",
+      "equal": true
+    },
+    {
+      "endpoint": "/reports/top-customers?period=month",
+      "equal": true
+    },
+    {
+      "endpoint": "/reports/top-customers?period=week",
+      "equal": true
+    },
+    {
+      "endpoint": "/reports/top-customers?period=all",
+      "equal": true
+    }
+  ]
+}

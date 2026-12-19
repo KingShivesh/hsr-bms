@@ -15,11 +15,14 @@ export const NAVIGATION = [
   ] },
   { id: "analytics", label: "Analytics", icon: "ti-chart-bar", page: "dashboard", adminOnly: true, items: [
     { page: "dashboard", label: "Overview", path: "/analytics/overview" },
-    { page: "billing", label: "Sales & receipts", path: "/analytics/sales" },
-    { page: "food-stats", label: "Food", path: "/analytics/food" },
-    { page: "food-history", label: "Counter orders", path: "/analytics/orders" },
-    { page: "reports", label: "Reports", path: "/analytics/reports" },
+    { page: "billing", label: "Sales", path: "/analytics/sales" },
+    { page: "food-stats", label: "Food/Café", path: "/analytics/food" },
+    { page: "analytics-tables", label: "Tables", path: "/analytics/tables" },
+    { page: "analytics-members", label: "Members", path: "/analytics/members" },
+    { page: "analytics-shifts", label: "Shifts", path: "/analytics/shifts" },
     { page: "staff", label: "Audit", path: "/analytics/audit" },
+    { page: "food-history", label: "Counter orders", path: "/analytics/orders", contextual: true },
+    { page: "reports", label: "Report archive", path: "/analytics/reports", contextual: true },
   ] },
   { id: "club", label: "Club", icon: "ti-settings", page: "closing", items: [
     { page: "closing", label: "Shift close", path: "/club" },
@@ -49,6 +52,13 @@ export function canonicalLocation(pathname, search = "", hash = "") {
   let page = LEGACY_ROUTES[pathname] || ROUTE_TO_PAGE[pathname];
   if (!page) return null;
   const params = new URLSearchParams(search);
+  if (page === "reports") {
+    const section = params.get("section");
+    page = section === "tables" || section === "advanced" ? "analytics-tables" : section === "customers" ? "analytics-members" : section === "closing" || section === "insights" ? "analytics-shifts" : section === "audit" ? "staff" : "billing";
+    if (section === "advanced") params.set("view", "insights");
+    if (section === "session-edits") params.set("view", "edits");
+    if (["tables", "advanced", "customers", "closing", "insights", "audit", "session-edits", "history"].includes(section)) params.delete("section");
+  }
   if (page === "settings" && params.get("section") === "activity") {
     page = "staff";
     params.delete("section");

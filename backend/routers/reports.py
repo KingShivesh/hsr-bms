@@ -12,6 +12,7 @@ from live_state import dashboard_payload
 from session_identity import active_session_filter
 from money import business_date, business_bounds, day_rows, record_business_date
 from reconciliation import reconcile_day, tender_parts
+from report_scope import ReportScope, report_scope
 from hsr_config import (
     CSV_PREFIX,
     POOL_TABLES,
@@ -229,8 +230,8 @@ def add_payment_breakdown(payment_breakdown: dict[str, int], method: str, total:
 
 # ── Summary ──
 @router.get("/summary")
-def get_summary(db: Session = Depends(get_db)):
-    payload = dashboard_payload(db)
+def get_summary(db: Session = Depends(get_db), scope: ReportScope = Depends(report_scope)):
+    payload = dashboard_payload(db, scope=scope)
     return {
         **payload["metrics"],
         "yesterday": payload["yesterday"],
@@ -243,13 +244,14 @@ def get_dashboard(
     period: str = Query("today", pattern="^(today|week|all)$"),
     db: Session = Depends(get_db),
     _: dict = Depends(require_admin),
+    scope: ReportScope = Depends(report_scope),
 ):
-    return dashboard_payload(db, period=period)
+    return dashboard_payload(db, period=period, scope=scope)
 
 # ── History ──
 @router.get("/history")
-def get_history(db: Session = Depends(get_db), _: dict = Depends(require_admin)):
-    txns = sorted(report_transactions(db), key=lambda t: t.ts or 0, reverse=True)
+def get_history(db: Session = Depends(get_db), _: dict = Depends(require_admin), scope: ReportScope = Depends(report_scope)):
+    txns = sorted(scope.rows(report_transactions(db)), key=lambda t: t.ts or 0, reverse=True)
     frames_by_txn = closed_frames_by_transaction(db, [t.id for t in txns])
     details = {row.transaction_id: parse_food_items(row.allocation_json) for row in db.query(models.Payment).filter(models.Payment.transaction_id.in_([t.id for t in txns])).all()}
     return [
@@ -263,9 +265,10 @@ def export_csv(
     period: str = Query("all"),
     db: Session = Depends(get_db),
     _: dict = Depends(require_admin),
+    scope: ReportScope = Depends(report_scope),
 ):
     all_txns     = sorted(report_transactions(db), key=lambda t: t.ts or 0, reverse=True)
-    transactions = filter_transactions(all_txns, period)
+    transactions = scope.rows(all_txns) if scope.active else filter_transactions(all_txns, period)
     frames_by_txn = closed_frames_by_transaction(db, [t.id for t in transactions])
 
     output = io.StringIO()
@@ -296,11 +299,14 @@ def top_customers(
     period: str = Query("month"),
     db: Session = Depends(get_db),
     _: dict = Depends(require_admin),
+    scope: ReportScope = Depends(report_scope),
 ):
     all_txns = report_transactions(db)
 
     now = business_bounds()[0].replace(tzinfo=None)
-    if period == "month":
+    if scope.active:
+        txns, label = scope.rows(all_txns), scope.label
+    elif period == "month":
         txns = [t for t in all_txns
                 if (record_business_date(t) or "")[3:] == now.strftime("%m/%Y")]
         label = now.strftime("%B %Y")
@@ -331,8 +337,8 @@ def top_customers(
 
 # ── Table utilization ──
 @router.get("/table-utilization")
-def table_utilization(db: Session = Depends(get_db), _: dict = Depends(require_admin)):
-    txns   = report_transactions(db)
+def table_utilization(db: Session = Depends(get_db), _: dict = Depends(require_admin), scope: ReportScope = Depends(report_scope)):
+    txns   = scope.rows(report_transactions(db))
     tables = REPORT_TABLES
     result = []
 
@@ -556,7 +562,7 @@ def close_day(
     }
 
 @router.get("/closing-insights")
-def closing_insights(db: Session = Depends(get_db)):
+def closing_insights(db: Session = Depends(get_db), scope: ReportScope = Depends(report_scope), period: str = "today"):
     today = business_date()
     now = get_ist_now()
     now_ms = time.time() * 1000
@@ -564,6 +570,9 @@ def closing_insights(db: Session = Depends(get_db)):
 
     all_txns = recent_transactions(db, 8)
     today_txns = [t for t in all_txns if record_business_date(t) == today]
+    bounded = scope.active or period == "all"
+    if bounded:
+        today_txns = scope.rows(report_transactions(db))
     prior_txns = []
     week_ago = now - timedelta(days=7)
     for t in all_txns:
@@ -583,7 +592,7 @@ def closing_insights(db: Session = Depends(get_db)):
             "title": "No sessions closed yet",
             "detail": "No checkouts are recorded for today.",
         })
-    elif avg_prior_daily:
+    elif avg_prior_daily and not bounded:
         delta = today_revenue - avg_prior_daily
         pct = round((delta / avg_prior_daily) * 100)
         if abs(pct) >= 15:
@@ -641,6 +650,12 @@ def closing_insights(db: Session = Depends(get_db)):
             "title": "Clean close outlook",
             "detail": "No unusual resets or stale active sessions detected.",
         })
+
+    if bounded:
+        for insight in insights:
+            if insight["type"] != "critical":
+                insight["title"] = insight["title"].replace("yet", "in this period")
+                insight["detail"] = insight["detail"].replace("today’s", "the selected period's").replace("today", "this period")
 
     return {
         "date": today,
@@ -706,8 +721,8 @@ def get_analytics(db: Session = Depends(get_db), _: dict = Depends(require_admin
     }
 
 @router.get("/advanced-analytics")
-def advanced_analytics(db: Session = Depends(get_db), _: dict = Depends(require_admin)):
-    txns = report_transactions(db)
+def advanced_analytics(db: Session = Depends(get_db), _: dict = Depends(require_admin), scope: ReportScope = Depends(report_scope)):
+    txns = scope.rows(report_transactions(db))
 
     customer_visits = defaultdict(int)
     customer_spend = defaultdict(int)
@@ -760,3 +775,29 @@ def advanced_analytics(db: Session = Depends(get_db), _: dict = Depends(require_
         "table_profitability": sorted(table_rows, key=lambda x: x["revenue"], reverse=True),
         "quiet_hours": quiet_hours,
     }
+
+
+@router.get("/shifts")
+def shift_history(db: Session = Depends(get_db), _: dict = Depends(require_admin), scope: ReportScope = Depends(report_scope)):
+    def stored_object(raw):
+        try:
+            value = json.loads(raw or "{}")
+            return value if isinstance(value, dict) else {}
+        except (ValueError, TypeError):
+            return {}
+
+    def sort_date(row):
+        try:
+            return datetime.strptime(row.business_date, "%d/%m/%Y")
+        except (ValueError, TypeError):
+            return datetime.min
+
+    rows = [row for row in db.query(models.DayClose).all() if scope.includes_day(row.business_date)]
+    rows.sort(key=sort_date, reverse=True)
+    return [{"id": row.id, "business_date": row.business_date, "closed_at": row.closed_at,
+             "closed_by": row.closed_by, "opened_float": row.opened_float,
+             "expected_cash": row.expected_cash, "counted_cash": row.counted_cash,
+             "variance": row.variance, "notes": row.notes,
+             "payment_breakdown": stored_object(row.payment_breakdown_json),
+             "snapshot": stored_object(row.snapshot_json)}
+            for row in rows]

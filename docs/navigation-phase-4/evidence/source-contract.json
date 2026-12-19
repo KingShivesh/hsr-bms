@@ -1,0 +1,84 @@
+{
+  "method": "PostCSS declarations and Babel JSX AST; source inventory, not a computed visual pass",
+  "counts": {
+    "componentColors": 0,
+    "rawControls": 0,
+    "surfaceRoots": 0,
+    "dialogRoots": 0,
+    "typeLiterals": 0,
+    "spacingLiterals": 3,
+    "transitions": 0,
+    "iconFallbacks": 0
+  },
+  "existingFindings": [
+    {
+      "file": "src/features/orders/fast-ordering.css",
+      "line": 9,
+      "selector": ".fast-categories",
+      "property": "padding-bottom",
+      "value": "2px"
+    },
+    {
+      "file": "src/features/orders/fast-ordering.css",
+      "line": 19,
+      "selector": ".fast-product.ui-button",
+      "property": "padding-right",
+      "value": "44px"
+    },
+    {
+      "file": "src/features/orders/fast-ordering.css",
+      "line": 78,
+      "selector": ".fast-product.ui-button",
+      "property": "padding-top",
+      "value": "44px"
+    },
+    {
+      "file": "src/features/checkout/fast-checkout.css",
+      "line": 62,
+      "selector": "body:has(.ui-overlay:not([inert]) .fc-receipt) .fc-receipt,body:has(.ui-overlay:not([inert]) .fc-receipt) .fc-receipt *",
+      "property": "color",
+      "value": "black",
+      "literals": [
+        "black"
+      ],
+      "status": "needs token"
+    },
+    {
+      "file": "src/features/checkout/fast-checkout.css",
+      "line": 62,
+      "selector": "body:has(.ui-overlay:not([inert]) .fc-receipt) .fc-receipt,body:has(.ui-overlay:not([inert]) .fc-receipt) .fc-receipt *",
+      "property": "background",
+      "value": "white",
+      "literals": [
+        "white"
+      ],
+      "status": "needs token"
+    },
+    {
+      "file": "src/features/checkout/fast-checkout.css",
+      "line": 63,
+      "selector": "body:has(.ui-overlay:not([inert]) .fc-receipt)",
+      "property": "background",
+      "value": "white",
+      "literals": [
+        "white"
+      ],
+      "status": "needs token"
+    },
+    {
+      "file": "src/features/checkout/fast-checkout.css",
+      "line": 73,
+      "selector": "body:has(.ui-overlay:not([inert]) .fc-receipt) .ui-overlay:has(.fc-receipt),\n  body:has(.ui-overlay:not([inert]) .fc-receipt) .ui-drawer:has(.fc-receipt),\n  body:has(.ui-overlay:not([inert]) .fc-receipt) .ui-overlay-body:has(.fc-receipt),\n  body:has(.ui-overlay:not([inert]) .fc-receipt) .fc-receipt-wrap",
+      "property": "background",
+      "value": "white",
+      "literals": [
+        "white"
+      ],
+      "status": "needs token"
+    }
+  ],
+  "unchangedFiles": [
+    "frontend/src/features/orders/fast-ordering.css",
+    "frontend/src/features/checkout/fast-checkout.css"
+  ]
+}

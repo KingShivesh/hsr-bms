@@ -360,12 +360,12 @@ export const mergeMembers = (primary_id, duplicate_id) =>
   api.post("/members/merge", { primary_id, duplicate_id });
 
 // Reports
-export const getSummary = () => getResource("/reports/summary");
-export const getDashboardLive = (period = "today") =>
-  api.get(`/reports/dashboard?period=${encodeURIComponent(period)}`);
-export const getHistory = () => api.get("/reports/history");
-export const exportCSV = (period = "all") =>
-  api.get(`/reports/export?period=${period}`, { responseType: "blob" });
+export const getSummary = params => getResource("/reports/summary", { params });
+export const getDashboardLive = (period = "today", params) =>
+  api.get("/reports/dashboard", { params: { period: ["today", "week", "all"].includes(period) ? period : "today", ...params } });
+export const getHistory = params => api.get("/reports/history", { params });
+export const exportCSV = (period = "all", params) =>
+  api.get("/reports/export", { params: { period, ...params }, responseType: "blob" });
 export const getAnalytics = () => api.get("/reports/analytics");
 
 // Settings
@@ -411,11 +411,11 @@ export const getOrderTickets = params => api.get("/food/tickets", { params });
 export const holdOrder = body => api.post("/food/tickets/hold", body);
 export const updateOrderTicket = (id, status, version) => api.patch(`/food/tickets/${encodeURIComponent(id)}`, { status, version });
 export const discardHeldOrder = (id, version) => api.delete(`/food/tickets/${encodeURIComponent(id)}`, { params: { version } });
-export const getFoodOrders = () => getResource("/food/orders");
+export const getFoodOrders = params => getResource("/food/orders", { params });
 export const cancelFoodOrder = (orderId) => api.delete(`/food/orders/${orderId}`);
 export const restoreFoodOrder = (orderId, order) =>
   api.post(`/food/orders/${orderId}/restore`, order);
-export const getFoodStats = () => api.get("/food/stats");
+export const getFoodStats = params => api.get("/food/stats", { params });
 
 // Maintenance & Notes
 export const updateNotes = (table_id, notes) =>
@@ -432,14 +432,15 @@ export const setMaintenance = (table_id, reason) =>
 export const clearMaintenance = (table_id) =>
   api.delete(`/sessions/maintenance/${tableKey(table_id)}`);
 
-export const getTopCustomers = (period) =>
-  api.get(`/reports/top-customers?period=${period}`);
-export const getTableUtilization = () => api.get("/reports/table-utilization");
+export const getTopCustomers = (period, params) =>
+  api.get("/reports/top-customers", { params: { period, ...params } });
+export const getTableUtilization = params => api.get("/reports/table-utilization", { params });
+export const getShiftHistory = params => api.get("/reports/shifts", { params });
 export const getClosingReport = (day = "") => api.get("/reports/closing-report", { params: { day } });
 export const closeDay = (opened_float, counted_cash, notes = "", business_date = "", acknowledge_legacy = false) =>
   api.post("/reports/day-close", { opened_float, counted_cash, notes, business_date, acknowledge_legacy });
-export const getClosingInsights = () => api.get("/reports/closing-insights");
-export const getAdvancedAnalytics = () => api.get("/reports/advanced-analytics");
+export const getClosingInsights = params => api.get("/reports/closing-insights", { params });
+export const getAdvancedAnalytics = params => api.get("/reports/advanced-analytics", { params });
 
 // Operations
 export const getPeakHours = () => api.get("/operations/peak-hours");
@@ -463,8 +464,8 @@ export const getCurrentRate = () => api.get("/operations/current-rate");
 export const getGST = () => api.get("/operations/gst");
 export const saveGST = (gst_percent) =>
   api.post("/operations/gst", { gst_percent });
-export const getAuditLogs = (limit = 50) =>
-  api.get(`/operations/audit-logs?limit=${limit}`);
+export const getAuditLogs = (limit = 50, params) =>
+  api.get("/operations/audit-logs", { params: { limit, ...params } });
 
 // Waitlist / smart queue
 export const getWaitlist = () => getResource("/waitlist");

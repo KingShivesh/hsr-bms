@@ -7,6 +7,7 @@ import models
 from audit import get_controls, log_action
 from deps import hash_password, require_admin
 from pricing import get_peak_multiplier
+from report_scope import ReportScope, report_scope
 
 router = APIRouter()
 
@@ -171,9 +172,11 @@ def get_audit_logs(
     limit: int = 50,
     db: Session = Depends(get_db),
     _: dict = Depends(require_admin),
+    scope: ReportScope = Depends(report_scope),
 ):
     safe_limit = max(1, min(limit, 200))
-    rows = db.query(models.AuditLog).order_by(models.AuditLog.ts.desc()).limit(safe_limit).all()
+    query = db.query(models.AuditLog).order_by(models.AuditLog.ts.desc())
+    rows = scope.rows(query.all())[:safe_limit] if scope.active else query.limit(safe_limit).all()
     return [
         {
             "id": r.id,

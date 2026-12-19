@@ -20,6 +20,8 @@ import { useToast } from "../toastContext.js";
 import RetryNotice from "../RetryNotice.jsx";
 import Pagination from "../ui/Pagination.jsx";
 import SessionEditsReport from "../../features/sessions/SessionEditsReport.jsx";
+import { useAnalyticsRange } from "../../features/analytics/rangeContext.js";
+import ShiftsReport from "../../features/analytics/ShiftsReport.jsx";
 
 const PERIODS = [
   { id: "today", label: "Today" },
@@ -287,6 +289,7 @@ function HistoryView({ history, period, onPeriodChange, selectedDate, onDateChan
 
 // ── Regular Customers ──
 function TopCustomersView() {
+  const range = useAnalyticsRange();
   const [data, setData] = useState(null);
   const [period, setPeriod] = useState("month");
   const [loading, setLoading] = useState(true);
@@ -299,7 +302,7 @@ function TopCustomersView() {
     setError("");
     async function fetchTopCustomers() {
       try {
-        const res = await getTopCustomers(period);
+        const res = await getTopCustomers(range ? "all" : period, range?.params);
         if (active) setData(res.data);
       } catch (e) {
         if (active) setError(e.userMessage || "Regular customers could not load.");
@@ -309,7 +312,7 @@ function TopCustomersView() {
     }
     fetchTopCustomers();
     return () => { active = false; };
-  }, [period, retry]);
+  }, [period, retry, range?.params, range]);
 
   const customers = Array.isArray(data?.customers) ? data.customers.filter(Boolean) : [];
 
@@ -326,7 +329,7 @@ function TopCustomersView() {
             </span>
           )}
         </div>
-        <div className="report-customer-periods polish-display-flex polish-gap-4px" >
+        {!range && <div className="report-customer-periods polish-display-flex polish-gap-4px" >
           {[
             ["month", "This Month"],
             ["week", "This Week"],
@@ -340,7 +343,7 @@ function TopCustomersView() {
               {label}
             </TabBtn>
           ))}
-        </div>
+        </div>}
       </div>
 
       {loading ? <LoadingState title="Loading regular customers..." /> : error ? (
@@ -400,6 +403,7 @@ function TopCustomersView() {
 
 // ── Table Performance ──
 function UtilizationView() {
+  const range = useAnalyticsRange();
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -409,12 +413,12 @@ function UtilizationView() {
     let active = true;
     setLoading(true);
     setError("");
-    getTableUtilization()
+    getTableUtilization(range?.params)
       .then((r) => { if (active) setData(Array.isArray(r.data) ? r.data.filter(Boolean) : []); })
       .catch(e => { if (active) setError(e.userMessage || "Table performance could not load."); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [retry]);
+  }, [retry, range?.params]);
 
   if (loading) return <LoadingState title="Loading table performance..." />;
   if (error) return <RetryNotice message={error} onRetry={() => setRetry(value => value + 1)} />;
@@ -715,13 +719,19 @@ function ClosingReportView({ onNavigate }) {
 }
 
 function ClosingInsightsView() {
+  const range = useAnalyticsRange();
   const [data, setData] = useState(null);
+  const [error, setError] = useState("");
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
-    getClosingInsights()
-      .then((r) => setData(r.data))
-      .catch(console.error);
-  }, []);
+    let active = true;
+    setData(null); setError("");
+    getClosingInsights(range ? { ...range.params, period: range.kind === "all" ? "all" : "today" } : undefined)
+      .then((r) => { if (active) setData(r.data); })
+      .catch(e => { if (active) setError(e.userMessage || "Closing insights could not load."); });
+    return () => { active = false; };
+  }, [range, retry]);
 
   const colors = {
     positive: ["var(--success-bg)", "var(--success)", "color-mix(in srgb, var(--success) 28%, var(--border))"],
@@ -730,6 +740,7 @@ function ClosingInsightsView() {
     info: ["var(--accent-bg)", "var(--accent)", "color-mix(in srgb, var(--accent) 28%, var(--border))"],
   };
 
+  if (error) return <RetryNotice message={error} onRetry={() => setRetry(value => value + 1)} />;
   if (!data) {
     return (
       <LoadingState title="Loading insights..." />
@@ -758,7 +769,7 @@ function ClosingInsightsView() {
               className="polish-border-radius-radius-sm polish-padding-12px-12px polish-margin-bottom-8px" style={{ background: bg, color: fg, border: `1px solid ${border}` }}
             >
               <div className="type-sm polish-font-weight-weight-heavy polish-margin-bottom-4px" >
-                {insight.title}
+                {insight.type === "critical" ? "Live risk now: " : ""}{insight.title}
               </div>
               <div className="type-sm polish-color-text-secondary" >{insight.detail}</div>
             </div>
@@ -824,6 +835,7 @@ function AuditLogView() {
 }
 
 function AdvancedAnalyticsView() {
+  const range = useAnalyticsRange();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -833,12 +845,12 @@ function AdvancedAnalyticsView() {
     let active = true;
     setLoading(true);
     setError("");
-    getAdvancedAnalytics()
+    getAdvancedAnalytics(range?.params)
       .then((r) => { if (active) setData(r.data || {}); })
       .catch(e => { if (active) setError(e.userMessage || "Advanced analytics could not load."); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [retry]);
+  }, [retry, range?.params]);
 
   if (loading) return <LoadingState title="Loading advanced analytics..." />;
   if (error) return <RetryNotice message={error} onRetry={() => setRetry(value => value + 1)} />;
@@ -948,7 +960,19 @@ function AdvancedAnalyticsView() {
 }
 
 // ── Main Reports Tab ──
-export default function ReportsTab({ onNavigate }) {
+export default function ReportsTab({ section, onNavigate }) {
+  if (section) return <ReportSection section={section} onNavigate={onNavigate} />;
+  return <LegacyReports onNavigate={onNavigate} />;
+}
+
+function ReportSection({ section, onNavigate }) {
+  const [view, setView] = useState(() => new URLSearchParams(window.location.search).get("view") === "insights" ? "insights" : "performance");
+  if (section === "members") return <TopCustomersView />;
+  if (section === "shifts") return <><div className="analytics-section-actions"><HsrButton aria-pressed={view !== "insights"} onClick={() => setView("performance")}>Closed shifts</HsrButton><HsrButton aria-pressed={view === "insights"} onClick={() => setView("insights")}>Closing insights</HsrButton></div>{view === "insights" ? <ClosingInsightsView /> : <ShiftsReport onNavigate={onNavigate} />}</>;
+  return <><div className="analytics-section-actions"><HsrButton aria-pressed={view === "performance"} onClick={() => setView("performance")}>Table performance</HsrButton><HsrButton aria-pressed={view === "insights"} onClick={() => setView("insights")}>Detailed insights</HsrButton></div>{view === "insights" ? <AdvancedAnalyticsView /> : <UtilizationView />}</>;
+}
+
+function LegacyReports({ onNavigate }) {
   const { showToast } = useToast();
   const [activeTab, setActiveTab] = useState(
     () => {

@@ -1,9 +1,12 @@
 import { Panel as HsrPanel } from "../../components/ui/index.js";
 import { formatCurrency as polishCurrency, formatDateTime } from "../../utils/format.js";
-import { Icon as HsrIcon, Button as HsrButton, Input as HsrInput, Table as HsrTable } from "../../components/ui/index.js";
+import { Button as HsrButton, Input as HsrInput, Table as HsrTable } from "../../components/ui/index.js";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useCachedState, hasCachedState } from "../../hooks/useCachedState.js";
-import { getFoodOrders, getHistory } from "../../api/index.js";
+import { exportCSV, getFoodOrders, getHistory } from "../../api/index.js";
+import { useAnalyticsRange } from "../analytics/rangeContext.js";
+import SessionEditsReport from "../sessions/SessionEditsReport.jsx";
+import { useToast } from "../../components/toastContext.js";
 import RetryNotice from "../../components/RetryNotice.jsx";
 import { Button, Drawer, MetricCard, EmptyState } from "../../components/ui/index.js";
 import Pagination from "../../components/ui/Pagination.jsx";
@@ -60,9 +63,14 @@ function SalesSkeleton() {
 }
 
 export default function SalesPage() {
-  const [history, setHistory] = useCachedState("sales-history", []);
-  const [foodOrders, setFoodOrders] = useCachedState("sales-food", []);
-  const [loading, setLoading] = useState(() => !hasCachedState("sales-history"));
+  const range = useAnalyticsRange();
+  const { showToast } = useToast();
+  const historyKey = `sales-history:${range?.key || "legacy"}`;
+  const [history, setHistory] = useCachedState(historyKey, []);
+  const [foodOrders, setFoodOrders] = useCachedState(`sales-food:${range?.key || "legacy"}`, []);
+  const [loading, setLoading] = useState(() => !hasCachedState(historyKey));
+  const [section, setSection] = useState(() => new URLSearchParams(location.search).get("view") === "edits" ? "edits" : "sales");
+  const [exporting, setExporting] = useState(false);
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
@@ -70,10 +78,10 @@ export default function SalesPage() {
   const salesRefreshTimerRef = useRef(null);
 
   const loadSales = useCallback(async ({ showLoading = false } = {}) => {
-    if (showLoading && !hasCachedState("sales-history")) setLoading(true);
+    if (showLoading && !hasCachedState(historyKey)) setLoading(true);
     setError("");
     try {
-      const [historyRes, foodRes] = await Promise.all([getHistory(), getFoodOrders()]);
+      const [historyRes, foodRes] = await Promise.all([getHistory(range?.params), getFoodOrders(range?.params)]);
       setHistory(asArray(historyRes.data));
       setFoodOrders(asArray(foodRes.data));
     } catch (err) {
@@ -81,7 +89,19 @@ export default function SalesPage() {
     } finally {
       setLoading(false);
     }
-  }, [setHistory, setFoodOrders]);
+  }, [setHistory, setFoodOrders, historyKey, range?.params]);
+
+  async function downloadCSV() {
+    if (exporting) return;
+    setExporting(true);
+    try {
+      const { data } = await exportCSV("all", range?.params);
+      const url = URL.createObjectURL(new Blob([data]));
+      const link = document.createElement("a"); link.href = url; link.download = "table-bills.csv"; link.click(); URL.revokeObjectURL(url);
+      showToast("Table bills exported", "success");
+    } catch (err) { showToast(err.userMessage || "Export failed", "error"); }
+    finally { setExporting(false); }
+  }
 
   const scheduleSalesRefresh = useCallback(() => {
     window.clearTimeout(salesRefreshTimerRef.current);
@@ -180,18 +200,10 @@ export default function SalesPage() {
     return <div data-realtime-state={realtimeState}><SalesSkeleton /></div>;
   }
 
+  if (section === "edits") return <><div className="analytics-section-actions"><HsrButton icon="ti-receipt" onClick={() => setSection("sales")}>Sales & receipts</HsrButton></div><SessionEditsReport /></>;
   return (
     <section className="op2-page sales-page" data-realtime-state={realtimeState}>
-      <div className="op2-hero">
-        <div>
-          <span className="lf-eyebrow">Business</span>
-          <h1>Sales register</h1>
-          <p>Completed table sessions, counter orders, payment mix and receipt-level detail.</p>
-        </div>
-        <HsrButton native type="button" className="lf-secondary-button" onClick={() => window.print()}>
-          <HsrIcon className="ti ti-printer" aria-hidden="true" />
-          Print register
-        </HsrButton>
+      <div className="analytics-section-actions"><HsrButton icon="ti-clock" onClick={() => setSection("edits")}>Session edits</HsrButton><HsrButton icon="ti-download" loading={exporting} onClick={downloadCSV}>Export table bills</HsrButton>
       </div>
 
       {error && (
@@ -206,6 +218,7 @@ export default function SalesPage() {
         detail={`${summary.unclassifiedCount} transaction(s), ${money(summary.payment.Unspecified)} not assigned to Cash, UPI, Card or Credit. Stored transactions are unchanged.`}
         onRetry={() => loadSales({ showLoading: true })}
       />}
+      {history.some(row => billTotal(row) <= 0 && Number(row.dur) > 0) && <RetryNotice message="Some table bills need review" detail="A zero amount has recorded play time. Stored receipts are unchanged." onRetry={() => loadSales({ showLoading: true })} />}
 
       <div className="op2-metric-grid sales-metrics">
         <MetricCard label="Total sales" value={money(summary.total)} context={`${summary.sessions} table session(s)`} />
@@ -241,7 +254,7 @@ export default function SalesPage() {
                   <th>Receipt</th>
                   <th>Customer</th>
                   <th>Table</th>
-                  <th>Payment</th>
+                  <th>Payment / Billing</th>
                   <th data-type="number">Duration</th>
                   <th data-type="number">Table charge</th>
                   <th data-type="number">Food</th>
@@ -250,14 +263,14 @@ export default function SalesPage() {
               </thead>
               <tbody>
                 {rows.map((row) => (
-                  <tr data-receipt-id={row.id} key={row.id || `${row.ts}-${row.tbl}`} onClick={() => setSelected(row)}>
+                  <tr data-receipt-id={row.id} className={billTotal(row) <= 0 && Number(row.dur) > 0 ? "data-row-warning" : ""} key={row.id || `${row.ts}-${row.tbl}`} onClick={() => setSelected(row)}>
                     <td>
                       <HsrButton variant="secondary" icon="ti-receipt" className="sales-receipt-trigger" aria-label={`Open receipt ${row.id || "details"}`} onClick={() => setSelected(row)}>#{row.id || "-"}</HsrButton>
                       <span>{billDate(row)}</span>
                     </td>
                     <td className="sales-customer-cell" title={billCustomer(row)}>{billCustomer(row)}</td>
                     <td>{String(row.tbl || "-").toUpperCase()}</td>
-                    <td><em>{paymentMethod(row)}</em></td>
+                    <td><em>{paymentMethod(row)}</em><span>{row.billing_mode || "single"}</span></td>
                     <td>{Number(row.dur || 0)}m</td>
                     <td data-type="number">{money(billTableCharge(row))}</td>
                     <td data-type="number">{money(billFoodCharge(row))}</td>

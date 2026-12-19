@@ -192,7 +192,7 @@ export default function ClosingTab() {
   const corrections = Array.isArray(data.corrections_today) ? data.corrections_today.filter(Boolean) : [];
   const tableBreakdown = Object.entries(data.table_breakdown || {}).filter(([, stats]) => stats && typeof stats === "object");
   const foodBreakdown = Object.entries(data.food_breakdown || {});
-  const insightRows = Array.isArray(insights?.insights) ? insights.insights.filter(Boolean) : [];
+  const insightRows = Array.isArray(insights?.insights) ? insights.insights.filter(row => row?.type === "critical") : [];
   const reportIncomplete = !Array.isArray(data.open_tables) || !Array.isArray(data.idle_tables) || !Array.isArray(data.corrections_today) || !data.table_breakdown || !data.food_breakdown || data.active_tables == null || (!closedDay && !data.reconciliation);
   const expectedCash = (Number(data.cash_total) || 0) + (parseInt(openingFloat, 10) || 0);
   const countedValue = parseInt(countedCash, 10) || 0;
@@ -469,9 +469,9 @@ export default function ClosingTab() {
       </div>
 
       <div className="history-section">
-        <div className="section-heading">Closing Insights</div>
+        <div className="section-heading">Closing alerts</div>
         {insightsError && <RetryNotice message={insightsError} onRetry={fetchClosing} />}
-        {!insightsError && !insightRows.length && <div className="closing-empty-line">No closing insights today.</div>}
+        {!insightsError && !insightRows.length && <div className="closing-empty-line">No critical closing alerts today.</div>}
         {insightRows.map((insight, index) => (
           <div className={`closing-insight ${insight.type || "info"}`} key={`${insight.title}-${index}`}>
             <strong>{insight.title}</strong>

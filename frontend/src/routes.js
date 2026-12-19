@@ -14,7 +14,7 @@ const loaders = {
 };
 const pending = new Map();
 export function loadPage(page) {
-  const key = ["waitlist", "reservations"].includes(page) ? "live-floor" : page === "staff" ? "inventory" : ["food-stats", "food-history"].includes(page) ? "food" : page;
+  const key = page?.startsWith("analytics-") ? "reports" : ["waitlist", "reservations"].includes(page) ? "live-floor" : page === "staff" ? "inventory" : ["food-stats", "food-history"].includes(page) ? "food" : page;
   if (!loaders[key]) return Promise.resolve();
   if (!pending.has(key)) pending.set(key, loaders[key]().catch(error => { pending.delete(key); throw error; }));
   return pending.get(key);

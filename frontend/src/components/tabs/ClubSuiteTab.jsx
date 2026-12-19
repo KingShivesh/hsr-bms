@@ -39,6 +39,7 @@ import { completeSeatingSnapshot, seatingTargets } from "../../features/live-flo
 import { ImagePlus } from "lucide-react";
 import MenuPhoto from "../../features/menu-photos/MenuPhoto.jsx";
 import PhotoEditor from "../../features/menu-photos/PhotoEditor.jsx";
+import { useAnalyticsRange } from "../../features/analytics/rangeContext.js";
 
 function money(value = 0) { return polishCurrency(value); }
 
@@ -1116,22 +1117,24 @@ function StaffView({ auditLogs, onRetry }) {
 }
 
 export default function ClubSuiteTab({ view, onNavigate, compact = false, sharedTables, onFloorChanged, onInspectTable }) {
+  const reportRange = useAnalyticsRange();
+  const workspaceKey = `workspace:${view}${view === "staff" ? `:${reportRange?.key || "all"}` : ""}`;
   const { showToast } = useToast();
   const { requestConfirm } = useConfirm();
-  const [data, setData] = useCachedState(`workspace:${view}`, () => emptyWorkspaceData());
+  const [data, setData] = useCachedState(workspaceKey, () => emptyWorkspaceData());
   const [optimistic, setOptimistic] = useState(null);
   const [busy, setBusy] = useState(false);
   const [activeAction, setActiveAction] = useState("");
-  const [loading, setLoading] = useState(() => !hasCachedState(`workspace:${view}`));
+  const [loading, setLoading] = useState(() => !hasCachedState(workspaceKey));
   const [loadError, setLoadError] = useState("");
   const realtimeRefreshTimerRef = useRef(null);
 
   const loadData = useCallback(async (shouldCommit = () => true, { showLoading = false } = {}) => {
-    if (showLoading && !hasCachedState(`workspace:${view}`)) setLoading(true);
+    if (showLoading && !hasCachedState(workspaceKey)) setLoading(true);
     setLoadError("");
     try {
       const loaders = compact && view === "waitlist" ? WORKSPACE_LOADERS.waitlist.slice(0, 1) : WORKSPACE_LOADERS[view] || WORKSPACE_LOADERS.waitlist;
-      const results = await Promise.allSettled(loaders.map((loader) => loader.request()));
+      const results = await Promise.allSettled(loaders.map((loader) => loader.key === "auditLogs" && reportRange ? getAuditLogs(50, reportRange.params) : loader.request()));
       if (!shouldCommit()) return;
       const failed = results
         .map((result, index) => (result.status === "rejected" ? loaders[index].label : ""))
@@ -1172,7 +1175,7 @@ export default function ClubSuiteTab({ view, onNavigate, compact = false, shared
     } finally {
       if (shouldCommit()) setLoading(false);
     }
-  }, [view, compact, setData]);
+  }, [view, compact, setData, reportRange, workspaceKey]);
 
   const scheduleRealtimeRefresh = useCallback(() => {
     window.clearTimeout(realtimeRefreshTimerRef.current);

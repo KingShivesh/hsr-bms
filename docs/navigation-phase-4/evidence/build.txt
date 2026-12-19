@@ -1,0 +1,52 @@
+
+> frontend@0.1.0 build
+> node ./node_modules/vite/bin/vite.js build
+
+vite v8.0.16 building client environment for production...
+[2Ktransforming...✓ 2608 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                            2.74 kB │ gzip:   1.03 kB
+dist/counter-sw.js                                         3.42 kB
+dist/assets/dm-mono-latin-ext-500-normal-Dw3M13d8.woff     7.48 kB
+dist/assets/dm-mono-latin-ext-400-normal-1aZr6b2b.woff     7.50 kB
+dist/assets/dm-mono-latin-ext-400-normal-C2zvOubV.woff2    9.55 kB
+dist/assets/dm-mono-latin-ext-500-normal-BtRyHRi6.woff2    9.61 kB
+dist/assets/syne-greek-wght-normal-5tOOQDeJ.woff2         11.20 kB
+dist/assets/dm-mono-latin-400-normal--0xN8mdc.woff        11.21 kB
+dist/assets/dm-mono-latin-500-normal-CN8Miw6E.woff        11.24 kB
+dist/assets/syne-latin-ext-wght-normal-JjI8ZrW1.woff2     14.72 kB
+dist/assets/dm-mono-latin-400-normal-4GdczIuU.woff2       14.82 kB
+dist/assets/dm-mono-latin-500-normal-DRMDZjhP.woff2       14.98 kB
+dist/assets/syne-latin-wght-normal-BVsvWWA4.woff2         34.60 kB
+dist/assets/MenuPhoto-5FRnjhec.css                         1.90 kB │ gzip:   0.66 kB
+dist/assets/ReceiptPreview-SCRLE2bJ.css                    5.74 kB │ gzip:   1.38 kB
+dist/assets/LiveFloor-DCO6X3xR.css                         6.33 kB │ gzip:   1.45 kB
+dist/assets/FastOrderComposer-TPyHE2TA.css                 7.00 kB │ gzip:   1.75 kB
+dist/assets/index-RfcYbiTV.css                           726.40 kB │ gzip: 102.89 kB
+dist/assets/tariffs-B1h1B4KP.js                            0.21 kB │ gzip:   0.16 kB
+dist/assets/ContextHelp-CG-c0BLL.js                        0.29 kB │ gzip:   0.22 kB
+dist/assets/Pagination-CF5MIj_Y.js                         0.68 kB │ gzip:   0.41 kB
+dist/assets/useCachedState-BtEV4kBi.js                     0.83 kB │ gzip:   0.42 kB
+dist/assets/floorData-BYvvnXor.js                          2.53 kB │ gzip:   0.97 kB
+dist/assets/MenuPhoto-CSdRDdra.js                          3.22 kB │ gzip:   1.66 kB
+dist/assets/FrameControls-DWrFRGbl.js                      3.53 kB │ gzip:   1.50 kB
+dist/assets/SessionEditsReport-gkj7_ITQ.js                 4.35 kB │ gzip:   1.71 kB
+dist/assets/ReceiptPreview-v6ibEfFg.js                     6.63 kB │ gzip:   2.50 kB
+dist/assets/SalesPage-CO7l0ltt.js                          9.03 kB │ gzip:   3.34 kB
+dist/assets/OperationsTab-C4vEfkjh.js                     10.37 kB │ gzip:   3.30 kB
+dist/assets/TournamentTab-zLRb0b5B.js                     11.37 kB │ gzip:   3.61 kB
+dist/assets/Dashboard-z1F9tFIu.js                         11.50 kB │ gzip:   4.13 kB
+dist/assets/CustomersPage-CXz2yfBR.js                     11.52 kB │ gzip:   3.89 kB
+dist/assets/FoodTab-C4n3I2_H.js                           11.90 kB │ gzip:   3.98 kB
+dist/assets/ClosingTab-C9r1gWT-.js                        14.92 kB │ gzip:   4.39 kB
+dist/assets/SettingsTab-QiSb6K_7.js                       18.12 kB │ gzip:   5.07 kB
+dist/assets/FastOrderComposer-CdIag3pI.js                 23.48 kB │ gzip:   8.40 kB
+dist/assets/ReportsTab-87_1jmMZ.js                        33.39 kB │ gzip:   8.04 kB
+dist/assets/ClubSuiteTab-CTpZxqza.js                      38.17 kB │ gzip:  10.98 kB
+dist/assets/TablesTab-BZ7EsoXz.js                         43.43 kB │ gzip:  12.32 kB
+dist/assets/LiveFloor-rYm3eO57.js                         60.70 kB │ gzip:  18.27 kB
+dist/assets/api-C8VnTyJ3.js                              117.91 kB │ gzip:  41.03 kB
+dist/assets/index-D4bamLtO.js                            384.52 kB │ gzip: 122.05 kB
+
+✓ built in 1.14s

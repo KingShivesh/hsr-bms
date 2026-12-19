@@ -1,0 +1,7 @@
+INFO:hsr-bms:request_id=f4a615a7-e550-4cc2-a5e7-ea3fd74d8fa4 method=POST path=/sessions/t2/send-saved-food status=409 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t2/send-saved-food "HTTP/1.1 409 Conflict"
+.
+----------------------------------------------------------------------
+Ran 91 tests in 46.822s
+
+OK

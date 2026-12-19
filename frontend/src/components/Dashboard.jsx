@@ -5,6 +5,7 @@ import RetryNotice from "./RetryNotice.jsx";
 import { Button as HsrButton, Icon as HsrIcon, Select as HsrSelect, Table as HsrTable } from "./ui/index.js";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useCachedState } from "../hooks/useCachedState.js";
+import { useAnalyticsRange } from "../features/analytics/rangeContext.js";
 import {
   Area,
   AreaChart,
@@ -175,6 +176,7 @@ function BusinessPulse({
 }
 
 function DashboardRangeFilter({ dateRange, onDateRangeChange }) {
+  if (!onDateRangeChange) return null;
   return (
     <label className="ops-range-filter">
       <HsrIcon className="ti ti-calendar" aria-hidden="true" />
@@ -994,9 +996,12 @@ function Charts({ analytics, pieData }) {
 }
 
 export default function Dashboard({ metrics, onNavigate, role = "admin" }) {
-  const [dateRange, setDateRange] = useState("today");
+  const sharedRange = useAnalyticsRange();
+  const [localRange, setLocalRange] = useState("today");
+  const dateRange = sharedRange?.kind || localRange;
+  const cachePeriod = sharedRange?.key || dateRange;
   const [dashboardCache, setDashboardCache] = useCachedState("dashboard", null);
-  const liveData = dashboardCache?.period === dateRange ? dashboardCache.data : null;
+  const liveData = dashboardCache?.period === cachePeriod ? dashboardCache.data : null;
   const [elapsed, setElapsed] = useState({});
   const [loadError, setLoadError] = useState("");
   const [lastFetchedAt, setLastFetchedAt] = useState(0);
@@ -1006,7 +1011,7 @@ export default function Dashboard({ metrics, onNavigate, role = "admin" }) {
   const fetchDashboard = useCallback(async () => {
     setSyncing(true);
     try {
-      const res = await getDashboardLive(dateRange);
+      const res = await getDashboardLive(dateRange, sharedRange?.params);
       const payload = res.data || {};
       const nextElapsed = {};
       (payload.tables || []).forEach((table) => {
@@ -1015,7 +1020,7 @@ export default function Dashboard({ metrics, onNavigate, role = "admin" }) {
           nextElapsed[id] = Number(table.session.elapsed_seconds || table.elapsed_seconds || 0);
         }
       });
-      setDashboardCache({ period: dateRange, data: payload });
+      setDashboardCache({ period: cachePeriod, data: payload });
       setElapsed(nextElapsed);
       setLastFetchedAt(Date.now());
       setLoadError("");
@@ -1025,7 +1030,7 @@ export default function Dashboard({ metrics, onNavigate, role = "admin" }) {
     } finally {
       setSyncing(false);
     }
-  }, [dateRange, setDashboardCache]);
+  }, [dateRange, cachePeriod, sharedRange?.params, setDashboardCache]);
 
   const scheduleDashboardRefresh = useCallback(() => {
     window.clearTimeout(dashboardRefreshTimerRef.current);
@@ -1180,7 +1185,7 @@ export default function Dashboard({ metrics, onNavigate, role = "admin" }) {
     <div className="ops-dashboard ops-dashboard-minimal" data-realtime-state={realtimeState}>
       <KeyMetricsSection
         dateRange={dateRange}
-        onDateRangeChange={setDateRange}
+        onDateRangeChange={sharedRange ? undefined : setLocalRange}
         periodLabel={liveData?.period_label || (dateRange === "week" ? "Last 7 days" : dateRange === "all" ? "All time" : "Today")}
         syncing={syncing}
         lastFetchedAt={lastFetchedAt}
