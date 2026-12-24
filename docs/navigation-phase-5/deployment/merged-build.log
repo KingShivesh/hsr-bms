@@ -49,7 +49,7 @@ dist/assets/LiveFloor-BIh2vKJJ.js                         60.67 kB │ gzip:  18
 dist/assets/index-ByXnl7ef.js                            510.74 kB │ gzip: 164.06 kB
 
 ✓ built in 1.04s
-[plugin builtin:vite-reporter] 
+[plugin builtin:vite-reporter]
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
