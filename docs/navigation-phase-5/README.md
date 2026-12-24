@@ -47,10 +47,13 @@ tokens plus 44px control geometry. Syne + DM Mono remain approved fonts.
 ## Before / after screenshots
 
 Actual local browser pixels with disposable QA logins, not production or mockups.
-Before shows the old buried inline forms; after shows their single Settings home.
-The form screenshots deliberately contain no entered new credentials.
+Before viewport captures show the long Operations page with login controls below
+the fold; after shows their single Settings home. The full original Settings
+captures include those old inline forms: [light](evidence/before-settings-light-1440-full.jpg)
+and [dark](evidence/before-settings-dark-1440-full.jpg). The new editor screenshots
+deliberately contain no entered new credentials.
 
-| Theme | Before: old inline credentials | After: Account / Login |
+| Theme | Before: Operations opening viewport | After: Account / Login |
 | --- | --- | --- |
 | Light, 1440px | ![Before light](evidence/before-logins-light-1440.jpg) | ![After light](evidence/after-account-light-1440.jpg) |
 | Dark, 1440px | ![Before dark](evidence/before-logins-dark-1440.jpg) | ![After dark](evidence/after-account-dark-1440.jpg) |
