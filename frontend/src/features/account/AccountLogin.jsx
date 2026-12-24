@@ -13,13 +13,14 @@ function LoginEditor({ login, onClose, onSaved }) {
   const [form, setForm] = useState({ current_password: "", username: "", password: "", confirm_password: "", acknowledged: false });
   const [errors, setErrors] = useState({}), [busy, setBusy] = useState(false), [shown, setShown] = useState(false);
   const [lockedUntil, setLockedUntil] = useState(0), [clock, setClock] = useState(Date.now());
-  const submitting = useRef(false), firstInput = useRef(null);
+  const submitting = useRef(false), firstInput = useRef(null), formError = useRef(null);
   const recovery = useOrderRecovery();
   const renamed = !!form.username.trim() && form.username.trim() !== login.username;
   const requiresAcknowledgement = login.role === "staff" || renamed;
   const pendingOrders = login.role === "admin" && renamed && recovery?.entries.some(row => row.cart?.length && row.status !== "done");
   const remaining = Math.max(0, Math.ceil((lockedUntil - clock) / 1000));
   useEffect(() => { if (!lockedUntil) return; const timer = setInterval(() => setClock(Date.now()), 1000); return () => clearInterval(timer); }, [lockedUntil]);
+  useEffect(() => { if (errors.form) formError.current?.focus(); }, [errors.form]);
   const field = key => ({ value: form[key], disabled: busy, onChange: event => setForm(current => ({ ...current, [key]: event.target.value })), "aria-invalid": !!errors[key] });
   async function submit(event) {
     event.preventDefault();
@@ -53,7 +54,7 @@ function LoginEditor({ login, onClose, onSaved }) {
       <Field label="Confirm new password" error={errors.confirm_password}><Input type={shown ? "text" : "password"} autoComplete="new-password" {...field("confirm_password")} /></Field>
       {requiresAcknowledgement && <Checkbox checked={form.acknowledged} disabled={busy} onChange={checked => setForm(current => ({ ...current, acknowledged: checked }))} label="Unsent and unconfirmed orders on the affected devices are resolved" />}
       {renamed && <p>Orders saved under the old login ID are not moved to the new ID. Resolve them first.</p>}
-      {errors.form && <div className="login-error" role="alert">{errors.form}</div>}
+      {errors.form && <div ref={formError} className="login-error" role="alert" tabIndex={-1}>{errors.form}</div>}
       {!!remaining && <p role="status">Try again in {Math.ceil(remaining / 60)} minute(s). Closing this form does not remove the server lockout.</p>}
     </form>
   </Modal>;
