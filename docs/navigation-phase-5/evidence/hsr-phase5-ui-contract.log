@@ -1,0 +1,13 @@
+
+> frontend@0.1.0 check:ui-contract
+> node ./scripts/audit-deployment-source.mjs --check
+
+{"colors":264,"componentColors":0,"rawControls":0,"surfaceRoots":0,"dialogRoots":0,"typeLiterals":0,"spacingLiterals":3,"transitions":0,"iconFallbacks":0}
+file:///Users/shivanshgupta/.codex/worktrees/navigation-phase-1/hsr-bms/frontend/scripts/audit-deployment-source.mjs:48
+  if (failures.length) throw new Error(`UI source contract failed: ${failures.join(", ")}`);
+                             ^
+
+Error: UI source contract failed: spacingLiterals, un-tokenized colors
+    at file:///Users/shivanshgupta/.codex/worktrees/navigation-phase-1/hsr-bms/frontend/scripts/audit-deployment-source.mjs:48:30
+
+Node.js v24.4.1

@@ -6,8 +6,9 @@ import RetryNotice from "../components/RetryNotice.jsx";
 import { useToast } from "../components/toastContext.js";
 import { useProduct, APP_VERSION, supportLink } from "./context.js";
 import { useAnalyticsRange } from "../features/analytics/rangeContext.js";
+import AccountLogin from "../features/account/AccountLogin.jsx";
 
-const SECTIONS = [{ value: "operations", label: "Operations & security" }, { value: "club", label: "Club profile" }, { value: "team", label: "Team" }, { value: "account", label: "Account" }, { value: "billing", label: "Billing" }];
+const SECTIONS = [{ value: "operations", label: "Operations & security" }, { value: "club", label: "Club profile" }, { value: "team", label: "Team" }, { value: "account", label: "Account / Login" }, { value: "billing", label: "Billing" }];
 
 function ClubProfile() {
   const p = useProduct();
@@ -69,11 +70,11 @@ function AccountSection({ section }) {
       { key: "username", label: "Login", render: row => row.username || "—" },
       { key: "role", label: "Role", render: row => row.role || "—" },
     ]} empty={<EmptyState title="No role logins returned" description="Refresh the access details before reviewing this club’s credentials." action={<Button onClick={load}>Refresh team access</Button>} />} />}
-    <div className="product-actions"><Button variant="primary" onClick={() => p.onNavigate("settings", { section: "operations" })}>Manage credentials</Button><Button disabled={!teamKnown || !!error} onClick={() => p.updateSetup({ team_reviewed: true })}>Mark access reviewed</Button></div>
+    <div className="product-actions"><Button variant="primary" onClick={() => p.onNavigate("settings", { section: "account" })}>Manage credentials</Button><Button disabled={!teamKnown || !!error} onClick={() => p.updateSetup({ team_reviewed: true })}>Mark access reviewed</Button></div>
     <p>Older audit records may identify a shared role rather than an individual employee.</p>
   </section>;
   return <section className="product-settings-section">
-    <h2>Account</h2>
+    <h2>Club account details</h2>
     {error && <RetryNotice message={error} onRetry={load} />}
     {!error && (!teamKnown || count(data.members) === "—" || count(data.tables) === "—") && <RetryNotice message="Some account counts are unavailable. Existing club data has not been changed." onRetry={load} />}
     <dl className="product-details"><dt>Club</dt><dd>{p.profile?.name || "—"}</dd><dt>Deployment</dt><dd>{data.deployment || "—"}</dd><dt>Plan</dt><dd>No subscription configured</dd><dt>Customers</dt><dd>{count(data.members)}</dd><dt>Tables</dt><dd>{count(data.tables)}</dd><dt>Role logins</dt><dd>{teamKnown ? team.length : "—"}</dd><dt>Version</dt><dd>v{APP_VERSION}</dd></dl>
@@ -99,6 +100,6 @@ export default function ProductSettings({ children }) {
   const p = useProduct();
   const section = SECTIONS.some(s => s.value === params.get("section")) ? params.get("section") : "operations";
   return <div className="product-settings"><Tabs tabs={SECTIONS} value={section} label="Settings sections" onChange={value => setParams({ section: value })} />
-    {section === "club" ? <ClubProfile /> : section === "activity" ? <Activity /> : ["account", "team", "billing"].includes(section) ? <AccountSection key={section} section={section} /> : <><div className="product-actions product-operations-review"><Button onClick={() => p.updateSetup({ rates_reviewed: true })}>Mark table rates reviewed</Button></div>{children}</>}
+    {section === "club" ? <ClubProfile /> : section === "activity" ? <Activity /> : section === "account" ? <><AccountLogin /><AccountSection section="account" /></> : ["team", "billing"].includes(section) ? <AccountSection key={section} section={section} /> : <><div className="product-actions product-operations-review"><Button onClick={() => p.updateSetup({ rates_reviewed: true })}>Mark table rates reviewed</Button></div>{children}</>}
   </div>;
 }

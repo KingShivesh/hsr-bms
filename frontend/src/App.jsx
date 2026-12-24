@@ -187,14 +187,18 @@ function AppInner() {
     const scheduleMetrics = () => { clearTimeout(refreshTimer); refreshTimer = setTimeout(fetchMetrics, 150); };
     const handleStorageChange = (event) => {
       if (event.key === "hsr:last-data-change") scheduleMetrics();
+      if (["token", "role", "username"].includes(event.key)) fetchCurrentUser();
     };
+    const renewSession = () => fetchCurrentUser();
     window.addEventListener("hsr:data-changed", scheduleMetrics);
     window.addEventListener("storage", handleStorageChange);
+    window.addEventListener("hsr:session-renewed", renewSession);
     return () => {
       clearInterval(iv);
       clearTimeout(refreshTimer);
       window.removeEventListener("hsr:data-changed", scheduleMetrics);
       window.removeEventListener("storage", handleStorageChange);
+      window.removeEventListener("hsr:session-renewed", renewSession);
     };
   }, [loggedIn]);
 
@@ -239,16 +243,18 @@ function AppInner() {
   }
 
   async function fetchCurrentUser() {
+    const requestToken = localStorage.getItem("token");
     try {
       const res = await getMe();
+      if (requestToken !== localStorage.getItem("token")) return;
       const nextRole = res.data.role || "admin";
       const nextUsername = res.data.username || "";
       setRole(nextRole);
       setUsername(nextUsername);
       localStorage.setItem("role", nextRole);
       localStorage.setItem("username", nextUsername);
-    } catch (e) {
-      console.error(e);
+    } catch {
+      // The API already reports authentication/network failures without logging request credentials.
     }
   }
 

@@ -5,12 +5,10 @@ import {
   saveRates,
   resetDaily,
   clearAll,
-  changeAuth,
   saveMinSession,
   getMinSession,
   getBookingGrace,
   saveBookingGrace,
-  changeStaffAuth,
 } from "../../api/index.js";
 import { useToast } from "../toastContext.js";
 import TariffSettings from "../../features/sessions/TariffSettings.jsx";
@@ -29,18 +27,6 @@ function SettingsCard({ title, description, children }) {
   );
 }
 
-function credentialErrorMessage(error, fallback) {
-  const detail = error.response?.data?.detail;
-  if (typeof detail === "string") return detail;
-  if (Array.isArray(detail)) {
-    const messages = detail
-      .map((item) => (typeof item?.msg === "string" ? item.msg : ""))
-      .filter(Boolean);
-    if (messages.length) return messages.join(". ");
-  }
-  return typeof error.userMessage === "string" ? error.userMessage : fallback;
-}
-
 export default function SettingsTab({ role = "admin", onOpenTables, onNavigate }) {
   const { showToast } = useToast();
   const [wr, setWr] = useState(320);
@@ -48,10 +34,6 @@ export default function SettingsTab({ role = "admin", onOpenTables, onNavigate }
   const [sr, setSr] = useState(270);
   const [minSession, setMinSession] = useState(0);
   const [bookingGraceMinutes, setBookingGraceMinutes] = useState(10);
-  const [newUser, setNewUser] = useState("");
-  const [newPass, setNewPass] = useState("");
-  const [newStaffUser, setNewStaffUser] = useState("staff");
-  const [newStaffPass, setNewStaffPass] = useState("");
   const [flash, setFlash] = useState("");
   const [dangerOpen, setDangerOpen] = useState(false);
   const [dangerPin, setDangerPin] = useState("");
@@ -127,49 +109,6 @@ export default function SettingsTab({ role = "admin", onOpenTables, onNavigate }
       showFlash("Booking grace period saved");
     } catch {
       showToast("Booking grace period could not be saved. Try again.", "error");
-    } finally {
-      setSaving("");
-    }
-  }
-
-  async function handleChangeAuth() {
-    if (!newUser || !newPass) {
-      showToast("Enter both username and password", "error");
-      return;
-    }
-    if (newPass.length < 8) {
-      showToast("Password must be at least 8 characters", "error");
-      return;
-    }
-    setSaving("admin-auth");
-    try {
-      await changeAuth(newUser, newPass);
-      showToast("Admin credentials updated. Sign in with the new password.", "success");
-      localStorage.removeItem("token");
-      setTimeout(() => window.location.reload(), 700);
-    } catch (error) {
-      showToast(credentialErrorMessage(error, "Failed to update credentials"), "error");
-    } finally {
-      setSaving("");
-    }
-  }
-
-  async function handleChangeStaffAuth() {
-    if (!newStaffUser || !newStaffPass) {
-      showToast("Enter both staff username and password", "error");
-      return;
-    }
-    if (newStaffPass.length < 8) {
-      showToast("Password must be at least 8 characters", "error");
-      return;
-    }
-    setSaving("staff-auth");
-    try {
-      await changeStaffAuth(newStaffUser, newStaffPass);
-      setNewStaffPass("");
-      showFlash("Staff credentials updated");
-    } catch (error) {
-      showToast(credentialErrorMessage(error, "Failed to update staff credentials"), "error");
     } finally {
       setSaving("");
     }
@@ -371,86 +310,8 @@ export default function SettingsTab({ role = "admin", onOpenTables, onNavigate }
 
       {role === "admin" && (
         <>
-          {/* Auth */}
-          <SettingsCard
-            title="Admin Credentials"
-            description="Update the admin login username and password"
-          >
-            <div className="settings-credentials-grid">
-              <div>
-                <label className="form-label" htmlFor="settings-admin-username">New Admin Username</label>
-                <HsrInput
-                  id="settings-admin-username"
-                  type="text"
-                  className="input-field"
-                  placeholder="Enter new username"
-                  value={newUser}
-                  onChange={(e) => setNewUser(e.target.value)}
-                />
-              </div>
-              <div>
-                <label className="form-label" htmlFor="settings-admin-password">New Admin Password</label>
-                <HsrInput
-                  id="settings-admin-password"
-                  type="password"
-                  className="input-field"
-                  placeholder="Min 8 characters"
-                  minLength={8}
-                  value={newPass}
-                  onChange={(e) => setNewPass(e.target.value)}
-                />
-              </div>
-            </div>
-            <HsrButton native
-              className="btn btn-warning-sm"
-              onClick={handleChangeAuth}
-              loading={saving === "admin-auth"}
-              disabled={!!saving}
-              data-testid="change-auth-button"
-            >
-              <HsrIcon className="ti ti-key" aria-hidden="true" />
-              Update admin credentials
-            </HsrButton>
-          </SettingsCard>
-
-          <SettingsCard
-            title="Staff Credentials"
-            description="Staff can run daily operations but cannot see Reports or sensitive settings actions"
-          >
-            <div className="settings-credentials-grid">
-              <div>
-                <label className="form-label" htmlFor="settings-staff-username">Staff Username</label>
-                <HsrInput
-                  id="settings-staff-username"
-                  type="text"
-                  className="input-field"
-                  value={newStaffUser}
-                  onChange={(e) => setNewStaffUser(e.target.value)}
-                />
-              </div>
-              <div>
-                <label className="form-label" htmlFor="settings-staff-password">Staff Password</label>
-                <HsrInput
-                  id="settings-staff-password"
-                  type="password"
-                  className="input-field"
-                  placeholder="Min 8 characters"
-                  minLength={8}
-                  value={newStaffPass}
-                  onChange={(e) => setNewStaffPass(e.target.value)}
-                />
-              </div>
-            </div>
-            <HsrButton native
-              className="btn btn-primary-sm"
-              onClick={handleChangeStaffAuth}
-              loading={saving === "staff-auth"}
-              disabled={!!saving}
-              data-testid="change-staff-auth-button"
-            >
-              <HsrIcon className="ti ti-users" aria-hidden="true" />
-              Update staff credentials
-            </HsrButton>
+          <SettingsCard title="Account / Login" description="Owner-managed access for both shared club logins">
+            <HsrButton icon="ti-key" onClick={() => onNavigate?.("settings", { section: "account" })}>Manage logins</HsrButton>
           </SettingsCard>
 
           <SettingsCard

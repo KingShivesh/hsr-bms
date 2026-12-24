@@ -44,6 +44,8 @@ jobs:
       - run: node --test scripts/test-order-cart.mjs
       - run: node --test scripts/test-menu-photos.mjs
       - run: node --test scripts/test-analytics-range.mjs
+      - run: node --test scripts/test-account-login.mjs
+      - run: npm run test:realtime-manager
       - run: node --test scripts/test-checkout-payments.mjs
       - run: node --test scripts/test-counter-feedback.mjs
       - run: node --test scripts/test-order-recovery.mjs
