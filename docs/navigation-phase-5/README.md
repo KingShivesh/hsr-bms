@@ -1,7 +1,9 @@
 # Navigation Phase 5: Account / Login
 
-Status: implemented on `codex/navigation-phase-5-account-login` for review on
-24 December 2026 (IST). **Not merged or deployed.** Base main:
+Status: Owner approved Phase 5 merge/deployment on 24 December 2026 (IST),
+after reporting both QA saves successful and the Owner remaining signed in.
+The Owner also confirmed an idle club and current backup. Rollout is in progress;
+do not call it deployed until the separate deployment receipt is complete. Base main:
 `dc45f80a216c1b7b9765f429059c801cb25913ca`. Production was not visited or mutated
 for this phase. Existing live credentials are unchanged.
 
@@ -142,8 +144,13 @@ Actual failed-save browser focus remains part of the manual checkpoint below.
 
 ## Limits / release risks
 
-- **Actual browser password entry and Save remain a manual QA checkpoint.**
-  Browser automation did not enter any new credential. Successful rotations,
+- **Manual browser saves were reported successful by the Owner on 24 December.**
+  Both QA changes worked and the Owner remained signed in. Browser automation
+  did not enter any new credential. The original tab was no longer available
+  for an independent post-save screenshot; the retained SQLite fixture still
+  has version-zero logins and cannot corroborate the reported saves. Treat this
+  as user-confirmed acceptance, not an independently recorded browser replay.
+  Successful rotations,
   new/old login checks, hashes, session versions and rollback were verified via
   raw clients against disposable databases. Browser form and pure handoff tests
   do not establish a complete browser-to-server rotation or cross-tab handoff.
@@ -165,7 +172,7 @@ Actual failed-save browser focus remains part of the manual checkpoint below.
 
 ## Approval checkpoint
 
-First complete the disposable local browser-save checkpoint (Staff, then Owner,
-including remaining signed in after the Owner change). After that result and
-fresh CI are recorded: **May I merge and deploy Phase 5 only, preserving live
-credentials, then stop before Phase 6?** Deployment's idle/backup check is separate.
+The Owner confirmed both local QA changes worked, including staying signed in
+after the Owner change, then explicitly approved merging/deploying Phase 5 only
+and stopping before Phase 6. Idle club and current backup were separately
+confirmed. Preserve live credentials and record the actual deployment verification.
