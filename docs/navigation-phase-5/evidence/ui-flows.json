@@ -1,0 +1,35 @@
+[
+  {
+    "check": "Empty Owner submit gets field-level feedback",
+    "passed": true
+  },
+  {
+    "check": "Show toggle changes empty password fields",
+    "types": [
+      {
+        "label": "_r_c_-label",
+        "type": "text",
+        "valueLength": 0
+      },
+      {
+        "label": "_r_d_-label",
+        "type": "text",
+        "valueLength": 0
+      },
+      {
+        "label": "_r_e_-label",
+        "type": "text",
+        "valueLength": 0
+      },
+      {
+        "label": "_r_f_-label",
+        "type": "text",
+        "valueLength": 0
+      }
+    ]
+  },
+  {
+    "test": "staff acknowledgement via keyboard",
+    "passed": true
+  }
+]

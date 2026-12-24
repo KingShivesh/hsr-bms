@@ -1,4 +1,5 @@
 import { invalidateReads } from "../api/readEpoch.js";
+import { deferCredentialExpiry } from "../auth/sessionTransition.js";
 
 const DEFAULT_API_URL = import.meta.env?.VITE_API_URL || "http://localhost:8000";
 const DEFAULT_RETRY_DELAYS_MS = [1000, 2000, 5000, 10000, 30000];
@@ -52,6 +53,10 @@ async function readEventStream(response, onEvent, signal) {
 
 function defaultAuthExpired(token) {
   if (!token || localStorage.getItem("token") !== token) return;
+  if (deferCredentialExpiry(token, () => {
+    if (localStorage.getItem("token") !== token) realtimeConnectionManager.scheduleReconnect(realtimeConnectionManager.generation, realtimeConnectionManager.topicKey);
+    else defaultAuthExpired(token);
+  })) return;
   try {
     sessionStorage.setItem("hsr:auth-expired", "1");
   } catch {

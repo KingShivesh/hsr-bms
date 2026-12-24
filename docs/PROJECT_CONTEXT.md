@@ -53,11 +53,21 @@ lint/build/theme guards and 30 live theme/viewport cases. Production smoke used
 empty future reporting dates and performed no business/credential mutations.
 See `docs/navigation-phase-4/deployment/README.md` for hash/ancestry, readiness,
 Owner-session/Settings evidence and verification limits. Colors, fonts, auth
-sources and SSE transport are unchanged. STOP before Phase 5 Account/Login work;
-the Owner has not authorized starting that phase yet.
-The owner approved Owner management of BOTH shared logins for the later account
-phase; current-password verification and safe session reissue are not built by
-this navigation change. Do not change live credentials while testing it.
+sources and SSE transport are unchanged in that deployed release.
+Navigation Phase 5 was authorized on 24 December 2026 and is being reviewed on
+`codex/navigation-phase-5-account-login`, not merged/deployed. Owner manages BOTH
+shared logins through Account / Login; both mutations require the current Owner
+password. Preserve target-role version invalidation and atomic replacement of
+the current Owner JWT. No old unconfirmed credential endpoint may remain as a
+bypass. A new `login_change_guard` table persists confirmation lockout counts
+and timestamps only, with PostgreSQL RLS enabled and no public policies. It is
+an additive schema change requiring the usual backup/idle rollout checkpoint.
+See `docs/ACCOUNT_RECOVERY.md` for hidden-prompt trusted-server recovery and
+rollback constraints, and `docs/navigation-phase-5/README.md` for local evidence
+and explicit unverified cases. Do not change live credentials while testing.
+General 24-hour token expiry without silent refresh remains a separate gap.
+SSE expansion stays paused; only the existing stream's old-token expiry callback
+is deferred during an in-flight Owner credential replacement to avoid a race.
 
 - `/product/context` exposes only club identity/payment configuration to authenticated
   users. Profile/setup/account writes and account metadata require Owner access.

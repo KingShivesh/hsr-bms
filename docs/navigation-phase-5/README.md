@@ -1,0 +1,150 @@
+# Navigation Phase 5: Account / Login
+
+Status: implemented on `codex/navigation-phase-5-account-login` for review on
+24 December 2026 (IST). **Not merged or deployed.** Base main:
+`dc45f80a216c1b7b9765f429059c801cb25913ca`. Production was not visited or mutated
+for this phase. Existing live credentials are unchanged.
+
+## What changed
+
+- Club > Settings > Account / Login shows the actual Owner and Staff login IDs
+  and one Change button per role. The old forms are replaced by a link here;
+  Team and the profile menu point to the same home. Club account details remain.
+- Both editors require the current **Owner** password, optional new login ID,
+  new password and confirmation. They use existing shared fields/buttons/modal,
+  visibility toggle, inline validation, pending/disabled state and success/error
+  feedback. There is no parallel Staff self-service permission.
+- Server authorization, ID syntax/case-insensitive cross-role uniqueness,
+  passphrase rules, confirmation, expected-version conflict protection and
+  hashing apply to both existing mutation URLs. Old unconfirmed payloads fail
+  closed. Validation responses never echo submitted passwords.
+- Five wrong confirmations within 15 minutes lock both editors for 10 minutes.
+  A dedicated bounded security row survives process restart and audit pruning.
+  It stores counts/timestamps only; PostgreSQL RLS has no public policies.
+- The target role's old tokens stop working. Owner self-change returns a new
+  JWT for the initiating browser; Staff change leaves Owner sessions intact.
+  An in-memory handoff defers stale API/stream expiry callbacks until the result
+  is applied. This is an auth-race fix, not an SSE rollout; no topics/polls added.
+- Writes are not retried automatically. Version checks reject duplicates/stale
+  editors. Validation/pre-commit failures roll back ID/hash/version/audit. A lost
+  commit acknowledgement is reported as unconfirmed, not falsely called rollback.
+- Staff edits/renames require an affected-device order acknowledgement. Owner
+  rename is blocked with local pending recovery orders; remote queues cannot be
+  inspected. Existing drafts are not silently migrated to another login ID.
+- [Trusted-server recovery](../ACCOUNT_RECOVERY.md) uses hidden prompts, the
+  existing hashes, target-only session invalidation and business-setting
+  invariance checks. No reset link, seeded default or password-returning endpoint.
+
+Main files: `backend/login_controls.py`, `routers/auth.py`, `models.py`,
+`main.py`, `recover_logins.py`, `test_login_controls.py`; frontend
+`features/account/*`, `auth/sessionTransition.js`, API session handoff,
+`App.jsx`, Settings/profile links; parity workflow and focused client tests.
+
+Colors/fonts, canonical table states, requirements and dependency lockfiles
+are byte-for-byte unchanged from base. The only new CSS uses existing semantic
+tokens plus 44px control geometry. Syne + DM Mono remain approved fonts.
+
+## Before / after screenshots
+
+Actual local browser pixels with disposable QA logins, not production or mockups.
+Before shows the old buried inline forms; after shows their single Settings home.
+The form screenshots deliberately contain no entered new credentials.
+
+| Theme | Before: old inline credentials | After: Account / Login |
+| --- | --- | --- |
+| Light, 1440px | ![Before light](evidence/before-logins-light-1440.jpg) | ![After light](evidence/after-account-light-1440.jpg) |
+| Dark, 1440px | ![Before dark](evidence/before-logins-dark-1440.jpg) | ![After dark](evidence/after-account-dark-1440.jpg) |
+| Light, 375px | ![Before mobile light](evidence/before-logins-light-375.jpg) | ![After mobile light](evidence/after-account-light-375.jpg) |
+| Dark, 375px | ![Before mobile dark](evidence/before-logins-dark-375.jpg) | ![After mobile dark](evidence/after-account-dark-375.jpg) |
+
+| Editors | Light | Dark |
+| --- | --- | --- |
+| Owner, desktop | ![Owner light](evidence/after-owner-light-1440.jpg) | ![Owner dark](evidence/after-owner-dark-1440.jpg) |
+| Staff, 375px | ![Staff mobile light](evidence/after-staff-light-375.jpg) | ![Staff mobile dark](evidence/after-staff-dark-375.jpg) |
+
+## Measured UI checks
+
+- [18-case measurements](evidence/measurements.json): section + both editors x
+  light/dark x 1440/375/414px. Zero horizontal page overflow. Buttons/fields and
+  the clickable acknowledgement label are at least 44px; the native checkbox
+  glyph sits inside that larger label. Modal remains within the viewport;
+  its body scrolls while the footer stays reachable.
+- A 36px-wide modal close button was found and fixed locally to 44px. The
+  show-password icon was aligned inline with its label. No shared modal or
+  application-wide layout/token change was needed.
+- 239 visible-text/placeholder computed-style samples across those states:
+  **zero below 4.5:1**, minimum 5.48:1 light / 5.63:1 dark. All sampled surfaces
+  reported no gradients. This is read-only RGB/opacity compositing, not the
+  whole-app `npm run scan:contrast` pixel scanner; that full scanner was not run.
+- Empty Save shows the specific current-password error and focuses that field.
+  Empty-field Show/Hide, Cancel, Escape, keyboard acknowledgement and mobile
+  pointer acknowledgement were exercised. No credential POST was submitted
+  through the browser. See [flow log](evidence/ui-flows.json) and
+  [empty-form screenshot](evidence/after-empty-error-dark-414.jpg).
+- [Staff boundary](evidence/staff-boundary.json): an origin-isolated existing QA
+  Staff session visiting the Account URL redirects to Floor, with zero login
+  controls. Server metadata/mutations also reject Staff with 403.
+- API stopped locally: explicit [error + Retry](evidence/load-error-dark.jpg),
+  not a blank section. Restarting that same API and clicking Retry restored
+  enabled controls; see [recovery result](evidence/retry-recovered.json).
+
+Structural action counts, excluding typing/field focus/scroll gestures, not
+staff-timed research: old inline form needed 1 Save after a long Settings scroll,
+and Owner was then forced to sign in again. New Account home needs Change + Save
+(2), plus an explicit acknowledgement for Staff/renames (3). From Operations,
+add one Account / Login tab click. The extra confirmation is intentional
+security, not a claim of fewer taps. Floor/ordering/checkout paths are untouched.
+No staff task timings or production latency improvements are claimed.
+
+## Automated checks
+
+- **101 PostgreSQL tests passed**, zero skips/failures, on an isolated loopback
+  PostgreSQL 16 database: login controls, full stack, money integrity, ordering,
+  checkout, order recovery and product-shell tests. [Actual output](evidence/hsr-phase5-postgres-tests.log).
+  Covers wrong current password, collision/weak/mismatch/redaction, persistent
+  lockout, role-only invalidation, replacement JWT, sequential and concurrent
+  duplicates, RLS, failed commit/token creation and safe trusted recovery.
+  Business tables and all non-auth Settings fields remain equal in rotation tests.
+- **161 frontend tests passed**, zero failures/skips: six new form/session-handoff
+  cases plus existing route, floor, request, cart/photo, reporting, checkout and
+  recovery coverage. [Actual output](evidence/hsr-phase5-frontend-tests.log).
+- Existing [shared manager regression](evidence/hsr-phase5-manager-tests.log)
+  passes: max one stream, forced-503 fallback, reconnect and subscriber cleanup.
+  This does not claim a new production SSE rollout.
+- [Lint](evidence/hsr-phase5-lint.log), [build](evidence/hsr-phase5-build.log),
+  [theme guard](evidence/hsr-phase5-theme.log) and whitespace checks passed.
+  Existing build warning: main chunk exceeds 500kB.
+- Whole-repo source guard remains red on **seven unchanged existing findings**:
+  three spacing literals in ordering CSS and four print-only colors in checkout
+  CSS. [Source inventory](evidence/source-contract.json); no new raw controls,
+  component colors, type literals or icon fallbacks. Those files are unchanged.
+- Local backend tests use Python 3.13, not production's exact Python 3.11.9.
+  Fresh exact-version requirements/PostgreSQL CI is requested on the review
+  branch; do not call production-version parity verified until its receipt passes.
+
+## Limits / release risks
+
+- **Actual browser password entry and Save remain a manual QA checkpoint.**
+  Browser automation did not enter any new credential. Successful rotations,
+  new/old login checks, hashes, session versions and rollback were verified via
+  raw clients against disposable databases. Browser form and pure handoff tests
+  do not establish a complete browser-to-server rotation or cross-tab handoff.
+- Mobile means browser viewports, not physical iOS/Android/password managers.
+  A blocked browser token store or network loss at commit can require sign-in
+  with the intended new details. General silent token refresh is not built.
+- One additive `login_change_guard` table is a schema change. Future rollout
+  needs idle-club/current-backup confirmation and backend-first deployment.
+  Never roll back to unsecured old credential handlers. Stale frontend forms
+  will fail closed until refreshed. See the recovery guide for exact boundaries.
+- No production smoke/login/mutation occurred; production credentials and
+  business records are outside this phase's test environment. No production
+  cleanup is required. The local disposable SQLite preview is retained for review.
+- Phase 6 full navigation/session verification has not started. This report is
+  not permission to merge, deploy, rotate live logins or resume SSE expansion.
+
+## Approval checkpoint
+
+First complete the disposable local browser-save checkpoint (Staff, then Owner,
+including remaining signed in after the Owner change). After that result and
+fresh CI are recorded: **May I merge and deploy Phase 5 only, preserving live
+credentials, then stop before Phase 6?** Deployment's idle/backup check is separate.

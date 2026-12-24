@@ -2,6 +2,7 @@ import axios from "axios";
 import { readEpoch, invalidateReads } from "./readEpoch.js";
 import { installRequestRecovery } from "./requestRecovery.js";
 import { createFinancialIntents, isFinancialRequest } from "./financialIntents.js";
+import { applyReplacementSession, beginCredentialTransition, deferCredentialExpiry, endCredentialTransition } from "../auth/sessionTransition.js";
 
 const configuredTimeout = Number(import.meta.env.VITE_API_TIMEOUT_MS || 15000);
 const API_TIMEOUT_MS = Number.isFinite(configuredTimeout) && configuredTimeout > 0 ? Math.min(configuredTimeout, 30000) : 15000;
@@ -97,6 +98,15 @@ function notifyDataChanged(res) {
   }
 }
 
+function expireMatchingSession(authorization) {
+  const token = localStorage.getItem("token");
+  if (!token || authorization !== `Bearer ${token}`) return;
+  if (deferCredentialExpiry(token, () => expireMatchingSession(authorization))) return;
+  try { sessionStorage.setItem("hsr:auth-expired", "1"); } catch { /* Notice storage is optional. */ }
+  localStorage.removeItem("token");
+  window.location.reload();
+}
+
 api.interceptors.request.use(async (cfg) => {
   cfg.headers = cfg.headers || {};
   const token = localStorage.getItem("token");
@@ -125,6 +135,13 @@ api.interceptors.request.use(async (cfg) => {
 api.interceptors.response.use(
   (res) => {
     if (res.config?.optionalMedia) return res;
+    if (res.config?.credentialChange && res.data?.session) {
+      const authorization = res.config.headers?.get?.("Authorization") || res.config.headers?.Authorization || "";
+      try {
+        res.data.session_applied = applyReplacementSession(localStorage, authorization.replace(/^Bearer /, ""), res.data.session,
+          () => window.dispatchEvent(new Event("hsr:session-renewed")));
+      } catch { res.data.session_applied = false; }
+    }
     financialIntents.settle(res.config, res.status);
     const method = String(res.config?.method || "get").toLowerCase();
     const path = res.config?.url || "";
@@ -146,18 +163,9 @@ api.interceptors.response.use(
     }
     const isLogin = err.config?.url?.includes("/auth/login");
     if (err.response?.status === 401 && !isLogin) {
-      const token = localStorage.getItem("token");
       const headers = err.config?.headers;
       const authorization = headers?.get?.("Authorization") || headers?.Authorization;
-      if (token && authorization === `Bearer ${token}`) {
-        try {
-          sessionStorage.setItem("hsr:auth-expired", "1");
-        } catch {
-          // A blocked notice store must not prevent an expired session from ending.
-        }
-        localStorage.removeItem("token");
-        window.location.reload();
-      }
+      expireMatchingSession(authorization);
     }
     return Promise.reject(err);
   },
@@ -183,10 +191,12 @@ export const login = (username, password) =>
   api.post("/auth/login", { username, password });
 export const getMe = () => api.get("/auth/me");
 export const logout = () => api.post("/auth/logout");
-export const changeAuth = (username, password) =>
-  api.post("/auth/change", { username, password });
-export const changeStaffAuth = (username, password) =>
-  api.post("/auth/change-staff", { username, password });
+export const getLoginControls = () => api.get("/auth/logins", { noRetry: true });
+export async function changeLoginCredentials(role, body) {
+  const transition = beginCredentialTransition(localStorage.getItem("token"));
+  try { return await api.post(role === "staff" ? "/auth/change-staff" : "/auth/change", body, { noRetry: true, credentialChange: true }); }
+  finally { endCredentialTransition(transition); }
+}
 
 export const getProductContext = () => getResource("/product/context");
 export const saveClubProfile = (body) => api.put("/product/profile", body);

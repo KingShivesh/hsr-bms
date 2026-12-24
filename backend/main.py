@@ -9,6 +9,8 @@ from contextlib import asynccontextmanager, suppress
 from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.exceptions import RequestValidationError
+from fastapi.exception_handlers import request_validation_exception_handler
 from sqlalchemy import text
 
 import models
@@ -42,6 +44,13 @@ app = FastAPI(
 )
 Base.metadata.create_all(bind=engine)
 ensure_runtime_columns()
+
+
+@app.exception_handler(RequestValidationError)
+async def safe_auth_validation(request: Request, error: RequestValidationError):
+    if request.url.path.startswith("/auth/"):
+        return JSONResponse(status_code=422, content={"detail": "Check the login form fields and try again"})
+    return await request_validation_exception_handler(request, error)
 
 def cors_settings():
     configured = [
