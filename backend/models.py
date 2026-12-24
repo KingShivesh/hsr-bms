@@ -49,6 +49,19 @@ class RevokedToken(Base):
     expires_at = Column(Float, nullable=False, index=True)
 
 
+class LoginChangeGuard(Base):
+    __tablename__ = "login_change_guard"
+    id = Column(Integer, primary_key=True)
+    failures = Column(Integer, nullable=False, default=0)
+    window_started = Column(Float, nullable=False, default=0)
+    locked_until = Column(Float, nullable=False, default=0)
+
+
+event.listen(LoginChangeGuard.__table__, "after_create", DDL(
+    "ALTER TABLE login_change_guard ENABLE ROW LEVEL SECURITY"
+).execute_if(dialect="postgresql"))
+
+
 class MutationReceipt(Base):
     __tablename__ = "mutation_receipts"
     scope = Column(String(255), primary_key=True)

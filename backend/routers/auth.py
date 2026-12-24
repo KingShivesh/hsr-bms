@@ -1,10 +1,11 @@
 import time
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from database import get_db
+from database import get_db, get_mutation_db
+from login_controls import ChangeAuthRequest, login_metadata, rotate_login
 from deps import create_token, get_current_claims, hash_password, require_admin, upgrade_password_if_plain, verify_password
 import models
 from hsr_config import is_production_env
@@ -21,30 +22,6 @@ _login_failures: dict[str, list[float]] = {}
 class LoginRequest(BaseModel):
     username: str = Field(min_length=1, max_length=80)
     password: str = Field(min_length=1, max_length=128)
-
-
-class ChangeAuthRequest(BaseModel):
-    username: str = Field(min_length=3, max_length=80)
-    password: str = Field(min_length=8, max_length=128)
-
-    @field_validator("username")
-    @classmethod
-    def validate_username(cls, value):
-        value = value.strip()
-        if len(value) < 3:
-            raise ValueError("Username must be at least 3 characters")
-        return value
-
-    @field_validator("password")
-    @classmethod
-    def validate_password(cls, value):
-        if is_production_env() and value in {"admin123", DEFAULT_STAFF_PASSWORD}:
-            raise ValueError("Choose a non-default password for production")
-        if len(value.strip()) < 8:
-            raise ValueError("Password must contain at least 8 non-padding characters")
-        if len(value.encode("utf-8")) > 72:
-            raise ValueError("Password must not exceed 72 UTF-8 bytes")
-        return value
 
 
 def login_key(request: Request, username: str) -> str:
@@ -167,38 +144,24 @@ def logout(claims: dict = Depends(get_current_claims), db: Session = Depends(get
 @router.post("/change")
 def change_auth(
     body: ChangeAuthRequest,
-    db: Session = Depends(get_db),
-    _: dict = Depends(require_admin),
+    db: Session = Depends(get_mutation_db),
+    claims: dict = Depends(require_admin),
 ):
-    username = body.username.strip()
-    password = body.password
-    if not username:
-        raise HTTPException(status_code=400, detail="Username is required")
-
-    settings = db.query(models.Settings).with_for_update().populate_existing().first()
-
-    settings.username = username
-    settings.password = hash_password(password)
-    settings.auth_version += 1
-    db.commit()
-    return {"ok": True}
+    return rotate_login(db, claims, "admin", body)
 
 
 @router.post("/change-staff")
 def change_staff_auth(
     body: ChangeAuthRequest,
-    db: Session = Depends(get_db),
-    _: dict = Depends(require_admin),
+    db: Session = Depends(get_mutation_db),
+    claims: dict = Depends(require_admin),
 ):
-    username = body.username.strip()
-    password = body.password
-    if not username:
-        raise HTTPException(status_code=400, detail="Username is required")
+    return rotate_login(db, claims, "staff", body)
 
-    settings = db.query(models.Settings).with_for_update().populate_existing().first()
 
-    settings.staff_username = username
-    settings.staff_password = hash_password(password)
-    settings.staff_auth_version += 1
-    db.commit()
-    return {"ok": True}
+@router.get("/logins")
+def logins(db: Session = Depends(get_db), _: dict = Depends(require_admin)):
+    settings = db.query(models.Settings).first()
+    if settings is None:
+        raise HTTPException(404, "Login configuration is unavailable")
+    return login_metadata(settings)

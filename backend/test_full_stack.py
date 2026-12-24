@@ -61,7 +61,7 @@ class FullStackTests(unittest.TestCase):
         return response.json()["token"]
 
     def test_admin_rotation_revokes_old_token(self):
-        response = self.client.post("/auth/change", json={"username": "admin", "password": "QA rotated password"})
+        response = self.client.post("/auth/change", json={"username": "admin", "password": "QA rotated password", "confirm_password": "QA rotated password", "current_password": "QA admin password", "expected_version": 0})
         self.assertEqual(response.status_code, 200, response.text)
         self.assertEqual(self.client.get("/auth/me").status_code, 401)
         old_login = self.client.post("/auth/login", json={"username": "admin", "password": "QA admin password"})
@@ -71,7 +71,7 @@ class FullStackTests(unittest.TestCase):
         self.assertEqual(self.client.get("/auth/me", headers={"Authorization": f"Bearer {self.staff}"}).status_code, 200)
 
     def test_staff_rotation_revokes_only_staff(self):
-        response = self.client.post("/auth/change-staff", json={"username": "staff", "password": "QA rotated staff password"})
+        response = self.client.post("/auth/change-staff", json={"username": "staff", "password": "QA rotated staff password", "confirm_password": "QA rotated staff password", "current_password": "QA admin password", "expected_version": 0})
         self.assertEqual(response.status_code, 200, response.text)
         self.assertEqual(self.client.get("/auth/me", headers={"Authorization": f"Bearer {self.staff}"}).status_code, 401)
         self.assertEqual(self.client.get("/auth/me").status_code, 200)
@@ -172,7 +172,7 @@ class FullStackTests(unittest.TestCase):
 
     def test_password_validation_applies_to_stored_password(self):
         for password in ["       x", " x      ", "\U0001f680" * 30]:
-            response = self.client.post("/auth/change", json={"username": "admin", "password": password})
+            response = self.client.post("/auth/change", json={"username": "admin", "password": password, "confirm_password": password, "current_password": "QA admin password", "expected_version": 0})
             self.assertIn(response.status_code, (400, 422), response.text)
 
     def test_bcrypt_login_never_errors_on_long_input(self):
@@ -192,7 +192,7 @@ class FullStackTests(unittest.TestCase):
         with patch.dict(os.environ, {"APP_ENV": "production"}):
             response = self.client.post("/auth/login", json={"username": "staff", "password": "staff123"})
             self.assertEqual(response.status_code, 401, response.text)
-            response = self.client.post("/auth/change", json={"username": "admin", "password": "admin123"})
+            response = self.client.post("/auth/change", json={"username": "admin", "password": "admin123", "confirm_password": "admin123", "current_password": "QA admin password", "expected_version": 0})
             self.assertEqual(response.status_code, 422, response.text)
 
     def test_booking_conflict_and_repeat_cancel(self):
