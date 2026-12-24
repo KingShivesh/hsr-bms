@@ -44,6 +44,13 @@ passwords, connection strings or provider keys in chat, tickets or screenshots.
    sends. Use its backend console with its existing environment/requirements.
    If provider access is lost, recover the provider account first. There is no
    application backdoor or seeded-default fallback.
+   If the hosting plan has no shell, a trusted operator can use the exact deployed
+   checkout and a fresh requirements environment on a secure workstation. Load
+   that club's Postgres connection privately into its local environment file,
+   require verified TLS and production configuration, and confirm the database
+   identity before running. Do not start the application or run a seed script.
+   Never paste the connection string into chat or shell history. Remove the
+   temporary connection secret from the workstation after verification.
 2. In the backend directory run ONE selected command. Omit `--login` to retain
    the ID. Append `--login new.owner.id` only for an intentional rename.
 

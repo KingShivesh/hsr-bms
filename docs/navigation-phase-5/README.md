@@ -76,11 +76,17 @@ The form screenshots deliberately contain no entered new credentials.
   **zero below 4.5:1**, minimum 5.48:1 light / 5.63:1 dark. All sampled surfaces
   reported no gradients. This is read-only RGB/opacity compositing, not the
   whole-app `npm run scan:contrast` pixel scanner; that full scanner was not run.
+- Separate [375px inline validation checks](evidence/error-contrast.json) pass:
+  error contrast is 8.03:1 light / 10.04:1 dark, with the current-password field
+  focused. [Light](evidence/after-empty-error-light-375.jpg) and
+  [dark](evidence/after-empty-error-dark-375.jpg) screenshots contain empty fields.
 - Empty Save shows the specific current-password error and focuses that field.
   Empty-field Show/Hide, Cancel, Escape, keyboard acknowledgement and mobile
   pointer acknowledgement were exercised. No credential POST was submitted
   through the browser. See [flow log](evidence/ui-flows.json) and
   [empty-form screenshot](evidence/after-empty-error-dark-414.jpg).
+  The [mobile interaction receipt](evidence/mobile-flow-results.json) records
+  focus, checkbox pointer/keyboard operation and Escape dismissal.
 - [Staff boundary](evidence/staff-boundary.json): an origin-isolated existing QA
   Staff session visiting the Account URL redirects to Floor, with zero login
   controls. Server metadata/mutations also reject Staff with 403.
@@ -118,9 +124,18 @@ No staff task timings or production latency improvements are claimed.
   three spacing literals in ordering CSS and four print-only colors in checkout
   CSS. [Source inventory](evidence/source-contract.json); no new raw controls,
   component colors, type literals or icon fallbacks. Those files are unchanged.
-- Local backend tests use Python 3.13, not production's exact Python 3.11.9.
-  Fresh exact-version requirements/PostgreSQL CI is requested on the review
-  branch; do not call production-version parity verified until its receipt passes.
+- Local backend tests use Python 3.13. Exact-version parity comes from
+  [GitHub CI 51624561790](https://github.com/KingShivesh/hsr-bms/actions/runs/51624561790),
+  **passed for final runtime `227c180`**: frontend checks plus a fresh requirements
+  install, Python 3.11.9 production-shaped app import, PostgreSQL regressions
+  including login controls and the Postgres soak. See the
+  [per-step receipt](evidence/github-ci.json). Subsequent commits are evidence/docs
+  only; no main merge or deployment is implied by this passing review run.
+
+Implementation commit: `abbb63d492413f172903c535f05504e0ffae7c51`.
+Final runtime candidate: `227c180f5398d58befb0df6936c28522a8e6f7da` adds
+focusable server-error feedback so long mobile forms do not fail silently.
+Actual failed-save browser focus remains part of the manual checkpoint below.
 
 ## Limits / release risks
 
@@ -139,6 +154,9 @@ No staff task timings or production latency improvements are claimed.
 - No production smoke/login/mutation occurred; production credentials and
   business records are outside this phase's test environment. No production
   cleanup is required. The local disposable SQLite preview is retained for review.
+  The named throwaway PostgreSQL container `hsr-phase5-login-qa` was removed
+  after its successful suite. The browser fixture's role versions remain zero;
+  no rotation was performed against that separate local preview database.
 - Phase 6 full navigation/session verification has not started. This report is
   not permission to merge, deploy, rotate live logins or resume SSE expansion.
 
