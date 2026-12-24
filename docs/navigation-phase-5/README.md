@@ -2,10 +2,12 @@
 
 Status: Owner approved Phase 5 merge/deployment on 24 December 2026 (IST),
 after reporting both QA saves successful and the Owner remaining signed in.
-The Owner also confirmed an idle club and current backup. Rollout is in progress;
-do not call it deployed until the separate deployment receipt is complete. Base main:
-`dc45f80a216c1b7b9765f429059c801cb25913ca`. Production was not visited or mutated
-for this phase. Existing live credentials are unchanged.
+The Owner also confirmed an idle club and current backup. **Merged and verified
+live:** backend-first `025e652`, runtime merge `e93a786`. See the
+[deployment receipt](deployment/README.md). Base main was
+`dc45f80a216c1b7b9765f429059c801cb25913ca`. Pre-release testing was isolated;
+approved production verification used normal sign-in and read-only checks, not
+credential or business changes. Existing live credentials are unchanged.
 
 ## What changed
 
@@ -157,22 +159,26 @@ Actual failed-save browser focus remains part of the manual checkpoint below.
 - Mobile means browser viewports, not physical iOS/Android/password managers.
   A blocked browser token store or network loss at commit can require sign-in
   with the intended new details. General silent token refresh is not built.
-- One additive `login_change_guard` table is a schema change. Future rollout
-  needs idle-club/current-backup confirmation and backend-first deployment.
+- One additive `login_change_guard` table is a schema change. This rollout had
+  idle-club/current-backup confirmation and verified backend-first deployment;
+  retain those checkpoints for future releases.
   Never roll back to unsecured old credential handlers. Stale frontend forms
   will fail closed until refreshed. See the recovery guide for exact boundaries.
-- No production smoke/login/mutation occurred; production credentials and
-  business records are outside this phase's test environment. No production
-  cleanup is required. The local disposable SQLite preview is retained for review.
+- Implementation tests did not use production. After approval, both unchanged
+  live logins were verified, Staff access to Owner metadata returned 403, and
+  both production editors were opened/cancelled across themes and viewports.
+  No credential or business mutations were submitted and no production QA rows
+  were created, so no production cleanup is required. See the deployment receipt.
+  The local disposable SQLite fixture is retained; the preview servers can stop.
   The named throwaway PostgreSQL container `hsr-phase5-login-qa` was removed
   after its successful suite. The browser fixture's role versions remain zero;
   no rotation was performed against that separate local preview database.
-- Phase 6 full navigation/session verification has not started. This report is
-  not permission to merge, deploy, rotate live logins or resume SSE expansion.
+- Phase 6 full navigation/session verification has not started. Phase 5 approval
+  is not permission to rotate live logins or resume SSE expansion.
 
-## Approval checkpoint
+## Completed approval checkpoint
 
 The Owner confirmed both local QA changes worked, including staying signed in
 after the Owner change, then explicitly approved merging/deploying Phase 5 only
 and stopping before Phase 6. Idle club and current backup were separately
-confirmed. Preserve live credentials and record the actual deployment verification.
+confirmed. That rollout is complete and recorded separately. Stop before Phase 6.

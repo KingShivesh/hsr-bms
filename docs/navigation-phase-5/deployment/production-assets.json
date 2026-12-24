@@ -1,0 +1,228 @@
+{
+  "verifiedAt": "2026-12-24T17:21:41.193Z",
+  "release": "e93a7867f8e3d0f38e433eb5b9847cfc4f10f815",
+  "site": "https://hsr-bms.vercel.app",
+  "entry": "/assets/index-ByXnl7ef.js",
+  "allAssetsMatch": true,
+  "assetCount": 39,
+  "worker": {
+    "path": "/counter-sw.js",
+    "bytes": 3400,
+    "sha256": "728fe104587cffc0176beb63855270081859154bd79d6e358960c77dd1a84e17",
+    "matches": true
+  },
+  "earlyThemeBootstrapPresent": true,
+  "releaseOnOriginMain": true,
+  "health": {
+    "status": "ok",
+    "service": "HSR Snooker Cafe BMS",
+    "revision": "e93a7867f8e3d0f38e433eb5b9847cfc4f10f815"
+  },
+  "ready": {
+    "status": "ok",
+    "service": "HSR Snooker Cafe BMS",
+    "database": "ok",
+    "financial_integrity_version": 2,
+    "order_recovery_version": 1
+  },
+  "backendRevisionIsAncestor": true,
+  "backendCodeUnchanged": true,
+  "productionMutations": 0,
+  "assets": [
+    {
+      "path": "/assets/ClosingTab-BkqUcgai.js",
+      "bytes": 14891,
+      "sha256": "1ac0976feb77812d3b88e447682b34e27b7e4725ac26ab0363f4e07eafd811aa"
+    },
+    {
+      "path": "/assets/ClubSuiteTab-DcHitpIy.js",
+      "bytes": 38142,
+      "sha256": "7091e1c7d250d3e7f031213736c16af587b2d2cc0860f1019791fc203d3c01ae"
+    },
+    {
+      "path": "/assets/ContextHelp-CCIG82C4.js",
+      "bytes": 300,
+      "sha256": "d5cdf28a8c9d9bf0457cfbe1ef33fe751d4cd33cbbedef401de50adfe5132986"
+    },
+    {
+      "path": "/assets/CustomersPage-Cc8ifeGD.js",
+      "bytes": 11495,
+      "sha256": "474fef6854acac85a70dbaac1e28db7bd0941e6918f78b0d24face7710790173"
+    },
+    {
+      "path": "/assets/Dashboard-PVyDtXjt.js",
+      "bytes": 11476,
+      "sha256": "cd653c0d00a2f30b78b51bbbf4c7af45f2e44c76707a9485a15cb0f18bed888e"
+    },
+    {
+      "path": "/assets/FastOrderComposer-D0FycLLR.js",
+      "bytes": 23461,
+      "sha256": "739bfc14b55e53d6e419c6813f66c0153e8f8217ff329e22ce39dbd8745fee33"
+    },
+    {
+      "path": "/assets/FastOrderComposer-TPyHE2TA.css",
+      "bytes": 7000,
+      "sha256": "18c6ddc8f41519c78e50a992548e5ad1cf7a0c77993022d8f123e3742fcfe50f"
+    },
+    {
+      "path": "/assets/FoodTab-DbR4pgbs.js",
+      "bytes": 11873,
+      "sha256": "d0df956dcf7d209c8b4442f05c47144de3a3b6594410e34848a09ea81f1a9961"
+    },
+    {
+      "path": "/assets/FrameControls-CSKKG07k.js",
+      "bytes": 3506,
+      "sha256": "c5dcbde54384c5ed4e42d399a0870fbe1f06ea260f2c32429150d5e5aaa0c70b"
+    },
+    {
+      "path": "/assets/LiveFloor-BIh2vKJJ.js",
+      "bytes": 60677,
+      "sha256": "c9fd65778df817ba10040c67fb66a1eac75fde4dca6d0165b510b7f889375a26"
+    },
+    {
+      "path": "/assets/LiveFloor-DCO6X3xR.css",
+      "bytes": 6330,
+      "sha256": "1ea5584b8d99219ffeb5bb634eccfa266601758192f53a7c80bcecc8a256cafd"
+    },
+    {
+      "path": "/assets/MenuPhoto-5FRnjhec.css",
+      "bytes": 1905,
+      "sha256": "bf094a613d50100f0d4d9c86dd044ba8fc70402cbeb7dcc33682d412b5437867"
+    },
+    {
+      "path": "/assets/MenuPhoto-BCdHOD_y.js",
+      "bytes": 3227,
+      "sha256": "f5f14cc47ab234bc431722cd46d9c0f23afabf845a260ccda04c5d71bc79ba71"
+    },
+    {
+      "path": "/assets/OperationsTab-qbkAnqkf.js",
+      "bytes": 10343,
+      "sha256": "4c61f6134d63329cc53df46e23825a77d397b2d7438c05bd7f1d76e02fa7f4c6"
+    },
+    {
+      "path": "/assets/Pagination-DvjPiu7o.js",
+      "bytes": 682,
+      "sha256": "59089d2fa2e4452e7c8651d2aaecbe753356df337f4aceee160069853eb746d3"
+    },
+    {
+      "path": "/assets/ReceiptPreview-SCRLE2bJ.css",
+      "bytes": 5742,
+      "sha256": "535c3c61322e551d143a43eca9c9d32efc1417d85b19018b4a5f8635cdd60f36"
+    },
+    {
+      "path": "/assets/ReceiptPreview-SGPMx1zm.js",
+      "bytes": 6608,
+      "sha256": "45a6afda7997b5083dc7dca2fb8c98bd36c0a70f4d3a94da5aa06327343cde53"
+    },
+    {
+      "path": "/assets/ReportsTab-C6NvBUmT.js",
+      "bytes": 33360,
+      "sha256": "37f7e936449d6ab53855cb7cb9a49edd9f5cc94c251f38ae47d64216eafece0c"
+    },
+    {
+      "path": "/assets/SalesPage-Dui7l440.js",
+      "bytes": 9001,
+      "sha256": "2f99102b7982d6fdce80e799fbb1f3d902ff1ef3de7496ad5357d5628ed52d2d"
+    },
+    {
+      "path": "/assets/SessionEditsReport-4d21FzvP.js",
+      "bytes": 4314,
+      "sha256": "fe4813521ff60c08349e99807cb634dada656235040cc1d015e251cdf6fbd116"
+    },
+    {
+      "path": "/assets/SettingsTab-CYfEhuho.js",
+      "bytes": 15161,
+      "sha256": "73690cfa90616dedfb07e6765f4ad038bd0092d35df622c03563a1a6033407c4"
+    },
+    {
+      "path": "/assets/TablesTab-CrIkhv58.js",
+      "bytes": 43410,
+      "sha256": "7fc099b3e222ccb23a2375ecc8d7bc7b80b5de0043c2444635031cd2d378921e"
+    },
+    {
+      "path": "/assets/TournamentTab-xVbDaYen.js",
+      "bytes": 11339,
+      "sha256": "6c6912ab96a6fe467ffc7d81423b1f6811863c42cbe2328b918c5292b4b444cf"
+    },
+    {
+      "path": "/assets/dm-mono-latin-400-normal--0xN8mdc.woff",
+      "bytes": 11212,
+      "sha256": "1736dbec4c2da8403e7cf80523dbe77b00bff5fe9b3c0f2a953032ad5d84869a"
+    },
+    {
+      "path": "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+      "bytes": 14820,
+      "sha256": "e1896b13b2b1bb112fac2f9571bd6c40e118746e77a4511edbf43fbb41bf3e1e"
+    },
+    {
+      "path": "/assets/dm-mono-latin-500-normal-CN8Miw6E.woff",
+      "bytes": 11248,
+      "sha256": "f9fbeef336ab52ff50c455d34ba361b686d4dc5f32b17e4ac5181606ff132e6b"
+    },
+    {
+      "path": "/assets/dm-mono-latin-500-normal-DRMDZjhP.woff2",
+      "bytes": 14988,
+      "sha256": "9964608a849396bd00c4bfd7034afe03486469dcf20b4f6b8cbdfdd310369951"
+    },
+    {
+      "path": "/assets/dm-mono-latin-ext-400-normal-1aZr6b2b.woff",
+      "bytes": 7500,
+      "sha256": "5357dcba4e325c781acf79d15fd21f740f4abb7ca3f0fad88af774bd94a74e78"
+    },
+    {
+      "path": "/assets/dm-mono-latin-ext-400-normal-C2zvOubV.woff2",
+      "bytes": 9552,
+      "sha256": "a52e19ebe0398c9c0f8fa28a0c5e9a6bc324f35d9f0881c9aa407d10af447175"
+    },
+    {
+      "path": "/assets/dm-mono-latin-ext-500-normal-BtRyHRi6.woff2",
+      "bytes": 9616,
+      "sha256": "8711f938c3f04f91e35ae64ebc7f2eecd800d2ae1c3542f6c837c758a50422f5"
+    },
+    {
+      "path": "/assets/dm-mono-latin-ext-500-normal-Dw3M13d8.woff",
+      "bytes": 7488,
+      "sha256": "244d27dd594826258c14fcfcc786e72af979448594887ff2c3f9553ab2f282a1"
+    },
+    {
+      "path": "/assets/floorData-BYvvnXor.js",
+      "bytes": 2538,
+      "sha256": "0bd5baafa7f8317a909688b9aa857b1db9746aa299b58b81815ce7090df75f68"
+    },
+    {
+      "path": "/assets/index-ByXnl7ef.js",
+      "bytes": 510747,
+      "sha256": "866e89e6177cb0723a60a2034e19fefae5baea777ea6f5196cef640a9095953b"
+    },
+    {
+      "path": "/assets/index-DPoR3YpB.css",
+      "bytes": 727100,
+      "sha256": "49b37253954acfdb8ac26a094d56d23547f23d84577a4570e37e8daf74f594e2"
+    },
+    {
+      "path": "/assets/syne-greek-wght-normal-5tOOQDeJ.woff2",
+      "bytes": 11200,
+      "sha256": "b9ade823e28b34c3a9c038ae698e659f64b66dabeed6c979e0bc347bfcc891a7"
+    },
+    {
+      "path": "/assets/syne-latin-ext-wght-normal-JjI8ZrW1.woff2",
+      "bytes": 14724,
+      "sha256": "83885b130cf2a67bc2fd6175d6f3c2875833552c1762b5943b51335038ae01f2"
+    },
+    {
+      "path": "/assets/syne-latin-wght-normal-BVsvWWA4.woff2",
+      "bytes": 34608,
+      "sha256": "68b623f0e45b905041b2edb9b2e4f563a505f13db1cd06b5f1946eb2e1f47048"
+    },
+    {
+      "path": "/assets/tariffs-B1h1B4KP.js",
+      "bytes": 216,
+      "sha256": "cf02ec91ca3923d7681375803adafc3dfb5310e0d766c0f87f1e93529cd3de97"
+    },
+    {
+      "path": "/assets/useCachedState-D0u2SYD-.js",
+      "bytes": 832,
+      "sha256": "8cc52d7d8696216ce2c7a12e4e4976d7f47794028e26f6721250cd03299d82ad"
+    }
+  ]
+}

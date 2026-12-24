@@ -54,20 +54,31 @@ empty future reporting dates and performed no business/credential mutations.
 See `docs/navigation-phase-4/deployment/README.md` for hash/ancestry, readiness,
 Owner-session/Settings evidence and verification limits. Colors, fonts, auth
 sources and SSE transport are unchanged in that deployed release.
-Navigation Phase 5 was authorized on 24 December 2026 and is being reviewed on
-`codex/navigation-phase-5-account-login`, not merged/deployed. Owner manages BOTH
+Navigation Phase 5 was Owner-approved, merged and verified live on 24 December
+2026: backend-first `025e652`, runtime merge `e93a786`, conflict-free and tree-
+identical to approved head `1e2ba50`. The Owner confirmed idle club/current backup.
+All 39 served JS/CSS/font assets and the worker match the production build;
+all 11 font files are unchanged. Exact-merge Python 3.11.9/PostgreSQL CI passed.
+The unchanged Owner and Staff credentials both sign in; Staff gets 403 on Owner
+login metadata. Eighteen live Account/editor theme/viewport cases passed with
+44px targets and no page overflow. No live credential or business mutations
+were submitted; production editors were opened and cancelled, never saved.
+See `docs/navigation-phase-5/deployment/README.md` for receipts and limits.
+Owner manages BOTH
 shared logins through Account / Login; both mutations require the current Owner
 password. Preserve target-role version invalidation and atomic replacement of
 the current Owner JWT. No old unconfirmed credential endpoint may remain as a
 bypass. A new `login_change_guard` table persists confirmation lockout counts
 and timestamps only, with PostgreSQL RLS enabled and no public policies. It is
-an additive schema change requiring the usual backup/idle rollout checkpoint.
+an additive schema change; retain the backup/idle checkpoint for future rollouts.
 See `docs/ACCOUNT_RECOVERY.md` for hidden-prompt trusted-server recovery and
 rollback constraints, and `docs/navigation-phase-5/README.md` for local evidence
 and explicit unverified cases. Do not change live credentials while testing.
 General 24-hour token expiry without silent refresh remains a separate gap.
 SSE expansion stays paused; only the existing stream's old-token expiry callback
 is deferred during an in-flight Owner credential replacement to avoid a race.
+STOP before Navigation Phase 6. No full navigation/session verification or staff
+tuning has been authorized by the Phase 5 merge/deployment approval.
 
 - `/product/context` exposes only club identity/payment configuration to authenticated
   users. Profile/setup/account writes and account metadata require Owner access.

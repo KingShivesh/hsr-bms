@@ -1,6 +1,6 @@
 # Shared Owner and Staff login controls
 
-Navigation Phase 5 review candidate. Never test recovery on production. There
+Navigation Phase 5, deployed 24 December 2026. Never test recovery on production. There
 are two shared role logins, not individual staff accounts.
 
 ## Normal changes

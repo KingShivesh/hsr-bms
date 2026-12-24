@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-24T17:17:57.382Z",
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "service": "HSR Snooker Cafe BMS",
+      "revision": "e93a7867f8e3d0f38e433eb5b9847cfc4f10f815"
+    }
+  },
+  "ready": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "service": "HSR Snooker Cafe BMS",
+      "database": "ok",
+      "financial_integrity_version": 2,
+      "order_recovery_version": 1
+    }
+  },
+  "loginMetadata": {
+    "status": 401,
+    "body": {
+      "detail": "Not authenticated"
+    }
+  }
+}

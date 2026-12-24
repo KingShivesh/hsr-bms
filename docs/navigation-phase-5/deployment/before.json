@@ -1,0 +1,25 @@
+{
+  "verifiedAt": "2026-12-24T17:06:43.402Z",
+  "/health": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "service": "HSR Snooker Cafe BMS",
+      "revision": "9449c3b096b05a127913f223aea46ecca676e1eb"
+    }
+  },
+  "/ready": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "service": "HSR Snooker Cafe BMS",
+      "database": "ok",
+      "financial_integrity_version": 2,
+      "order_recovery_version": 1
+    }
+  },
+  "frontend": {
+    "status": 200,
+    "entry": "/assets/index-CliOXKMI.js"
+  }
+}
