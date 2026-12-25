@@ -1,0 +1,82 @@
+{
+  "environment": "disposable loopback PostgreSQL 16; local Python 3.13",
+  "suites": [
+    {
+      "suite": "test_database_reliability",
+      "exitCode": 0,
+      "tests": 10
+    },
+    {
+      "suite": "test_session_engine",
+      "exitCode": 0,
+      "tests": 34
+    },
+    {
+      "suite": "test_full_stack",
+      "exitCode": 0,
+      "tests": 16
+    },
+    {
+      "suite": "test_session_controls",
+      "exitCode": 0,
+      "tests": 16
+    },
+    {
+      "suite": "test_session_food_credit",
+      "exitCode": 0,
+      "tests": 29
+    },
+    {
+      "suite": "test_identity_migrations",
+      "exitCode": 0,
+      "tests": 1
+    },
+    {
+      "suite": "test_product_shell",
+      "exitCode": 0,
+      "tests": 10
+    },
+    {
+      "suite": "test_menu_photos",
+      "exitCode": 0,
+      "tests": 10
+    },
+    {
+      "suite": "test_analytics_scope",
+      "exitCode": 0,
+      "tests": 7
+    },
+    {
+      "suite": "test_login_controls",
+      "exitCode": 0,
+      "tests": 13
+    },
+    {
+      "suite": "test_money_integrity",
+      "exitCode": 0,
+      "tests": 26
+    },
+    {
+      "suite": "test_floor_display",
+      "exitCode": 0,
+      "tests": 6
+    },
+    {
+      "suite": "test_fast_ordering",
+      "exitCode": 0,
+      "tests": 15
+    },
+    {
+      "suite": "test_fast_checkout",
+      "exitCode": 0,
+      "tests": 12
+    },
+    {
+      "suite": "test_order_recovery",
+      "exitCode": 0,
+      "tests": 9
+    }
+  ],
+  "soakExitCode": 0,
+  "tests": 214
+}

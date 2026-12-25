@@ -1,0 +1,1559 @@
+[
+  {
+    "theme": "light",
+    "width": 1440,
+    "method": "Cash",
+    "flows": [
+      {
+        "name": "start-session",
+        "taps": 1,
+        "target": 1,
+        "actions": [
+          "Start Session"
+        ]
+      },
+      {
+        "name": "pause",
+        "taps": 1,
+        "target": 1,
+        "actions": [
+          "Pause"
+        ]
+      },
+      {
+        "name": "resume",
+        "taps": 1,
+        "target": 1,
+        "actions": [
+          "Resume"
+        ]
+      },
+      {
+        "name": "add-two-items",
+        "taps": 4,
+        "target": 4,
+        "actions": [
+          "Food",
+          "Add QA Navigation Tea",
+          "Add QA Navigation Coffee",
+          "Send order"
+        ]
+      },
+      {
+        "name": "move-session",
+        "taps": 3,
+        "target": 3,
+        "actions": [
+          "T1",
+          "T2 · Wiraka ₹ 240 /hr",
+          "Move Session"
+        ]
+      },
+      {
+        "name": "checkout-cash",
+        "taps": 3,
+        "target": 3,
+        "actions": [
+          "End",
+          "Collect Cash · ₹64",
+          "Next"
+        ]
+      }
+    ],
+    "quotedTotal": "Total due\n₹64\n24 Dec, 11:18 PM · frozen\nCash\nUPI\nCredit\nSplit\nCustomer (optional)\nCash tendered\nExact\n₹100\n₹200\n₹500\nChange due\n₹0",
+    "receipt": "HSR BMS\nReceipt #1 · T2\n24/12/2026, 23:19:08\nGuest\nTable time · 1 min\n₹4\n1 × QA Navigation Tea\n₹20\n1 × QA Navigation Coffee\n₹40\nTotal\n₹64\n\nPaid · Cash\n\nCash ₹64\nCash tendered ₹64 · Change ₹0",
+    "role": "Owner"
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "method": "UPI",
+    "flows": [
+      {
+        "name": "start-session",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Start Session"
+        ]
+      },
+      {
+        "name": "pause",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Pause"
+        ]
+      },
+      {
+        "name": "resume",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Resume"
+        ]
+      },
+      {
+        "name": "add-two-items",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "Food",
+          "Add QA Navigation Tea",
+          "Add QA Navigation Coffee",
+          "Send order"
+        ]
+      },
+      {
+        "name": "move-session",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "T1",
+          "T2 · Wiraka ₹ 240 /hr",
+          "Move Session"
+        ]
+      },
+      {
+        "name": "checkout-upi",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "End",
+          "UPI",
+          "Mark UPI received · ₹64",
+          "Next"
+        ]
+      }
+    ],
+    "receipt": "HSR BMS\nReceipt #2 · T2\n24/12/2026, 23:19:55\nGuest\nTable time · 1 min\n₹4\n1 × QA Navigation Tea\n₹20\n1 × QA Navigation Coffee\n₹40\nTotal\n₹64\n\nPaid · UPI\n\nUPI ₹64",
+    "pageOverflow": 0,
+    "targetsMet": true,
+    "role": "Owner"
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "method": "Credit",
+    "flows": [
+      {
+        "name": "start-session",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Start Session"
+        ]
+      },
+      {
+        "name": "pause",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Pause"
+        ]
+      },
+      {
+        "name": "resume",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Resume"
+        ]
+      },
+      {
+        "name": "add-two-items",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "Food",
+          "Add QA Navigation Tea",
+          "Add QA Navigation Coffee",
+          "Send order"
+        ]
+      },
+      {
+        "name": "move-session",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "T1",
+          "T2 · Wiraka ₹ 240 /hr",
+          "Move Session"
+        ]
+      },
+      {
+        "name": "checkout-credit",
+        "target": 5,
+        "taps": 5,
+        "actions": [
+          "End",
+          "Credit",
+          "QA Navigation Member 9000000601 · ₹240/hr",
+          "Charge Credit · ₹64",
+          "Next"
+        ]
+      }
+    ],
+    "memberLookupAutoFocused": true,
+    "receipt": "HSR BMS\nReceipt #3 · T2\n24/12/2026, 23:20:14\nQA Navigation Member\nTable time · 1 min\n₹4\n1 × QA Navigation Tea\n₹20\n1 × QA Navigation Coffee\n₹40\nTotal\n₹64\n\nOutstanding member credit · ₹64",
+    "pageOverflow": 0,
+    "targetsMet": true,
+    "role": "Owner"
+  },
+  {
+    "role": "Staff",
+    "theme": "light",
+    "width": 1440,
+    "method": "Cash",
+    "flows": [
+      {
+        "name": "start-session",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Start Session"
+        ]
+      },
+      {
+        "name": "pause",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Pause"
+        ]
+      },
+      {
+        "name": "resume",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Resume"
+        ]
+      },
+      {
+        "name": "add-two-items",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "Food",
+          "Add QA Navigation Tea",
+          "Add QA Navigation Coffee",
+          "Send order"
+        ]
+      },
+      {
+        "name": "move-session",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "T1",
+          "T2 · Wiraka ₹ 240 /hr",
+          "Move Session"
+        ]
+      },
+      {
+        "name": "checkout-cash",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "End",
+          "Collect Cash · ₹64",
+          "Next"
+        ]
+      }
+    ],
+    "footer": {
+      "bottom": 988,
+      "height": 44,
+      "top": 944,
+      "viewportHeight": 1000,
+      "width": 180
+    },
+    "receipt": "HSR BMS\nReceipt #4 · T2\n24/12/2026, 23:22:20\nGuest\nTable time · 1 min\n₹4\n1 × QA Navigation Tea\n₹20\n1 × QA Navigation Coffee\n₹40\nTotal\n₹64\n\nPaid · Cash\n\nCash ₹64\nCash tendered ₹64 · Change ₹0",
+    "pageOverflow": 0,
+    "targetsMet": true,
+    "passed": true
+  },
+  {
+    "role": "Staff",
+    "theme": "light",
+    "width": 1440,
+    "method": "UPI",
+    "flows": [
+      {
+        "name": "start-session",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Start Session"
+        ]
+      },
+      {
+        "name": "pause",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Pause"
+        ]
+      },
+      {
+        "name": "resume",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Resume"
+        ]
+      },
+      {
+        "name": "add-two-items",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "Food",
+          "Add QA Navigation Tea",
+          "Add QA Navigation Coffee",
+          "Send order"
+        ]
+      },
+      {
+        "name": "move-session",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "T1",
+          "T2 · Wiraka ₹ 240 /hr",
+          "Move Session"
+        ]
+      },
+      {
+        "name": "checkout-upi",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "End",
+          "UPI",
+          "Mark UPI received · ₹64",
+          "Next"
+        ]
+      }
+    ],
+    "footer": {
+      "bottom": 988,
+      "height": 44,
+      "top": 944,
+      "viewportHeight": 1000,
+      "width": 180
+    },
+    "receipt": "HSR BMS\nReceipt #5 · T2\n24/12/2026, 23:22:29\nGuest\nTable time · 1 min\n₹4\n1 × QA Navigation Tea\n₹20\n1 × QA Navigation Coffee\n₹40\nTotal\n₹64\n\nPaid · UPI\n\nUPI ₹64",
+    "pageOverflow": 0,
+    "targetsMet": true,
+    "passed": true
+  },
+  {
+    "role": "Staff",
+    "theme": "light",
+    "width": 1440,
+    "method": "Credit",
+    "flows": [
+      {
+        "name": "start-session",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Start Session"
+        ]
+      },
+      {
+        "name": "pause",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Pause"
+        ]
+      },
+      {
+        "name": "resume",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Resume"
+        ]
+      },
+      {
+        "name": "add-two-items",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "Food",
+          "Add QA Navigation Tea",
+          "Add QA Navigation Coffee",
+          "Send order"
+        ]
+      },
+      {
+        "name": "move-session",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "T1",
+          "T2 · Wiraka ₹ 240 /hr",
+          "Move Session"
+        ]
+      },
+      {
+        "name": "checkout-credit",
+        "target": 5,
+        "taps": 5,
+        "actions": [
+          "End",
+          "Credit",
+          "QA Navigation Member 9000000601 · ₹240/hr",
+          "Charge Credit · ₹64",
+          "Next"
+        ]
+      }
+    ],
+    "memberLookupAutoFocused": true,
+    "footer": {
+      "bottom": 988,
+      "height": 44,
+      "top": 944,
+      "viewportHeight": 1000,
+      "width": 180
+    },
+    "receipt": "HSR BMS\nReceipt #6 · T2\n24/12/2026, 23:22:41\nQA Navigation Member\nTable time · 1 min\n₹4\n1 × QA Navigation Tea\n₹20\n1 × QA Navigation Coffee\n₹40\nTotal\n₹64\n\nOutstanding member credit · ₹64",
+    "pageOverflow": 0,
+    "targetsMet": true,
+    "passed": true
+  },
+  {
+    "role": "Staff",
+    "theme": "dark",
+    "width": 1440,
+    "method": "Cash",
+    "flows": [
+      {
+        "name": "start-session",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Start Session"
+        ]
+      },
+      {
+        "name": "pause",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Pause"
+        ]
+      },
+      {
+        "name": "resume",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Resume"
+        ]
+      },
+      {
+        "name": "add-two-items",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "Food",
+          "Add QA Navigation Tea",
+          "Add QA Navigation Coffee",
+          "Send order"
+        ]
+      },
+      {
+        "name": "move-session",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "T1",
+          "T2 · Wiraka ₹ 240 /hr",
+          "Move Session"
+        ]
+      },
+      {
+        "name": "checkout-cash",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "End",
+          "Collect Cash · ₹64",
+          "Next"
+        ]
+      }
+    ],
+    "footer": {
+      "bottom": 988,
+      "height": 44,
+      "top": 944,
+      "viewportHeight": 1000,
+      "width": 180
+    },
+    "receipt": "HSR BMS\nReceipt #7 · T2\n24/12/2026, 23:23:24\nGuest\nTable time · 1 min\n₹4\n1 × QA Navigation Tea\n₹20\n1 × QA Navigation Coffee\n₹40\nTotal\n₹64\n\nPaid · Cash\n\nCash ₹64\nCash tendered ₹64 · Change ₹0",
+    "pageOverflow": 0,
+    "targetsMet": true,
+    "passed": true
+  },
+  {
+    "role": "Staff",
+    "theme": "dark",
+    "width": 1440,
+    "method": "UPI",
+    "flows": [
+      {
+        "name": "start-session",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Start Session"
+        ]
+      },
+      {
+        "name": "pause",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Pause"
+        ]
+      },
+      {
+        "name": "resume",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Resume"
+        ]
+      },
+      {
+        "name": "add-two-items",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "Food",
+          "Add QA Navigation Tea",
+          "Add QA Navigation Coffee",
+          "Send order"
+        ]
+      },
+      {
+        "name": "move-session",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "T1",
+          "T2 · Wiraka ₹ 240 /hr",
+          "Move Session"
+        ]
+      },
+      {
+        "name": "checkout-upi",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "End",
+          "UPI",
+          "Mark UPI received · ₹64",
+          "Next"
+        ]
+      }
+    ],
+    "footer": {
+      "bottom": 988,
+      "height": 44,
+      "top": 944,
+      "viewportHeight": 1000,
+      "width": 180
+    },
+    "receipt": "HSR BMS\nReceipt #8 · T2\n24/12/2026, 23:23:31\nGuest\nTable time · 1 min\n₹4\n1 × QA Navigation Tea\n₹20\n1 × QA Navigation Coffee\n₹40\nTotal\n₹64\n\nPaid · UPI\n\nUPI ₹64",
+    "pageOverflow": 0,
+    "targetsMet": true,
+    "passed": true
+  },
+  {
+    "role": "Staff",
+    "theme": "dark",
+    "width": 1440,
+    "method": "Credit",
+    "flows": [
+      {
+        "name": "start-session",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Start Session"
+        ]
+      },
+      {
+        "name": "pause",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Pause"
+        ]
+      },
+      {
+        "name": "resume",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Resume"
+        ]
+      },
+      {
+        "name": "add-two-items",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "Food",
+          "Add QA Navigation Tea",
+          "Add QA Navigation Coffee",
+          "Send order"
+        ]
+      },
+      {
+        "name": "move-session",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "T1",
+          "T2 · Wiraka ₹ 240 /hr",
+          "Move Session"
+        ]
+      },
+      {
+        "name": "checkout-credit",
+        "target": 5,
+        "taps": 5,
+        "actions": [
+          "End",
+          "Credit",
+          "QA Navigation Member 9000000601 · ₹240/hr",
+          "Charge Credit · ₹64",
+          "Next"
+        ]
+      }
+    ],
+    "memberLookupAutoFocused": true,
+    "footer": {
+      "bottom": 988,
+      "height": 44,
+      "top": 944,
+      "viewportHeight": 1000,
+      "width": 180
+    },
+    "receipt": "HSR BMS\nReceipt #9 · T2\n24/12/2026, 23:23:38\nQA Navigation Member\nTable time · 1 min\n₹4\n1 × QA Navigation Tea\n₹20\n1 × QA Navigation Coffee\n₹40\nTotal\n₹64\n\nOutstanding member credit · ₹64",
+    "pageOverflow": 0,
+    "targetsMet": true,
+    "passed": true
+  },
+  {
+    "role": "Staff",
+    "theme": "light",
+    "width": 375,
+    "method": "Cash",
+    "flows": [
+      {
+        "name": "start-session",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Start Session"
+        ]
+      },
+      {
+        "name": "pause",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Pause"
+        ]
+      },
+      {
+        "name": "resume",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Resume"
+        ]
+      },
+      {
+        "name": "add-two-items",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "Food",
+          "Add QA Navigation Tea",
+          "Add QA Navigation Coffee",
+          "Send order"
+        ]
+      },
+      {
+        "name": "move-session",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "T1",
+          "T2 · Wiraka ₹ 240 /hr",
+          "Move Session"
+        ]
+      },
+      {
+        "name": "checkout-cash",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "End",
+          "Collect Cash · ₹64",
+          "Next"
+        ]
+      }
+    ],
+    "footer": {
+      "bottom": 800,
+      "height": 44,
+      "top": 756,
+      "viewportHeight": 812,
+      "width": 144
+    },
+    "receipt": "HSR BMS\nReceipt #10 · T2\n24/12/2026, 23:23:51\nGuest\nTable time · 1 min\n₹4\n1 × QA Navigation Tea\n₹20\n1 × QA Navigation Coffee\n₹40\nTotal\n₹64\n\nPaid · Cash\n\nCash ₹64\nCash tendered ₹64 · Change ₹0",
+    "pageOverflow": 0,
+    "targetsMet": true,
+    "passed": true
+  },
+  {
+    "role": "Staff",
+    "theme": "light",
+    "width": 375,
+    "method": "UPI",
+    "flows": [
+      {
+        "name": "start-session",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Start Session"
+        ]
+      },
+      {
+        "name": "pause",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Pause"
+        ]
+      },
+      {
+        "name": "resume",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Resume"
+        ]
+      },
+      {
+        "name": "add-two-items",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "Food",
+          "Add QA Navigation Tea",
+          "Add QA Navigation Coffee",
+          "Send order"
+        ]
+      },
+      {
+        "name": "move-session",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "T1",
+          "T2 · Wiraka ₹ 240 /hr",
+          "Move Session"
+        ]
+      },
+      {
+        "name": "checkout-upi",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "End",
+          "UPI",
+          "Mark UPI received · ₹64",
+          "Next"
+        ]
+      }
+    ],
+    "footer": {
+      "bottom": 800,
+      "height": 44,
+      "top": 756,
+      "viewportHeight": 812,
+      "width": 178.140625
+    },
+    "receipt": "HSR BMS\nReceipt #11 · T2\n24/12/2026, 23:23:57\nGuest\nTable time · 1 min\n₹4\n1 × QA Navigation Tea\n₹20\n1 × QA Navigation Coffee\n₹40\nTotal\n₹64\n\nPaid · UPI\n\nUPI ₹64",
+    "pageOverflow": 0,
+    "targetsMet": true,
+    "passed": true
+  },
+  {
+    "role": "Staff",
+    "theme": "light",
+    "width": 375,
+    "method": "Credit",
+    "flows": [
+      {
+        "name": "start-session",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Start Session"
+        ]
+      },
+      {
+        "name": "pause",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Pause"
+        ]
+      },
+      {
+        "name": "resume",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Resume"
+        ]
+      },
+      {
+        "name": "add-two-items",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "Food",
+          "Add QA Navigation Tea",
+          "Add QA Navigation Coffee",
+          "Send order"
+        ]
+      },
+      {
+        "name": "move-session",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "T1",
+          "T2 · Wiraka ₹ 240 /hr",
+          "Move Session"
+        ]
+      },
+      {
+        "name": "checkout-credit",
+        "target": 5,
+        "taps": 5,
+        "actions": [
+          "End",
+          "Credit",
+          "QA Navigation Member 9000000601 · ₹240/hr",
+          "Charge Credit · ₹64",
+          "Next"
+        ]
+      }
+    ],
+    "memberLookupAutoFocused": true,
+    "footer": {
+      "bottom": 800,
+      "height": 44,
+      "top": 756,
+      "viewportHeight": 812,
+      "width": 151.4296875
+    },
+    "receipt": "HSR BMS\nReceipt #12 · T2\n24/12/2026, 23:24:03\nQA Navigation Member\nTable time · 1 min\n₹4\n1 × QA Navigation Tea\n₹20\n1 × QA Navigation Coffee\n₹40\nTotal\n₹64\n\nOutstanding member credit · ₹64",
+    "pageOverflow": 0,
+    "targetsMet": true,
+    "passed": true
+  },
+  {
+    "role": "Staff",
+    "theme": "dark",
+    "width": 375,
+    "method": "Cash",
+    "flows": [
+      {
+        "name": "start-session",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Start Session"
+        ]
+      },
+      {
+        "name": "pause",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Pause"
+        ]
+      },
+      {
+        "name": "resume",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Resume"
+        ]
+      },
+      {
+        "name": "add-two-items",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "Food",
+          "Add QA Navigation Tea",
+          "Add QA Navigation Coffee",
+          "Send order"
+        ]
+      },
+      {
+        "name": "move-session",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "T1",
+          "T2 · Wiraka ₹ 240 /hr",
+          "Move Session"
+        ]
+      },
+      {
+        "name": "checkout-cash",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "End",
+          "Collect Cash · ₹64",
+          "Next"
+        ]
+      }
+    ],
+    "footer": {
+      "bottom": 800,
+      "height": 44,
+      "top": 756,
+      "viewportHeight": 812,
+      "width": 144
+    },
+    "receipt": "HSR BMS\nReceipt #13 · T2\n24/12/2026, 23:24:17\nGuest\nTable time · 1 min\n₹4\n1 × QA Navigation Tea\n₹20\n1 × QA Navigation Coffee\n₹40\nTotal\n₹64\n\nPaid · Cash\n\nCash ₹64\nCash tendered ₹64 · Change ₹0",
+    "pageOverflow": 0,
+    "targetsMet": true,
+    "passed": true
+  },
+  {
+    "role": "Staff",
+    "theme": "dark",
+    "width": 375,
+    "method": "UPI",
+    "flows": [
+      {
+        "name": "start-session",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Start Session"
+        ]
+      },
+      {
+        "name": "pause",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Pause"
+        ]
+      },
+      {
+        "name": "resume",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Resume"
+        ]
+      },
+      {
+        "name": "add-two-items",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "Food",
+          "Add QA Navigation Tea",
+          "Add QA Navigation Coffee",
+          "Send order"
+        ]
+      },
+      {
+        "name": "move-session",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "T1",
+          "T2 · Wiraka ₹ 240 /hr",
+          "Move Session"
+        ]
+      },
+      {
+        "name": "checkout-upi",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "End",
+          "UPI",
+          "Mark UPI received · ₹64",
+          "Next"
+        ]
+      }
+    ],
+    "footer": {
+      "bottom": 800,
+      "height": 44,
+      "top": 756,
+      "viewportHeight": 812,
+      "width": 178.140625
+    },
+    "receipt": "HSR BMS\nReceipt #14 · T2\n24/12/2026, 23:24:23\nGuest\nTable time · 1 min\n₹4\n1 × QA Navigation Tea\n₹20\n1 × QA Navigation Coffee\n₹40\nTotal\n₹64\n\nPaid · UPI\n\nUPI ₹64",
+    "pageOverflow": 0,
+    "targetsMet": true,
+    "passed": true
+  },
+  {
+    "role": "Staff",
+    "theme": "dark",
+    "width": 375,
+    "method": "Credit",
+    "flows": [
+      {
+        "name": "start-session",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Start Session"
+        ]
+      },
+      {
+        "name": "pause",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Pause"
+        ]
+      },
+      {
+        "name": "resume",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Resume"
+        ]
+      },
+      {
+        "name": "add-two-items",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "Food",
+          "Add QA Navigation Tea",
+          "Add QA Navigation Coffee",
+          "Send order"
+        ]
+      },
+      {
+        "name": "move-session",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "T1",
+          "T2 · Wiraka ₹ 240 /hr",
+          "Move Session"
+        ]
+      },
+      {
+        "name": "checkout-credit",
+        "target": 5,
+        "taps": 5,
+        "actions": [
+          "End",
+          "Credit",
+          "QA Navigation Member 9000000601 · ₹240/hr",
+          "Charge Credit · ₹64",
+          "Next"
+        ]
+      }
+    ],
+    "memberLookupAutoFocused": true,
+    "footer": {
+      "bottom": 800,
+      "height": 44,
+      "top": 756,
+      "viewportHeight": 812,
+      "width": 151.4296875
+    },
+    "receipt": "HSR BMS\nReceipt #15 · T2\n24/12/2026, 23:24:29\nQA Navigation Member\nTable time · 1 min\n₹4\n1 × QA Navigation Tea\n₹20\n1 × QA Navigation Coffee\n₹40\nTotal\n₹64\n\nOutstanding member credit · ₹64",
+    "pageOverflow": 0,
+    "targetsMet": true,
+    "passed": true
+  },
+  {
+    "role": "Staff",
+    "theme": "light",
+    "width": 414,
+    "method": "Cash",
+    "flows": [
+      {
+        "name": "start-session",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Start Session"
+        ]
+      },
+      {
+        "name": "pause",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Pause"
+        ]
+      },
+      {
+        "name": "resume",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Resume"
+        ]
+      },
+      {
+        "name": "add-two-items",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "Food",
+          "Add QA Navigation Tea",
+          "Add QA Navigation Coffee",
+          "Send order"
+        ]
+      },
+      {
+        "name": "move-session",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "T1",
+          "T2 · Wiraka ₹ 240 /hr",
+          "Move Session"
+        ]
+      },
+      {
+        "name": "checkout-cash",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "End",
+          "Collect Cash · ₹64",
+          "Next"
+        ]
+      }
+    ],
+    "footer": {
+      "bottom": 884,
+      "height": 44,
+      "top": 840,
+      "viewportHeight": 896,
+      "width": 144
+    },
+    "receipt": "HSR BMS\nReceipt #16 · T2\n24/12/2026, 23:24:44\nGuest\nTable time · 1 min\n₹4\n1 × QA Navigation Tea\n₹20\n1 × QA Navigation Coffee\n₹40\nTotal\n₹64\n\nPaid · Cash\n\nCash ₹64\nCash tendered ₹64 · Change ₹0",
+    "pageOverflow": 0,
+    "targetsMet": true,
+    "passed": true
+  },
+  {
+    "role": "Staff",
+    "theme": "light",
+    "width": 414,
+    "method": "UPI",
+    "flows": [
+      {
+        "name": "start-session",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Start Session"
+        ]
+      },
+      {
+        "name": "pause",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Pause"
+        ]
+      },
+      {
+        "name": "resume",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Resume"
+        ]
+      },
+      {
+        "name": "add-two-items",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "Food",
+          "Add QA Navigation Tea",
+          "Add QA Navigation Coffee",
+          "Send order"
+        ]
+      },
+      {
+        "name": "move-session",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "T1",
+          "T2 · Wiraka ₹ 240 /hr",
+          "Move Session"
+        ]
+      },
+      {
+        "name": "checkout-upi",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "End",
+          "UPI",
+          "Mark UPI received · ₹64",
+          "Next"
+        ]
+      }
+    ],
+    "footer": {
+      "bottom": 884,
+      "height": 44,
+      "top": 840,
+      "viewportHeight": 896,
+      "width": 178.140625
+    },
+    "receipt": "HSR BMS\nReceipt #17 · T2\n24/12/2026, 23:24:50\nGuest\nTable time · 1 min\n₹4\n1 × QA Navigation Tea\n₹20\n1 × QA Navigation Coffee\n₹40\nTotal\n₹64\n\nPaid · UPI\n\nUPI ₹64",
+    "pageOverflow": 0,
+    "targetsMet": true,
+    "passed": true
+  },
+  {
+    "role": "Staff",
+    "theme": "light",
+    "width": 414,
+    "method": "Credit",
+    "flows": [
+      {
+        "name": "start-session",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Start Session"
+        ]
+      },
+      {
+        "name": "pause",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Pause"
+        ]
+      },
+      {
+        "name": "resume",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Resume"
+        ]
+      },
+      {
+        "name": "add-two-items",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "Food",
+          "Add QA Navigation Tea",
+          "Add QA Navigation Coffee",
+          "Send order"
+        ]
+      },
+      {
+        "name": "move-session",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "T1",
+          "T2 · Wiraka ₹ 240 /hr",
+          "Move Session"
+        ]
+      },
+      {
+        "name": "checkout-credit",
+        "target": 5,
+        "taps": 5,
+        "actions": [
+          "End",
+          "Credit",
+          "QA Navigation Member 9000000601 · ₹240/hr",
+          "Charge Credit · ₹64",
+          "Next"
+        ]
+      }
+    ],
+    "memberLookupAutoFocused": true,
+    "footer": {
+      "bottom": 884,
+      "height": 44,
+      "top": 840,
+      "viewportHeight": 896,
+      "width": 151.4296875
+    },
+    "receipt": "HSR BMS\nReceipt #18 · T2\n24/12/2026, 23:24:57\nQA Navigation Member\nTable time · 1 min\n₹4\n1 × QA Navigation Tea\n₹20\n1 × QA Navigation Coffee\n₹40\nTotal\n₹64\n\nOutstanding member credit · ₹64",
+    "pageOverflow": 0,
+    "targetsMet": true,
+    "passed": true
+  },
+  {
+    "role": "Staff",
+    "theme": "dark",
+    "width": 414,
+    "method": "Cash",
+    "flows": [
+      {
+        "name": "start-session",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Start Session"
+        ]
+      },
+      {
+        "name": "pause",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Pause"
+        ]
+      },
+      {
+        "name": "resume",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Resume"
+        ]
+      },
+      {
+        "name": "add-two-items",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "Food",
+          "Add QA Navigation Tea",
+          "Add QA Navigation Coffee",
+          "Send order"
+        ]
+      },
+      {
+        "name": "move-session",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "T1",
+          "T2 · Wiraka ₹ 240 /hr",
+          "Move Session"
+        ]
+      },
+      {
+        "name": "checkout-cash",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "End",
+          "Collect Cash · ₹64",
+          "Next"
+        ]
+      }
+    ],
+    "footer": {
+      "bottom": 884,
+      "height": 44,
+      "top": 840,
+      "viewportHeight": 896,
+      "width": 144
+    },
+    "receipt": "HSR BMS\nReceipt #19 · T2\n24/12/2026, 23:25:08\nGuest\nTable time · 1 min\n₹4\n1 × QA Navigation Tea\n₹20\n1 × QA Navigation Coffee\n₹40\nTotal\n₹64\n\nPaid · Cash\n\nCash ₹64\nCash tendered ₹64 · Change ₹0",
+    "pageOverflow": 0,
+    "targetsMet": true,
+    "passed": true
+  },
+  {
+    "role": "Staff",
+    "theme": "dark",
+    "width": 414,
+    "method": "UPI",
+    "flows": [
+      {
+        "name": "start-session",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Start Session"
+        ]
+      },
+      {
+        "name": "pause",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Pause"
+        ]
+      },
+      {
+        "name": "resume",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Resume"
+        ]
+      },
+      {
+        "name": "add-two-items",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "Food",
+          "Add QA Navigation Tea",
+          "Add QA Navigation Coffee",
+          "Send order"
+        ]
+      },
+      {
+        "name": "move-session",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "T1",
+          "T2 · Wiraka ₹ 240 /hr",
+          "Move Session"
+        ]
+      },
+      {
+        "name": "checkout-upi",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "End",
+          "UPI",
+          "Mark UPI received · ₹64",
+          "Next"
+        ]
+      }
+    ],
+    "footer": {
+      "bottom": 884,
+      "height": 44,
+      "top": 840,
+      "viewportHeight": 896,
+      "width": 178.140625
+    },
+    "receipt": "HSR BMS\nReceipt #20 · T2\n24/12/2026, 23:25:14\nGuest\nTable time · 1 min\n₹4\n1 × QA Navigation Tea\n₹20\n1 × QA Navigation Coffee\n₹40\nTotal\n₹64\n\nPaid · UPI\n\nUPI ₹64",
+    "pageOverflow": 0,
+    "targetsMet": true,
+    "passed": true
+  },
+  {
+    "role": "Staff",
+    "theme": "dark",
+    "width": 414,
+    "method": "Credit",
+    "flows": [
+      {
+        "name": "start-session",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Start Session"
+        ]
+      },
+      {
+        "name": "pause",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Pause"
+        ]
+      },
+      {
+        "name": "resume",
+        "target": 1,
+        "taps": 1,
+        "actions": [
+          "Resume"
+        ]
+      },
+      {
+        "name": "add-two-items",
+        "target": 4,
+        "taps": 4,
+        "actions": [
+          "Food",
+          "Add QA Navigation Tea",
+          "Add QA Navigation Coffee",
+          "Send order"
+        ]
+      },
+      {
+        "name": "move-session",
+        "target": 3,
+        "taps": 3,
+        "actions": [
+          "T1",
+          "T2 · Wiraka ₹ 240 /hr",
+          "Move Session"
+        ]
+      },
+      {
+        "name": "checkout-credit",
+        "target": 5,
+        "taps": 5,
+        "actions": [
+          "End",
+          "Credit",
+          "QA Navigation Member 9000000601 · ₹240/hr",
+          "Charge Credit · ₹64",
+          "Next"
+        ]
+      }
+    ],
+    "memberLookupAutoFocused": true,
+    "footer": {
+      "bottom": 884,
+      "height": 44,
+      "top": 840,
+      "viewportHeight": 896,
+      "width": 151.4296875
+    },
+    "receipt": "HSR BMS\nReceipt #21 · T2\n24/12/2026, 23:25:20\nQA Navigation Member\nTable time · 1 min\n₹4\n1 × QA Navigation Tea\n₹20\n1 × QA Navigation Coffee\n₹40\nTotal\n₹64\n\nOutstanding member credit · ₹64",
+    "pageOverflow": 0,
+    "targetsMet": true,
+    "passed": true
+  }
+]

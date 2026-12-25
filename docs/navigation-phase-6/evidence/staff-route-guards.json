@@ -1,0 +1,27 @@
+[
+  {
+    "requested": "/menu/catalog",
+    "actual": "/floor",
+    "expected": "/floor"
+  },
+  {
+    "requested": "/people",
+    "actual": "/floor",
+    "expected": "/floor"
+  },
+  {
+    "requested": "/analytics/sales",
+    "actual": "/floor",
+    "expected": "/floor"
+  },
+  {
+    "requested": "/club/settings?section=account",
+    "actual": "/floor",
+    "expected": "/floor"
+  },
+  {
+    "requested": "/people/tournaments",
+    "actual": "/floor",
+    "expected": "/floor"
+  }
+]

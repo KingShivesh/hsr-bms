@@ -1,0 +1,170 @@
+[
+  {
+    "from": "/dashboard",
+    "expected": "/analytics/overview",
+    "actual": "/analytics/overview",
+    "passed": true
+  },
+  {
+    "from": "/live-floor",
+    "expected": "/floor",
+    "actual": "/floor",
+    "passed": true
+  },
+  {
+    "from": "/inventory",
+    "expected": "/menu/catalog",
+    "actual": "/menu/catalog",
+    "passed": true
+  },
+  {
+    "from": "/bookings",
+    "expected": "/floor/bookings",
+    "actual": "/floor/bookings",
+    "passed": true
+  },
+  {
+    "from": "/customers",
+    "expected": "/people",
+    "actual": "/people",
+    "passed": true
+  },
+  {
+    "from": "/sales",
+    "expected": "/analytics/sales",
+    "actual": "/analytics/sales",
+    "passed": true
+  },
+  {
+    "from": "/analytics",
+    "expected": "/analytics/sales",
+    "actual": "/analytics/sales",
+    "passed": true
+  },
+  {
+    "from": "/cafe-pos",
+    "expected": "/menu",
+    "actual": "/menu",
+    "passed": true
+  },
+  {
+    "from": "/waitlist",
+    "expected": "/floor/waitlist",
+    "actual": "/floor/waitlist",
+    "passed": true
+  },
+  {
+    "from": "/legacy-table-controls",
+    "expected": "/floor/controls",
+    "actual": "/floor/controls",
+    "passed": true
+  },
+  {
+    "from": "/tournaments",
+    "expected": "/people/tournaments",
+    "actual": "/people/tournaments",
+    "passed": true
+  },
+  {
+    "from": "/daily-closing",
+    "expected": "/club",
+    "actual": "/club",
+    "passed": true
+  },
+  {
+    "from": "/pricing-rules",
+    "expected": "/club/pricing",
+    "actual": "/club/pricing",
+    "passed": true
+  },
+  {
+    "from": "/audit-log",
+    "expected": "/analytics/audit",
+    "actual": "/analytics/audit",
+    "passed": true
+  },
+  {
+    "from": "/settings",
+    "expected": "/club/settings",
+    "actual": "/club/settings",
+    "passed": true
+  },
+  {
+    "from": "/analytics?section=tables",
+    "expected": "/analytics/tables",
+    "actual": "/analytics/tables",
+    "passed": true
+  },
+  {
+    "from": "/analytics?section=advanced",
+    "expected": "/analytics/tables?view=insights",
+    "actual": "/analytics/tables?view=insights",
+    "passed": true
+  },
+  {
+    "from": "/analytics?section=customers",
+    "expected": "/analytics/members",
+    "actual": "/analytics/members",
+    "passed": true
+  },
+  {
+    "from": "/analytics?section=closing",
+    "expected": "/analytics/shifts",
+    "actual": "/analytics/shifts",
+    "passed": true
+  },
+  {
+    "from": "/analytics?section=insights",
+    "expected": "/analytics/shifts",
+    "actual": "/analytics/shifts",
+    "passed": true
+  },
+  {
+    "from": "/analytics?section=audit",
+    "expected": "/analytics/audit",
+    "actual": "/analytics/audit",
+    "passed": true
+  },
+  {
+    "from": "/analytics?section=session-edits",
+    "expected": "/analytics/sales?view=edits",
+    "actual": "/analytics/sales?view=edits",
+    "passed": true
+  },
+  {
+    "from": "/analytics?section=history",
+    "expected": "/analytics/sales",
+    "actual": "/analytics/sales",
+    "passed": true
+  },
+  {
+    "from": "/settings?section=activity",
+    "expected": "/analytics/audit",
+    "actual": "/analytics/audit",
+    "passed": true
+  },
+  {
+    "from": "/club/settings?section=activity",
+    "expected": "/analytics/audit",
+    "actual": "/analytics/audit",
+    "passed": true
+  },
+  {
+    "from": "/settings?section=account",
+    "expected": "/club/settings?section=account",
+    "actual": "/club/settings?section=account",
+    "passed": true
+  },
+  {
+    "from": "/bookings?filter=booked#qa-check",
+    "expected": "/floor/bookings?filter=booked#qa-check",
+    "actual": "/floor/bookings?filter=booked#qa-check",
+    "passed": true
+  },
+  {
+    "from": "/live-floor?table=t3&action=checkout#bill",
+    "expected": "/floor?table=t3&action=checkout#bill",
+    "actual": "/floor?table=t3&action=checkout#bill",
+    "passed": true
+  }
+]
