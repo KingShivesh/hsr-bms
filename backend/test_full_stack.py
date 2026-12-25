@@ -28,7 +28,6 @@ from database import Base, SessionLocal, engine  # noqa: E402
 from deps import hash_password  # noqa: E402
 from hsr_config import get_ist_now  # noqa: E402
 from main import app  # noqa: E402
-from routers.auth import _login_failures  # noqa: E402
 from routers import sessions  # noqa: E402
 import models  # noqa: E402
 
@@ -38,7 +37,6 @@ class FullStackTests(unittest.TestCase):
         with engine.begin() as connection:
             for table in reversed(Base.metadata.sorted_tables):
                 connection.execute(table.delete())
-        _login_failures.clear()
         with SessionLocal() as db:
             db.add(models.Settings(id=1, username="admin", password=hash_password("QA admin password"),
                                    staff_username="staff", staff_password=hash_password("QA staff password")))
@@ -179,21 +177,21 @@ class FullStackTests(unittest.TestCase):
         response = self.client.post("/auth/login", json={"username": "admin", "password": "a" * 128})
         self.assertEqual(response.status_code, 401, response.text)
 
-    def test_login_limit_cannot_be_bypassed_with_forwarded_header(self):
+    def test_failed_logins_do_not_lock_out_valid_credentials(self):
         statuses = [self.client.post("/auth/login", headers={"X-Forwarded-For": f"192.0.2.{i}"},
-                    json={"username": "admin", "password": "QA wrong password"}).status_code for i in range(6)]
-        self.assertEqual(statuses, [401, 401, 401, 401, 401, 429])
+                    json={"username": "admin", "password": "QA wrong password"}).status_code for i in range(10)]
+        self.assertEqual(statuses, [401] * 10)
+        self.login("admin", "QA admin password")
 
-    def test_production_rejects_seeded_default_credentials(self):
+    def test_production_accepts_explicitly_configured_simple_credentials(self):
         with SessionLocal() as db:
             settings = db.query(models.Settings).first()
+            settings.password = hash_password("admin123")
             settings.staff_password = hash_password("staff123")
             db.commit()
         with patch.dict(os.environ, {"APP_ENV": "production"}):
-            response = self.client.post("/auth/login", json={"username": "staff", "password": "staff123"})
-            self.assertEqual(response.status_code, 401, response.text)
-            response = self.client.post("/auth/change", json={"username": "admin", "password": "admin123", "confirm_password": "admin123", "current_password": "QA admin password", "expected_version": 0})
-            self.assertEqual(response.status_code, 422, response.text)
+            self.login("admin", "admin123")
+            self.login("staff", "staff123")
 
     def test_booking_conflict_and_repeat_cancel(self):
         body = {"customer_name": "QA Booking Player", "booking_time": (get_ist_now() + timedelta(days=1)).isoformat(), "table_id": "T1"}

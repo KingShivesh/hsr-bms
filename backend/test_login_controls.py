@@ -110,6 +110,35 @@ class LoginControlTests(unittest.TestCase):
         self.assertEqual(self.client.get("/auth/me",headers={"Authorization":f"Bearer {self.staff}"}).status_code,401)
         self.login("staff",self.payload()["password"])
 
+    def test_simple_password_rotations_preserve_usernames_and_business_records(self):
+        before = self.settings()
+        excluded = {"settings", "audit_logs", "login_change_guard"}
+
+        def business_snapshot():
+            with engine.connect() as connection:
+                return {
+                    table.name: [dict(row) for row in connection.execute(select(table).order_by(*table.primary_key.columns)).mappings()]
+                    for table in models.Base.metadata.sorted_tables if table.name not in excluded
+                }
+
+        business_before = business_snapshot()
+        with patch.dict(fixture.os.environ, {"APP_ENV": "production"}):
+            staff = self.client.post("/auth/change-staff", json=self.payload(password="staff123", confirm_password="staff123"))
+            self.assertEqual(staff.status_code, 200, staff.text)
+            self.assertEqual(self.client.get("/auth/me").status_code, 200)
+            owner = self.client.post("/auth/change", json=self.payload(password="admin123", confirm_password="admin123"))
+            self.assertEqual(owner.status_code, 200, owner.text)
+            self.login("admin", "admin123")
+            self.login("staff", "staff123")
+            for name, password in [("admin", "QA admin password"), ("staff", "QA staff password")]:
+                self.assertEqual(self.client.post("/auth/login", json={"username": name, "password": password}).status_code, 401)
+        after = self.settings()
+        auth_fields = {"password", "staff_password", "auth_version", "staff_auth_version"}
+        self.assertEqual({k: v for k, v in before.items() if k not in auth_fields}, {k: v for k, v in after.items() if k not in auth_fields})
+        self.assertEqual(after["auth_version"], before["auth_version"] + 1)
+        self.assertEqual(after["staff_auth_version"], before["staff_auth_version"] + 1)
+        self.assertEqual(business_before, business_snapshot())
+
     def test_durable_lockout_survives_new_client_and_audit_pruning_then_expires(self):
         body = self.payload(current_password="QA wrong confirmation")
         now = time.time()

@@ -1,6 +1,6 @@
 import time
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -8,53 +8,15 @@ from database import get_db, get_mutation_db
 from login_controls import ChangeAuthRequest, login_metadata, rotate_login
 from deps import create_token, get_current_claims, hash_password, require_admin, upgrade_password_if_plain, verify_password
 import models
-from hsr_config import is_production_env
 
 router = APIRouter()
 DEFAULT_STAFF_USERNAME = "staff"
 DEFAULT_STAFF_PASSWORD = "staff123"
-MAX_LOGIN_FAILURES = 5
-LOGIN_WINDOW_SECONDS = 15 * 60
-LOGIN_LOCK_SECONDS = 10 * 60
-_login_failures: dict[str, list[float]] = {}
 
 
 class LoginRequest(BaseModel):
     username: str = Field(min_length=1, max_length=80)
     password: str = Field(min_length=1, max_length=128)
-
-
-def login_key(request: Request, username: str) -> str:
-    # Account-wide limits cannot be bypassed by rotating or spoofing client IPs.
-    return username.strip().lower()
-
-
-def assert_login_allowed(request: Request, username: str) -> str:
-    key = login_key(request, username)
-    now = time.time()
-    for expired_key in list(_login_failures):
-        if not any(now - ts < LOGIN_WINDOW_SECONDS for ts in _login_failures[expired_key]):
-            _login_failures.pop(expired_key, None)
-    recent = [
-        ts for ts in _login_failures.get(key, [])
-        if now - ts < LOGIN_WINDOW_SECONDS
-    ]
-    _login_failures[key] = recent
-    if len(recent) >= MAX_LOGIN_FAILURES:
-        raise HTTPException(
-            status_code=429,
-            detail="Too many login attempts. Try again in 10 minutes.",
-            headers={"Retry-After": str(LOGIN_LOCK_SECONDS)},
-        )
-    return key
-
-
-def record_login_failure(key: str) -> None:
-    _login_failures.setdefault(key, []).append(time.time())
-
-
-def clear_login_failures(key: str) -> None:
-    _login_failures.pop(key, None)
 
 
 def get_or_create_settings(db: Session) -> models.Settings:
@@ -96,18 +58,12 @@ def ensure_staff_credentials(db: Session, settings: models.Settings) -> tuple[st
 
 
 @router.post("/login")
-def login(body: LoginRequest, request: Request, db: Session = Depends(get_db)):
+def login(body: LoginRequest, db: Session = Depends(get_db)):
     settings = get_or_create_settings(db)
     username = body.username.strip()
     password = body.password
-    attempt_key = assert_login_allowed(request, username)
-    if is_production_env() and password in {"admin123", DEFAULT_STAFF_PASSWORD}:
-        record_login_failure(attempt_key)
-        raise HTTPException(status_code=401, detail="Invalid username or password")
-
     if username == settings.username and verify_password(password, settings.password):
         upgrade_password_if_plain(db, settings, password)
-        clear_login_failures(attempt_key)
         return {
             "token": create_token(username, "admin", auth_version=settings.auth_version),
             "role": "admin",
@@ -117,14 +73,12 @@ def login(body: LoginRequest, request: Request, db: Session = Depends(get_db)):
     staff_username, staff_password = ensure_staff_credentials(db, settings)
     if username == staff_username and verify_password(password, staff_password):
         upgrade_staff_password_if_plain(db, settings, password)
-        clear_login_failures(attempt_key)
         return {
             "token": create_token(username, "staff", auth_version=settings.staff_auth_version),
             "role": "staff",
             "username": username,
         }
 
-    record_login_failure(attempt_key)
     raise HTTPException(status_code=401, detail="Invalid username or password")
 
 

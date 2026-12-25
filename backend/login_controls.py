@@ -9,7 +9,7 @@ import models
 from audit import log_action
 from deps import assert_claims_active, create_token, hash_password, verify_password
 
-MIN_PASSWORD_LENGTH = 12
+MIN_PASSWORD_LENGTH = 8
 LOGIN_PATTERN = r"[A-Za-z0-9][A-Za-z0-9_.-]{2,39}"
 FAILURE_WINDOW_SECONDS = 15 * 60
 LOCK_SECONDS = 10 * 60
@@ -28,7 +28,7 @@ class ChangeAuthRequest(BaseModel):
 
 def validate_password(password):
     if len(password.strip()) < MIN_PASSWORD_LENGTH:
-        raise HTTPException(422, "Use at least 12 non-padding characters for the new password")
+        raise HTTPException(422, "Use at least 8 non-padding characters for the new password")
     if len(password.encode("utf-8")) > 72:
         raise HTTPException(422, "The new password must not exceed 72 UTF-8 bytes")
     if password.casefold() in WEAK_PASSWORDS or len(set(password.casefold())) < 4:

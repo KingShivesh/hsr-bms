@@ -4,6 +4,12 @@ import { passwordIssue, validateLoginForm } from "../src/features/account/loginF
 import { applyReplacementSession, beginCredentialTransition, deferCredentialExpiry, endCredentialTransition } from "../src/auth/sessionTransition.js";
 
 const valid = { current_password: "QA Current Password", username: "", password: "QA Replacement Password!", confirm_password: "QA Replacement Password!", acknowledged: false };
+test("approved eight-character passwords pass without changing the login ID", () => {
+  for (const password of ["admin123", "staff123"]) {
+    assert.deepEqual(validateLoginForm({ ...valid, password, confirm_password: password }), {});
+  }
+  assert.ok(passwordIssue("seven12"));
+});
 test("optional login ID and long passphrases are accepted", () => {
   assert.deepEqual(validateLoginForm(valid), {});
   assert.deepEqual(validateLoginForm({ ...valid, username: "qa.owner-2" }), {});

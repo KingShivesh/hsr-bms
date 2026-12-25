@@ -1,5 +1,5 @@
 export function passwordIssue(password) {
-  if (password.trim().length < 12) return "Use at least 12 non-padding characters.";
+  if (password.trim().length < 8) return "Use at least 8 non-padding characters.";
   if (new TextEncoder().encode(password).length > 72) return "Use no more than 72 UTF-8 bytes.";
   if (["password1234", "password12345", "123456789012", "qwerty123456", "admin12345678", "staff12345678"].includes(password.toLowerCase()) || new Set(password.toLowerCase()).size < 4) return "Choose a less predictable password or a longer passphrase.";
   return "";
