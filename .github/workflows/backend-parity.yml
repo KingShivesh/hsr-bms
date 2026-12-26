@@ -2,11 +2,8 @@ name: Backend production parity
 
 on:
   pull_request:
-    paths:
-      - "backend/**"
-      - "frontend/**"
-      - "render.yaml"
-      - ".github/workflows/backend-parity.yml"
+    branches:
+      - main
   push:
     branches:
       - main
@@ -40,6 +37,7 @@ jobs:
       - run: npm run test:navigation
       - run: npm run test:financial-intents
       - run: npm run test:request-recovery
+      - run: npm run test:read-recovery
       - run: node --test scripts/test-floor-display.mjs
       - run: node --test scripts/test-order-cart.mjs
       - run: node --test scripts/test-menu-photos.mjs
