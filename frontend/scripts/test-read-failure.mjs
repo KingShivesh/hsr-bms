@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
+test("DISPOSABLE QA: financial-client must block merge", () => {
+  assert.fail("Intentional enforcement test; never merge this QA branch");
+});
+
 const source = async path => readFile(new URL(`../src/${path}`, import.meta.url), "utf8");
 
 test("Floor retains its snapshot independently of read errors", async () => {
