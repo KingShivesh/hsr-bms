@@ -1,0 +1,14 @@
+{
+  "delaySeconds": 20,
+  "pending": {
+    "errorRetained": true,
+    "retryDisabled": true,
+    "enabledCards": 0
+  },
+  "recoveredAfterDelayRemoved": {
+    "enabledCards": 13,
+    "errorVisible": false,
+    "newBookingEnabled": true
+  },
+  "note": "Artificial 20s delay exceeded the client request budget; stale protections held. Normal responses restored before successful recovery."
+}

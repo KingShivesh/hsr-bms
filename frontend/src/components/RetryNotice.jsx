@@ -5,6 +5,8 @@ export default function RetryNotice({
   message = "We couldn't load this view.",
   detail = "Check your connection, then try again.",
   onRetry,
+  retryLabel = "Retry",
+  retrying = false,
 }) {
   return (
     <div className="retry-notice" role="alert">
@@ -14,8 +16,8 @@ export default function RetryNotice({
         {detail && <span>{detail}</span>}
       </div>
       {onRetry && (
-        <Button variant="secondary" size="sm" icon="ti-refresh" onClick={onRetry}>
-          Retry
+        <Button variant="secondary" size="sm" icon="ti-refresh" loading={retrying} disabled={retrying} onClick={onRetry}>
+          {retryLabel}
         </Button>
       )}
     </div>

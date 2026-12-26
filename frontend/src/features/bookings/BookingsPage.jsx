@@ -59,16 +59,17 @@ function BookingSkeleton() {
   );
 }
 
-function BookingModal({ form, setForm, saving, onClose, onSubmit, error }) {
+function BookingModal({ form, setForm, saving, onClose, onSubmit, error, readOnly }) {
   return (
     <Modal open portal title="Reserve a table" onClose={onClose} closeDisabled={saving}
       dismissOnBackdrop={!form.customer_name.trim() && !form.phone.trim() && !form.notes.trim()}
       footer={<>
         <Button variant="secondary" disabled={saving} onClick={onClose}>Cancel</Button>
-        <Button variant="primary" type="submit" form="create-booking-form" icon="ti-calendar-plus" loading={saving}>Create booking</Button>
+        <Button variant="primary" type="submit" form="create-booking-form" icon="ti-calendar-plus" loading={saving} disabled={readOnly}>Create booking</Button>
       </>}
     >
       <form id="create-booking-form" className="op2-modal-body" onSubmit={onSubmit} aria-busy={saving || undefined}>
+        {readOnly && <p role="status">Refresh bookings before saving. Your form entries are kept.</p>}
         <label className="lf-field">
           <span>Customer name</span>
           <HsrInput
@@ -167,12 +168,16 @@ function BookingModal({ form, setForm, saving, onClose, onSubmit, error }) {
   );
 }
 
-export default function BookingsPage({ tables = [], onFloorChanged, onInspectTable }) {
+export default function BookingsPage({ tables = [], onFloorChanged, onInspectTable, floorReadOnly = false }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const { showToast } = useToast();
   const [bookings, setBookings] = useCachedState("bookings", []);
   const [loading, setLoading] = useState(() => !hasCachedState("bookings"));
   const [error, setError] = useState("");
+  const [refreshing, setRefreshing] = useState(false);
+  const [verified, setVerified] = useState(false);
+  const [lastSuccessAt, setLastSuccessAt] = useCachedState("bookings:lastSuccessAt", null);
+  const readVersion = useRef(0);
   const [filter, setFilter] = useState("booked");
   const [query, setQuery] = useState("");
   const [showModal, setShowModal] = useState(false);
@@ -182,17 +187,24 @@ export default function BookingsPage({ tables = [], onFloorChanged, onInspectTab
   const bookingRefreshTimerRef = useRef(null);
 
   const loadBookings = useCallback(async ({ showLoading = false } = {}) => {
+    const version = ++readVersion.current;
     if (showLoading && !hasCachedState("bookings")) setLoading(true);
-    setError("");
+    setRefreshing(true);
     try {
       const bookingRes = await getBookings();
+      if (version !== readVersion.current) return;
       setBookings(asArray(bookingRes.data));
+      setLastSuccessAt(Date.now());
+      setError("");
+      setVerified(true);
     } catch (err) {
+      if (version !== readVersion.current) return;
       setError(err.userMessage || "Bookings could not load.");
+      setVerified(false);
     } finally {
-      if (showLoading) setLoading(false);
+      if (version === readVersion.current) { setLoading(false); setRefreshing(false); }
     }
-  }, [setBookings]);
+  }, [setBookings, setLastSuccessAt]);
 
   useEffect(() => {
     loadBookings({ showLoading: true });
@@ -220,7 +232,7 @@ export default function BookingsPage({ tables = [], onFloorChanged, onInspectTab
     return () => window.clearInterval(safetyPoll);
   }, [loadBookings, realtimeState]);
 
-  useEffect(() => () => window.clearTimeout(bookingRefreshTimerRef.current), []);
+  useEffect(() => () => { window.clearTimeout(bookingRefreshTimerRef.current); readVersion.current++; }, []);
 
   useEffect(() => {
     if (searchParams.get("action") !== "new") return;
@@ -249,12 +261,13 @@ export default function BookingsPage({ tables = [], onFloorChanged, onInspectTab
   }, [bookings, filter, query]);
 
   function targetForBooking(booking) {
-    if (error || booking.status !== "booked" || booking.pending) return null;
+    if (!verified || floorReadOnly || booking.status !== "booked" || booking.pending) return null;
     return seatingTargets(tables, { ...booking, booking_id: booking.id })[0] || null;
   }
 
   async function submitBooking(event) {
     event.preventDefault();
+    if (!verified) { setFormError("Refresh bookings before creating a booking."); return; }
     setBusy("create");
     setFormError("");
     const pendingId = `pending-${crypto.randomUUID()}`;
@@ -276,6 +289,7 @@ export default function BookingsPage({ tables = [], onFloorChanged, onInspectTab
   }
 
   async function cancelExistingBooking(booking) {
+    if (!verified) return;
     setBusy(`cancel-${booking.id}`);
     setBookings(current => current.map(row => row.id === booking.id ? { ...row, status: "cancelled", pending: true } : row));
     try {
@@ -284,6 +298,7 @@ export default function BookingsPage({ tables = [], onFloorChanged, onInspectTab
         actionLabel: "Undo",
         duration: 5000,
         onAction: async () => {
+          // Undo restores the known cancellation; it does not infer new availability.
           try {
             setBusy(`undo-cancel-${booking.id}`);
             await restoreBooking(booking.id);
@@ -336,13 +351,15 @@ export default function BookingsPage({ tables = [], onFloorChanged, onInspectTab
     }
   }
 
-  if (loading) return <div data-realtime-state={realtimeState}><BookingSkeleton /></div>;
+  if (loading && !error && !bookings.length) return <div data-realtime-state={realtimeState}><BookingSkeleton /></div>;
 
   return (
     <section className="op2-page floor-bookings" data-realtime-state={realtimeState} aria-label="Booking desk">
-      {error && <RetryNotice message={error} detail="Booking data may be stale until this loads." onRetry={() => loadBookings({ showLoading: true })} />}
+      {error && <RetryNotice message="Bookings unavailable" detail={`${error} ${lastSuccessAt ? `Last successful update: ${formatDateTime(lastSuccessAt)}. ` : ""}Any saved bookings below are read-only until a refresh succeeds.`} retrying={refreshing} onRetry={() => loadBookings()} />}
+      {!verified && !error && <p role="status">Checking bookings. Saved rows are read-only until confirmed.</p>}
+      {floorReadOnly && <p role="status">Table status needs refresh before check-in.</p>}
 
-      <Button icon="ti-calendar-plus" onClick={() => setShowModal(true)}>New booking</Button>
+      <Button icon="ti-calendar-plus" disabled={!verified} onClick={() => setShowModal(true)}>New booking</Button>
       <section className="floor-booking-register" aria-label="Booking list">
         <div className="op2-panel-head">
           <div className="op2-controls">
@@ -364,7 +381,7 @@ export default function BookingsPage({ tables = [], onFloorChanged, onInspectTab
                   <div>
                     <strong>{booking.customer_name}{booking.pending ? " · Saving…" : ""}</strong>
                     <span>{booking.phone || "No phone"} · {booking.table_id || "ANY"} · {booking.duration_mins || 60} min</span>
-                    {booking.status === "booked" && <small>{target ? `Can seat at T${target.table.num} now` : "No matching free table right now"}</small>}
+                    {booking.status === "booked" && <small>{!verified || floorReadOnly ? "Availability unconfirmed" : target ? `Can seat at T${target.table.num} now` : "No matching free table right now"}</small>}
                   </div>
                   <time dateTime={booking.booking_time}>{shortDate(booking.booking_time)}</time>
                   <em data-status={booking.status}>{booking.status}</em>
@@ -380,7 +397,7 @@ export default function BookingsPage({ tables = [], onFloorChanged, onInspectTab
                     <HsrButton native
                       type="button"
                       className="lf-danger-button"
-                      disabled={!!busy || booking.pending || booking.status !== "booked"}
+                      disabled={!verified || !!busy || booking.pending || booking.status !== "booked"}
                       onClick={() => cancelExistingBooking(booking)}
                     >
                       {busy === `cancel-${booking.id}` ? "Cancelling..." : "Cancel Booking"}
@@ -390,6 +407,8 @@ export default function BookingsPage({ tables = [], onFloorChanged, onInspectTab
               );
             })}
           </div>
+        ) : !verified ? (
+          <p role="status">{error ? "The booking list could not be confirmed. This does not mean there are no bookings." : "Checking the booking list..."}</p>
         ) : (
           <EmptyState
             icon={query.trim() ? "ti-search" : "ti-calendar-check"}
@@ -408,6 +427,7 @@ export default function BookingsPage({ tables = [], onFloorChanged, onInspectTab
 
       {showModal && (
         <BookingModal
+          readOnly={!verified}
           error={formError}
           form={form}
           setForm={setForm}

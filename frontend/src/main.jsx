@@ -16,6 +16,7 @@ import "./interaction-polish.css";
 import "./navigation.css";
 import App from "./App.jsx";
 import TooltipHost from "./components/ui/TooltipHost.jsx";
+import RouteErrorBoundary from "./components/RouteErrorBoundary.jsx";
 
 window.HSRTheme.sync();
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
@@ -26,7 +27,9 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <App />
-    <TooltipHost />
+    <RouteErrorBoundary>
+      <App />
+      <TooltipHost />
+    </RouteErrorBoundary>
   </StrictMode>,
 );
