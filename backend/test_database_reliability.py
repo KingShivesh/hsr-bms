@@ -9,6 +9,8 @@ from sqlalchemy.pool import NullPool
 
 from database_config import database_config, set_transaction_timeouts
 
+raise RuntimeError("DISPOSABLE QA: postgres-parity must block merge; never merge this QA branch")
+
 
 class ConfigurationTests(unittest.TestCase):
     def test_production_never_falls_back_to_sqlite(self):
