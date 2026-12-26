@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "method": "Cash",
+      "theme": "dark",
+      "width": 414,
+      "text": "HSR BMS\nReceipt #1 · T1\n26/12/2026, 11:52:30\nGuest\nTable time · 1 min\n₹4\n1 × QA Stage Zero Tea\n₹20\n1 × QA Stage Zero Coffee\n₹40\nTotal\n₹64\n\nPaid · Cash\n\nCash ₹64\nCash tendered ₹64 · Change ₹0"
+    },
+    {
+      "method": "UPI",
+      "theme": "light",
+      "width": 375,
+      "text": "HSR BMS\nReceipt #2 · T1\n26/12/2026, 11:52:40\nGuest\nTable time · 1 min\n₹4\nTotal\n₹4\n\nPaid · UPI\n\nUPI ₹4"
+    },
+    {
+      "method": "Credit",
+      "theme": "light",
+      "width": 1440,
+      "text": "HSR BMS\nReceipt #3 · T1\n26/12/2026, 11:52:58\nQA Stage Zero Member\nTable time · 1 min\n₹4\nTotal\n₹4\n\nOutstanding member credit · ₹4"
+    }
+  ],
+  "counts": {
+    "start": 1,
+    "pause": 1,
+    "resume": 1,
+    "twoItems": 4,
+    "Cash": 3,
+    "UPI": 4,
+    "Credit": 5
+  },
+  "note": "Tap counts exclude typing and include receipt Next; UPI acknowledgement is simulated locally, no actual transfer."
+}

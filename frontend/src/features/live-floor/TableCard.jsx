@@ -42,6 +42,7 @@ function TableCard({
   onFood,
   onOrders,
   busy = false,
+  readOnly = false,
   onReviewBooking,
   onSaveRate,
   onInvalidRate,
@@ -66,7 +67,7 @@ function TableCard({
   const pendingItems = foodItems.filter(row => !row.served).length;
   const foodSummary = groupedItems.slice(0, 3).map(row => `${row.quantity}× ${row.name}`).join(" · ") + (groupedItems.length > 3 ? ` · +${groupedItems.length - 3} more` : "");
   const shownRate = Number(table.rate || 0);
-  const canEditRate = isAvailable && typeof onSaveRate === "function";
+  const canEditRate = !readOnly && isAvailable && typeof onSaveRate === "function";
   const attention = getTableAttention({ session, elapsedSeconds: elapsed });
   const [rateEditing, setRateEditing] = useState(false);
   const [rateDraft, setRateDraft] = useState(String(shownRate || ""));
@@ -94,6 +95,7 @@ function TableCard({
   }
 
   async function commitRateEdit() {
+    if (readOnly) return;
     const trimmed = String(rateDraft || "").trim();
     const parsed = Number(trimmed);
     if (!trimmed || !Number.isFinite(parsed) || !Number.isInteger(parsed) || parsed < 1 || parsed > 5000) {
@@ -126,7 +128,7 @@ function TableCard({
 
   function handleAction(event) {
     event.stopPropagation();
-    if (isMaintenance) return;
+    if (isMaintenance || readOnly) return;
     if (isAvailable) return onStart?.(table.id);
     if (statusKey === "running" || statusKey === "paused") return onCheckout?.(table);
     if (statusKey === "reserved") return onReviewBooking?.(table);
@@ -139,11 +141,12 @@ function TableCard({
       {...tableStateAttributes(status.key)}
       data-attention={attention ? "true" : "false"}
       data-overtime-pulse={urgentKeys.has(session?.session_key) ? "true" : undefined}
-      onClick={() => !isMaintenance && !busy && onSelect?.(table)}
-      tabIndex={isMaintenance ? -1 : 0}
+      onClick={() => !readOnly && !isMaintenance && !busy && onSelect?.(table)}
+      tabIndex={isMaintenance || readOnly ? -1 : 0}
       role="group"
-      aria-disabled={isMaintenance}
+      aria-disabled={isMaintenance || readOnly}
       onKeyDown={(event) => {
+        if (readOnly) return;
         if (!event.repeat && !event.ctrlKey && !event.metaKey && !event.altKey && !event.target.closest("input,textarea,select,[contenteditable=true]")) {
           const key = event.key.toLowerCase();
           const shortcut = key === "e" ? "end" : key === "o" ? "food" : key === "p" && !session?.paused ? "pause" : key === "r" && session?.paused ? "pause" : "";
@@ -190,7 +193,7 @@ function TableCard({
                   inputMode="numeric"
                   value={rateDraft}
                   autoFocus
-                  disabled={rateSaving}
+                  disabled={readOnly || rateSaving}
                   onChange={(event) => {
                     setRateDraft(event.target.value);
                     if (rateError) setRateError("");
@@ -240,11 +243,11 @@ function TableCard({
       {session && (
         <div className="lf-table-money">
           <div className="pos-card-total">
-            <span>{display.stale ? "Last synced total" : "Est. total"}</span>
+            <span>{readOnly || display.stale ? "Last synced total" : "Est. total"}</span>
             <strong>₹{runningTotal.toLocaleString("en-IN")}</strong>
           </div>
           <div className="pos-card-food-total"><span>{tariffDescription(session)}</span><b>Food ₹{foodTotal.toLocaleString("en-IN")}</b></div>
-          <HsrButton native type="button" disabled={!!session.pending} className="session-canteen-summary" title={foodSummary || "No canteen orders"} aria-label={`Canteen orders for ${String(table.id).toUpperCase()}`} onClick={event => { event.stopPropagation(); onOrders?.(table); }}>
+          <HsrButton native type="button" disabled={readOnly || !!session.pending} className="session-canteen-summary" title={foodSummary || "No canteen orders"} aria-label={`Canteen orders for ${String(table.id).toUpperCase()}`} onClick={event => { event.stopPropagation(); onOrders?.(table); }}>
             <span>{pendingItems > 0 && <span className="session-order-dot" aria-hidden="true" />}{foodSummary || "No canteen orders"}</span>
             {!!foodItems.length && <small>{pendingItems ? `${pendingItems} pending` : "All served"} · ₹{foodTotal.toLocaleString("en-IN")}</small>}
           </HsrButton>
@@ -265,19 +268,19 @@ function TableCard({
       <div className="lf-card-actions" onClick={(event) => event.stopPropagation()}>
         {session ? (
           <>
-            <HsrButton native type="button" title={session.paused ? "Resume (R)" : "Pause (P)"} data-session-shortcut="pause" data-variant={session.paused ? "primary" : "secondary"} disabled={busy} onClick={() => onPause?.(table)}>
+            <HsrButton native type="button" title={session.paused ? "Resume (R)" : "Pause (P)"} data-session-shortcut="pause" data-variant={session.paused ? "primary" : "secondary"} disabled={busy || readOnly} onClick={() => onPause?.(table)}>
               <HsrIcon className={`ti ${session.paused ? "ti-player-play" : "ti-player-pause"}`} aria-hidden="true" />
               {busy ? "Working..." : session.paused ? "Resume" : "Pause"}
             </HsrButton>
-            <HsrButton native type="button" title="Order food (O)" data-session-shortcut="food" disabled={busy} onClick={() => onFood?.(table)}>
+            <HsrButton native type="button" title="Order food (O)" data-session-shortcut="food" disabled={busy || readOnly} onClick={() => onFood?.(table)}>
               <HsrIcon className="ti ti-tools-kitchen-2" aria-hidden="true" /> Food
             </HsrButton>
-            <HsrButton native type="button" title="Open checkout (E)" data-session-shortcut="end" data-variant="danger" disabled={busy} onClick={handleAction}>
+            <HsrButton native type="button" title="Open checkout (E)" data-session-shortcut="end" data-variant="danger" disabled={busy || readOnly} onClick={handleAction}>
               <HsrIcon className="ti ti-receipt" aria-hidden="true" /> End
             </HsrButton>
           </>
         ) : (
-          <HsrButton native type="button" data-variant="primary" disabled={isMaintenance || busy} onClick={handleAction}>
+          <HsrButton native type="button" data-variant="primary" disabled={readOnly || isMaintenance || busy} onClick={handleAction}>
             <HsrIcon className={`ti ${isAvailable ? "ti-player-play" : statusKey === "reserved" ? "ti-calendar-check" : "ti-lock"}`} aria-hidden="true" />
             {isAvailable ? "Start Session" : statusKey === "reserved" ? status.primaryAction.label : "Unavailable"}
           </HsrButton>

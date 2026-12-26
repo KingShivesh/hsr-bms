@@ -14,6 +14,7 @@
     "test:realtime-manager": "node ./scripts/test-realtime-manager.mjs",
     "test:request-recovery": "node --test ./scripts/test-request-recovery.mjs",
     "test:financial-intents": "node --test ./scripts/test-financial-intents.mjs",
+    "test:read-recovery": "node --test ./scripts/test-page-recovery.mjs ./scripts/test-read-failure.mjs",
     "test:readiness-pages": "node ./scripts/test-readiness-pages.mjs",
     "test:table-states": "node ./scripts/audit-table-state-clarity.mjs",
     "test:reference-theme": "node ./scripts/verify-reference-theme.mjs",

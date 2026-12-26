@@ -13,7 +13,7 @@ import "./fast-checkout.css";
 import { useCounterFeedback } from "../counter/feedbackContext.js";
 
 const methods = [["Cash",Banknote],["UPI",QrCode],["Credit",CreditCard],["Split",Split]];
-export default function CheckoutPanel({table,open,onClose,onComplete,onPendingChange,onReviewHeld}) {
+export default function CheckoutPanel({table,open,onClose,onComplete,onPendingChange,onReviewHeld,readOnly=false}) {
   const tableId=table?.id || "";
   const {showToast}=useToast(),{requestConfirm}=useConfirm();
   const {play}=useCounterFeedback();
@@ -64,6 +64,7 @@ export default function CheckoutPanel({table,open,onClose,onComplete,onPendingCh
   const blocked=quote?.checkout_blocked || quote?.held_order_count>0 || quote?.fast_checkout_version!==1;
 
   async function finalize(){
+    if(readOnly && !frozen.current)return;
     if(lock.current || (!frozen.current && (!quote || invalid || blocked || loading)))return;
     lock.current=true;setFinalizing(true);onPendingChange?.(tableId,true);setError("");
     const submission=frozen.current || {reason:reason.trim(),body:{...proposal.current,session_key:quote.session_key,closed_at_ms:quote.session_ended_at,
@@ -96,7 +97,8 @@ export default function CheckoutPanel({table,open,onClose,onComplete,onPendingCh
   const primary=uncertain?"Retry same checkout":method==="UPI"?`Mark UPI received · ${money(total)}`:method==="Split"?`Confirm Cash + UPI · ${money(total)}`:method==="Credit"?`Charge Credit · ${money(total)}`:`Collect Cash · ${money(total)}`;
   return <Drawer portal open={open} title={receipt?(receipt.payment_status==="credit"?"Charged to member Credit":"Payment complete"):`Checkout · ${tableId.toUpperCase()}`}
     onClose={locked?undefined:dismiss} className="checkout-panel fast-checkout"
-    footer={receipt?<div className="fc-footer"><span><Check size={18}/>Receipt saved</span><Button variant="primary" onClick={onClose}>Next</Button></div>:quote&&<div className="fc-footer"><Button disabled={locked} onClick={dismiss}>Cancel</Button><Button variant="primary" loading={finalizing||loading} disabled={!uncertain&&(!!invalid||blocked)} onClick={finalize}>{primary}</Button></div>}>
+    footer={receipt?<div className="fc-footer"><span><Check size={18}/>Receipt saved</span><Button variant="primary" onClick={onClose}>Next</Button></div>:quote&&<div className="fc-footer"><Button disabled={locked} onClick={dismiss}>Cancel</Button><Button variant="primary" loading={finalizing||loading} disabled={!uncertain&&(readOnly||!!invalid||blocked)} onClick={finalize}>{primary}</Button></div>}>
+    {readOnly&&!receipt&&<Alert tone="warning">Table status needs refresh before a new payment. An unknown payment can still be recovered with Retry same checkout; do not collect again.</Alert>}
     {receipt?<ReceiptPreview receipt={receipt}/>:<>
       {loading&&!quote&&<SkeletonBlock rows={6} label="Preparing checkout"/>}
       {(quoteError||error)&&<Alert tone="danger"><span>{quoteError||error}</span>{!uncertain&&<Button disabled={finalizing} onClick={()=>reprice(true)}>Refresh bill</Button>}</Alert>}

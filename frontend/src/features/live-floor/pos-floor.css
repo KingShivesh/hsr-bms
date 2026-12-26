@@ -28,6 +28,8 @@
 .pos-floor-page .session-canteen-summary { grid-column: 1 / -1; margin: 0; padding: var(--space-1) var(--space-2); min-height: 44px; }
 .pos-floor-page .session-canteen-summary > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pos-floor-page .session-canteen-summary small { font-size: var(--text-xs); line-height: var(--leading-xs); }
+/* Keep the existing card surface under white summary text despite the global disabled fill. */
+.pos-floor-page .lf-table-card .session-canteen-summary:disabled { background: transparent !important; }
 .pos-floor-page .lf-card-actions { padding-top: 0; }
 .pos-floor-page .lf-table-ready { margin-top: auto; font-size: var(--text-sm); }
 .pos-floor-page .lf-table-note { margin: 0; }

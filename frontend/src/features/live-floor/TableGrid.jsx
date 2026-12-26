@@ -14,6 +14,7 @@ export default function TableGrid({
   onFood,
   onOrders,
   busyTables = {},
+  readOnly = false,
   onReviewBooking,
   onSaveRate,
   onInvalidRate,
@@ -156,6 +157,7 @@ export default function TableGrid({
           onFood={onFood}
           onOrders={onOrders}
           busy={!!busyTables[table.id]}
+          readOnly={readOnly}
           onReviewBooking={onReviewBooking}
           onSaveRate={onSaveRate}
           onInvalidRate={onInvalidRate}

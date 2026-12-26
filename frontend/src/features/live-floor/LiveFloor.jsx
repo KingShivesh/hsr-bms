@@ -18,6 +18,7 @@ import { useCachedState, hasCachedState } from "../../hooks/useCachedState.js";
 import { changeFood, pauseTable } from "./optimistic.js";
 import { readableFloorSnapshot } from "./floorData.js";
 import { sessionDisplay } from "./displayEstimate.js";
+import { formatDateTime } from "../../utils/format.js";
 import "./pos-floor.css";
 
 function rateGroupForTable(tableId) {
@@ -56,6 +57,10 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
   const [selectedTableId, setSelectedTableId] = useState(requestedAction ? "" : requestedTable);
   const [loading, setLoading] = useState(() => !hasCachedState("floor"));
   const [error, setError] = useState("");
+  const [refreshing, setRefreshing] = useState(false);
+  const [verified, setVerified] = useState(false);
+  const canUseFloor = useRef(false);
+  const frozenTick = useRef(0);
   const [tick, setTick] = useState(0);
   const [newSessionOpen, setNewSessionOpen] = useState(requestedAction === "start");
   const [newSessionTableId, setNewSessionTableId] = useState(requestedTable);
@@ -78,14 +83,15 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
   }, [requestedTable, searchParams, setSearchParams]);
 
   const openNewSession = useCallback((tableId = "") => {
+    if (!canUseFloor.current) { showToast("Refresh table status before starting a session.", "warning"); return; }
     setNewSessionTableId(tableId);
     setNewSessionOpen(true);
-  }, []);
+  }, [showToast]);
 
   const loadFloor = useCallback(async ({ showLoading = false } = {}) => {
     const version = ++loadVersion.current;
     if (showLoading && !hasCachedState("floor")) setLoading(true);
-    setError("");
+    setRefreshing(true);
     try {
       const res = await getLiveFloor();
       if (version !== loadVersion.current) return;
@@ -100,7 +106,10 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
         },
         attention: [],
       });
-      setFloor(nextFloor);
+      setFloor({ ...nextFloor, receivedAt: Date.now() });
+      canUseFloor.current = true;
+      setVerified(true);
+      setError("");
       snapshotAt.current = performance.now();
       setSelectedTableId((current) => {
         if (current && nextFloor.tables?.some((table) => table.id === current)) return current;
@@ -109,9 +118,12 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
       setTick(0);
     } catch (err) {
       if (version !== loadVersion.current) return;
+      if (canUseFloor.current) frozenTick.current = tickRef.current;
+      canUseFloor.current = false;
+      setVerified(false);
       setError(err.userMessage || "Unable to load table status.");
     } finally {
-      if (version === loadVersion.current) setLoading(false);
+      if (version === loadVersion.current) { setLoading(false); setRefreshing(false); }
     }
   }, [setFloor]);
 
@@ -178,6 +190,7 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
   }, [openNewSession]);
 
   const saveInlineRate = useCallback(async (table, nextRate) => {
+    if (!canUseFloor.current) return { ok: false };
     const rateGroup = rateGroupForTable(table?.id);
     if (!rateGroup) {
       showToast("This table rate group is not editable.", "error");
@@ -218,6 +231,7 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
   const ordersTable = tables.find((table) => table.id === ordersTableId);
 
   const togglePause = useCallback(async (table) => {
+    if (!canUseFloor.current) return;
     const tick = tickRef.current;
     if (pendingTablesRef.current.has(table.id)) return;
     pendingTablesRef.current.add(table.id);
@@ -237,6 +251,7 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
     }
   }, [beginChange, loadFloor, showToast]);
   const quickStart = useCallback(async (tableId) => {
+    if (!canUseFloor.current) return false;
     const tick = tickRef.current;
     if (pendingTablesRef.current.has(tableId)) return;
     pendingTablesRef.current.add(tableId);
@@ -253,10 +268,10 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
       setBusyTables(current => ({ ...current, [tableId]: false }));
     }
   }, [beginChange, loadFloor, showToast]);
-  const selectTable = useCallback(table => { clearTableRequest(); setCheckoutTableId(""); setSelectedTableId(table.id); }, [clearTableRequest]);
-  const checkout = useCallback(table => { clearTableRequest(); setSelectedTableId(""); setCheckoutTableId(table.id); }, [clearTableRequest]);
-  const food = useCallback(table => { clearTableRequest(); setSelectedTableId(""); setFoodTableId(table.id); }, [clearTableRequest]);
-  const orders = useCallback(table => setOrdersTableId(table.id), []);
+  const selectTable = useCallback(table => { if (!canUseFloor.current) return; clearTableRequest(); setCheckoutTableId(""); setSelectedTableId(table.id); }, [clearTableRequest]);
+  const checkout = useCallback(table => { if (!canUseFloor.current) return; clearTableRequest(); setSelectedTableId(""); setCheckoutTableId(table.id); }, [clearTableRequest]);
+  const food = useCallback(table => { if (!canUseFloor.current) return; clearTableRequest(); setSelectedTableId(""); setFoodTableId(table.id); }, [clearTableRequest]);
+  const orders = useCallback(table => { if (canUseFloor.current) setOrdersTableId(table.id); }, []);
   const booking = useCallback(() => { setSelectedTableId(""); onNavigate?.("reservations"); }, [onNavigate]);
   const inspectTable = useCallback(tableId => {
     setSelectedTableId(tableId);
@@ -273,6 +288,9 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
     });
   }, []);
   const panelOpen = panel === "reservations" || panel === "waitlist";
+  const readOnly = !verified;
+  const displayTick = readOnly ? frozenTick.current : tick;
+  const readOnlyStyle = { border: 0, padding: 0, margin: 0, minWidth: 0 };
 
   return (
     <section className="live-floor-page pos-floor-page" data-realtime-state={realtimeState}>
@@ -283,22 +301,23 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
           <span><strong>{tables.filter(table => table.status_key === "available").length}</strong> available</span>
         </div>
         <div className="pos-floor-toolbar-actions">
-          <HsrButton native type="button" className="lf-primary-button" onClick={() => openNewSession()}>
+          <HsrButton native type="button" className="lf-primary-button" disabled={readOnly} onClick={() => openNewSession()}>
             <HsrIcon className="ti ti-plus" aria-hidden="true" />
             Start Table
           </HsrButton>
         </div>
       </div>
 
-      {loading && <LiveFloorSkeleton />}
-      {error && <RetryNotice message="Unable to load table status" detail={error} onRetry={() => loadFloor({ showLoading: true })} />}
+      {loading && !floor && <LiveFloorSkeleton />}
+      {error && <RetryNotice message={floor ? "Table status is out of date" : "Unable to load table status"} detail={`${error} ${floor?.receivedAt ? `Last successful update: ${formatDateTime(floor.receivedAt)}. ` : ""}${floor ? "Saved table statuses, timers and totals below are frozen and read-only until refresh succeeds." : "Refresh before starting a session."}`} retrying={refreshing} onRetry={() => loadFloor()} />}
+      {readOnly && !error && floor && <p role="status">Checking table status. Saved tables are read-only until confirmed.</p>}
 
-      {!loading && !error && (
+      {!!floor && (
         <>
           {!!floor?.attention?.length && (
             <div className="lf-attention-strip">
               {floor.attention.slice(0, 3).map((item) => (
-                <HsrButton native type="button" key={`${item.type}-${item.table_id}`} onClick={() => setSelectedTableId(item.table_id)}>
+                <HsrButton native type="button" disabled={readOnly} key={`${item.type}-${item.table_id}`} onClick={() => setSelectedTableId(item.table_id)}>
                   <HsrIcon className={`ti ${item.tone === "danger" ? "ti-alert-triangle" : "ti-alert-circle"}`} aria-hidden="true" />
                   <span>{item.title}</span>
                 </HsrButton>
@@ -311,7 +330,8 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
               <TableGrid
                 tables={tables}
                 selectedTableId={selectedTable?.id}
-                tick={tick}
+                tick={displayTick}
+                readOnly={readOnly}
                 onSelectTable={selectTable}
                 onStartSession={quickStart}
                 onCheckout={checkout}
@@ -330,17 +350,18 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
                 <h2>{panel === "reservations" ? "Bookings" : "Waitlist"}</h2>
                 <HsrButton variant="ghost" icon="ti-x" aria-label="Close floor panel" onClick={() => onNavigate?.("live-floor")} />
               </div>
-              {panel === "reservations" ? <BookingsPage tables={tables} onFloorChanged={loadFloor} onInspectTable={inspectTable} />
-                : <ClubSuiteTab view="waitlist" compact sharedTables={tables} onFloorChanged={loadFloor} onInspectTable={inspectTable} />}
+              {panel === "reservations" ? <BookingsPage tables={tables} floorReadOnly={readOnly} onFloorChanged={loadFloor} onInspectTable={inspectTable} />
+                : <fieldset disabled={readOnly} style={readOnlyStyle}><ClubSuiteTab view="waitlist" compact sharedTables={tables} onFloorChanged={loadFloor} onInspectTable={inspectTable} /></fieldset>}
             </aside>}
           </div>
 
           <Drawer open={!!selectedTable} portal title={`Session details · ${String(selectedTable?.id || "").toUpperCase()}`} onClose={() => { setSelectedTableId(""); clearTableRequest(); }} className="lf-detail-drawer">
-            <SessionWorkspace
+            {readOnly && <p role="status">Refresh table status before making changes.</p>}
+            <fieldset disabled={readOnly} style={readOnlyStyle}><SessionWorkspace
               key={selectedTable?.id || "none"}
               table={selectedTable}
               tables={tables}
-              tick={tick}
+              tick={displayTick}
               busy={!!busyTables[selectedTableId]}
               onStart={async tableId => { if (await quickStart(tableId)) { setSelectedTableId(""); clearTableRequest(); } }}
               onPause={togglePause}
@@ -349,13 +370,14 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
               onReviewBooking={booking}
               onMoved={() => { setSelectedTableId(""); clearTableRequest(); }}
               onRefresh={() => loadFloor()}
-            />
+            /></fieldset>
             <div className="navigation-context-actions"><HsrButton variant="secondary" icon="ti-adjustments" onClick={() => onNavigate?.("tables", { tableId: selectedTableId })}>More table controls</HsrButton></div>
           </Drawer>
         </>
       )}
 
       {newSessionOpen && <StartSessionModal
+        readOnly={readOnly}
         tables={tables}
         onStart={quickStart}
         initialTableId={newSessionTableId}
@@ -366,13 +388,14 @@ export default function LiveFloor({ role = "admin", onNavigate, newSessionReques
         }}
       />}
       <Modal open={!!foodTable?.session} portal title={`Session food · ${String(foodTableId).toUpperCase()}`} onClose={() => setFoodTableId("")} closeDisabled={foodSaving} className="lf-food-modal" size="lg">
-        <ProductSelector tableId={foodTableId} sessionKey={foodTable?.session?.session_key} players={foodTable?.session?.players || []} onOptimistic={beginFoodChange} onSavingChange={setFoodSaving} onAdded={async () => {
+        {readOnly && <p role="status">Refresh table status before changing this order. Saved drafts are kept.</p>}
+        <fieldset disabled={readOnly} style={readOnlyStyle}><ProductSelector tableId={foodTableId} sessionKey={foodTable?.session?.session_key} players={foodTable?.session?.players || []} onOptimistic={beginFoodChange} onSavingChange={setFoodSaving} onAdded={async () => {
           await loadFloor(); setFoodTableId("");
-        }} />
+        }} /></fieldset>
       </Modal>
-      <CheckoutPanel table={checkoutTable} open={!!checkoutTable} onClose={() => { setCheckoutTableId(""); clearTableRequest(); }} onComplete={loadFloor} onPendingChange={closing} onReviewHeld={() => { clearTableRequest(); setCheckoutTableId(""); setFoodTableId(checkoutTableId); }} />
+      <CheckoutPanel readOnly={readOnly} table={checkoutTable} open={!!checkoutTable} onClose={() => { setCheckoutTableId(""); clearTableRequest(); }} onComplete={loadFloor} onPendingChange={closing} onReviewHeld={() => { clearTableRequest(); setCheckoutTableId(""); setFoodTableId(checkoutTableId); }} />
       <Drawer portal open={!!ordersTable?.session} title={`Canteen orders · ${String(ordersTableId).toUpperCase()}`} onClose={() => setOrdersTableId("")}>
-        {ordersTable?.session && <SessionOrders table={ordersTable} onOptimistic={beginFoodChange} onChanged={loadFloor} onAdd={() => { setOrdersTableId(""); setFoodTableId(ordersTableId); }} />}
+        <fieldset disabled={readOnly} style={readOnlyStyle}>{ordersTable?.session && <SessionOrders table={ordersTable} onOptimistic={beginFoodChange} onChanged={loadFloor} onAdd={() => { setOrdersTableId(""); setFoodTableId(ordersTableId); }} />}</fieldset>
       </Drawer>
     </section>
   );

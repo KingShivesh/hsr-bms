@@ -1,0 +1,1211 @@
+{
+  "cases": [
+    {
+      "badText": [],
+      "contrast": {
+        "gradients": [
+          "Floor",
+          "2"
+        ],
+        "method": "Computed sRGB/opacity, 4.5:1 including large/disabled text; no pixel/gradient sampling",
+        "minRatio": 4.83,
+        "samples": 121,
+        "unsupported": [],
+        "violations": []
+      },
+      "controls": [
+        {
+          "disabled": false,
+          "height": 46,
+          "label": "Club menu",
+          "width": 1273.9609375
+        },
+        {
+          "disabled": false,
+          "height": 36,
+          "label": "Collapse sidebar",
+          "width": 36
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Floor",
+          "width": 1317.9609375
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Menu",
+          "width": 1317.9609375
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "People",
+          "width": 1317.9609375
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Analytics",
+          "width": 1317.9609375
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Club",
+          "width": 1317.9609375
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Status",
+          "width": 44.34375
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Changelog",
+          "width": 69.84375
+        },
+        {
+          "disabled": false,
+          "height": 42,
+          "label": "Logout",
+          "width": 1341.9609375
+        },
+        {
+          "disabled": false,
+          "height": 16,
+          "label": "HSR Snooker Cafe BMS",
+          "width": 143.4375
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Start Table",
+          "width": 129.0703125
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Search Actions ⌘K",
+          "width": 195.4765625
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Open notifications",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Enable counter sounds and haptics",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Help",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "User menu",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Switch to dark mode",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Live tables",
+          "width": 91.90625
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Bookings",
+          "width": 82.2734375
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Waitlist",
+          "width": 73.2265625
+        },
+        {
+          "disabled": false,
+          "height": 32,
+          "label": "Retry",
+          "width": 61.6484375
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Saved orders",
+          "width": 114.015625
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Retry attention",
+          "width": 126.6015625
+        },
+        {
+          "disabled": false,
+          "height": 58,
+          "label": "Review QA Stage Zero Coffee low stock",
+          "width": 1305.0546875
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Dismiss QA Stage Zero Coffee low stock",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Retry now",
+          "width": 88.2421875
+        },
+        {
+          "disabled": true,
+          "height": 44,
+          "label": "Start Table",
+          "width": 123.8046875
+        },
+        {
+          "disabled": false,
+          "height": 36,
+          "label": "Retry",
+          "width": 91.078125
+        },
+        {
+          "disabled": true,
+          "height": 44,
+          "label": "T3 needs billing review",
+          "width": 1384.0546875
+        },
+        {
+          "disabled": true,
+          "height": 44,
+          "label": "T5 is paused",
+          "width": 1384.0546875
+        },
+        {
+          "disabled": true,
+          "height": 44,
+          "label": "Start Session",
+          "width": 472.0234375
+        },
+        {
+          "disabled": true,
+          "height": 44,
+          "label": "Start Session",
+          "width": 472.03125
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Close floor panel",
+          "width": 50
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Retry",
+          "width": 91.078125
+        }
+      ],
+      "font": "\"Syne Variable\", Syne, sans-serif",
+      "headings": [
+        "Bookings"
+      ],
+      "height": 1000,
+      "images": [],
+      "overflow": 0,
+      "path": "/floor/bookings",
+      "smallControls": [
+        {
+          "disabled": false,
+          "height": 36,
+          "label": "Collapse sidebar",
+          "width": 36
+        },
+        {
+          "disabled": false,
+          "height": 42,
+          "label": "Logout",
+          "width": 1341.9609375
+        },
+        {
+          "disabled": false,
+          "height": 16,
+          "label": "HSR Snooker Cafe BMS",
+          "width": 143.4375
+        },
+        {
+          "disabled": false,
+          "height": 32,
+          "label": "Retry",
+          "width": 61.6484375
+        },
+        {
+          "disabled": false,
+          "height": 36,
+          "label": "Retry",
+          "width": 91.078125
+        }
+      ],
+      "theme": "light",
+      "width": 1440,
+      "case": "final-stale",
+      "cards": 5,
+      "enabledCardButtons": 0,
+      "emptyCTA": false,
+      "shot": "stale-light-1440.jpg"
+    },
+    {
+      "badText": [],
+      "contrast": {
+        "gradients": [
+          "Floor",
+          "2"
+        ],
+        "method": "Computed sRGB/opacity, 4.5:1 including large/disabled text; no pixel/gradient sampling",
+        "minRatio": 4.83,
+        "samples": 121,
+        "unsupported": [],
+        "violations": []
+      },
+      "controls": [
+        {
+          "disabled": false,
+          "height": 68,
+          "label": "Club menu",
+          "width": 219
+        },
+        {
+          "disabled": false,
+          "height": 36,
+          "label": "Collapse sidebar",
+          "width": 36
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Floor",
+          "width": 263
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Menu",
+          "width": 263
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "People",
+          "width": 263
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Analytics",
+          "width": 263
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Club",
+          "width": 263
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Status",
+          "width": 44.34375
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Changelog",
+          "width": 69.84375
+        },
+        {
+          "disabled": false,
+          "height": 42,
+          "label": "Logout",
+          "width": 287
+        },
+        {
+          "disabled": false,
+          "height": 16,
+          "label": "HSR Snooker Cafe BMS",
+          "width": 143.4375
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Start Table",
+          "width": 129.0703125
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Search Actions ⌘K",
+          "width": 195.4765625
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Open notifications",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Enable counter sounds and haptics",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Help",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "User menu",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Switch to light mode",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Live tables",
+          "width": 91.90625
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Bookings",
+          "width": 82.2734375
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Waitlist",
+          "width": 73.2265625
+        },
+        {
+          "disabled": false,
+          "height": 32,
+          "label": "Retry",
+          "width": 61.6484375
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Saved orders",
+          "width": 114.015625
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Retry attention",
+          "width": 126.6015625
+        },
+        {
+          "disabled": false,
+          "height": 58,
+          "label": "Review QA Stage Zero Coffee low stock",
+          "width": 1039
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Dismiss QA Stage Zero Coffee low stock",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Retry now",
+          "width": 88.2421875
+        },
+        {
+          "disabled": true,
+          "height": 44,
+          "label": "Start Table",
+          "width": 123.8046875
+        },
+        {
+          "disabled": false,
+          "height": 36,
+          "label": "Retry",
+          "width": 91.078125
+        },
+        {
+          "disabled": true,
+          "height": 44,
+          "label": "T3 needs billing review",
+          "width": 1118
+        },
+        {
+          "disabled": true,
+          "height": 44,
+          "label": "T5 is paused",
+          "width": 1118
+        },
+        {
+          "disabled": true,
+          "height": 44,
+          "label": "Start Session",
+          "width": 339
+        },
+        {
+          "disabled": true,
+          "height": 44,
+          "label": "Start Session",
+          "width": 339
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Close floor panel",
+          "width": 50
+        },
+        {
+          "disabled": true,
+          "height": 44,
+          "label": "Retry",
+          "width": 91.078125
+        }
+      ],
+      "font": "\"Syne Variable\", Syne, sans-serif",
+      "headings": [
+        "Bookings"
+      ],
+      "height": 1000,
+      "images": [],
+      "overflow": 0,
+      "path": "/floor/bookings",
+      "smallControls": [
+        {
+          "disabled": false,
+          "height": 36,
+          "label": "Collapse sidebar",
+          "width": 36
+        },
+        {
+          "disabled": false,
+          "height": 42,
+          "label": "Logout",
+          "width": 287
+        },
+        {
+          "disabled": false,
+          "height": 16,
+          "label": "HSR Snooker Cafe BMS",
+          "width": 143.4375
+        },
+        {
+          "disabled": false,
+          "height": 32,
+          "label": "Retry",
+          "width": 61.6484375
+        },
+        {
+          "disabled": false,
+          "height": 36,
+          "label": "Retry",
+          "width": 91.078125
+        }
+      ],
+      "theme": "dark",
+      "width": 1440,
+      "case": "final-stale",
+      "cards": 5,
+      "enabledCardButtons": 0,
+      "emptyCTA": false,
+      "shot": "stale-dark-1440.jpg"
+    },
+    {
+      "badText": [],
+      "contrast": {
+        "gradients": [
+          "Floor"
+        ],
+        "method": "Computed sRGB/opacity, 4.5:1 including large/disabled text; no pixel/gradient sampling",
+        "minRatio": 4.83,
+        "samples": 94,
+        "unsupported": [],
+        "violations": []
+      },
+      "controls": [
+        {
+          "disabled": false,
+          "height": 56,
+          "label": "Floor",
+          "width": 69.796875
+        },
+        {
+          "disabled": false,
+          "height": 56,
+          "label": "Menu",
+          "width": 69.796875
+        },
+        {
+          "disabled": false,
+          "height": 56,
+          "label": "People",
+          "width": 69.8046875
+        },
+        {
+          "disabled": false,
+          "height": 56,
+          "label": "Analytics",
+          "width": 69.796875
+        },
+        {
+          "disabled": false,
+          "height": 56,
+          "label": "Club",
+          "width": 69.8046875
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "HSR Snooker Cafe BMS",
+          "width": 143.4375
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Start Table",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Open notifications",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Help",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "User menu",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Switch to dark mode",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Live tables",
+          "width": 87.90625
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Bookings",
+          "width": 78.2734375
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Waitlist",
+          "width": 69.2265625
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Retry",
+          "width": 61.6484375
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Saved orders",
+          "width": 114.015625
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Retry attention",
+          "width": 104.6015625
+        },
+        {
+          "disabled": false,
+          "height": 58,
+          "label": "Review QA Stage Zero Coffee low stock",
+          "width": 270
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Dismiss QA Stage Zero Coffee low stock",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Retry now",
+          "width": 88.2421875
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Retry",
+          "width": 307
+        },
+        {
+          "disabled": true,
+          "height": 44,
+          "label": "T3 needs billing review",
+          "width": 341
+        }
+      ],
+      "font": "\"Syne Variable\", Syne, sans-serif",
+      "headings": [
+        "Bookings"
+      ],
+      "height": 896,
+      "images": [],
+      "overflow": 0,
+      "path": "/floor/bookings",
+      "smallControls": [],
+      "theme": "light",
+      "width": 375,
+      "case": "final-stale",
+      "cards": 5,
+      "enabledCardButtons": 0,
+      "emptyCTA": false,
+      "shot": "stale-light-375.jpg"
+    },
+    {
+      "badText": [],
+      "contrast": {
+        "gradients": [
+          "Floor"
+        ],
+        "method": "Computed sRGB/opacity, 4.5:1 including large/disabled text; no pixel/gradient sampling",
+        "minRatio": 4.83,
+        "samples": 94,
+        "unsupported": [],
+        "violations": []
+      },
+      "controls": [
+        {
+          "disabled": false,
+          "height": 56,
+          "label": "Floor",
+          "width": 69.796875
+        },
+        {
+          "disabled": false,
+          "height": 56,
+          "label": "Menu",
+          "width": 69.796875
+        },
+        {
+          "disabled": false,
+          "height": 56,
+          "label": "People",
+          "width": 69.8046875
+        },
+        {
+          "disabled": false,
+          "height": 56,
+          "label": "Analytics",
+          "width": 69.796875
+        },
+        {
+          "disabled": false,
+          "height": 56,
+          "label": "Club",
+          "width": 69.8046875
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "HSR Snooker Cafe BMS",
+          "width": 143.4375
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Start Table",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Open notifications",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Help",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "User menu",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Switch to light mode",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Live tables",
+          "width": 87.90625
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Bookings",
+          "width": 78.2734375
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Waitlist",
+          "width": 69.2265625
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Retry",
+          "width": 61.6484375
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Saved orders",
+          "width": 114.015625
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Retry attention",
+          "width": 104.6015625
+        },
+        {
+          "disabled": false,
+          "height": 58,
+          "label": "Review QA Stage Zero Coffee low stock",
+          "width": 270
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Dismiss QA Stage Zero Coffee low stock",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Retry now",
+          "width": 88.2421875
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Retry",
+          "width": 307
+        },
+        {
+          "disabled": true,
+          "height": 44,
+          "label": "T3 needs billing review",
+          "width": 341
+        }
+      ],
+      "font": "\"Syne Variable\", Syne, sans-serif",
+      "headings": [
+        "Bookings"
+      ],
+      "height": 896,
+      "images": [],
+      "overflow": 0,
+      "path": "/floor/bookings",
+      "smallControls": [],
+      "theme": "dark",
+      "width": 375,
+      "case": "final-stale",
+      "cards": 5,
+      "enabledCardButtons": 0,
+      "emptyCTA": false,
+      "shot": "stale-dark-375.jpg"
+    },
+    {
+      "badText": [],
+      "contrast": {
+        "gradients": [
+          "Floor"
+        ],
+        "method": "Computed sRGB/opacity, 4.5:1 including large/disabled text; no pixel/gradient sampling",
+        "minRatio": 4.83,
+        "samples": 95,
+        "unsupported": [],
+        "violations": []
+      },
+      "controls": [
+        {
+          "disabled": false,
+          "height": 56,
+          "label": "Floor",
+          "width": 77.59375
+        },
+        {
+          "disabled": false,
+          "height": 56,
+          "label": "Menu",
+          "width": 77.6015625
+        },
+        {
+          "disabled": false,
+          "height": 56,
+          "label": "People",
+          "width": 77.6015625
+        },
+        {
+          "disabled": false,
+          "height": 56,
+          "label": "Analytics",
+          "width": 77.6015625
+        },
+        {
+          "disabled": false,
+          "height": 56,
+          "label": "Club",
+          "width": 77.59375
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "HSR Snooker Cafe BMS",
+          "width": 143.4375
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Start Table",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Open notifications",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Help",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "User menu",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Switch to dark mode",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Live tables",
+          "width": 87.90625
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Bookings",
+          "width": 78.2734375
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Waitlist",
+          "width": 69.2265625
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Retry",
+          "width": 61.6484375
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Saved orders",
+          "width": 114.015625
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Retry attention",
+          "width": 114.4375
+        },
+        {
+          "disabled": false,
+          "height": 58,
+          "label": "Review QA Stage Zero Coffee low stock",
+          "width": 309
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Dismiss QA Stage Zero Coffee low stock",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Retry now",
+          "width": 88.2421875
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Retry",
+          "width": 346
+        },
+        {
+          "disabled": true,
+          "height": 44,
+          "label": "T3 needs billing review",
+          "width": 380
+        }
+      ],
+      "font": "\"Syne Variable\", Syne, sans-serif",
+      "headings": [
+        "Bookings"
+      ],
+      "height": 896,
+      "images": [],
+      "overflow": 0,
+      "path": "/floor/bookings",
+      "smallControls": [],
+      "theme": "light",
+      "width": 414,
+      "case": "final-stale",
+      "cards": 5,
+      "enabledCardButtons": 0,
+      "emptyCTA": false,
+      "shot": "stale-light-414.jpg"
+    },
+    {
+      "badText": [],
+      "contrast": {
+        "gradients": [
+          "Floor"
+        ],
+        "method": "Computed sRGB/opacity, 4.5:1 including large/disabled text; no pixel/gradient sampling",
+        "minRatio": 4.83,
+        "samples": 94,
+        "unsupported": [],
+        "violations": []
+      },
+      "controls": [
+        {
+          "disabled": false,
+          "height": 56,
+          "label": "Floor",
+          "width": 77.59375
+        },
+        {
+          "disabled": false,
+          "height": 56,
+          "label": "Menu",
+          "width": 77.6015625
+        },
+        {
+          "disabled": false,
+          "height": 56,
+          "label": "People",
+          "width": 77.6015625
+        },
+        {
+          "disabled": false,
+          "height": 56,
+          "label": "Analytics",
+          "width": 77.6015625
+        },
+        {
+          "disabled": false,
+          "height": 56,
+          "label": "Club",
+          "width": 77.59375
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "HSR Snooker Cafe BMS",
+          "width": 143.4375
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Start Table",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Open notifications",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Help",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "User menu",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Switch to light mode",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Live tables",
+          "width": 87.90625
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Bookings",
+          "width": 78.2734375
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Waitlist",
+          "width": 69.2265625
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Retry",
+          "width": 61.6484375
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Saved orders",
+          "width": 114.015625
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Retry attention",
+          "width": 114.4375
+        },
+        {
+          "disabled": false,
+          "height": 58,
+          "label": "Review QA Stage Zero Coffee low stock",
+          "width": 309
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Dismiss QA Stage Zero Coffee low stock",
+          "width": 44
+        },
+        {
+          "disabled": false,
+          "height": 44,
+          "label": "Retry now",
+          "width": 88.2421875
+        },
+        {
+          "disabled": true,
+          "height": 44,
+          "label": "Retry",
+          "width": 346
+        },
+        {
+          "disabled": true,
+          "height": 44,
+          "label": "T3 needs billing review",
+          "width": 380
+        }
+      ],
+      "font": "\"Syne Variable\", Syne, sans-serif",
+      "headings": [
+        "Bookings"
+      ],
+      "height": 896,
+      "images": [],
+      "overflow": 0,
+      "path": "/floor/bookings",
+      "smallControls": [],
+      "theme": "dark",
+      "width": 414,
+      "case": "final-stale",
+      "cards": 5,
+      "enabledCardButtons": 0,
+      "emptyCTA": false,
+      "shot": "stale-dark-414.jpg"
+    }
+  ],
+  "timersBefore": [
+    "21:12",
+    "15:00"
+  ],
+  "timersAfter": [
+    "21:12",
+    "15:00"
+  ],
+  "frozen": true
+}
