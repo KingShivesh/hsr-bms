@@ -1,0 +1,788 @@
+{
+  "python": "3.11.9",
+  "database": "postgresql",
+  "production_access": false,
+  "method": "alternating enabled/disabled; 3 warmups each; INFO formatted into an in-memory stream; no external log-shipping cost",
+  "results": [
+    {
+      "fixture": "empty",
+      "route": "report",
+      "samples_per_mode": 20,
+      "disabled_median_ms": 15.507,
+      "enabled_median_ms": 15.045,
+      "raw_disabled_ms": [
+        15.06866700003684,
+        14.162666999936846,
+        13.854374999937136,
+        13.83591699993758,
+        13.732124999933149,
+        13.842707999970116,
+        12.862958000027902,
+        14.786125000000538,
+        15.71933299999273,
+        33.66458400000738,
+        16.709207999952014,
+        15.852125000037631,
+        20.944084000007024,
+        32.85616699997718,
+        14.949166999940644,
+        15.619249999986096,
+        15.394833999948787,
+        17.023417000018526,
+        15.93199999990702,
+        19.35195900000508
+      ],
+      "raw_enabled_ms": [
+        14.814582999974846,
+        14.357541999970636,
+        14.286916999935784,
+        14.342707999958293,
+        13.664292000044043,
+        14.319458000045415,
+        14.06570799997553,
+        14.885667000044123,
+        41.05608299994401,
+        18.055832999948507,
+        14.959041999986766,
+        16.27066699995794,
+        151.75733400008085,
+        15.286500000001979,
+        15.704000000027918,
+        15.174416000036217,
+        15.70279199995639,
+        15.13058299997283,
+        14.414417000011781,
+        22.024708000003557
+      ],
+      "example": {
+        "event": "closing_timing",
+        "version": 1,
+        "trace_id": "f58b5fab-0945-4e96-af54-800b19c77aaf",
+        "request_id": "f7458ff0-cf1c-4100-8758-c14fb5fc730b",
+        "route": "report",
+        "status": 200,
+        "total_ms": 17.853,
+        "response_ready_ms": 15.903,
+        "after_handler_to_response_ms": 0.65,
+        "connection_acquire_upper_ms": 0.57,
+        "connection_attempts": 2,
+        "connection_failures": 0,
+        "cursor_calls": 19,
+        "cursor_errors": 0,
+        "cursor_ms": 4.851,
+        "phases": {
+          "audit": {
+            "calls": 1,
+            "ms": 0.808,
+            "self_ms": 0.808,
+            "self_non_cursor_ms": 0.533
+          },
+          "auth_cleanup": {
+            "calls": 1,
+            "ms": 0.248,
+            "self_ms": 0.248,
+            "self_non_cursor_ms": 0.248
+          },
+          "authentication": {
+            "calls": 1,
+            "ms": 2.913,
+            "self_ms": 2.22,
+            "self_non_cursor_ms": 1.678
+          },
+          "day_receipts": {
+            "calls": 1,
+            "ms": 2.508,
+            "self_ms": 2.508,
+            "self_non_cursor_ms": 1.708
+          },
+          "db_cleanup": {
+            "calls": 1,
+            "ms": 0.558,
+            "self_ms": 0.558,
+            "self_non_cursor_ms": 0.558
+          },
+          "frames": {
+            "calls": 1,
+            "ms": 0.001,
+            "self_ms": 0.001,
+            "self_non_cursor_ms": 0.001
+          },
+          "global_credit": {
+            "calls": 1,
+            "ms": 0.462,
+            "self_ms": 0.462,
+            "self_non_cursor_ms": 0.235
+          },
+          "handler": {
+            "calls": 1,
+            "ms": 9.734,
+            "self_ms": 0.192,
+            "self_non_cursor_ms": 0.192
+          },
+          "members": {
+            "calls": 1,
+            "ms": 0.356,
+            "self_ms": 0.356,
+            "self_non_cursor_ms": 0.184
+          },
+          "open_floor": {
+            "calls": 1,
+            "ms": 0.832,
+            "self_ms": 0.832,
+            "self_non_cursor_ms": 0.524
+          },
+          "orphan_checks": {
+            "calls": 1,
+            "ms": 1.458,
+            "self_ms": 1.458,
+            "self_non_cursor_ms": 0.749
+          },
+          "receipt_ledgers": {
+            "calls": 1,
+            "ms": 1.164,
+            "self_ms": 1.164,
+            "self_non_cursor_ms": 0.78
+          },
+          "receipt_metadata": {
+            "calls": 1,
+            "ms": 0.001,
+            "self_ms": 0.001,
+            "self_non_cursor_ms": 0.001
+          },
+          "reconciliation": {
+            "calls": 1,
+            "ms": 4.689,
+            "self_ms": 0.069,
+            "self_non_cursor_ms": 0.069
+          },
+          "snapshot": {
+            "calls": 1,
+            "ms": 0.704,
+            "self_ms": 0.704,
+            "self_non_cursor_ms": 0.464
+          },
+          "transaction_setup": {
+            "calls": 2,
+            "ms": 0.694,
+            "self_ms": 0.694,
+            "self_non_cursor_ms": 0.186
+          },
+          "undated_checks": {
+            "calls": 1,
+            "ms": 1.179,
+            "self_ms": 1.179,
+            "self_non_cursor_ms": 0.614
+          },
+          "venue_lock": {
+            "calls": 1,
+            "ms": 0.744,
+            "self_ms": 0.495,
+            "self_non_cursor_ms": 0.372
+          }
+        },
+        "cursors": {
+          "audit": {
+            "calls": 1,
+            "errors": 0,
+            "ms": 0.274
+          },
+          "authentication": {
+            "calls": 2,
+            "errors": 0,
+            "ms": 0.542
+          },
+          "day_receipts": {
+            "calls": 2,
+            "errors": 0,
+            "ms": 0.8
+          },
+          "global_credit": {
+            "calls": 1,
+            "errors": 0,
+            "ms": 0.227
+          },
+          "members": {
+            "calls": 1,
+            "errors": 0,
+            "ms": 0.171
+          },
+          "open_floor": {
+            "calls": 1,
+            "errors": 0,
+            "ms": 0.308
+          },
+          "orphan_checks": {
+            "calls": 3,
+            "errors": 0,
+            "ms": 0.709
+          },
+          "receipt_ledgers": {
+            "calls": 2,
+            "errors": 0,
+            "ms": 0.385
+          },
+          "snapshot": {
+            "calls": 1,
+            "errors": 0,
+            "ms": 0.24
+          },
+          "transaction_setup": {
+            "calls": 2,
+            "errors": 0,
+            "ms": 0.507
+          },
+          "undated_checks": {
+            "calls": 2,
+            "errors": 0,
+            "ms": 0.564
+          },
+          "venue_lock": {
+            "calls": 1,
+            "errors": 0,
+            "ms": 0.124
+          }
+        }
+      }
+    },
+    {
+      "fixture": "empty",
+      "route": "insights",
+      "samples_per_mode": 20,
+      "disabled_median_ms": 10.818,
+      "enabled_median_ms": 10.995,
+      "raw_disabled_ms": [
+        10.951374999990549,
+        12.074624999968364,
+        14.297667000050751,
+        12.710625000067921,
+        11.231209000015951,
+        11.723957999947743,
+        9.264084000051298,
+        11.129624999966836,
+        11.728416999972069,
+        9.610625000050277,
+        10.557667000057336,
+        10.340417000065827,
+        9.19295799997144,
+        9.409916999970847,
+        9.658457999989878,
+        11.012917000016387,
+        9.530333000043356,
+        10.68554200003291,
+        9.662250000019412,
+        10.9955830000672
+      ],
+      "raw_enabled_ms": [
+        10.987750000026608,
+        11.935916999959773,
+        13.640375000022686,
+        12.968958999977076,
+        11.706375000017033,
+        11.874165999984143,
+        12.536625000052481,
+        11.207541999965542,
+        9.601041999985682,
+        11.034500000050684,
+        10.166499999968437,
+        10.263415999929748,
+        12.462833999961731,
+        10.207500000092296,
+        10.327791999998226,
+        10.791125000082502,
+        9.227749999922708,
+        9.18516699994143,
+        11.002250000046843,
+        10.375834000001305
+      ],
+      "example": {
+        "event": "closing_timing",
+        "version": 1,
+        "trace_id": "2b66b776-9691-4d5e-890f-ebc1a7bfce7c",
+        "request_id": "6328eabb-7985-4b8f-8262-9d473263afee",
+        "route": "insights",
+        "status": 200,
+        "total_ms": 8.476,
+        "response_ready_ms": 7.171,
+        "after_handler_to_response_ms": 0.264,
+        "connection_acquire_upper_ms": 0.409,
+        "connection_attempts": 2,
+        "connection_failures": 0,
+        "cursor_calls": 8,
+        "cursor_errors": 0,
+        "cursor_ms": 2.2,
+        "phases": {
+          "audit": {
+            "calls": 1,
+            "ms": 0.783,
+            "self_ms": 0.783,
+            "self_non_cursor_ms": 0.486
+          },
+          "auth_cleanup": {
+            "calls": 1,
+            "ms": 0.167,
+            "self_ms": 0.167,
+            "self_non_cursor_ms": 0.167
+          },
+          "authentication": {
+            "calls": 1,
+            "ms": 2.145,
+            "self_ms": 1.514,
+            "self_non_cursor_ms": 1.055
+          },
+          "db_cleanup": {
+            "calls": 1,
+            "ms": 0.39,
+            "self_ms": 0.39,
+            "self_non_cursor_ms": 0.39
+          },
+          "handler": {
+            "calls": 1,
+            "ms": 3.432,
+            "self_ms": 0.088,
+            "self_non_cursor_ms": 0.088
+          },
+          "insights_reads": {
+            "calls": 2,
+            "ms": 1.863,
+            "self_ms": 1.532,
+            "self_non_cursor_ms": 1.021
+          },
+          "open_floor": {
+            "calls": 1,
+            "ms": 0.698,
+            "self_ms": 0.698,
+            "self_non_cursor_ms": 0.406
+          },
+          "transaction_setup": {
+            "calls": 2,
+            "ms": 0.796,
+            "self_ms": 0.796,
+            "self_non_cursor_ms": 0.153
+          }
+        },
+        "cursors": {
+          "audit": {
+            "calls": 1,
+            "errors": 0,
+            "ms": 0.296
+          },
+          "authentication": {
+            "calls": 2,
+            "errors": 0,
+            "ms": 0.459
+          },
+          "insights_reads": {
+            "calls": 2,
+            "errors": 0,
+            "ms": 0.511
+          },
+          "open_floor": {
+            "calls": 1,
+            "errors": 0,
+            "ms": 0.292
+          },
+          "transaction_setup": {
+            "calls": 2,
+            "errors": 0,
+            "ms": 0.642
+          }
+        }
+      }
+    },
+    {
+      "fixture": "26_receipts",
+      "route": "report",
+      "samples_per_mode": 20,
+      "disabled_median_ms": 20.332,
+      "enabled_median_ms": 20.769,
+      "raw_disabled_ms": [
+        20.648957999924278,
+        20.312791000037578,
+        21.022124999944936,
+        19.57391700000244,
+        20.35287499995775,
+        20.004125000014028,
+        19.711916999995083,
+        19.999041999994915,
+        19.842165999989447,
+        21.018834000074094,
+        25.685416000101213,
+        19.839957999920443,
+        20.365790999903766,
+        20.152249999910055,
+        25.84383400005663,
+        23.011624999980995,
+        20.431290999908924,
+        20.13675000000603,
+        20.08312499992826,
+        20.35191700008454
+      ],
+      "raw_enabled_ms": [
+        21.255208999946262,
+        20.738000000051215,
+        20.087125000031847,
+        20.81233300009444,
+        20.80066700000316,
+        20.299958999999035,
+        19.82729099995595,
+        20.701750000057473,
+        23.47858300004191,
+        28.525958000045648,
+        21.456374999957006,
+        24.445375000027525,
+        20.37070800008678,
+        20.671458000038,
+        24.95362499996645,
+        21.346457999925406,
+        20.35091699997338,
+        20.490082999913284,
+        20.300625000004402,
+        21.238541999991867
+      ],
+      "example": {
+        "event": "closing_timing",
+        "version": 1,
+        "trace_id": "19f95eb0-e334-4542-91ac-e6a9e6590b68",
+        "request_id": "cca33260-3748-443a-9dc3-580d44d551a0",
+        "route": "report",
+        "status": 200,
+        "total_ms": 19.206,
+        "response_ready_ms": 17.864,
+        "after_handler_to_response_ms": 2.643,
+        "connection_acquire_upper_ms": 0.4,
+        "connection_attempts": 2,
+        "connection_failures": 0,
+        "cursor_calls": 21,
+        "cursor_errors": 0,
+        "cursor_ms": 5.296,
+        "phases": {
+          "audit": {
+            "calls": 1,
+            "ms": 0.641,
+            "self_ms": 0.641,
+            "self_non_cursor_ms": 0.401
+          },
+          "auth_cleanup": {
+            "calls": 1,
+            "ms": 0.159,
+            "self_ms": 0.159,
+            "self_non_cursor_ms": 0.159
+          },
+          "authentication": {
+            "calls": 1,
+            "ms": 1.884,
+            "self_ms": 1.387,
+            "self_non_cursor_ms": 0.991
+          },
+          "day_receipts": {
+            "calls": 1,
+            "ms": 2.089,
+            "self_ms": 2.089,
+            "self_non_cursor_ms": 1.405
+          },
+          "db_cleanup": {
+            "calls": 1,
+            "ms": 0.209,
+            "self_ms": 0.209,
+            "self_non_cursor_ms": 0.209
+          },
+          "frames": {
+            "calls": 1,
+            "ms": 0.61,
+            "self_ms": 0.61,
+            "self_non_cursor_ms": 0.342
+          },
+          "global_credit": {
+            "calls": 1,
+            "ms": 0.373,
+            "self_ms": 0.373,
+            "self_non_cursor_ms": 0.191
+          },
+          "handler": {
+            "calls": 1,
+            "ms": 11.182,
+            "self_ms": 0.87,
+            "self_non_cursor_ms": 0.87
+          },
+          "members": {
+            "calls": 1,
+            "ms": 0.324,
+            "self_ms": 0.324,
+            "self_non_cursor_ms": 0.159
+          },
+          "open_floor": {
+            "calls": 1,
+            "ms": 0.658,
+            "self_ms": 0.658,
+            "self_non_cursor_ms": 0.372
+          },
+          "orphan_checks": {
+            "calls": 1,
+            "ms": 1.431,
+            "self_ms": 1.431,
+            "self_non_cursor_ms": 0.681
+          },
+          "receipt_ledgers": {
+            "calls": 1,
+            "ms": 1.538,
+            "self_ms": 1.538,
+            "self_non_cursor_ms": 0.832
+          },
+          "receipt_metadata": {
+            "calls": 1,
+            "ms": 0.609,
+            "self_ms": 0.609,
+            "self_non_cursor_ms": 0.344
+          },
+          "reconciliation": {
+            "calls": 1,
+            "ms": 5.77,
+            "self_ms": 0.532,
+            "self_non_cursor_ms": 0.532
+          },
+          "snapshot": {
+            "calls": 1,
+            "ms": 0.543,
+            "self_ms": 0.543,
+            "self_non_cursor_ms": 0.305
+          },
+          "transaction_setup": {
+            "calls": 2,
+            "ms": 0.656,
+            "self_ms": 0.656,
+            "self_non_cursor_ms": 0.151
+          },
+          "undated_checks": {
+            "calls": 1,
+            "ms": 0.963,
+            "self_ms": 0.963,
+            "self_non_cursor_ms": 0.496
+          },
+          "venue_lock": {
+            "calls": 1,
+            "ms": 0.787,
+            "self_ms": 0.468,
+            "self_non_cursor_ms": 0.324
+          }
+        },
+        "cursors": {
+          "audit": {
+            "calls": 1,
+            "errors": 0,
+            "ms": 0.239
+          },
+          "authentication": {
+            "calls": 2,
+            "errors": 0,
+            "ms": 0.397
+          },
+          "day_receipts": {
+            "calls": 2,
+            "errors": 0,
+            "ms": 0.685
+          },
+          "frames": {
+            "calls": 1,
+            "errors": 0,
+            "ms": 0.268
+          },
+          "global_credit": {
+            "calls": 1,
+            "errors": 0,
+            "ms": 0.181
+          },
+          "members": {
+            "calls": 1,
+            "errors": 0,
+            "ms": 0.165
+          },
+          "open_floor": {
+            "calls": 1,
+            "errors": 0,
+            "ms": 0.287
+          },
+          "orphan_checks": {
+            "calls": 3,
+            "errors": 0,
+            "ms": 0.75
+          },
+          "receipt_ledgers": {
+            "calls": 2,
+            "errors": 0,
+            "ms": 0.706
+          },
+          "receipt_metadata": {
+            "calls": 1,
+            "errors": 0,
+            "ms": 0.265
+          },
+          "snapshot": {
+            "calls": 1,
+            "errors": 0,
+            "ms": 0.238
+          },
+          "transaction_setup": {
+            "calls": 2,
+            "errors": 0,
+            "ms": 0.505
+          },
+          "undated_checks": {
+            "calls": 2,
+            "errors": 0,
+            "ms": 0.466
+          },
+          "venue_lock": {
+            "calls": 1,
+            "errors": 0,
+            "ms": 0.144
+          }
+        }
+      }
+    },
+    {
+      "fixture": "26_receipts",
+      "route": "insights",
+      "samples_per_mode": 20,
+      "disabled_median_ms": 10.015,
+      "enabled_median_ms": 10.324,
+      "raw_disabled_ms": [
+        9.82008300002235,
+        9.551833000045917,
+        34.10474999998314,
+        10.592125000016495,
+        10.165416999939225,
+        9.508249999953478,
+        9.446750000051907,
+        10.003875000052176,
+        10.025291999909314,
+        10.784999999941647,
+        9.73795799995969,
+        9.81087499997102,
+        8.943583999894145,
+        10.04991600007088,
+        11.87924999999268,
+        13.557834000039293,
+        13.383125000018481,
+        10.34750000007989,
+        9.708333000048697,
+        9.727917000077468
+      ],
+      "raw_enabled_ms": [
+        9.00562499998614,
+        10.077749999936714,
+        22.059499999954824,
+        11.753916999964531,
+        10.497708000002604,
+        10.338000000047032,
+        9.621791999961715,
+        10.110542000006717,
+        10.073707999936232,
+        10.310417000027883,
+        10.396874999969441,
+        9.96204199998374,
+        9.852083000055245,
+        13.020790999917153,
+        16.87520799998765,
+        13.670625000031578,
+        10.853459000031762,
+        10.415499999908207,
+        10.226375000002008,
+        9.995000000003529
+      ],
+      "example": {
+        "event": "closing_timing",
+        "version": 1,
+        "trace_id": "851f7e5d-acd2-4962-b365-d31fb7fb7088",
+        "request_id": "cfd33c7b-a57f-4f56-a4c8-b15f6f5b3afb",
+        "route": "insights",
+        "status": 200,
+        "total_ms": 8.154,
+        "response_ready_ms": 6.992,
+        "after_handler_to_response_ms": 0.212,
+        "connection_acquire_upper_ms": 0.483,
+        "connection_attempts": 2,
+        "connection_failures": 0,
+        "cursor_calls": 8,
+        "cursor_errors": 0,
+        "cursor_ms": 1.962,
+        "phases": {
+          "audit": {
+            "calls": 1,
+            "ms": 0.672,
+            "self_ms": 0.672,
+            "self_non_cursor_ms": 0.429
+          },
+          "auth_cleanup": {
+            "calls": 1,
+            "ms": 0.169,
+            "self_ms": 0.169,
+            "self_non_cursor_ms": 0.169
+          },
+          "authentication": {
+            "calls": 1,
+            "ms": 1.886,
+            "self_ms": 1.413,
+            "self_non_cursor_ms": 0.994
+          },
+          "db_cleanup": {
+            "calls": 1,
+            "ms": 0.23,
+            "self_ms": 0.23,
+            "self_non_cursor_ms": 0.23
+          },
+          "handler": {
+            "calls": 1,
+            "ms": 3.714,
+            "self_ms": 0.473,
+            "self_non_cursor_ms": 0.473
+          },
+          "insights_reads": {
+            "calls": 2,
+            "ms": 1.892,
+            "self_ms": 1.592,
+            "self_non_cursor_ms": 1.064
+          },
+          "open_floor": {
+            "calls": 1,
+            "ms": 0.677,
+            "self_ms": 0.677,
+            "self_non_cursor_ms": 0.389
+          },
+          "transaction_setup": {
+            "calls": 2,
+            "ms": 0.605,
+            "self_ms": 0.605,
+            "self_non_cursor_ms": 0.119
+          }
+        },
+        "cursors": {
+          "audit": {
+            "calls": 1,
+            "errors": 0,
+            "ms": 0.242
+          },
+          "authentication": {
+            "calls": 2,
+            "errors": 0,
+            "ms": 0.419
+          },
+          "insights_reads": {
+            "calls": 2,
+            "errors": 0,
+            "ms": 0.528
+          },
+          "open_floor": {
+            "calls": 1,
+            "errors": 0,
+            "ms": 0.288
+          },
+          "transaction_setup": {
+            "calls": 2,
+            "errors": 0,
+            "ms": 0.485
+          }
+        }
+      }
+    }
+  ]
+}

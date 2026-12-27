@@ -5,6 +5,7 @@ from sqlalchemy import create_engine, event, inspect, text
 from sqlalchemy.orm import declarative_base, sessionmaker
 from fastapi import Depends
 from database_config import database_config, set_transaction_timeouts
+from closing_timing import install_database_timing, timing_phase
 
 load_dotenv()
 
@@ -15,9 +16,13 @@ if is_sqlite:
     def enable_foreign_keys(connection, _):
         connection.execute("PRAGMA foreign_keys=ON")
 if not is_sqlite:
-    event.listen(engine, "begin", set_transaction_timeouts)
+    @event.listens_for(engine, "begin")
+    def timed_transaction_timeouts(connection):
+        with timing_phase("transaction_setup"):
+            set_transaction_timeouts(connection)
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+install_database_timing(engine, SessionLocal)
 Base = declarative_base()
 
 def ensure_runtime_columns():
@@ -166,16 +171,19 @@ def get_db():
     try:
         yield db
     except Exception:
-        db.rollback()
+        with timing_phase("db_cleanup"):
+            db.rollback()
         raise
     finally:
-        db.close()
+        with timing_phase("db_cleanup"):
+            db.close()
 
 
 def get_mutation_db(db=Depends(get_db)):
     # A single venue has only five tables. Lock before reads, including empty slots.
-    if engine.dialect.name == "postgresql":
-        db.execute(text("SELECT pg_advisory_xact_lock(:key)"), {"key": 48535201})
-    elif engine.dialect.name == "sqlite":
-        db.execute(text("BEGIN IMMEDIATE"))
+    with timing_phase("venue_lock"):
+        if engine.dialect.name == "postgresql":
+            db.execute(text("SELECT pg_advisory_xact_lock(:key)"), {"key": 48535201})
+        elif engine.dialect.name == "sqlite":
+            db.execute(text("BEGIN IMMEDIATE"))
     return db

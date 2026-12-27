@@ -16,6 +16,7 @@ from sqlalchemy import text
 import models
 from database import Base, engine, ensure_runtime_columns
 from deps import get_current_user
+from closing_timing import ClosingTimingMiddleware
 from hsr_config import APP_NAME, is_production_env, validate_runtime_config
 from routers import auth, bookings, challenges, events, food, members, menu_photos, operations, product, reports, sessions, settings, staff, tournaments, waitlist
 
@@ -141,6 +142,8 @@ async def add_security_headers(request: Request, call_next):
     )
     return response
 
+
+app.add_middleware(ClosingTimingMiddleware)
 
 protected = [Depends(get_current_user)]
 

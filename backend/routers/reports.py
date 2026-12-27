@@ -13,6 +13,7 @@ from session_identity import active_session_filter
 from money import business_date, business_bounds, day_rows, record_business_date
 from reconciliation import reconcile_day, tender_parts
 from report_scope import ReportScope, report_scope
+from closing_timing import timed_phase, timing_phase
 from hsr_config import (
     CSV_PREFIX,
     POOL_TABLES,
@@ -372,10 +373,12 @@ def reconciliation_report(day: str = "", db: Session = Depends(get_mutation_db),
     return reconcile_day(db, day or None)
 
 @router.get("/closing-report")
+@timed_phase("handler")
 def closing_report(db: Session = Depends(get_mutation_db), day: str = ""):
     today = day or business_date()
     business_bounds(today)
-    day_close = db.query(models.DayClose).filter_by(business_date=today).first()
+    with timing_phase("snapshot"):
+        day_close = db.query(models.DayClose).filter_by(business_date=today).first()
     if day_close:
         try:
             snapshot = json.loads(day_close.snapshot_json)
@@ -391,8 +394,9 @@ def closing_report(db: Session = Depends(get_mutation_db), day: str = ""):
         snapshot["legacy_close"] = "business_day_cutoff_hour" not in snapshot
         return snapshot
     # EOD must not silently omit a malformed financial row through report filters.
-    txns = day_rows(db, models.Transaction, today)
-    counter_orders = day_rows(db, models.FoodOnlyOrder, today)
+    with timing_phase("day_receipts"):
+        txns = day_rows(db, models.Transaction, today)
+        counter_orders = day_rows(db, models.FoodOnlyOrder, today)
     reconciliation = reconcile_day(db, today, transactions=txns, counter_orders=counter_orders)
 
     total_revenue  = sum(t.total or 0 for t in txns)
@@ -404,11 +408,13 @@ def closing_report(db: Session = Depends(get_mutation_db), day: str = ""):
     food_only_orders = [row for row in counter_orders if not row.cancelled_at]
     food_only_revenue = sum(o.total or 0 for o in food_only_orders)
     food_only_payment_breakdown = reconciliation["counter_payment_breakdown"]
-    corrections_today = sorted([row for row in day_rows(db, models.AuditLog, today)
-        if row.action in {"session_reset", "daily_reset", "clear_all"}], key=lambda row: row.ts or 0, reverse=True)
-    active_sessions = db.query(models.ActiveSession).filter(
-        active_session_filter()
-    ).all()
+    with timing_phase("audit"):
+        corrections_today = sorted([row for row in day_rows(db, models.AuditLog, today)
+            if row.action in {"session_reset", "daily_reset", "clear_all"}], key=lambda row: row.ts or 0, reverse=True)
+    with timing_phase("open_floor"):
+        active_sessions = db.query(models.ActiveSession).filter(
+            active_session_filter()
+        ).all()
     active_table_ids = {s.table_id.lower() for s in active_sessions}
     open_tables = [
         {
@@ -431,7 +437,8 @@ def closing_report(db: Session = Depends(get_mutation_db), day: str = ""):
     for t in txns:
         table_breakdown[t.table_id]["sessions"] += 1
         table_breakdown[t.table_id]["revenue"]  += t.total or 0
-    frames_by_txn = closed_frames_by_transaction(db, [t.id for t in txns])
+    with timing_phase("frames"):
+        frames_by_txn = closed_frames_by_transaction(db, [t.id for t in txns])
 
     # Food breakdown
     food_counter = defaultdict(int)
@@ -563,17 +570,21 @@ def close_day(
     }
 
 @router.get("/closing-insights")
+@timed_phase("handler")
 def closing_insights(db: Session = Depends(get_db), scope: ReportScope = Depends(report_scope), period: str = "today"):
     today = business_date()
     now = get_ist_now()
     now_ms = time.time() * 1000
-    controls = get_controls(db)
+    with timing_phase("insights_reads"):
+        controls = get_controls(db)
 
-    all_txns = recent_transactions(db, 8)
+    with timing_phase("insights_reads"):
+        all_txns = recent_transactions(db, 8)
     today_txns = [t for t in all_txns if record_business_date(t) == today]
     bounded = scope.active or period == "all"
     if bounded:
-        today_txns = scope.rows(report_transactions(db))
+        with timing_phase("insights_reads"):
+            today_txns = scope.rows(report_transactions(db))
     prior_txns = []
     week_ago = now - timedelta(days=7)
     for t in all_txns:
@@ -619,8 +630,9 @@ def closing_insights(db: Session = Depends(get_db), scope: ReportScope = Depends
                 "detail": f"Food contributed {food_share}% of today’s revenue.",
             })
 
-    resets_today = [row for row in day_rows(db, models.AuditLog, today)
-        if row.action in {"session_reset", "daily_reset", "clear_all"}]
+    with timing_phase("audit"):
+        resets_today = [row for row in day_rows(db, models.AuditLog, today)
+            if row.action in {"session_reset", "daily_reset", "clear_all"}]
     if resets_today:
         insights.append({
             "type": "critical",
@@ -628,9 +640,10 @@ def closing_insights(db: Session = Depends(get_db), scope: ReportScope = Depends
             "detail": f"{len(resets_today)} reset/clear action(s) were logged. Review the audit log before closing.",
         })
 
-    active_sessions = db.query(models.ActiveSession).filter(
-        active_session_filter()
-    ).all()
+    with timing_phase("open_floor"):
+        active_sessions = db.query(models.ActiveSession).filter(
+            active_session_filter()
+        ).all()
     flagged = []
     for s in active_sessions:
         if s.paused:
