@@ -1,0 +1,142 @@
+/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+ERROR:hsr-bms:request_id=28c1031b-8c9e-4ff5-a9c2-df453663111c method=GET path=/reports/closing-report status=500 duration_ms=26
+Traceback (most recent call last):
+  File "/private/tmp/hsr-stage1a/backend/main.py", line 103, in add_security_headers
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/middleware/base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/middleware/cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/middleware/cors.py", line 149, in simple_response
+    await self.app(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/routing.py", line 697, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 3151, in app
+    await route.handle(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 2035, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 3240, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 2066, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 1387, in handle
+    await effective_context.app(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 180, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 166, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 536, in app
+    solved_result = await solve_dependencies(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/dependencies/utils.py", line 816, in solve_dependencies
+    solved_result = await solve_dependencies(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<10 lines>...
+    )
+    ^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/dependencies/utils.py", line 857, in solve_dependencies
+    solved = await run_in_threadpool(call, **solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "/private/tmp/hsr-stage1a/backend/closing_timing.py", line 135, in measured
+    return function(*args, **kwargs)
+  File "/private/tmp/hsr-stage1a/backend/deps.py", line 89, in get_current_claims
+    assert_claims_active(db, claims)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/private/tmp/hsr-stage1a/backend/deps.py", line 103, in assert_claims_active
+    settings = db.query(models.Settings).populate_existing().first()
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/sqlalchemy/orm/query.py", line 2823, in first
+    return self.limit(1)._iter().first()  # type: ignore[return-value]
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/sqlalchemy/orm/query.py", line 2921, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+                                                  ~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+        params,
+        ^^^^^^^
+        execution_options={"_sa_orm_load_options": self.load_options},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2555, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2432, in _execute_internal
+    conn = self._connection_for_bind(bind)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2255, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._connection_for_bind>", line 2, in _connection_for_bind
+    return target(fn, self, bind, execution_options)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 1282, in _connection_for_bind
+    conn = bind.connect()
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 3279, in connect
+    return self._connection_cls(self)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 154, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 3303, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/private/tmp/hsr-stage1a/backend/test_closing_timing.py", line 185, in exhausted
+    raise TimeoutError("PRIVATE_POOL_FAILURE")
+sqlalchemy.exc.TimeoutError: PRIVATE_POOL_FAILURE
+----------------------------------------------------------------------
+Ran 22 tests in 1.192s
+
+OK (skipped=2)
+checkout injection: attempts=2 acquire_upper_ms=59.439
+cursor injection: calls=3 orphan_cursor_ms=56.705
