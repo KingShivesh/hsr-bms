@@ -140,7 +140,7 @@ class ClosingTimingTests(unittest.TestCase):
     def test_cursor_delays_are_attributed_to_the_query_group(self):
         def slow_cursor(*_):
             if timing._phase.get() == "orphan_checks":
-                time.sleep(0.015)
+                time.sleep(0.045)
 
         event.listen(engine, "before_cursor_execute", slow_cursor)
         try:
@@ -148,9 +148,9 @@ class ClosingTimingTests(unittest.TestCase):
         finally:
             event.remove(engine, "before_cursor_execute", slow_cursor)
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(logs[0]["cursors"]["orphan_checks"]["calls"], 3)
+        self.assertEqual(logs[0]["cursors"]["orphan_checks"]["calls"], 1)
         self.assertGreaterEqual(logs[0]["cursors"]["orphan_checks"]["ms"], 40)
-        print(f"cursor injection: calls=3 orphan_cursor_ms={logs[0]['cursors']['orphan_checks']['ms']}")
+        print(f"cursor injection: calls=1 orphan_cursor_ms={logs[0]['cursors']['orphan_checks']['ms']}")
 
     def test_database_exception_is_counted_but_its_text_is_not_recorded(self):
         sample = timing.Timing("report")

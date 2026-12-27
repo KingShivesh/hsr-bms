@@ -1,0 +1,36 @@
+/evidence/venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+{
+  "parity_cases": 16,
+  "all_byte_identical": true,
+  "benchmarks": [
+    {
+      "case": "empty",
+      "injected_delay_per_cursor_ms": 0,
+      "samples_per_variant": 20,
+      "before_median_ms": 9.7745,
+      "after_median_ms": 9.131499999999999
+    },
+    {
+      "case": "empty",
+      "injected_delay_per_cursor_ms": 63.0,
+      "samples_per_variant": 5,
+      "before_median_ms": 1185.861,
+      "after_median_ms": 845.349
+    },
+    {
+      "case": "populated_26",
+      "injected_delay_per_cursor_ms": 0,
+      "samples_per_variant": 20,
+      "before_median_ms": 13.342,
+      "after_median_ms": 13.1425
+    },
+    {
+      "case": "populated_26",
+      "injected_delay_per_cursor_ms": 63.0,
+      "samples_per_variant": 5,
+      "before_median_ms": 1333.672,
+      "after_median_ms": 1118.184
+    }
+  ]
+}

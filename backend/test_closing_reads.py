@@ -136,7 +136,7 @@ class ClosingReadTests(unittest.TestCase):
         self.assertIn("resource_id IN", metadata[0])
         self.assertNotIn("response_json", metadata[0])
         if engine.dialect.name == "sqlite":
-            self.assertLessEqual(len(selects), 18)
+            self.assertEqual(len(selects), 15)
         self.assertFalse(any(query.lstrip().upper().startswith(("INSERT", "UPDATE", "DELETE")) for query in sql))
 
     def test_empty_day_retains_global_guards_without_receipt_metadata_query(self):
@@ -144,12 +144,16 @@ class ClosingReadTests(unittest.TestCase):
             report = self.call("GET", "/reports/closing-report")
         selects = [query for query in sql if query.lstrip().upper().startswith("SELECT")]
         self.assertFalse(any("FROM mutation_receipts" in query for query in selects))
-        self.assertEqual(sum("LEFT OUTER JOIN transactions" in query for query in selects), 3)
+        orphan_checks = [query for query in selects if "LEFT OUTER JOIN transactions" in query]
+        self.assertEqual(len(orphan_checks), 1)
+        self.assertEqual(orphan_checks[0].count("LEFT OUTER JOIN transactions"), 3)
+        self.assertEqual(orphan_checks[0].count("EXISTS"), 3)
+        self.assertEqual(sum("UNION ALL" in query for query in selects), 1)
         self.assertTrue(any("FROM credit_ledger ORDER BY" in " ".join(query.split()) for query in selects))
         self.assertTrue(any("FROM members" in query for query in selects))
         self.assertEqual(report["reconciliation"]["transactions_checked"], 0)
         if engine.dialect.name == "sqlite":
-            self.assertLessEqual(len(selects), 17)
+            self.assertEqual(len(selects), 11)
 
     def test_malformed_undated_and_credit_guards_still_block_close(self):
         self.receipt(total=None)
