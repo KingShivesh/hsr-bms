@@ -1,0 +1,101 @@
+{
+  "python": "3.11.9",
+  "database": "disposable loopback PostgreSQL",
+  "steps": [
+    {
+      "name": "production-import",
+      "status": 0,
+      "seconds": 2.09
+    },
+    {
+      "name": "database_reliability",
+      "status": 0,
+      "seconds": 36.787,
+      "tests": 10
+    },
+    {
+      "name": "session_engine",
+      "status": 0,
+      "seconds": 4.657,
+      "tests": 34
+    },
+    {
+      "name": "full_stack",
+      "status": 0,
+      "seconds": 38.821,
+      "tests": 16
+    },
+    {
+      "name": "session_controls",
+      "status": 0,
+      "seconds": 3.851,
+      "tests": 16
+    },
+    {
+      "name": "session_food_credit",
+      "status": 0,
+      "seconds": 4.781,
+      "tests": 29
+    },
+    {
+      "name": "identity_migrations",
+      "status": 0,
+      "seconds": 0.443,
+      "tests": 1
+    },
+    {
+      "name": "product_shell",
+      "status": 0,
+      "seconds": 1.691,
+      "tests": 10
+    },
+    {
+      "name": "money_integrity",
+      "status": 0,
+      "seconds": 2.669,
+      "tests": 26
+    },
+    {
+      "name": "closing_reads",
+      "status": 0,
+      "seconds": 2.005,
+      "tests": 10
+    },
+    {
+      "name": "closing_batching",
+      "status": 0,
+      "seconds": 3.233,
+      "tests": 11
+    },
+    {
+      "name": "closing_timing",
+      "status": 0,
+      "seconds": 3.1,
+      "tests": 12
+    },
+    {
+      "name": "floor_display",
+      "status": 0,
+      "seconds": 1.762,
+      "tests": 6
+    },
+    {
+      "name": "fast_ordering",
+      "status": 0,
+      "seconds": 4.773,
+      "tests": 15
+    },
+    {
+      "name": "fast_checkout",
+      "status": 0,
+      "seconds": 2.442,
+      "tests": 12
+    },
+    {
+      "name": "soak",
+      "status": 0,
+      "seconds": 5.027
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,22 @@
+/evidence/venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_cancel_restore_counter_updates_ticket_without_duplicate_charge (__main__.FastOrderingTests.test_cancel_restore_counter_updates_ticket_without_duplicate_charge) ... ok
+test_counter_send_replay_is_one_charge_and_one_ticket (__main__.FastOrderingTests.test_counter_send_replay_is_one_charge_and_one_ticket) ... ok
+test_discard_held_draft_cannot_cancel_a_sent_bill (__main__.FastOrderingTests.test_discard_held_draft_cannot_cancel_a_sent_bill) ... ok
+test_held_table_follows_transfer_but_not_a_replacement_session (__main__.FastOrderingTests.test_held_table_follows_transfer_but_not_a_replacement_session) ... ok
+test_hold_is_durable_and_has_no_financial_side_effects (__main__.FastOrderingTests.test_hold_is_durable_and_has_no_financial_side_effects) ... ok
+test_hold_update_and_send_guard_versions (__main__.FastOrderingTests.test_hold_update_and_send_guard_versions) ... ok
+test_legacy_counter_receipt_still_replays_after_optional_fields_added (__main__.FastOrderingTests.test_legacy_counter_receipt_still_replays_after_optional_fields_added) ... ok
+test_legacy_menu_upgrade_adds_false_flag_without_replacing_items (__main__.FastOrderingTests.test_legacy_menu_upgrade_adds_false_flag_without_replacing_items) ... ok
+test_notes_limits_and_low_stock_owner_boundary (__main__.FastOrderingTests.test_notes_limits_and_low_stock_owner_boundary) ... ok
+test_out_of_stock_rejects_whole_batch_and_leaves_hold_unbilled (__main__.FastOrderingTests.test_out_of_stock_rejects_whole_batch_and_leaves_hold_unbilled) ... ok
+test_status_conflict_does_not_skip_or_charge (__main__.FastOrderingTests.test_status_conflict_does_not_skip_or_charge) ... ok
+test_table_batch_notes_atomicity_and_ticket_service (__main__.FastOrderingTests.test_table_batch_notes_atomicity_and_ticket_service) ... ok
+test_ticket_aware_aliases_share_atomic_handlers_and_replay (__main__.FastOrderingTests.test_ticket_aware_aliases_share_atomic_handlers_and_replay) ... ok
+test_ticket_listing_scopes_pages_and_statuses (__main__.FastOrderingTests.test_ticket_listing_scopes_pages_and_statuses) ... ok
+test_uncertain_hold_retry_is_one_draft (__main__.FastOrderingTests.test_uncertain_hold_retry_is_one_draft) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 2.173s
+
+OK

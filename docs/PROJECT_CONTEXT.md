@@ -106,12 +106,15 @@ tuning has been authorized by the Phase 5 merge/deployment approval.
   Postgres import + disposable Postgres regressions, including `test_product_shell.py`.
 
 ## Phase 2 Money Safety (Deployed)
-Closing timing diagnostics are approved for branch implementation/testing only;
-do not merge/deploy until the Owner reviews the report. See
-`docs/closing-timing-diagnostics/README.md` for value-free log scope and timing
-semantics. Only the two Closing GETs collect diagnostics; preserve all SQL,
-financial guards, venue lock/transaction boundaries, auth, timeouts and pre-ping.
-Inclusive phase, cursor and connection figures overlap and must not be summed.
+Closing timing diagnostics were Owner-approved and deployed as merge `49e5eb19`
+(PR #6); exact-merge CI, live revision and unchanged static hashes passed. See
+`docs/closing-timing-diagnostics/README.md` for the original branch evidence and
+value-free timing semantics. Only the two Closing GETs collect diagnostics;
+inclusive phase, cursor and connection figures overlap and must not be summed.
+The next bounded read-batching change is approved for implementation/testing on
+`codex/closing-read-batching` only. Report before merging or deploying. See
+`docs/closing-read-batching/README.md`; retain every financial check, global
+credit/member validation, lock/transaction boundary, auth, timeout and pre-ping.
 
 Phase 2 money safety uses a 3 AM IST business-date cutoff (owner approved), not
 calendar midnight. Preserve actual IST receipt timestamps. Shared helpers live in

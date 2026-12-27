@@ -122,6 +122,9 @@ jobs:
       - name: Verify value-free Closing timing, isolation and unchanged SQL
         working-directory: backend
         run: HSR_TEST_DATABASE_URL="$DATABASE_URL" python test_closing_timing.py
+      - name: Verify batched Closing guards and statement budgets
+        working-directory: backend
+        run: HSR_TEST_DATABASE_URL="$DATABASE_URL" python test_closing_batching.py
       - name: Verify floor display projections and guarded transfer
         working-directory: backend
         run: HSR_TEST_DATABASE_URL="$DATABASE_URL" python test_floor_display.py

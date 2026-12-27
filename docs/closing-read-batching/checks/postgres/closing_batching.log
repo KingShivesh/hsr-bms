@@ -1,0 +1,18 @@
+/evidence/venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_benchmark_fixture_selects_disposable_database_before_engine_import (__main__.BenchmarkSafetyTests.test_benchmark_fixture_selects_disposable_database_before_engine_import) ... ok
+test_all_orphan_kinds_are_reported_once_in_original_kind_order (__main__.ClosingBatchingTests.test_all_orphan_kinds_are_reported_once_in_original_kind_order) ... ok
+test_counter_only_day_still_checks_strict_receipt_metadata (__main__.ClosingBatchingTests.test_counter_only_day_still_checks_strict_receipt_metadata) ... ok
+test_credit_orphan_still_blocks_closing (__main__.ClosingBatchingTests.test_credit_orphan_still_blocks_closing) ... ok
+test_empty_and_populated_statement_budgets (__main__.ClosingBatchingTests.test_empty_and_populated_statement_budgets) ... ok
+test_empty_day_keeps_venue_wide_member_validation (__main__.ClosingBatchingTests.test_empty_day_keeps_venue_wide_member_validation) ... ok
+test_frame_orphan_including_null_receipt_still_blocks_closing (__main__.ClosingBatchingTests.test_frame_orphan_including_null_receipt_still_blocks_closing) ... ok
+test_legacy_rows_in_both_kinds_retain_three_am_boundaries (__main__.ClosingBatchingTests.test_legacy_rows_in_both_kinds_retain_three_am_boundaries) ... ok
+test_payment_orphan_still_blocks_closing (__main__.ClosingBatchingTests.test_payment_orphan_still_blocks_closing) ... ok
+test_saved_snapshot_does_not_recalculate_the_batched_guards (__main__.ClosingBatchingTests.test_saved_snapshot_does_not_recalculate_the_batched_guards) ... ok
+test_undated_projection_preserves_kinds_amounts_and_cancelled_orders (__main__.ClosingBatchingTests.test_undated_projection_preserves_kinds_amounts_and_cancelled_orders) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.002s
+
+OK

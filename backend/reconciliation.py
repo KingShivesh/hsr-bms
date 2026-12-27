@@ -5,7 +5,7 @@ import json
 import models
 from fast_checkout import valid_details
 from money import business_date, day_rows, record_business_date
-from sqlalchemy import and_, or_
+from sqlalchemy import and_, literal, or_, select, union_all
 from closing_timing import timed_phase, timing_phase
 
 
@@ -53,10 +53,11 @@ def reconcile_day(db, day=None, *, transactions=None, counter_orders=None):
     ids = [row.id for row in transactions]
     payments, ledger = defaultdict(list), defaultdict(list)
     with timing_phase("receipt_ledgers"):
-        for row in db.query(models.Payment).filter(models.Payment.transaction_id.in_(ids)).all():
-            payments[row.transaction_id].append(row)
-        for row in db.query(models.CreditLedger).filter(models.CreditLedger.transaction_id.in_(ids)).all():
-            ledger[row.transaction_id].append(row)
+        if ids:
+            for row in db.query(models.Payment).filter(models.Payment.transaction_id.in_(ids)).all():
+                payments[row.transaction_id].append(row)
+            for row in db.query(models.CreditLedger).filter(models.CreditLedger.transaction_id.in_(ids)).all():
+                ledger[row.transaction_id].append(row)
     # Only these resources participate in this day's receipt checks; global ledger checks remain below.
     receipt_filters = []
     if ids:
@@ -150,13 +151,27 @@ def reconcile_day(db, day=None, *, transactions=None, counter_orders=None):
         if member is None or member.current_balance != balances[member_id]:
             issue("member_balance_mismatch", "member", member_id, "Member balance does not match the recorded credit ledger.")
     with timing_phase("orphan_checks"):
-        for model in (models.Payment, models.CreditLedger, models.ClosedSessionFrame):
-            if db.query(model.id).outerjoin(models.Transaction, model.transaction_id == models.Transaction.id).filter(models.Transaction.id.is_(None)).first():
+        ledger_models = (models.Payment, models.CreditLedger, models.ClosedSessionFrame)
+        orphan_flags = db.execute(select(*(
+            select(model.id).outerjoin(models.Transaction, model.transaction_id == models.Transaction.id)
+                .where(models.Transaction.id.is_(None)).exists()
+            for model in ledger_models
+        ))).one()
+        for model, orphaned in zip(ledger_models, orphan_flags):
+            if orphaned:
                 issue("orphan_ledger", model.__tablename__, None, "A ledger entry has no receipt.")
     with timing_phase("undated_checks"):
-        for model in (models.Transaction, models.FoodOnlyOrder):
-            # Corrupt/undated money cannot silently disappear from every closing.
-            for row in db.query(model).filter((model.ts.is_(None)) | (model.ts <= 0)).all():
+        receipt_models = (models.Transaction, models.FoodOnlyOrder)
+        # Preserve both resource kinds, including cancelled counter orders and zero/NULL amounts.
+        undated_rows = db.execute(union_all(*(
+            select(literal(index).label("kind"), model.id, model.ts, model.date, model.total)
+                .where((model.ts.is_(None)) | (model.ts <= 0))
+            for index, model in enumerate(receipt_models)
+        ))).all()
+        for index, model in enumerate(receipt_models):
+            for row in undated_rows:
+                if row.kind != index:
+                    continue
                 if (row.total or 0) and record_business_date(row) is None:
                     issue("undated_receipt", model.__tablename__, row.id, "A receipt has no verifiable business date.")
     receipt_total = sum(row.total or 0 for row in transactions) + sum(row.total or 0 for row in orders)
