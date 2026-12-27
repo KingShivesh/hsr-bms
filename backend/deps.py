@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 import models
 from database import SessionLocal
 from hsr_config import DEFAULT_SECRET_KEY
+from closing_timing import timed_phase, timing_phase
 
 SECRET_KEY = os.getenv("SECRET_KEY", DEFAULT_SECRET_KEY)
 ALGORITHM = "HS256"
@@ -56,6 +57,7 @@ def create_token(username: str, role: str = "admin", *, auth_version: int | None
     )
 
 
+@timed_phase("authentication")
 def get_current_claims(
     credentials: HTTPAuthorizationCredentials | None = Depends(security),
 ) -> dict:
@@ -82,8 +84,12 @@ def get_current_claims(
             "auth_version": payload.get("version", 0),
             "token_digest": hashlib.sha256(credentials.credentials.encode()).hexdigest(),
         }
-        with SessionLocal() as db:
+        db = SessionLocal()
+        try:
             assert_claims_active(db, claims)
+        finally:
+            with timing_phase("auth_cleanup"):
+                db.close()
         return claims
     except JWTError:
         raise HTTPException(

@@ -119,6 +119,9 @@ jobs:
       - name: Verify Closing read reuse, strict coverage and unchanged locking
         working-directory: backend
         run: HSR_TEST_DATABASE_URL="$DATABASE_URL" python test_closing_reads.py
+      - name: Verify value-free Closing timing, isolation and unchanged SQL
+        working-directory: backend
+        run: HSR_TEST_DATABASE_URL="$DATABASE_URL" python test_closing_timing.py
       - name: Verify floor display projections and guarded transfer
         working-directory: backend
         run: HSR_TEST_DATABASE_URL="$DATABASE_URL" python test_floor_display.py

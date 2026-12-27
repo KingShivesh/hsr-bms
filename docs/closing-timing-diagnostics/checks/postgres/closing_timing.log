@@ -1,0 +1,138 @@
+/evidence/venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_advisory_wait_and_transaction_setup_are_separate_cursor_groups (__main__.ClosingTimingTests.test_advisory_wait_and_transaction_setup_are_separate_cursor_groups) ... ok
+test_concurrent_requests_do_not_mix_or_leak_profiles (__main__.ClosingTimingTests.test_concurrent_requests_do_not_mix_or_leak_profiles) ... ok
+test_connection_checkout_delay_is_measured_without_extra_calls (__main__.ClosingTimingTests.test_connection_checkout_delay_is_measured_without_extra_calls) ... ok
+test_connection_failure_is_timed_without_logging_exception_values (__main__.ClosingTimingTests.test_connection_failure_is_timed_without_logging_exception_values) ... ERROR:hsr-bms:request_id=044dacde-b5a3-438f-ab50-5e02ebed5814 method=GET path=/reports/closing-report status=500 duration_ms=22
+Traceback (most recent call last):
+  File "/source/main.py", line 103, in add_security_headers
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/evidence/venv/lib/python3.11/site-packages/starlette/middleware/base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/evidence/venv/lib/python3.11/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/evidence/venv/lib/python3.11/site-packages/starlette/middleware/cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/evidence/venv/lib/python3.11/site-packages/starlette/middleware/cors.py", line 149, in simple_response
+    await self.app(scope, receive, send)
+  File "/evidence/venv/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/evidence/venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/evidence/venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/evidence/venv/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/evidence/venv/lib/python3.11/site-packages/starlette/routing.py", line 697, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/evidence/venv/lib/python3.11/site-packages/fastapi/routing.py", line 3151, in app
+    await route.handle(scope, receive, send)
+  File "/evidence/venv/lib/python3.11/site-packages/fastapi/routing.py", line 2035, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "/evidence/venv/lib/python3.11/site-packages/fastapi/routing.py", line 3240, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "/evidence/venv/lib/python3.11/site-packages/fastapi/routing.py", line 2066, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "/evidence/venv/lib/python3.11/site-packages/fastapi/routing.py", line 1387, in handle
+    await effective_context.app(scope, receive, send)
+  File "/evidence/venv/lib/python3.11/site-packages/fastapi/routing.py", line 180, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/evidence/venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/evidence/venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/evidence/venv/lib/python3.11/site-packages/fastapi/routing.py", line 166, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/evidence/venv/lib/python3.11/site-packages/fastapi/routing.py", line 536, in app
+    solved_result = await solve_dependencies(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/evidence/venv/lib/python3.11/site-packages/fastapi/dependencies/utils.py", line 816, in solve_dependencies
+    solved_result = await solve_dependencies(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/evidence/venv/lib/python3.11/site-packages/fastapi/dependencies/utils.py", line 857, in solve_dependencies
+    solved = await run_in_threadpool(call, **solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/evidence/venv/lib/python3.11/site-packages/starlette/concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/evidence/venv/lib/python3.11/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/evidence/venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/evidence/venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/source/closing_timing.py", line 135, in measured
+    return function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/source/deps.py", line 89, in get_current_claims
+    assert_claims_active(db, claims)
+  File "/source/deps.py", line 103, in assert_claims_active
+    settings = db.query(models.Settings).populate_existing().first()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/evidence/venv/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2823, in first
+    return self.limit(1)._iter().first()  # type: ignore[return-value]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/evidence/venv/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2921, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+                                                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/evidence/venv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2555, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/evidence/venv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2432, in _execute_internal
+    conn = self._connection_for_bind(bind)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/evidence/venv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2255, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._connection_for_bind>", line 2, in _connection_for_bind
+    return target(fn, self, bind, execution_options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/evidence/venv/lib/python3.11/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/evidence/venv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 1282, in _connection_for_bind
+    conn = bind.connect()
+           ^^^^^^^^^^^^^^
+  File "/evidence/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 3279, in connect
+    return self._connection_cls(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/evidence/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 154, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/evidence/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 3303, in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/unittest/mock.py", line 1124, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/unittest/mock.py", line 1128, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/unittest/mock.py", line 1189, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/source/test_closing_timing.py", line 185, in exhausted
+    raise TimeoutError("PRIVATE_POOL_FAILURE")
+sqlalchemy.exc.TimeoutError: PRIVATE_POOL_FAILURE
+ok
+test_cursor_delays_are_attributed_to_the_query_group (__main__.ClosingTimingTests.test_cursor_delays_are_attributed_to_the_query_group) ... ok
+test_database_exception_is_counted_but_its_text_is_not_recorded (__main__.ClosingTimingTests.test_database_exception_is_counted_but_its_text_is_not_recorded) ... ok
+test_log_schema_never_contains_values_or_untrusted_headers (__main__.ClosingTimingTests.test_log_schema_never_contains_values_or_untrusted_headers) ... ok
+test_logging_failure_cannot_fail_the_report (__main__.ClosingTimingTests.test_logging_failure_cannot_fail_the_report) ... ok
+test_nested_phase_times_are_not_presented_as_additive (__main__.ClosingTimingTests.test_nested_phase_times_are_not_presented_as_additive) ... ok
+test_reinstalling_observers_does_not_duplicate_counts (__main__.ClosingTimingTests.test_reinstalling_observers_does_not_duplicate_counts) ... ok
+test_response_sql_and_read_only_behavior_are_identical (__main__.ClosingTimingTests.test_response_sql_and_read_only_behavior_are_identical) ... ok
+test_scope_is_exact_and_error_responses_still_have_one_record (__main__.ClosingTimingTests.test_scope_is_exact_and_error_responses_still_have_one_record) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.218s
+
+OK
+advisory wait: lock_cursor_ms=181.001 setup_calls=2 checked_out=0
+checkout injection: attempts=2 acquire_upper_ms=60.66
+cursor injection: calls=3 orphan_cursor_ms=53.918

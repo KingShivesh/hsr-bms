@@ -1,0 +1,17 @@
+/evidence/venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_closed_snapshot_stays_immutable (__main__.ClosingReadTests.test_closed_snapshot_stays_immutable) ... ok
+test_empty_day_retains_global_guards_without_receipt_metadata_query (__main__.ClosingReadTests.test_empty_day_retains_global_guards_without_receipt_metadata_query) ... ok
+test_empty_supplied_rows_are_not_reloaded (__main__.ClosingReadTests.test_empty_supplied_rows_are_not_reloaded) ... ok
+test_malformed_undated_and_credit_guards_still_block_close (__main__.ClosingReadTests.test_malformed_undated_and_credit_guards_still_block_close) ... ok
+test_metadata_kind_and_every_matching_scope_are_preserved (__main__.ClosingReadTests.test_metadata_kind_and_every_matching_scope_are_preserved) ... ok
+test_read_report_still_waits_for_the_venue_mutation_lock (__main__.ClosingReadTests.test_read_report_still_waits_for_the_venue_mutation_lock) ... ok
+test_report_queries_each_day_dataset_once_and_batches_metadata (__main__.ClosingReadTests.test_report_queries_each_day_dataset_once_and_batches_metadata) ... ok
+test_report_sale_and_close_share_serialized_financial_state (__main__.ClosingReadTests.test_report_sale_and_close_share_serialized_financial_state) ... ok
+test_shared_day_rows_match_standalone_reconciliation (__main__.ClosingReadTests.test_shared_day_rows_match_standalone_reconciliation) ... ok
+test_three_am_day_selection_reuses_the_correct_rows (__main__.ClosingReadTests.test_three_am_day_selection_reuses_the_correct_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.948s
+
+OK

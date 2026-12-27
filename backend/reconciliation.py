@@ -6,6 +6,7 @@ import models
 from fast_checkout import valid_details
 from money import business_date, day_rows, record_business_date
 from sqlalchemy import and_, or_
+from closing_timing import timed_phase, timing_phase
 
 
 def amount(value):
@@ -40,6 +41,7 @@ def tender_parts(transaction):
     return None
 
 
+@timed_phase("reconciliation")
 def reconcile_day(db, day=None, *, transactions=None, counter_orders=None):
     day = day or business_date()
     transactions = day_rows(db, models.Transaction, day) if transactions is None else transactions
@@ -50,10 +52,11 @@ def reconcile_day(db, day=None, *, transactions=None, counter_orders=None):
     counter = {"Cash": 0, "UPI": 0, "Card": 0}
     ids = [row.id for row in transactions]
     payments, ledger = defaultdict(list), defaultdict(list)
-    for row in db.query(models.Payment).filter(models.Payment.transaction_id.in_(ids)).all():
-        payments[row.transaction_id].append(row)
-    for row in db.query(models.CreditLedger).filter(models.CreditLedger.transaction_id.in_(ids)).all():
-        ledger[row.transaction_id].append(row)
+    with timing_phase("receipt_ledgers"):
+        for row in db.query(models.Payment).filter(models.Payment.transaction_id.in_(ids)).all():
+            payments[row.transaction_id].append(row)
+        for row in db.query(models.CreditLedger).filter(models.CreditLedger.transaction_id.in_(ids)).all():
+            ledger[row.transaction_id].append(row)
     # Only these resources participate in this day's receipt checks; global ledger checks remain below.
     receipt_filters = []
     if ids:
@@ -62,8 +65,9 @@ def reconcile_day(db, day=None, *, transactions=None, counter_orders=None):
     if orders:
         receipt_filters.append(and_(models.MutationReceipt.resource_kind == "food_order",
             models.MutationReceipt.resource_id.in_([str(row.id) for row in orders])))
-    receipts = db.query(models.MutationReceipt.resource_kind, models.MutationReceipt.resource_id,
-        models.MutationReceipt.scope).filter(or_(*receipt_filters)).all() if receipt_filters else []
+    with timing_phase("receipt_metadata"):
+        receipts = db.query(models.MutationReceipt.resource_kind, models.MutationReceipt.resource_id,
+            models.MutationReceipt.scope).filter(or_(*receipt_filters)).all() if receipt_filters else []
     strict = {(row.resource_kind, row.resource_id) for row in receipts}
     fast_receipts = {row.resource_id for row in receipts
         if row.resource_kind == "transaction" and ":/sessions/checkout/" in row.scope}
@@ -131,26 +135,30 @@ def reconcile_day(db, day=None, *, transactions=None, counter_orders=None):
 
     # Debt is venue-wide, not just today's debits. An opening balance is never guessed.
     balances = defaultdict(int)
-    for row in db.query(models.CreditLedger).order_by(models.CreditLedger.id).all():
-        if row.entry_type != "debit" or amount(row.amount) is None:
-            issue("invalid_credit_entry", "credit_ledger", row.id, "Credit ledger contains an unsupported entry.")
-        else:
-            balances[row.member_id] += row.amount
-            if row.balance_after != balances[row.member_id]:
-                issue("credit_running_balance_mismatch", "credit_ledger", row.id, "Saved running balance does not match preceding debits.")
-    members = {row.customer_id: row for row in db.query(models.Member).all()}
+    with timing_phase("global_credit"):
+        for row in db.query(models.CreditLedger).order_by(models.CreditLedger.id).all():
+            if row.entry_type != "debit" or amount(row.amount) is None:
+                issue("invalid_credit_entry", "credit_ledger", row.id, "Credit ledger contains an unsupported entry.")
+            else:
+                balances[row.member_id] += row.amount
+                if row.balance_after != balances[row.member_id]:
+                    issue("credit_running_balance_mismatch", "credit_ledger", row.id, "Saved running balance does not match preceding debits.")
+    with timing_phase("members"):
+        members = {row.customer_id: row for row in db.query(models.Member).all()}
     for member_id in set(balances) | {key for key, row in members.items() if row.current_balance}:
         member = members.get(member_id)
         if member is None or member.current_balance != balances[member_id]:
             issue("member_balance_mismatch", "member", member_id, "Member balance does not match the recorded credit ledger.")
-    for model in (models.Payment, models.CreditLedger, models.ClosedSessionFrame):
-        if db.query(model.id).outerjoin(models.Transaction, model.transaction_id == models.Transaction.id).filter(models.Transaction.id.is_(None)).first():
-            issue("orphan_ledger", model.__tablename__, None, "A ledger entry has no receipt.")
-    for model in (models.Transaction, models.FoodOnlyOrder):
-        # Corrupt/undated money cannot silently disappear from every closing.
-        for row in db.query(model).filter((model.ts.is_(None)) | (model.ts <= 0)).all():
-            if (row.total or 0) and record_business_date(row) is None:
-                issue("undated_receipt", model.__tablename__, row.id, "A receipt has no verifiable business date.")
+    with timing_phase("orphan_checks"):
+        for model in (models.Payment, models.CreditLedger, models.ClosedSessionFrame):
+            if db.query(model.id).outerjoin(models.Transaction, model.transaction_id == models.Transaction.id).filter(models.Transaction.id.is_(None)).first():
+                issue("orphan_ledger", model.__tablename__, None, "A ledger entry has no receipt.")
+    with timing_phase("undated_checks"):
+        for model in (models.Transaction, models.FoodOnlyOrder):
+            # Corrupt/undated money cannot silently disappear from every closing.
+            for row in db.query(model).filter((model.ts.is_(None)) | (model.ts <= 0)).all():
+                if (row.total or 0) and record_business_date(row) is None:
+                    issue("undated_receipt", model.__tablename__, row.id, "A receipt has no verifiable business date.")
     receipt_total = sum(row.total or 0 for row in transactions) + sum(row.total or 0 for row in orders)
     delta = receipt_total - sum(breakdown.values())
     if delta:
