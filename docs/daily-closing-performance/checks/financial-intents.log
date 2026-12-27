@@ -1,0 +1,23 @@
+
+> frontend@0.1.0 test:financial-intents
+> node --test ./scripts/test-financial-intents.mjs
+
+✔ uncertain request survives a full client recreation/reload (5.284084ms)
+✔ a confirmed order permits a new identical but distinct sale (0.655125ms)
+✔ payload changes and account changes do not share identities (0.50725ms)
+✔ conflicts and server errors retain the original intent (0.69775ms)
+✔ definitive validation rejection releases the intent (0.361042ms)
+✔ concurrent preparations collapse to the same pending intent (0.334584ms)
+✔ unavailable persistence fails before a financial POST (0.473583ms)
+✔ only financial writes get the safety contract (0.430042ms)
+✔ durable outbox key survives API success until the outbox acknowledges it (0.238875ms)
+✔ malformed durable keys cannot become a financial request (0.174333ms)
+✔ recovery uses guarded routes only and both routes require financial keys (0.124791ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 74.100625

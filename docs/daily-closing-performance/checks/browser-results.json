@@ -1,0 +1,71 @@
+[
+  {
+    "scenario": "insights-503",
+    "theme": "dark",
+    "reportVisible": true,
+    "closeEligibilityUnchanged": true,
+    "falseHealthyCopy": false,
+    "requestedWidth": 375,
+    "viewportVerified": false,
+    "excludedScreenshot": "screenshots/after-dark-375-insights-error.jpg"
+  },
+  {
+    "scenario": "insights-503",
+    "theme": "light",
+    "reportVisible": true,
+    "closeEligibilityUnchanged": true,
+    "falseHealthyCopy": false,
+    "requestedWidth": 414,
+    "viewportVerified": false,
+    "excludedScreenshot": "screenshots/after-light-414-insights-error.jpg"
+  },
+  {
+    "scenario": "insights-retry-only",
+    "reportReadsBefore": 24,
+    "reportReadsAfter": 24,
+    "insightReadDelta": 1,
+    "businessWrites": 0,
+    "recovered": true
+  },
+  {
+    "scenario": "report-503",
+    "theme": "dark",
+    "closeActionAbsent": true,
+    "requestedWidth": 375,
+    "viewportVerified": false,
+    "excludedScreenshot": "screenshots/after-dark-375-report-error.jpg"
+  },
+  {
+    "scenario": "report-503",
+    "theme": "light",
+    "closeActionAbsent": true,
+    "requestedWidth": 414,
+    "viewportVerified": false,
+    "excludedScreenshot": "screenshots/after-light-414-report-error.jpg"
+  },
+  {
+    "scenario": "missing-reconciliation",
+    "closeDisabled": true
+  },
+  {
+    "scenario": "malformed-report",
+    "closeActionAbsent": true
+  },
+  {
+    "scenario": "old-insights-after-date-change",
+    "oldTitleAbsent": true,
+    "newAlertsStillPending": true,
+    "wrongDateErrorAbsent": true
+  },
+  {
+    "scenario": "new-date-insights-accepted",
+    "currentTitleVisible": true,
+    "oldTitleAbsent": true,
+    "businessDate": "2026-12-25"
+  },
+  {
+    "scenario": "failed-refresh-retains-old-data-but-blocks-close",
+    "closeDisabled": true,
+    "reportRetryNotice": true
+  }
+]

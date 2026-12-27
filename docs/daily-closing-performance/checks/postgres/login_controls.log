@@ -1,0 +1,175 @@
+/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+INFO:hsr-bms:request_id=4b234b2e-b1f6-4f0d-9793-d28af0b8d1d0 method=POST path=/auth/login status=200 duration_ms=395
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=f0723af7-b772-4e89-b0f0-ae86cb0cbf5e method=POST path=/auth/login status=200 duration_ms=390
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=bbb124a0-1216-4f63-983f-855d87113bdb method=POST path=/auth/change status=422 duration_ms=23
+INFO:httpx:HTTP Request: POST http://testserver/auth/change "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=68d6f531-7cb1-44bd-97c9-97f646ab5737 method=POST path=/auth/change status=403 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/auth/change "HTTP/1.1 403 Forbidden"
+INFO:hsr-bms:request_id=f3e0515b-84ce-4bed-9c91-536c5c6d4d6e method=POST path=/auth/change-staff status=422 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/auth/change-staff "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=0fb71cc2-1531-4e13-97da-0d4a41596cbf method=POST path=/auth/change-staff status=403 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/auth/change-staff "HTTP/1.1 403 Forbidden"
+.INFO:hsr-bms:request_id=bc9e74a0-ee5e-440a-b3a5-6523ba222495 method=POST path=/auth/login status=200 duration_ms=387
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=8c908f9a-f6c3-4d89-9301-45a3b2268cd5 method=POST path=/auth/login status=200 duration_ms=394
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=be209646-e089-469b-8237-a3952a3b67b3 method=POST path=/auth/change-staff status=200 duration_ms=1176
+INFO:httpx:HTTP Request: POST http://testserver/auth/change-staff "HTTP/1.1 200 OK"
+.INFO:hsr-bms:request_id=eb288da8-67bd-4c2e-b32a-452244adb63c method=POST path=/auth/login status=200 duration_ms=385
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=07b448ae-1450-44a6-a051-29cae19466e0 method=POST path=/auth/login status=200 duration_ms=419
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=186d9615-0099-4cd9-9092-75c55190f758 method=POST path=/auth/change status=400 duration_ms=471
+INFO:httpx:HTTP Request: POST http://testserver/auth/change "HTTP/1.1 400 Bad Request"
+INFO:hsr-bms:request_id=56dd851f-da80-46bd-ae42-624cefc63875 method=POST path=/auth/change status=422 duration_ms=406
+INFO:httpx:HTTP Request: POST http://testserver/auth/change "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=8c12743e-074b-4b1f-bbd8-09289f5a7d86 method=POST path=/auth/change status=422 duration_ms=407
+INFO:httpx:HTTP Request: POST http://testserver/auth/change "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=8c66ec2d-8652-409c-a79e-f39392719e21 method=POST path=/auth/change status=422 duration_ms=700
+INFO:httpx:HTTP Request: POST http://testserver/auth/change "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=a35a7815-541d-4379-b08c-57e43aaa66ba method=POST path=/auth/change status=422 duration_ms=512
+INFO:httpx:HTTP Request: POST http://testserver/auth/change "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=a4168e56-57d9-469b-982b-9c05bf1a497c method=POST path=/auth/change status=422 duration_ms=461
+INFO:httpx:HTTP Request: POST http://testserver/auth/change "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=10a9f7ff-e98b-460b-abc9-1df3abb0568e method=POST path=/auth/change status=422 duration_ms=414
+INFO:httpx:HTTP Request: POST http://testserver/auth/change "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=4ab336a4-7a60-444d-a77d-3c676c3c89af method=POST path=/auth/change status=422 duration_ms=1190
+INFO:httpx:HTTP Request: POST http://testserver/auth/change "HTTP/1.1 422 Unprocessable Entity"
+.INFO:hsr-bms:request_id=d7eaf3f3-a54b-40e0-ae8e-bc8152868806 method=POST path=/auth/login status=200 duration_ms=685
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=943b55f7-a97d-4c96-a304-f1a5d93c5ff8 method=POST path=/auth/login status=200 duration_ms=1006
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=6d7e6691-b07c-4afd-ad0a-fc580e1c2420 method=POST path=/auth/change-staff status=200 duration_ms=1632
+INFO:httpx:HTTP Request: POST http://testserver/auth/change-staff "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=ca915ed1-a899-4118-9131-6ca7ccb54600 method=POST path=/auth/change-staff status=409 duration_ms=569
+INFO:httpx:HTTP Request: POST http://testserver/auth/change-staff "HTTP/1.1 409 Conflict"
+.INFO:hsr-bms:request_id=d4deec7b-76cf-4325-90ef-df1f74a01e90 method=POST path=/auth/login status=200 duration_ms=475
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=5ad42689-efe3-4ca6-a11b-ba7d1edca5f6 method=POST path=/auth/login status=200 duration_ms=505
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=9493c0d6-04af-4a4b-989b-8904562fb9dd method=POST path=/auth/change-staff status=400 duration_ms=525
+INFO:httpx:HTTP Request: POST http://testserver/auth/change-staff "HTTP/1.1 400 Bad Request"
+INFO:hsr-bms:request_id=f9bf249e-0d41-426f-a078-6885d2b7a164 method=POST path=/auth/change-staff status=400 duration_ms=775
+INFO:httpx:HTTP Request: POST http://testserver/auth/change-staff "HTTP/1.1 400 Bad Request"
+INFO:hsr-bms:request_id=d759b6ee-51f7-4de0-a8fb-1b45c1e77c6c method=POST path=/auth/change-staff status=400 duration_ms=564
+INFO:httpx:HTTP Request: POST http://testserver/auth/change-staff "HTTP/1.1 400 Bad Request"
+INFO:hsr-bms:request_id=efcbdf43-7b04-4e73-a743-02710ad281e1 method=POST path=/auth/change-staff status=400 duration_ms=528
+INFO:httpx:HTTP Request: POST http://testserver/auth/change-staff "HTTP/1.1 400 Bad Request"
+INFO:hsr-bms:request_id=4ea541d4-ea05-4721-89f2-a947855392e8 method=POST path=/auth/change-staff status=429 duration_ms=536
+INFO:httpx:HTTP Request: POST http://testserver/auth/change-staff "HTTP/1.1 429 Too Many Requests"
+INFO:hsr-bms:request_id=5bd57e56-a735-4a25-b3f6-8343845431bf method=POST path=/auth/change status=429 duration_ms=32
+INFO:httpx:HTTP Request: POST http://testserver/auth/change "HTTP/1.1 429 Too Many Requests"
+INFO:hsr-bms:request_id=fdb4d205-462c-448f-8614-a0ca4cf2f43b method=POST path=/auth/change-staff status=200 duration_ms=1668
+INFO:httpx:HTTP Request: POST http://testserver/auth/change-staff "HTTP/1.1 200 OK"
+.INFO:hsr-bms:request_id=3edef81c-4f6c-4380-895a-e6b19f140434 method=POST path=/auth/login status=200 duration_ms=578
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=6301fd1e-198b-4ebb-9458-cab6bd327efb method=POST path=/auth/login status=200 duration_ms=392
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://testserver/auth/change "HTTP/1.1 503 Service Unavailable"
+INFO:hsr-bms:request_id=0b2d7c97-8a26-4624-8074-08526fc85414 method=GET path=/auth/me status=200 duration_ms=10
+INFO:httpx:HTTP Request: GET http://testserver/auth/me "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=b41d852e-5a5d-443e-9b41-b19acb511225 method=POST path=/auth/login status=200 duration_ms=447
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://testserver/auth/change "HTTP/1.1 503 Service Unavailable"
+INFO:hsr-bms:request_id=0a380cb0-394e-4a5e-8f57-0b5c391a1f5e method=GET path=/auth/me status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/auth/me "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=f0d54a19-7bcb-42dd-a63f-876ea1d962b8 method=POST path=/auth/login status=200 duration_ms=390
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+.INFO:hsr-bms:request_id=6796a87d-73c3-4302-9299-a4917e99675b method=POST path=/auth/login status=200 duration_ms=404
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=4f3ed435-d146-4dd7-a9a5-d750ea31e290 method=POST path=/auth/login status=200 duration_ms=389
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=50b406f8-aae9-49b9-8286-6511cc7ad1e5 method=POST path=/auth/change status=422 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/auth/change "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=44c8c560-0b35-4e7d-a21e-e8d0725c4553 method=POST path=/auth/change-staff status=422 duration_ms=398
+INFO:httpx:HTTP Request: POST http://testserver/auth/change-staff "HTTP/1.1 422 Unprocessable Entity"
+.INFO:hsr-bms:request_id=72aea924-3f65-4478-92e9-547f5b8ca206 method=POST path=/auth/login status=200 duration_ms=388
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=2d924f92-c75e-4cc2-b12d-ac049a7ccfa4 method=POST path=/auth/login status=200 duration_ms=389
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=f996820a-6c9c-4750-9da0-64669fbe4958 method=GET path=/auth/logins status=200 duration_ms=10
+INFO:httpx:HTTP Request: GET http://testserver/auth/logins "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=5914131e-55ce-422c-aaad-35d763bc70a0 method=GET path=/auth/logins status=403 duration_ms=6
+INFO:httpx:HTTP Request: GET http://testserver/auth/logins "HTTP/1.1 403 Forbidden"
+INFO:hsr-bms:request_id=3f042bd2-702c-46b6-a21e-efc03a9ca8e1 method=GET path=/auth/logins status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/auth/logins "HTTP/1.1 401 Unauthorized"
+.INFO:hsr-bms:request_id=8cc453bc-5fca-4d0c-a4b0-1d71d36b1e8f method=POST path=/auth/login status=200 duration_ms=390
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=7d632f04-68e3-4b49-b53d-c0d976e28829 method=POST path=/auth/login status=200 duration_ms=387
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=030d16f1-6762-4cd7-bc10-b9627472caf6 method=POST path=/auth/login status=200 duration_ms=388
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=1698a7b5-92be-4f09-b86f-9d7cb6ddd989 method=POST path=/auth/change status=200 duration_ms=1181
+INFO:httpx:HTTP Request: POST http://testserver/auth/change "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=d38856b1-00bf-4f73-997f-97cd34bd062d method=GET path=/auth/me status=401 duration_ms=5
+INFO:httpx:HTTP Request: GET http://testserver/auth/me "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=2547ca22-bb4d-474a-a5c3-3cffdd629fa0 method=GET path=/auth/me status=401 duration_ms=5
+INFO:httpx:HTTP Request: GET http://testserver/auth/me "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=668a2363-a339-4a50-9853-c4b475a5a52b method=GET path=/auth/me status=200 duration_ms=5
+INFO:httpx:HTTP Request: GET http://testserver/auth/me "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=8bb6b046-10d1-4c9c-bf1c-13bac44831e5 method=GET path=/auth/me status=200 duration_ms=5
+INFO:httpx:HTTP Request: GET http://testserver/auth/me "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=87aede3a-84a8-4841-97a9-0137f3448cda method=POST path=/auth/login status=200 duration_ms=453
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=a9be7782-ed3f-4a8e-9589-c221f4a09540 method=POST path=/auth/login status=401 duration_ms=7
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 401 Unauthorized"
+.INFO:hsr-bms:request_id=63d9a277-3994-4ddf-8448-d7289ddbe8b4 method=POST path=/auth/login status=200 duration_ms=388
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=1173cb68-36d5-4e5f-baa5-a7dd72943444 method=POST path=/auth/login status=200 duration_ms=391
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=206cc850-225c-4c06-beb6-269a2b6a79b7 method=POST path=/auth/change-staff status=200 duration_ms=1200
+INFO:httpx:HTTP Request: POST http://testserver/auth/change-staff "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=3207d78f-e8a8-4a6b-abf4-20109f49b9ef method=POST path=/auth/change-staff status=409 duration_ms=1605
+INFO:httpx:HTTP Request: POST http://testserver/auth/change-staff "HTTP/1.1 409 Conflict"
+.INFO:hsr-bms:request_id=99944f48-6097-450c-a0b5-e05b7eaa7f3e method=POST path=/auth/login status=200 duration_ms=385
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=34cf2946-0982-48e1-a112-da978f0a9be2 method=POST path=/auth/login status=200 duration_ms=386
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=18e0dd7e-fab6-4217-8692-fc95b6d8dd06 method=POST path=/auth/change-staff status=200 duration_ms=1332
+INFO:httpx:HTTP Request: POST http://testserver/auth/change-staff "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=a3814cc4-12c1-4c9c-ab08-1e7f5379e7e0 method=GET path=/auth/me status=200 duration_ms=73
+INFO:httpx:HTTP Request: GET http://testserver/auth/me "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=cd71c72d-9bb1-4636-abe2-14cd5ca77609 method=POST path=/auth/change status=200 duration_ms=1218
+INFO:httpx:HTTP Request: POST http://testserver/auth/change "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=637c13a8-9eeb-47bd-9f67-6e8d787f3e9c method=POST path=/auth/login status=200 duration_ms=389
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=4bace72b-9f00-41d8-a9a4-e779f73f3122 method=POST path=/auth/login status=200 duration_ms=391
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=e9989baf-760c-453d-8881-09677d344500 method=POST path=/auth/login status=401 duration_ms=416
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=f285eb7f-a70f-4cca-afd7-a6d2bb4d8865 method=POST path=/auth/login status=401 duration_ms=563
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 401 Unauthorized"
+.INFO:hsr-bms:request_id=eb707901-fe36-4e34-a4e1-10dd8cc68df8 method=POST path=/auth/login status=200 duration_ms=440
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=fff17de4-4251-45be-80d2-a4fd8ce9cb9d method=POST path=/auth/login status=200 duration_ms=551
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=024161ea-4d7d-46be-8876-14357e5e728a method=POST path=/auth/change-staff status=200 duration_ms=1350
+INFO:httpx:HTTP Request: POST http://testserver/auth/change-staff "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=7beb7585-f658-4ce0-ba8a-2d2a9676ac0b method=GET path=/auth/me status=200 duration_ms=10
+INFO:httpx:HTTP Request: GET http://testserver/auth/me "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=a946c452-dd6c-4dbf-82cc-ba2cb5ddb00e method=GET path=/auth/me status=401 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/auth/me "HTTP/1.1 401 Unauthorized"
+INFO:hsr-bms:request_id=d38a48c6-d101-473e-9ccc-69af9db8cc39 method=POST path=/auth/login status=200 duration_ms=463
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+.INFO:hsr-bms:request_id=3b2c596e-448d-4f04-ae0d-220ebd3831ce method=POST path=/auth/login status=200 duration_ms=727
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=dba13908-1a66-4850-896f-a941465dbb93 method=POST path=/auth/login status=200 duration_ms=434
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=5aa7a0ea-b3bf-4013-835c-0ba1d525da5a method=POST path=/auth/login status=200 duration_ms=406
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+.INFO:hsr-bms:request_id=0c04199d-4eb1-4e93-bb8b-b5b6005763f7 method=POST path=/auth/login status=200 duration_ms=393
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=ca3a38b5-815a-4426-add3-82c7b7fb7e61 method=POST path=/auth/login status=200 duration_ms=390
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=103e9e66-f8fb-4210-a095-46028f91669b method=POST path=/auth/change-staff status=400 duration_ms=435
+INFO:httpx:HTTP Request: POST http://testserver/auth/change-staff "HTTP/1.1 400 Bad Request"
+INFO:hsr-bms:request_id=2660bf4c-aa1c-41a4-831a-ec01a6f8dcdb method=POST path=/auth/change-staff status=400 duration_ms=412
+INFO:httpx:HTTP Request: POST http://testserver/auth/change-staff "HTTP/1.1 400 Bad Request"
+.
+----------------------------------------------------------------------
+Ran 14 tests in 58.015s
+
+OK

@@ -5,6 +5,7 @@ import json
 import models
 from fast_checkout import valid_details
 from money import business_date, day_rows, record_business_date
+from sqlalchemy import and_, or_
 
 
 def amount(value):
@@ -39,10 +40,11 @@ def tender_parts(transaction):
     return None
 
 
-def reconcile_day(db, day=None):
+def reconcile_day(db, day=None, *, transactions=None, counter_orders=None):
     day = day or business_date()
-    transactions = day_rows(db, models.Transaction, day)
-    orders = [row for row in day_rows(db, models.FoodOnlyOrder, day) if not row.cancelled_at]
+    transactions = day_rows(db, models.Transaction, day) if transactions is None else transactions
+    counter_orders = day_rows(db, models.FoodOnlyOrder, day) if counter_orders is None else counter_orders
+    orders = [row for row in counter_orders if not row.cancelled_at]
     errors, warnings = [], []
     breakdown = {"Cash": 0, "UPI": 0, "Card": 0, "Credit": 0}
     counter = {"Cash": 0, "UPI": 0, "Card": 0}
@@ -52,10 +54,19 @@ def reconcile_day(db, day=None):
         payments[row.transaction_id].append(row)
     for row in db.query(models.CreditLedger).filter(models.CreditLedger.transaction_id.in_(ids)).all():
         ledger[row.transaction_id].append(row)
-    strict = {(row.resource_kind, row.resource_id) for row in db.query(models.MutationReceipt).filter(
-        models.MutationReceipt.resource_kind.in_(["transaction", "food_order"])).all()}
-    fast_receipts = {row.resource_id for row in db.query(models.MutationReceipt).filter(
-        models.MutationReceipt.resource_kind == "transaction").all() if ":/sessions/checkout/" in row.scope}
+    # Only these resources participate in this day's receipt checks; global ledger checks remain below.
+    receipt_filters = []
+    if ids:
+        receipt_filters.append(and_(models.MutationReceipt.resource_kind == "transaction",
+            models.MutationReceipt.resource_id.in_([str(value) for value in ids])))
+    if orders:
+        receipt_filters.append(and_(models.MutationReceipt.resource_kind == "food_order",
+            models.MutationReceipt.resource_id.in_([str(row.id) for row in orders])))
+    receipts = db.query(models.MutationReceipt.resource_kind, models.MutationReceipt.resource_id,
+        models.MutationReceipt.scope).filter(or_(*receipt_filters)).all() if receipt_filters else []
+    strict = {(row.resource_kind, row.resource_id) for row in receipts}
+    fast_receipts = {row.resource_id for row in receipts
+        if row.resource_kind == "transaction" and ":/sessions/checkout/" in row.scope}
 
     def issue(code, kind, resource_id, message, *, warning=False):
         (warnings if warning else errors).append({"code": code, "resource": kind, "id": resource_id, "message": message})

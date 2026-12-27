@@ -1,0 +1,263 @@
+/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_all_table_tiers_ceil_partial_minutes_and_apply_minimum (__main__.MoneyIntegrityTests.test_all_table_tiers_ceil_partial_minutes_and_apply_minimum) ... INFO:hsr-bms:request_id=8edc2318-4a57-4ac6-b9b2-bda0cfbe4e71 method=POST path=/sessions/start status=200 duration_ms=60
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=bd1b758e-55ca-4206-926a-2eaa8df0f09f method=GET path=/sessions/quote/t1 status=200 duration_ms=21
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=cf2a5917-da62-4228-b838-1a4be35eaaa4 method=POST path=/sessions/stop/t1 status=200 duration_ms=36
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=f436c938-c58b-47f0-bc07-2eeec6c6015e method=POST path=/sessions/start status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=097fb78c-32b2-458e-b8c3-bd447e4ca8ce method=GET path=/sessions/quote/t3 status=200 duration_ms=12
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t3 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=58047b8b-30ef-42da-94fb-4c5bdbca9182 method=POST path=/sessions/stop/t3 status=200 duration_ms=24
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t3 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=c8cc43c6-08b2-41e5-aa41-f631d4db1343 method=POST path=/sessions/start status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=97d66399-399a-483c-9055-86f97fa8a409 method=GET path=/sessions/quote/t5 status=200 duration_ms=12
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t5 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=491d0e70-c893-43b5-96b4-cec455d04792 method=POST path=/sessions/stop/t5 status=200 duration_ms=23
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t5 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=be8b8d06-b89b-4f84-ab76-1cca507c3472 method=POST path=/sessions/start status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=c8d9da0c-6e03-4a9a-b64d-5ea237ef292d method=GET path=/sessions/quote/t1 status=200 duration_ms=12
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=0c031c77-daf1-4085-9fde-43b119ac9cde method=GET path=/sessions/quote/t1 status=200 duration_ms=13
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t1 "HTTP/1.1 200 OK"
+ok
+test_close_and_sale_share_one_serialized_snapshot (__main__.MoneyIntegrityTests.test_close_and_sale_share_one_serialized_snapshot) ... INFO:hsr-bms:request_id=14ca467f-4a56-4c31-acdc-7772cfcff1cc method=POST path=/food/order status=200 duration_ms=22
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=f59fcd51-6cb5-4666-b0cc-d7af675ade5f method=POST path=/reports/day-close status=200 duration_ms=57
+INFO:httpx:HTTP Request: POST http://testserver/reports/day-close "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=22162469-5455-4eaa-ab39-0e3c06e1e94e method=GET path=/reports/closing-report status=200 duration_ms=10
+INFO:httpx:HTTP Request: GET http://testserver/reports/closing-report "HTTP/1.1 200 OK"
+ok
+test_close_is_immutable_and_blocks_new_money_and_historical_cancel (__main__.MoneyIntegrityTests.test_close_is_immutable_and_blocks_new_money_and_historical_cancel) ... INFO:hsr-bms:request_id=cb6d8717-aef0-46a1-a679-ec49607a982b method=POST path=/food/order status=200 duration_ms=13
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=cc41d9ea-8a18-4491-9875-3193040bf66c method=GET path=/reports/closing-report status=200 duration_ms=21
+INFO:httpx:HTTP Request: GET http://testserver/reports/closing-report "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=b89c7457-1e74-4055-bf81-93839af8ab50 method=POST path=/reports/day-close status=200 duration_ms=26
+INFO:httpx:HTTP Request: POST http://testserver/reports/day-close "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=d03911df-6127-494c-bae5-10b68576abe5 method=POST path=/food/order status=409 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 409 Conflict"
+INFO:hsr-bms:request_id=db610bae-9fda-43b6-ab6d-ca8b5227afc2 method=POST path=/food/order status=200 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=f82e31ae-b11f-4bff-b9b2-d5bb222e4801 method=POST path=/sessions/start status=409 duration_ms=9
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 409 Conflict"
+INFO:hsr-bms:request_id=28daabdb-f6b1-46fd-a894-8bea68f50d6a method=POST path=/reports/day-close status=409 duration_ms=9
+INFO:httpx:HTTP Request: POST http://testserver/reports/day-close "HTTP/1.1 409 Conflict"
+INFO:hsr-bms:request_id=625fab3c-bc05-45ba-9ad0-6c9e8e20cb5a method=DELETE path=/food/orders/5 status=409 duration_ms=12
+INFO:httpx:HTTP Request: DELETE http://testserver/food/orders/5 "HTTP/1.1 409 Conflict"
+INFO:hsr-bms:request_id=d2c5f93d-2d41-469b-a459-e66774f6a70c method=GET path=/reports/closing-report status=200 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/reports/closing-report?day=26/12/2026 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=6df4954a-1e05-49d2-ad30-795a2350efff method=GET path=/reports/reconciliation status=200 duration_ms=18
+INFO:httpx:HTTP Request: GET http://testserver/reports/reconciliation?day=26/12/2026 "HTTP/1.1 200 OK"
+ok
+test_close_viewed_previous_day_after_boundary_and_reject_future (__main__.MoneyIntegrityTests.test_close_viewed_previous_day_after_boundary_and_reject_future) ... INFO:hsr-bms:request_id=dfd6938d-de67-4d12-b2b6-ba42c09c7752 method=POST path=/reports/day-close status=200 duration_ms=24
+INFO:httpx:HTTP Request: POST http://testserver/reports/day-close "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=35cafb33-8595-4f82-8b18-023fecc4b186 method=POST path=/reports/day-close status=422 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/reports/day-close "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=ef35c3f6-1220-41b7-b829-ee52533a152e method=POST path=/food/order status=200 duration_ms=15
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+ok
+test_commit_failure_rolls_back_order_and_durable_intent (__main__.MoneyIntegrityTests.test_commit_failure_rolls_back_order_and_durable_intent) ... ERROR:hsr-bms:request_id=418cab07-b8ab-423a-89ef-f4f23be50626 method=POST path=/food/order status=500 duration_ms=12
+Traceback (most recent call last):
+  File "/private/tmp/hsr-stage1a/backend/main.py", line 102, in add_security_headers
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/middleware/base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/middleware/cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/middleware/cors.py", line 149, in simple_response
+    await self.app(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/routing.py", line 697, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 3151, in app
+    await route.handle(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 2035, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 3240, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 2066, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 1387, in handle
+    await effective_context.app(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 180, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 166, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 770, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 391, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/telemetry/_api.py", line 251, in _run_sync_endpoint
+    return function(**arguments)
+  File "/private/tmp/hsr-stage1a/backend/routers/food.py", line 115, in place_food_order
+    db.commit()
+    ~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1228, in _execute_mock_call
+    raise effect
+RuntimeError: QA forced commit failure
+INFO:hsr-bms:request_id=418cab07-b8ab-423a-89ef-f4f23be50626 method=POST path=/food/order status=500 duration_ms=19
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 500 Internal Server Error"
+INFO:hsr-bms:request_id=ab9de24f-adc3-4dd5-8462-f9bb6cfff9d5 method=POST path=/food/order status=200 duration_ms=15
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+ok
+test_concurrent_same_intent_only_commits_once (__main__.MoneyIntegrityTests.test_concurrent_same_intent_only_commits_once) ... INFO:hsr-bms:request_id=056c498a-4b05-443f-aaaf-501a722cee94 method=POST path=/food/order status=200 duration_ms=94
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=c31e4dae-3e3c-4bb2-9fd4-0ddd4c4b38f6 method=POST path=/food/order status=200 duration_ms=40
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=63fd7ce3-583e-4dce-b520-c1701bb0a0e6 method=POST path=/food/order status=200 duration_ms=101
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=058710af-2ae3-405f-9cb6-29c369481f31 method=POST path=/food/order status=200 duration_ms=47
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=56542bee-3035-4d42-a5f8-e4c575582e9a method=POST path=/food/order status=200 duration_ms=108
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+ok
+test_counter_duplicate_intent_is_one_order (__main__.MoneyIntegrityTests.test_counter_duplicate_intent_is_one_order) ... INFO:hsr-bms:request_id=5317524a-c59b-45eb-9de2-14f51572e635 method=POST path=/food/order status=200 duration_ms=17
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=1d4ff560-3ad0-41a9-a642-bd82ae295858 method=POST path=/food/order status=200 duration_ms=9
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=3ecd696d-06da-4536-8cf8-c46ab6160407 method=POST path=/food/order status=200 duration_ms=9
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=ec4bd6d4-8a6b-4e16-8c0d-48b5c9447e8f method=POST path=/food/order status=200 duration_ms=9
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=a9818f1b-e5d1-4d1f-9c2c-240be7335f31 method=POST path=/food/order status=200 duration_ms=11
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+ok
+test_credit_running_balance_and_member_balance_are_checked (__main__.MoneyIntegrityTests.test_credit_running_balance_and_member_balance_are_checked) ... ok
+test_dashboard_summary_analytics_and_closing_share_business_day (__main__.MoneyIntegrityTests.test_dashboard_summary_analytics_and_closing_share_business_day) ... INFO:hsr-bms:request_id=f65dba90-9520-4c15-8fb2-09e08fd2ef5a method=GET path=/reports/closing-report status=200 duration_ms=49
+INFO:httpx:HTTP Request: GET http://testserver/reports/closing-report "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=3382799f-0e74-443f-bd25-63d8ac893cf9 method=GET path=/reports/summary status=200 duration_ms=49
+INFO:httpx:HTTP Request: GET http://testserver/reports/summary "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=3a734ed0-32a9-4c83-b7e2-89a7a3971e41 method=GET path=/reports/analytics status=200 duration_ms=13
+INFO:httpx:HTTP Request: GET http://testserver/reports/analytics "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=b22e2b72-480a-466e-b47a-3a71888c2bf9 method=GET path=/reports/top-customers status=200 duration_ms=14
+INFO:httpx:HTTP Request: GET http://testserver/reports/top-customers?period=month "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=1fdf6905-f021-4ce4-bcec-30adde3f475b method=GET path=/reports/top-customers status=200 duration_ms=10
+INFO:httpx:HTTP Request: GET http://testserver/reports/top-customers?period=week "HTTP/1.1 200 OK"
+ok
+test_epoch_and_legacy_receipts_use_same_half_open_window (__main__.MoneyIntegrityTests.test_epoch_and_legacy_receipts_use_same_half_open_window) ... ok
+test_foreign_keys_and_unique_payment_are_enforced (__main__.MoneyIntegrityTests.test_foreign_keys_and_unique_payment_are_enforced) ... ok
+test_fresh_checkout_requires_matching_payment_and_blocks_close (__main__.MoneyIntegrityTests.test_fresh_checkout_requires_matching_payment_and_blocks_close) ... INFO:hsr-bms:request_id=c978092c-91ab-4608-b30a-0dc00f1c401f method=POST path=/sessions/start status=200 duration_ms=21
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=07f99337-7725-4dac-84b0-76e35fcf72c4 method=POST path=/sessions/stop/t1 status=200 duration_ms=31
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=6d881b00-0da9-4e46-9f48-85557773b500 method=GET path=/reports/reconciliation status=200 duration_ms=35
+INFO:httpx:HTTP Request: GET http://testserver/reports/reconciliation "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=2cea0149-0bf9-4ddc-ba66-a2783b6f3999 method=GET path=/reports/reconciliation status=200 duration_ms=35
+INFO:httpx:HTTP Request: GET http://testserver/reports/reconciliation "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=a1332ec7-6832-4c57-9b15-1881bcc5f9e3 method=POST path=/reports/day-close status=409 duration_ms=43
+INFO:httpx:HTTP Request: POST http://testserver/reports/day-close "HTTP/1.1 409 Conflict"
+ok
+test_historical_split_reconciles_but_bad_split_never_defaults_to_cash (__main__.MoneyIntegrityTests.test_historical_split_reconciles_but_bad_split_never_defaults_to_cash) ... ok
+test_incomplete_receipt_is_visible_as_a_blocker_not_a_server_error (__main__.MoneyIntegrityTests.test_incomplete_receipt_is_visible_as_a_blocker_not_a_server_error) ... INFO:hsr-bms:request_id=d571bd8b-fe75-4bf0-bd3e-9ee002f29b33 method=GET path=/reports/closing-report status=200 duration_ms=41
+INFO:httpx:HTTP Request: GET http://testserver/reports/closing-report "HTTP/1.1 200 OK"
+ok
+test_legacy_payment_gap_needs_explicit_review_never_fabricates_ledger (__main__.MoneyIntegrityTests.test_legacy_payment_gap_needs_explicit_review_never_fabricates_ledger) ... INFO:hsr-bms:request_id=6e488b96-ad72-43a9-a6ab-6a715fa9313e method=GET path=/reports/closing-report status=200 duration_ms=42
+INFO:httpx:HTTP Request: GET http://testserver/reports/closing-report "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=590b0f24-d12b-4d40-9e8f-3dbd4056fa43 method=POST path=/reports/day-close status=409 duration_ms=49
+INFO:httpx:HTTP Request: POST http://testserver/reports/day-close "HTTP/1.1 409 Conflict"
+INFO:hsr-bms:request_id=f58f235a-e8a6-475d-8de7-4dfcf4e095fb method=POST path=/reports/day-close status=200 duration_ms=91
+INFO:httpx:HTTP Request: POST http://testserver/reports/day-close "HTTP/1.1 200 OK"
+ok
+test_missing_request_key_fails_closed_without_an_order (__main__.MoneyIntegrityTests.test_missing_request_key_fails_closed_without_an_order) ... INFO:hsr-bms:request_id=752705e3-14e5-41f9-a0e6-0e0f3bea2764 method=POST path=/food/order status=428 duration_ms=43
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 428 Precondition Required"
+ok
+test_pause_retry_keeps_the_requested_state (__main__.MoneyIntegrityTests.test_pause_retry_keeps_the_requested_state) ... INFO:hsr-bms:request_id=48a83a59-53ae-4d6c-80ff-52759a6fc7c0 method=POST path=/sessions/start status=200 duration_ms=31
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=93edfb29-7949-4200-ba74-f24442fd11ec method=POST path=/sessions/pause/t1 status=200 duration_ms=29
+INFO:httpx:HTTP Request: POST http://testserver/sessions/pause/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=ae1e6652-6ae8-4d55-b0ca-241a273f97c5 method=POST path=/sessions/pause/t1 status=200 duration_ms=13
+INFO:httpx:HTTP Request: POST http://testserver/sessions/pause/t1 "HTTP/1.1 200 OK"
+ok
+test_reset_cannot_erase_new_audited_receipts (__main__.MoneyIntegrityTests.test_reset_cannot_erase_new_audited_receipts) ... INFO:hsr-bms:request_id=c8d98503-cd1b-4f9a-a4ae-a83936ead491 method=POST path=/sessions/start status=200 duration_ms=42
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=0a3a3da8-6557-4d40-9ca5-921a6bdc97ac method=POST path=/sessions/stop/t1 status=200 duration_ms=54
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=15d4cb5c-388e-46bf-b95e-406ad19a5a57 method=POST path=/settings/reset-daily status=409 duration_ms=27
+INFO:httpx:HTTP Request: POST http://testserver/settings/reset-daily "HTTP/1.1 409 Conflict"
+INFO:hsr-bms:request_id=cba70f5c-9772-4e59-b934-d1ff19308ed1 method=POST path=/settings/clear-all status=409 duration_ms=31
+INFO:httpx:HTTP Request: POST http://testserver/settings/clear-all "HTTP/1.1 409 Conflict"
+ok
+test_same_key_changed_payload_is_rejected (__main__.MoneyIntegrityTests.test_same_key_changed_payload_is_rejected) ... INFO:hsr-bms:request_id=074ff8df-6474-4d96-a785-9dfba6eed7ca method=POST path=/food/order status=200 duration_ms=39
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=a0e27c8d-e2ea-4f0c-991c-85961676d136 method=POST path=/food/order status=409 duration_ms=23
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 409 Conflict"
+ok
+test_staff_cannot_access_reconciliation_or_close (__main__.MoneyIntegrityTests.test_staff_cannot_access_reconciliation_or_close) ... INFO:hsr-bms:request_id=7a760489-0235-40cc-8765-4e9182a9f5da method=GET path=/reports/reconciliation status=403 duration_ms=22
+INFO:httpx:HTTP Request: GET http://testserver/reports/reconciliation "HTTP/1.1 403 Forbidden"
+INFO:hsr-bms:request_id=3c7728cf-bb17-4e8a-be24-862707206503 method=POST path=/reports/day-close status=403 duration_ms=22
+INFO:httpx:HTTP Request: POST http://testserver/reports/day-close "HTTP/1.1 403 Forbidden"
+ok
+test_table_cart_is_atomic_on_invalid_second_item (__main__.MoneyIntegrityTests.test_table_cart_is_atomic_on_invalid_second_item) ... INFO:hsr-bms:request_id=8712f57e-dd3b-43f2-9bf5-382352c8394f method=POST path=/sessions/start status=200 duration_ms=60
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=1bdab0cb-00c2-49c6-b260-173d7f9db93d method=POST path=/sessions/t1/food-order status=404 duration_ms=53
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/food-order "HTTP/1.1 404 Not Found"
+ok
+test_table_cart_replay_does_not_add_lines_twice (__main__.MoneyIntegrityTests.test_table_cart_replay_does_not_add_lines_twice) ... INFO:hsr-bms:request_id=3e6c837d-fd2f-43f2-8478-b41c56382908 method=POST path=/sessions/start status=200 duration_ms=64
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=c65e5595-93a8-4562-9d04-bbb84fbe8cc3 method=POST path=/sessions/t1/food-order status=200 duration_ms=76
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/food-order "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=41a6a92c-3100-431e-8e20-6caba84761c1 method=POST path=/sessions/t1/food-order status=200 duration_ms=32
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/food-order "HTTP/1.1 200 OK"
+ok
+test_three_am_exact_boundary_month_year_and_utc (__main__.MoneyIntegrityTests.test_three_am_exact_boundary_month_year_and_utc) ... ok
+test_two_am_closing_uses_previous_business_date (__main__.MoneyIntegrityTests.test_two_am_closing_uses_previous_business_date) ... INFO:hsr-bms:request_id=312d390a-841a-4832-81f4-e6aa0206f6b0 method=GET path=/reports/closing-report status=200 duration_ms=109
+INFO:httpx:HTTP Request: GET http://testserver/reports/closing-report "HTTP/1.1 200 OK"
+ok
+test_unknown_payment_is_not_silently_cash (__main__.MoneyIntegrityTests.test_unknown_payment_is_not_silently_cash) ... INFO:hsr-bms:request_id=f23be1f6-f695-4118-ae0b-049b9e0a6ccd method=POST path=/food/order status=422 duration_ms=18
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 422 Unprocessable Entity"
+ok
+test_whole_rupee_half_even_policy_and_tax_are_explicit (__main__.MoneyIntegrityTests.test_whole_rupee_half_even_policy_and_tax_are_explicit) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 5.243s
+
+OK

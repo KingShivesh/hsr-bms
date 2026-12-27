@@ -1,0 +1,21 @@
+
+> frontend@0.1.0 test:read-recovery
+> node --test ./scripts/test-page-recovery.mjs ./scripts/test-read-failure.mjs
+
+✔ recognizes browser and CSS chunk-load failures (0.904416ms)
+✔ does not misclassify ordinary rendering errors or auth errors (0.131708ms)
+✔ recovery reloads once without modifying storage, URLs or sending mutations (0.113958ms)
+✔ boundary offers a real reload for rejected lazy modules and ordinary crashes (4.677583ms)
+✔ Floor retains its snapshot independently of read errors (4.011375ms)
+✔ failed-read protection survives retry until a successful response (1.304333ms)
+✔ booking failure is not a confirmed empty list or current availability (1.396125ms)
+✔ read-only cards cannot start, order, pause, checkout or keyboard-open (0.743417ms)
+✔ stale-floor checkout blocks new payments but preserves uncertain replay and receipt exit (0.491708ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 67.203292

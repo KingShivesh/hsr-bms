@@ -1,0 +1,53 @@
+{
+  "scope": "Local deterministic API delays, NOT production improvement; candidate viewport was desktop-sized rather than requested 414px. Automation wall-clock upper bounds. Timing result remains valid for display-gate behavior, not mobile performance.",
+  "samples": [
+    {
+      "scenario": "report100ms-insights3000ms",
+      "stage": "before",
+      "sample": 1,
+      "contentVisibleUpperBoundMs": 3234,
+      "alertsStillLoading": false,
+      "pageError": false
+    },
+    {
+      "scenario": "report100ms-insights3000ms",
+      "stage": "before",
+      "sample": 2,
+      "contentVisibleUpperBoundMs": 3125,
+      "alertsStillLoading": false,
+      "pageError": false
+    },
+    {
+      "scenario": "report100ms-insights3000ms",
+      "stage": "before",
+      "sample": 3,
+      "contentVisibleUpperBoundMs": 3141,
+      "alertsStillLoading": false,
+      "pageError": false
+    },
+    {
+      "scenario": "report100ms-insights3000ms",
+      "stage": "after",
+      "sample": 1,
+      "contentVisibleUpperBoundMs": 301,
+      "alertsStillLoading": true,
+      "pageError": false
+    },
+    {
+      "scenario": "report100ms-insights3000ms",
+      "stage": "after",
+      "sample": 2,
+      "contentVisibleUpperBoundMs": 290,
+      "alertsStillLoading": true,
+      "pageError": false
+    },
+    {
+      "scenario": "report100ms-insights3000ms",
+      "stage": "after",
+      "sample": 3,
+      "contentVisibleUpperBoundMs": 285,
+      "alertsStillLoading": true,
+      "pageError": false
+    }
+  ]
+}

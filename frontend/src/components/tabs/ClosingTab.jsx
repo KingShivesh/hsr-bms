@@ -1,6 +1,6 @@
 import { formatCurrency as polishCurrency } from "../../utils/format.js";
 import { Checkbox, Icon as HsrIcon, Input as HsrInput, Textarea as HsrTextarea, Table as HsrTable } from "../ui/index.js";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { closeDay, getClosingInsights, getClosingReport } from "../../api/index.js";
 import { useToast } from "../toastContext.js";
 import { useConfirm } from "../confirmContext.js";
@@ -73,47 +73,85 @@ export default function ClosingTab() {
   const [closingBusy, setClosingBusy] = useState(false);
   const [loadError, setLoadError] = useState("");
   const [insightsError, setInsightsError] = useState("");
+  const [insightsLoading, setInsightsLoading] = useState(true);
   const [selectedDate, setSelectedDate] = useState("");
   const reportDate = useRef("");
+  const loadedReportDate = useRef("");
+  const reportGeneration = useRef(0);
+  const insightsGeneration = useRef(0);
   const [legacyReviewed, setLegacyReviewed] = useState(false);
 
-  async function fetchClosing() {
+  const acceptInsights = useCallback((result, date, reportId, insightsId) => {
+    if (reportGeneration.current !== reportId || insightsGeneration.current !== insightsId) return;
+    if (!result.failed && result.data?.date === date && Array.isArray(result.data?.insights)) {
+      setInsights(result.data);
+      setInsightsError("");
+    } else {
+      setInsights(null);
+      setInsightsError(!result.failed && result.data?.date && result.data.date !== date
+        ? "Insights are available for the current business day only." : "Closing insights could not load.");
+    }
+    setInsightsLoading(false);
+  }, []);
+
+  async function retryInsights() {
+    if (loading || loadError || !loadedReportDate.current) return;
+    const reportId = reportGeneration.current;
+    const insightsId = ++insightsGeneration.current;
+    const date = loadedReportDate.current;
+    setInsightsLoading(true);
+    setInsightsError("");
+    setInsights(null);
+    const result = await getClosingInsights().then(res => ({ data: res.data }), () => ({ failed: true }));
+    acceptInsights(result, date, reportId, insightsId);
+  }
+
+  const fetchClosing = useCallback(async () => {
+    const reportId = ++reportGeneration.current;
+    const insightsId = ++insightsGeneration.current;
+    const date = reportDate.current;
     setLoading(true);
     setLoadError("");
     setInsightsError("");
+    setInsights(null);
+    setInsightsLoading(true);
+    // Start both reads together, but the optional alerts must not gate a valid report.
+    const insightsResult = getClosingInsights().then(res => ({ data: res.data }), () => ({ failed: true }));
     try {
-      const [reportResult, insightsResult] = await Promise.allSettled([
-        getClosingReport(reportDate.current),
-        getClosingInsights(),
-      ]);
-      if (reportResult.status === "rejected") throw reportResult.reason;
-      const reportRes = reportResult.value;
-      if (!reportRes.data || typeof reportRes.data !== "object" || Array.isArray(reportRes.data)) throw new Error("Invalid closing report");
+      const reportRes = await getClosingReport(date);
+      if (reportGeneration.current !== reportId) return;
+      if (!reportRes.data || typeof reportRes.data !== "object" || Array.isArray(reportRes.data)
+        || typeof reportRes.data.date !== "string" || !/^\d{2}\/\d{2}\/\d{4}$/.test(reportRes.data.date)) throw new Error("Invalid closing report");
       setData(reportRes.data);
+      loadedReportDate.current = reportRes.data.date;
       setSelectedDate(reportRes.data.date.split("/").reverse().join("-"));
       setLegacyReviewed(false);
-      if (insightsResult.status === "fulfilled" && insightsResult.value.data?.date === reportRes.data.date && Array.isArray(insightsResult.value.data?.insights)) {
-        setInsights(insightsResult.value.data);
-      } else {
-        setInsights(null);
-        setInsightsError(reportDate.current ? "Insights are available for the current business day only." : "Closing insights could not load.");
-      }
+      void insightsResult.then(result => acceptInsights(result, reportRes.data.date, reportId, insightsId));
       const closeRecord = reportRes.data.day_close || {};
       setClosedDay(!!closeRecord.closed);
       setOpeningFloat(closeRecord.opened_float != null ? String(closeRecord.opened_float) : "");
       setCountedCash(closeRecord.counted_cash != null ? String(closeRecord.counted_cash) : "");
       setClosingNotes(closeRecord.notes || "");
     } catch (e) {
+      if (reportGeneration.current !== reportId) return;
       console.error(e);
       setLoadError(e.userMessage || "Daily Closing could not load.");
+      setInsightsError("Reload the closing report to check alerts.");
+      setInsightsLoading(false);
     } finally {
-      setLoading(false);
+      if (reportGeneration.current === reportId) setLoading(false);
     }
-  }
+  }, [acceptInsights]);
 
   useEffect(() => {
+    const reportRequests = reportGeneration;
+    const insightsRequests = insightsGeneration;
     fetchClosing();
-  }, []);
+    return () => {
+      reportRequests.current++;
+      insightsRequests.current++;
+    };
+  }, [fetchClosing]);
 
   async function markDayClosed() {
     if (!data?.can_close_day || loadError || reportIncomplete || (data.reconciliation?.legacy_review_required && !legacyReviewed)) {
@@ -470,9 +508,10 @@ export default function ClosingTab() {
 
       <div className="history-section">
         <div className="section-heading">Closing alerts</div>
-        {insightsError && <RetryNotice message={insightsError} onRetry={fetchClosing} />}
-        {!insightsError && !insightRows.length && <div className="closing-empty-line">No critical closing alerts today.</div>}
-        {insightRows.map((insight, index) => (
+        {insightsLoading && <div className="closing-empty-line" role="status" aria-label="Loading closing alerts">Checking closing alerts...</div>}
+        {!insightsLoading && insightsError && <RetryNotice message={insightsError} onRetry={loadError ? fetchClosing : retryInsights} />}
+        {!insightsLoading && !insightsError && !insightRows.length && <div className="closing-empty-line">No critical closing alerts today.</div>}
+        {!insightsLoading && !insightsError && insightRows.map((insight, index) => (
           <div className={`closing-insight ${insight.type || "info"}`} key={`${insight.title}-${index}`}>
             <strong>{insight.title}</strong>
             <span>{insight.detail}</span>

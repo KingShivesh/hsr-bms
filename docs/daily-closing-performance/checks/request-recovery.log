@@ -1,0 +1,28 @@
+
+> frontend@0.1.0 test:request-recovery
+> node --test ./scripts/test-request-recovery.mjs
+
+✔ read timeouts share a 30s deadline, not three fresh timeouts (3.649ms)
+✔ readiness has a bounded 75s wake budget (1.735083ms)
+✔ fast 503 reads retry twice then fail, and healthy retry returns data (1.369833ms)
+✔ post is never replayed (0.391041ms)
+✔ put is never replayed (0.937166ms)
+✔ patch is never replayed (0.291167ms)
+✔ delete is never replayed (0.22725ms)
+✔ 400 is not retried (0.270291ms)
+✔ 401 is not retried (0.261167ms)
+✔ 403 is not retried (0.298292ms)
+✔ 404 is not retried (0.205959ms)
+✔ 409 is not retried (0.204458ms)
+✔ 422 is not retried (0.187375ms)
+✔ 429 is not retried (0.190458ms)
+✔ cancellation and explicit noRetry never retry (0.584208ms)
+✔ abort while backing off cancels without another request (11.742375ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 179.237
