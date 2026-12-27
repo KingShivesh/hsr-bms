@@ -392,7 +392,8 @@ def closing_report(db: Session = Depends(get_mutation_db), day: str = ""):
         return snapshot
     # EOD must not silently omit a malformed financial row through report filters.
     txns = day_rows(db, models.Transaction, today)
-    reconciliation = reconcile_day(db, today)
+    counter_orders = day_rows(db, models.FoodOnlyOrder, today)
+    reconciliation = reconcile_day(db, today, transactions=txns, counter_orders=counter_orders)
 
     total_revenue  = sum(t.total or 0 for t in txns)
     play_revenue   = sum(t.play_charge or 0 for t in txns)
@@ -400,7 +401,7 @@ def closing_report(db: Session = Depends(get_mutation_db), day: str = ""):
     total_sessions = len(txns)
     avg_duration   = round(sum(t.duration or 0 for t in txns) / total_sessions) if total_sessions else 0
     payment_breakdown = reconciliation["payment_breakdown"]
-    food_only_orders = [row for row in day_rows(db, models.FoodOnlyOrder, today) if not row.cancelled_at]
+    food_only_orders = [row for row in counter_orders if not row.cancelled_at]
     food_only_revenue = sum(o.total or 0 for o in food_only_orders)
     food_only_payment_breakdown = reconciliation["counter_payment_breakdown"]
     corrections_today = sorted([row for row in day_rows(db, models.AuditLog, today)

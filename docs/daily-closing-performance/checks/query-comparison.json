@@ -1,0 +1,33 @@
+{
+  "method": "Identical synthetic records and frozen clock; full unmodified JSON response comparison",
+  "rows": [
+    {
+      "fixture": "empty-business-day",
+      "path": "/reports/closing-report",
+      "beforeSelects": 20,
+      "afterSelects": 16,
+      "fullResponseEqual": true
+    },
+    {
+      "fixture": "empty-business-day",
+      "path": "/reports/closing-insights",
+      "beforeSelects": 6,
+      "afterSelects": 6,
+      "fullResponseEqual": true
+    },
+    {
+      "fixture": "26-synthetic-cash-receipts",
+      "path": "/reports/closing-report",
+      "beforeSelects": 21,
+      "afterSelects": 18,
+      "fullResponseEqual": true
+    },
+    {
+      "fixture": "26-synthetic-cash-receipts",
+      "path": "/reports/closing-insights",
+      "beforeSelects": 6,
+      "afterSelects": 6,
+      "fullResponseEqual": true
+    }
+  ]
+}

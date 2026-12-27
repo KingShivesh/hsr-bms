@@ -1,0 +1,227 @@
+/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+Settings seeded!
+HSR menu items seeded!
+Default rates: T1/T2 Wiraka ₹320/hr, T3/T4 English ₹270/hr, T5 Pool ₹170/hr.
+Cigarettes: admin enters manual price at order time.
+Seed complete.
+SOAK_TEST_DATABASE=postgres
+INFO:hsr-bms:request_id=1f4e071e-5948-4f97-8c62-eb97363343b0 method=POST path=/auth/login status=200 duration_ms=396
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=6bdd5b9e-3bca-4c2f-b8a5-98438f447a6f method=POST path=/members status=307 duration_ms=2
+INFO:httpx:HTTP Request: POST http://testserver/members "HTTP/1.1 307 Temporary Redirect"
+INFO:hsr-bms:request_id=6f53163f-e44b-4cf2-b54e-e3dc55b8e5f8 method=POST path=/members/ status=200 duration_ms=21
+INFO:httpx:HTTP Request: POST http://testserver/members/ "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=99f79a28-5f3a-4492-a182-34745858effd method=POST path=/members status=307 duration_ms=0
+INFO:httpx:HTTP Request: POST http://testserver/members "HTTP/1.1 307 Temporary Redirect"
+INFO:hsr-bms:request_id=8085bbdf-f5d1-4781-8570-f2974cafee51 method=POST path=/members/ status=200 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/members/ "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=6d1296ca-5970-4723-ab21-cef18de8930a method=POST path=/members status=307 duration_ms=0
+INFO:httpx:HTTP Request: POST http://testserver/members "HTTP/1.1 307 Temporary Redirect"
+INFO:hsr-bms:request_id=d2cafab9-8efa-4033-8c3d-e8a4efff817c method=POST path=/members/ status=200 duration_ms=9
+INFO:httpx:HTTP Request: POST http://testserver/members/ "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=aad6378b-8e8f-4291-b623-92c3d8d5eaee method=POST path=/members status=307 duration_ms=0
+INFO:httpx:HTTP Request: POST http://testserver/members "HTTP/1.1 307 Temporary Redirect"
+INFO:hsr-bms:request_id=20855c06-e2b5-4f84-b366-218d07130558 method=POST path=/members/ status=200 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/members/ "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=b07f3697-49b6-44c5-b9ab-e5da4a09c83f method=POST path=/members status=307 duration_ms=0
+INFO:httpx:HTTP Request: POST http://testserver/members "HTTP/1.1 307 Temporary Redirect"
+INFO:hsr-bms:request_id=eecf5ac6-5dfe-410c-8a62-b14e4c9d2fe2 method=POST path=/members/ status=200 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/members/ "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=eb9b887f-ee2e-41b2-99e6-d543422099bc method=POST path=/members status=307 duration_ms=0
+INFO:httpx:HTTP Request: POST http://testserver/members "HTTP/1.1 307 Temporary Redirect"
+INFO:hsr-bms:request_id=541a2e0b-e998-48a3-bcf7-473f6451932f method=POST path=/members/ status=200 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/members/ "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=a9438727-e572-4f01-acd7-bec193b40da7 method=POST path=/members status=307 duration_ms=0
+INFO:httpx:HTTP Request: POST http://testserver/members "HTTP/1.1 307 Temporary Redirect"
+INFO:hsr-bms:request_id=3bc0ded4-5a0b-4c4f-ac66-dcb16984bf12 method=POST path=/members/ status=200 duration_ms=12
+INFO:httpx:HTTP Request: POST http://testserver/members/ "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=0430be55-6714-42eb-9b7e-6fae66ffee69 method=POST path=/members status=307 duration_ms=0
+INFO:httpx:HTTP Request: POST http://testserver/members "HTTP/1.1 307 Temporary Redirect"
+INFO:hsr-bms:request_id=89cc4ddb-05ca-4a91-8d08-cb8ba8d0f35f method=POST path=/members/ status=200 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/members/ "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=307bf594-acfa-4364-b62a-d5bebd33c9a3 method=POST path=/members status=307 duration_ms=0
+INFO:httpx:HTTP Request: POST http://testserver/members "HTTP/1.1 307 Temporary Redirect"
+INFO:hsr-bms:request_id=617c2692-c351-4e82-976c-9a3a3b524e34 method=POST path=/members/ status=200 duration_ms=15
+INFO:httpx:HTTP Request: POST http://testserver/members/ "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=8066bd14-5b70-48e8-a6c7-79779015f609 method=POST path=/members status=307 duration_ms=0
+INFO:httpx:HTTP Request: POST http://testserver/members "HTTP/1.1 307 Temporary Redirect"
+INFO:hsr-bms:request_id=03d63395-82c6-4c80-ac88-3b8ba154f210 method=POST path=/members/ status=200 duration_ms=11
+INFO:httpx:HTTP Request: POST http://testserver/members/ "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=be9264d9-22ef-46c4-985f-3b8bf00d97f5 method=POST path=/members status=307 duration_ms=0
+INFO:httpx:HTTP Request: POST http://testserver/members "HTTP/1.1 307 Temporary Redirect"
+INFO:hsr-bms:request_id=a4e7bc05-e74f-4e00-92c4-726ae5988fe8 method=POST path=/members/ status=200 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/members/ "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=27e21ed1-2d90-4336-9a70-e8c7d91d946e method=POST path=/members status=307 duration_ms=0
+INFO:httpx:HTTP Request: POST http://testserver/members "HTTP/1.1 307 Temporary Redirect"
+INFO:hsr-bms:request_id=0a0a9960-066d-49a5-834c-1fab85f0f4e6 method=POST path=/members/ status=200 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/members/ "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=733f39c8-e7e6-48bc-94ef-6f66a95b845f method=GET path=/sessions/active status=200 duration_ms=11
+INFO:httpx:HTTP Request: GET http://testserver/sessions/active "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=015ea94e-b62a-4a76-93bc-513fe1617bc6 method=POST path=/sessions/start status=200 duration_ms=27
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=1389b514-111e-4580-8ecb-89623ce4b41c method=GET path=/sessions/quote/t2 status=200 duration_ms=26
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t2 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=b580d228-e2cd-44f7-a478-355aa13e094d method=POST path=/sessions/stop/t2 status=200 duration_ms=43
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t2?payment_method=Cash&session_key=t2%3A718e7050419d46a29a35f7829a000a14 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=adcf56ad-b0ef-43cc-8def-6f7a51412b96 method=POST path=/sessions/stop/t2 status=200 duration_ms=19
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t2?payment_method=Cash&session_key=t2%3A718e7050419d46a29a35f7829a000a14 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=94885cf3-6c65-4c33-bac5-e7d9773b04fd method=GET path=/reports/history status=200 duration_ms=16
+INFO:httpx:HTTP Request: GET http://testserver/reports/history "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=4e3003fd-c272-4792-b1e6-685d99ec7c3f method=POST path=/auth/login status=200 duration_ms=389
+INFO:httpx:HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=c809ddd8-8a70-4405-a5d3-7351f5d16e3c method=POST path=/sessions/start status=200 duration_ms=20
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=69b7acad-19d8-49b7-91dd-5b62eddc1362 method=GET path=/sessions/quote/t4 status=403 duration_ms=12
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t4?discount_type=percent_5 "HTTP/1.1 403 Forbidden"
+INFO:hsr-bms:request_id=00fba082-9f65-48d6-bd28-1d0760387011 method=POST path=/sessions/stop/t4 status=200 duration_ms=24
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t4?payment_method=Cash "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=c01dba19-e0c0-4f58-ae01-649aef2414fa method=POST path=/sessions/start status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=3bcb0bfe-7f5e-4952-9916-46e42323689d method=GET path=/sessions/quote/t2 status=200 duration_ms=11
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t2 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=25cd84a4-2e30-422c-897b-8245af7ae6d0 method=POST path=/sessions/transfer/t2 status=200 duration_ms=23
+INFO:httpx:HTTP Request: POST http://testserver/sessions/transfer/t2 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=b9a8f58f-d758-4fc9-9536-c13b166a77d5 method=GET path=/sessions/active status=200 duration_ms=14
+INFO:httpx:HTTP Request: GET http://testserver/sessions/active "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=087b5eb9-2245-4a6d-82d8-2d0b6dcda3bd method=GET path=/sessions/quote/t4 status=200 duration_ms=13
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t4 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=8bdca95a-7d9b-4ffc-8f36-a75b914b41c5 method=POST path=/sessions/t4/food status=200 duration_ms=18
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t4/food "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=9a1b2aae-ecbe-4908-a84b-3e218e630560 method=POST path=/sessions/t4/food status=200 duration_ms=15
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t4/food "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=9ea01aa2-f603-4e23-a2ca-32c40c11fc40 method=POST path=/sessions/stop/t4 status=200 duration_ms=24
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t4?payment_method=Cash&session_key=t2%3Af4d36b8a48234f2abd48a6af3b61adec "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=b973890a-f04d-4dff-851b-9b0b6bffd052 method=POST path=/sessions/stop/t4 status=200 duration_ms=12
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t4?payment_method=Cash&session_key=t2%3Af4d36b8a48234f2abd48a6af3b61adec "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=a1f76928-2205-48c1-aaca-0222aa85b5d2 method=POST path=/sessions/start status=200 duration_ms=17
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=e57220e5-dc43-4233-82f6-b724b71e720f method=POST path=/sessions/t1/food status=200 duration_ms=14
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/food "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=084adc9e-a8f0-4957-b69e-10f9fe9e3967 method=POST path=/sessions/t1/food status=200 duration_ms=14
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/food "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=9f6fa9c5-fc92-461e-ab27-deb5c53c599f method=POST path=/sessions/t1/notes status=200 duration_ms=11
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t1/notes "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=198445dc-ff3f-441a-b7ea-e0266f7cab76 method=POST path=/sessions/stop/t1 status=200 duration_ms=23
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t1?payment_method=Cash "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=aa1b018d-1d83-4035-9290-82a923611962 method=POST path=/sessions/start status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=9497da60-bd9f-45c3-aa9b-a20ffbd3abf8 method=POST path=/sessions/t3/food status=200 duration_ms=15
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t3/food "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=f001be29-11a1-414f-9938-3e115de9e6ec method=POST path=/sessions/t3/food status=200 duration_ms=14
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t3/food "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=08ed5d53-f486-4401-b5fb-9ba15f6d213c method=POST path=/sessions/stop/t3 status=200 duration_ms=23
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t3?payment_method=UPI "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=64e4f0d1-9d12-409e-9f91-69195d1a7363 method=POST path=/sessions/start status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=4fc6ef1f-6725-4678-ae01-3623c867f76e method=POST path=/sessions/pause/t5 status=200 duration_ms=31
+INFO:httpx:HTTP Request: POST http://testserver/sessions/pause/t5 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=a2b89c8b-58c0-4c7f-9f2b-73def50ca9be method=POST path=/sessions/pause/t5 status=200 duration_ms=18
+INFO:httpx:HTTP Request: POST http://testserver/sessions/pause/t5 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=68d9682b-4cb4-43ff-a89b-73be3fca4ea6 method=POST path=/sessions/t5/food status=200 duration_ms=16
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t5/food "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=7e992f4c-f4d9-4b5b-9351-f5030e718b61 method=POST path=/sessions/t5/food status=200 duration_ms=14
+INFO:httpx:HTTP Request: POST http://testserver/sessions/t5/food "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=9231c000-f3fa-42a3-bcb1-258d62d82423 method=GET path=/sessions/quote/t5 status=200 duration_ms=12
+INFO:httpx:HTTP Request: GET http://testserver/sessions/quote/t5?payment_method=Cash "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=bdc9d291-624b-4016-8040-3f6867f8d28b method=POST path=/sessions/stop/t5 status=200 duration_ms=23
+INFO:httpx:HTTP Request: POST http://testserver/sessions/stop/t5?payment_method=Cash&payer_name=Ishaan+Verma "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=e22264d0-bee1-4fb6-b944-39c31baa4be8 method=GET path=/reports/history status=200 duration_ms=10
+INFO:httpx:HTTP Request: GET http://testserver/reports/history "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=1d47c5ed-d586-4513-a329-449a5cefc0c8 method=GET path=/sessions/events/t5 status=200 duration_ms=53
+INFO:httpx:HTTP Request: GET http://testserver/sessions/events/t5 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=579c0d42-5848-4e61-9d7c-667c99990cd6 method=POST path=/food/order status=200 duration_ms=19
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=c6375116-f881-45db-88fd-4364ea932422 method=POST path=/waitlist status=200 duration_ms=19
+INFO:httpx:HTTP Request: POST http://testserver/waitlist "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=7d2137bd-65b9-4750-8a8a-83aae843e76e method=POST path=/waitlist/1/seat status=200 duration_ms=11
+INFO:httpx:HTTP Request: POST http://testserver/waitlist/1/seat "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=c51fc26e-1693-4b25-bfbe-513e77a4ed42 method=POST path=/bookings status=200 duration_ms=18
+INFO:httpx:HTTP Request: POST http://testserver/bookings "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=4c75e906-ea67-4691-9907-ce6d52c7fba4 method=DELETE path=/bookings/4 status=200 duration_ms=12
+INFO:httpx:HTTP Request: DELETE http://testserver/bookings/4 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=2e99d7fe-bdb4-4082-a8b0-557688def829 method=POST path=/sessions/start status=400 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 400 Bad Request"
+INFO:hsr-bms:request_id=456533be-5b74-40d0-b4d1-91f3a2f8a465 method=POST path=/food/order status=400 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 400 Bad Request"
+INFO:hsr-bms:request_id=fac327ce-9465-4e39-96d9-304044be372b method=POST path=/sessions/start status=400 duration_ms=9
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 400 Bad Request"
+INFO:hsr-bms:request_id=e9d938d3-01ce-4091-a8bf-bf13212f1a95 method=POST path=/food/order status=422 duration_ms=8
+INFO:httpx:HTTP Request: POST http://testserver/food/order "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=9130bc4b-7595-4ac5-b981-b71fa9067eb8 method=POST path=/sessions/maintenance/t5 status=200 duration_ms=12
+INFO:httpx:HTTP Request: POST http://testserver/sessions/maintenance/t5 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=d553f8e4-d5f0-4fda-a572-0d275c4632fd method=POST path=/sessions/start status=400 duration_ms=12
+INFO:httpx:HTTP Request: POST http://testserver/sessions/start "HTTP/1.1 400 Bad Request"
+INFO:hsr-bms:request_id=25b1a6bd-e7eb-412d-85f7-1f57b49926bc method=DELETE path=/sessions/maintenance/t5 status=200 duration_ms=10
+INFO:httpx:HTTP Request: DELETE http://testserver/sessions/maintenance/t5 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=874f959b-ba10-4aff-9218-910167b1bd64 method=GET path=/reports/summary status=200 duration_ms=29
+INFO:httpx:HTTP Request: GET http://testserver/reports/summary "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=35327809-d3c7-4dbc-948e-44052fa18880 method=GET path=/reports/history status=200 duration_ms=11
+INFO:httpx:HTTP Request: GET http://testserver/reports/history "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=5f8f6eae-29d6-4772-a5c8-9b784b25ea30 method=GET path=/reports/analytics status=200 duration_ms=10
+INFO:httpx:HTTP Request: GET http://testserver/reports/analytics "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=93d46a9a-2edd-4e99-be9c-0e37fc75be3c method=GET path=/reports/top-customers status=200 duration_ms=9
+INFO:httpx:HTTP Request: GET http://testserver/reports/top-customers?period=all "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=bf09d11b-8e17-40d0-ae7d-b78e85f1ffb8 method=GET path=/reports/table-utilization status=200 duration_ms=9
+INFO:httpx:HTTP Request: GET http://testserver/reports/table-utilization "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=794ff5db-3b85-4ca2-8ad8-b5db309b2dcf method=GET path=/reports/closing-report status=200 duration_ms=32
+INFO:httpx:HTTP Request: GET http://testserver/reports/closing-report "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=f80bc7c3-f4fd-48a3-ada6-0643d5d90799 method=GET path=/reports/closing-insights status=200 duration_ms=15
+INFO:httpx:HTTP Request: GET http://testserver/reports/closing-insights "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=34b49d09-6896-4fcb-aaba-b580f9615f2c method=GET path=/food/orders status=200 duration_ms=12
+INFO:httpx:HTTP Request: GET http://testserver/food/orders "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=64951613-4981-49c6-9195-e1699a3ba100 method=GET path=/food/stats status=200 duration_ms=14
+INFO:httpx:HTTP Request: GET http://testserver/food/stats "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=aa3d957d-fedb-4590-a67d-74157f31a38d method=GET path=/members status=307 duration_ms=0
+INFO:httpx:HTTP Request: GET http://testserver/members "HTTP/1.1 307 Temporary Redirect"
+INFO:hsr-bms:request_id=5d84cbf6-3551-4c83-b781-1668020ee4a6 method=GET path=/members/ status=200 duration_ms=10
+INFO:httpx:HTTP Request: GET http://testserver/members/ "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=45932fc1-78f5-438f-b3f3-ae3fafa10ca3 method=GET path=/members/duplicates status=200 duration_ms=13
+INFO:httpx:HTTP Request: GET http://testserver/members/duplicates "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=06848b47-55be-4ef7-b0f5-6aac997cd3d4 method=GET path=/settings/rates status=200 duration_ms=12
+INFO:httpx:HTTP Request: GET http://testserver/settings/rates "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=b36d171a-69f1-46b2-819a-9e8d6c25d29a method=GET path=/settings/menu status=200 duration_ms=10
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=493b36ce-0622-4199-9951-7d52d929275b method=GET path=/sessions/active status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/sessions/active "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=31f58b29-e9e5-442f-bd2e-e398e20080bd method=GET path=/bookings status=200 duration_ms=10
+INFO:httpx:HTTP Request: GET http://testserver/bookings "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=44286a4d-c640-4f23-af8d-29d2aba5ff7b method=GET path=/waitlist status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/waitlist "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=753236b3-1826-4e0b-a944-f48666b5a44d method=GET path=/reports/export status=200 duration_ms=10
+INFO:httpx:HTTP Request: GET http://testserver/reports/export?period=all "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=f5256fa8-47cb-49c4-a1c7-425beb6928a4 method=GET path=/sessions/active status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/sessions/active "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=2c3b66ce-a9a0-4a63-9040-68883c3d8e42 method=GET path=/sessions/active status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/sessions/active "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=f4edc918-2edb-4016-be97-acaff5efc49e method=GET path=/reports/closing-report status=200 duration_ms=23
+INFO:httpx:HTTP Request: GET http://testserver/reports/closing-report "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=71d52b69-770e-4ff0-a484-2dbb92742fe7 method=POST path=/reports/day-close status=200 duration_ms=35
+INFO:httpx:HTTP Request: POST http://testserver/reports/day-close "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=f7b0d0fc-a0b6-4688-8ee0-ff2f33cbb83f method=POST path=/reports/day-close status=409 duration_ms=9
+INFO:httpx:HTTP Request: POST http://testserver/reports/day-close "HTTP/1.1 409 Conflict"
+INFO:hsr-bms:request_id=d42d6cba-6691-42fe-a513-2723760a956b method=GET path=/sessions/active status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/sessions/active "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=edc8b240-2a15-45ef-a570-1304005f74a6 method=GET path=/reports/history status=200 duration_ms=10
+INFO:httpx:HTTP Request: GET http://testserver/reports/history "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=18edb3c2-7319-4cae-ad9a-8429bcb14916 method=GET path=/reports/summary status=200 duration_ms=21
+INFO:httpx:HTTP Request: GET http://testserver/reports/summary "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=d7553e25-5d0b-4576-8154-e13f07052c74 method=GET path=/members status=307 duration_ms=0
+INFO:httpx:HTTP Request: GET http://testserver/members "HTTP/1.1 307 Temporary Redirect"
+INFO:hsr-bms:request_id=fc0465c0-ee7e-4154-b73a-ea4cdc478bca method=GET path=/members/ status=200 duration_ms=13
+INFO:httpx:HTTP Request: GET http://testserver/members/ "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=38d734be-a39e-4ec9-89c6-9f057892a054 method=GET path=/food/orders status=200 duration_ms=9
+INFO:httpx:HTTP Request: GET http://testserver/food/orders "HTTP/1.1 200 OK"
+SOAK_TEST_RESULT=PASS
+elapsed_seconds=2.3
+cycles=1
+requests=87
+sessions_closed=3
+ledger_checks=3
+transactions=6
+food_orders=1
+members=12
+active_sessions_left=0
+summary_sale=631
+avg_latency_ms=18.5
+p95_latency_ms=33.5

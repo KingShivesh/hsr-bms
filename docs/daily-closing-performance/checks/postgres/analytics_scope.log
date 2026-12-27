@@ -1,0 +1,53 @@
+/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+INFO:hsr-bms:request_id=9d4026e1-e5fe-4c08-a7e6-0b89170f3dfb method=GET path=/reports/export status=200 duration_ms=16
+INFO:httpx:HTTP Request: GET http://testserver/reports/export?period=all&from_date=2026-12-27&to_date=2026-12-27 "HTTP/1.1 200 OK"
+.INFO:hsr-bms:request_id=ac08951c-0442-44b6-8086-5a113ca9dc98 method=GET path=/reports/history status=422 duration_ms=6
+INFO:httpx:HTTP Request: GET http://testserver/reports/history?from_date=2026-12-19 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=c2ec4ef3-ae8c-48d7-bed2-586b726d22df method=GET path=/reports/dashboard status=422 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/reports/dashboard?from_date=2026-12-19 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=fd2567a8-a2cf-4d02-8d7f-d552923fda28 method=GET path=/reports/export status=422 duration_ms=6
+INFO:httpx:HTTP Request: GET http://testserver/reports/export?from_date=2026-12-19 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=16cd016b-6937-49b6-906e-6104637dbbc4 method=GET path=/reports/top-customers status=422 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/reports/top-customers?from_date=2026-12-19 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=8cab79cc-87d0-4c46-aa2d-864349474d90 method=GET path=/reports/table-utilization status=422 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/reports/table-utilization?from_date=2026-12-19 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=27f4f174-ca1f-48b3-93a8-e81cce666387 method=GET path=/reports/advanced-analytics status=422 duration_ms=6
+INFO:httpx:HTTP Request: GET http://testserver/reports/advanced-analytics?from_date=2026-12-19 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=4808ac55-709e-4108-b59a-3b8ea6fcdf14 method=GET path=/reports/shifts status=422 duration_ms=6
+INFO:httpx:HTTP Request: GET http://testserver/reports/shifts?from_date=2026-12-19 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=78ac4cab-5655-43f2-b25a-ee19ccb8af92 method=GET path=/food/orders status=422 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/food/orders?from_date=2026-12-19 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=3d9a961d-298d-47de-ba44-ac33b287f268 method=GET path=/food/stats status=422 duration_ms=6
+INFO:httpx:HTTP Request: GET http://testserver/food/stats?from_date=2026-12-19 "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=054781d7-d371-46ba-8076-2b40f51d0a16 method=GET path=/operations/audit-logs status=422 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/operations/audit-logs?from_date=2026-12-19 "HTTP/1.1 422 Unprocessable Entity"
+.INFO:hsr-bms:request_id=599a06c2-7f8e-4e13-bb9c-54c57d99866a method=GET path=/reports/dashboard status=200 duration_ms=37
+INFO:httpx:HTTP Request: GET http://testserver/reports/dashboard?from_date=2026-12-26&to_date=2026-12-27 "HTTP/1.1 200 OK"
+.INFO:hsr-bms:request_id=8b106e89-92eb-4328-baab-53a406b779b0 method=GET path=/reports/history status=200 duration_ms=10
+INFO:httpx:HTTP Request: GET http://testserver/reports/history?from_date=2026-12-27&to_date=2026-12-27 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=c0277314-9b95-4b14-98f3-99ac1a99f085 method=GET path=/food/orders status=200 duration_ms=9
+INFO:httpx:HTTP Request: GET http://testserver/food/orders?from_date=2026-12-27&to_date=2026-12-27 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=751417a7-383a-4f16-9536-2b10635beff8 method=GET path=/reports/dashboard status=200 duration_ms=22
+INFO:httpx:HTTP Request: GET http://testserver/reports/dashboard?from_date=2026-12-27&to_date=2026-12-27 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=632ac2e8-88e1-4588-9ba7-785532a4abe2 method=GET path=/reports/summary status=200 duration_ms=22
+INFO:httpx:HTTP Request: GET http://testserver/reports/summary?from_date=2026-12-27&to_date=2026-12-27 "HTTP/1.1 200 OK"
+.INFO:hsr-bms:request_id=51f2548f-b61e-454e-a702-b1f029def01c method=GET path=/reports/shifts status=200 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/reports/shifts?from_date=2026-12-27&to_date=2026-12-27 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=4ca12183-ca30-4af3-a94c-99ab9ee5977b method=GET path=/reports/shifts status=403 duration_ms=5
+INFO:httpx:HTTP Request: GET http://testserver/reports/shifts "HTTP/1.1 403 Forbidden"
+.INFO:hsr-bms:request_id=ae3f54c5-172c-449b-aa24-544a99d737e0 method=GET path=/reports/table-utilization status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/reports/table-utilization?from_date=2026-12-27&to_date=2026-12-27 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=3da6bb1d-bf56-4143-bbb0-d5e956c20498 method=GET path=/reports/top-customers status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/reports/top-customers?from_date=2026-12-27&to_date=2026-12-27 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=2a45087c-07e5-4137-9967-0ec3d79c90b6 method=GET path=/food/stats status=200 duration_ms=9
+INFO:httpx:HTTP Request: GET http://testserver/food/stats?from_date=2026-12-27&to_date=2026-12-27 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=847aad94-665e-4e64-9cbb-9ef82168c5c4 method=GET path=/reports/advanced-analytics status=200 duration_ms=9
+INFO:httpx:HTTP Request: GET http://testserver/reports/advanced-analytics?from_date=2026-12-27&to_date=2026-12-27 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=1491e7c6-4562-4b38-bc6a-4893266dd203 method=GET path=/reports/closing-insights status=200 duration_ms=19
+INFO:httpx:HTTP Request: GET http://testserver/reports/closing-insights?from_date=2026-12-27&to_date=2026-12-27 "HTTP/1.1 200 OK"
+..
+----------------------------------------------------------------------
+Ran 7 tests in 0.730s
+
+OK

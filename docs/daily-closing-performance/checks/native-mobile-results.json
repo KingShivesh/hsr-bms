@@ -1,0 +1,37 @@
+{
+  "method": "Chrome native responsive device toolbar, operated through computer-use UI. 375/414 CSS px; 844 CSS px viewport height. Screenshots captured by built-in full-size capture at 2x device pixels.",
+  "results": [
+    {
+      "theme": "dark",
+      "cssWidth": 375,
+      "pixelWidth": 750,
+      "pixelHeight": 7238,
+      "file": "screenshots/mobile-after-dark-375.png",
+      "viewportConfirmedBy": "Chrome responsive toolbar 375 x 844 and 2x screenshot width"
+    },
+    {
+      "theme": "light",
+      "cssWidth": 375,
+      "pixelWidth": 750,
+      "pixelHeight": 7238,
+      "file": "screenshots/mobile-after-light-375.png",
+      "viewportConfirmedBy": "Chrome responsive toolbar and 2x screenshot width"
+    },
+    {
+      "theme": "light",
+      "cssWidth": 414,
+      "pixelWidth": 828,
+      "pixelHeight": 7158,
+      "file": "screenshots/mobile-after-light-414.png",
+      "viewportConfirmedBy": "Chrome responsive toolbar and 2x screenshot width"
+    },
+    {
+      "theme": "dark",
+      "cssWidth": 414,
+      "pixelWidth": 828,
+      "pixelHeight": 7158,
+      "file": "screenshots/mobile-after-dark-414.png",
+      "viewportConfirmedBy": "Chrome responsive toolbar and 2x screenshot width"
+    }
+  ]
+}

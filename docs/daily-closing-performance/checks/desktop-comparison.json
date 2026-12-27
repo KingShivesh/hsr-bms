@@ -1,0 +1,40 @@
+[
+  {
+    "stage": "before",
+    "theme": "light",
+    "clientWidth": 1270,
+    "innerWidth": 1280,
+    "scrollWidth": 1270,
+    "file": "screenshots/desktop-before-light-pending.jpg"
+  },
+  {
+    "stage": "after",
+    "theme": "light",
+    "clientWidth": 1270,
+    "innerWidth": 1280,
+    "scrollWidth": 1270,
+    "file": "screenshots/desktop-after-light-pending.jpg",
+    "contrastMinimum": 4.86,
+    "contrastViolations": 0,
+    "contrastUnknown": []
+  },
+  {
+    "stage": "before",
+    "theme": "dark",
+    "clientWidth": 1270,
+    "innerWidth": 1280,
+    "scrollWidth": 1270,
+    "file": "screenshots/desktop-before-dark-pending.jpg"
+  },
+  {
+    "stage": "after",
+    "theme": "dark",
+    "clientWidth": 1270,
+    "innerWidth": 1280,
+    "scrollWidth": 1270,
+    "file": "screenshots/desktop-after-dark-pending.jpg",
+    "contrastMinimum": 6.13,
+    "contrastViolations": 0,
+    "contrastUnknown": []
+  }
+]

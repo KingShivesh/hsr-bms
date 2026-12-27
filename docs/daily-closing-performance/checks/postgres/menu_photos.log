@@ -1,0 +1,233 @@
+/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_bad_file_never_erases_existing_photo (__main__.MenuPhotoTests.test_bad_file_never_erases_existing_photo) ... INFO:hsr-bms:request_id=1a7c3b09-a92e-41be-a88e-d3a6b59b66ca method=GET path=/settings/menu status=200 duration_ms=17
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=44ae822b-b965-4fc2-90fd-b6fce17583f6 method=PUT path=/settings/menu/218/photo status=200 duration_ms=3559
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/218/photo "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=71d70b99-241d-4c56-a259-29d5eb0676d4 method=GET path=/settings/menu status=200 duration_ms=16
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=baac8fca-0d32-4e0b-9401-de8f885998ac method=PUT path=/settings/menu/218/photo status=422 duration_ms=18
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/218/photo "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=b891d912-c5a1-4acf-886c-bb0e1d4a90ee method=GET path=/settings/menu status=200 duration_ms=10
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=319df69c-52ae-492c-b2ec-d2cd8e3527d3 method=PUT path=/settings/menu/218/photo status=422 duration_ms=11
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/218/photo "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=97c4366b-ebde-4648-8d00-eb9e5e61577d method=GET path=/settings/menu status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=57d903ac-73f3-43b1-8773-06964f0ea8ae method=PUT path=/settings/menu/218/photo status=422 duration_ms=11
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/218/photo "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=f633bab4-343c-4597-80f6-230c8c115e29 method=GET path=/settings/menu status=200 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=e9bbbbd1-4424-458f-a47c-d9d1bc808f50 method=PUT path=/settings/menu/218/photo status=422 duration_ms=11
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/218/photo "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=70c29798-022a-49da-9340-0f76d4e63425 method=GET path=/settings/menu status=200 duration_ms=9
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+ok
+test_concurrent_upload_only_one_wins (__main__.MenuPhotoTests.test_concurrent_upload_only_one_wins) ... INFO:hsr-bms:request_id=c9c9765d-9e6b-4be1-a030-b41d7f1f70bb method=GET path=/settings/menu status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=298eab55-7ada-4c4b-b9e2-6f9e790669ff method=PUT path=/settings/menu/219/photo status=200 duration_ms=28
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/219/photo "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=846ff558-606f-4ea2-9302-bfaa7f8dd45f method=PUT path=/settings/menu/219/photo status=409 duration_ms=32
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/219/photo "HTTP/1.1 409 Conflict"
+ok
+test_expired_orphans_pruned_but_never_attached_photos (__main__.MenuPhotoTests.test_expired_orphans_pruned_but_never_attached_photos) ... INFO:hsr-bms:request_id=0ce1c2b9-96ac-4967-91e9-3fe97b775155 method=GET path=/settings/menu status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=e70705c2-1915-4a65-ab02-db2efc188c36 method=PUT path=/settings/menu/220/photo status=200 duration_ms=26
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/220/photo "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=af3e3e51-be44-4cd3-9f4d-944b101b424c method=GET path=/settings/menu status=200 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=f4e21879-cba3-40c0-8f8e-af9ed56022ec method=PUT path=/settings/menu/220/photo status=409 duration_ms=21
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/220/photo "HTTP/1.1 409 Conflict"
+INFO:hsr-bms:request_id=8c26e122-4bb9-4449-8e57-1be4f4af542b method=GET path=/settings/menu status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=55bf14d6-723c-4211-a958-032d117fa97e method=PUT path=/settings/menu/220/photo status=200 duration_ms=12
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/220/photo "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=8d5883ca-f029-49ae-9a76-eae4b9d797b2 method=GET path=/settings/menu status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=0265b744-5a24-41c9-ab39-dd3b71181c25 method=PUT path=/settings/menu/220/photo status=200 duration_ms=24
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/220/photo "HTTP/1.1 200 OK"
+ok
+test_failed_commit_rolls_back_photo_replacement (__main__.MenuPhotoTests.test_failed_commit_rolls_back_photo_replacement) ... INFO:hsr-bms:request_id=0da69ff9-3231-4b3a-9557-f0decc90e042 method=GET path=/settings/menu status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=14db48a5-1aba-4b40-8ea9-fd2211b78447 method=PUT path=/settings/menu/221/photo status=200 duration_ms=25
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/221/photo "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=8c936946-ff07-4dea-818c-ff21336d6973 method=GET path=/settings/menu status=200 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+ERROR:hsr-bms:request_id=2086398e-701c-442c-bd69-a0593ec2164e method=PUT path=/settings/menu/221/photo status=500 duration_ms=23
+Traceback (most recent call last):
+  File "/private/tmp/hsr-stage1a/backend/main.py", line 102, in add_security_headers
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/middleware/base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/middleware/cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/middleware/cors.py", line 149, in simple_response
+    await self.app(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/routing.py", line 697, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 3151, in app
+    await route.handle(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 2035, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 3240, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 2066, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 1387, in handle
+    await effective_context.app(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 180, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 166, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 770, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/routing.py", line 391, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/starlette/concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "/private/tmp/hsr-closing-venv/lib/python3.13/site-packages/fastapi/telemetry/_api.py", line 251, in _run_sync_endpoint
+    return function(**arguments)
+  File "/private/tmp/hsr-stage1a/backend/routers/menu_photos.py", line 55, in change_photo
+    db.commit()
+    ~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1228, in _execute_mock_call
+    raise effect
+RuntimeError: QA failed write
+INFO:hsr-bms:request_id=2086398e-701c-442c-bd69-a0593ec2164e method=PUT path=/settings/menu/221/photo status=500 duration_ms=31
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/221/photo "HTTP/1.1 500 Internal Server Error"
+INFO:hsr-bms:request_id=ac5cff00-7328-414c-891b-910e6104d602 method=GET path=/settings/menu status=200 duration_ms=9
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+ok
+test_invalid_action_fields_and_unknown_resources (__main__.MenuPhotoTests.test_invalid_action_fields_and_unknown_resources) ... INFO:hsr-bms:request_id=ec36d649-ae50-4a81-bfdd-35ef4e6ddfe4 method=GET path=/settings/menu status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=58a28d70-122a-45e1-ac03-8b259c04a0e5 method=PUT path=/settings/menu/222/photo status=422 duration_ms=9
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/222/photo "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=5e1455d2-0a1a-435d-9945-aa054772713e method=PUT path=/settings/menu/222/photo status=422 duration_ms=9
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/222/photo "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=0ea0a253-0916-4511-8557-bbdbb07519e7 method=PUT path=/settings/menu/222/photo status=422 duration_ms=8
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/222/photo "HTTP/1.1 422 Unprocessable Entity"
+INFO:hsr-bms:request_id=0e7a4a1c-6da3-4915-ba60-ed3e4460479b method=PUT path=/settings/menu/999999/photo status=404 duration_ms=9
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/999999/photo "HTTP/1.1 404 Not Found"
+INFO:hsr-bms:request_id=457ff25c-c7ca-4efb-90b2-c75856999eab method=GET path=/settings/photos/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa status=404 duration_ms=9
+INFO:httpx:HTTP Request: GET http://testserver/settings/photos/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa "HTTP/1.1 404 Not Found"
+ok
+test_permissions_and_no_public_images (__main__.MenuPhotoTests.test_permissions_and_no_public_images) ... INFO:hsr-bms:request_id=0be7943e-99b3-41f0-83e3-d267cb493e8b method=GET path=/settings/menu status=200 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=1ea435f3-5cd2-4d4e-ac93-1cf508a97bbc method=PUT path=/settings/menu/223/photo status=200 duration_ms=23
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/223/photo "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=75cf5a34-ddc1-428a-83f4-27e67760e9e0 method=GET path=/settings/menu status=200 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=b30d070f-afba-4e89-a868-d08ac3a65798 method=GET path=/settings/photos/ef64ab95f9134d9aae0f89b09fe34207 status=200 duration_ms=6
+INFO:httpx:HTTP Request: GET http://testserver/settings/photos/ef64ab95f9134d9aae0f89b09fe34207 "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=b26fb479-15f7-46ef-a3bb-47a4c497034e method=PUT path=/settings/menu/223/photo status=403 duration_ms=7
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/223/photo "HTTP/1.1 403 Forbidden"
+INFO:hsr-bms:request_id=75837acb-c598-498c-a6b8-8c1cd3400eaa method=GET path=/settings/photos/ef64ab95f9134d9aae0f89b09fe34207 status=401 duration_ms=1
+INFO:httpx:HTTP Request: GET http://testserver/settings/photos/ef64ab95f9134d9aae0f89b09fe34207 "HTTP/1.1 401 Unauthorized"
+ok
+test_photo_follows_id_on_rename_and_delete_undo (__main__.MenuPhotoTests.test_photo_follows_id_on_rename_and_delete_undo) ... INFO:hsr-bms:request_id=7bdc1353-0510-4b54-b61c-dff395bc7ddd method=GET path=/settings/menu status=200 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=e7aeb9da-3f66-4301-987e-1938e0e02a0e method=PUT path=/settings/menu/224/photo status=200 duration_ms=24
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/224/photo "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=57db64e0-ebcc-4eaf-be51-d6aa68be7051 method=POST path=/settings/menu/update status=200 duration_ms=11
+INFO:httpx:HTTP Request: POST http://testserver/settings/menu/update "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=eeb6d324-3ac1-4ae6-ac90-65a076e7ab7f method=GET path=/settings/menu status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=2b1aefa8-1d08-4460-928d-39e8fc407d1d method=DELETE path=/settings/menu/QA Renamed Tea status=200 duration_ms=13
+INFO:httpx:HTTP Request: DELETE http://testserver/settings/menu/QA%20Renamed%20Tea "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=958f371b-74a2-4110-864c-d587e9d6d487 method=POST path=/settings/menu status=200 duration_ms=10
+INFO:httpx:HTTP Request: POST http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=c7830110-c9bd-4ced-89a9-1c78f59b638f method=GET path=/settings/menu status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=32902a93-6af0-4bfb-af13-00e788a26178 method=POST path=/settings/menu/restore status=200 duration_ms=13
+INFO:httpx:HTTP Request: POST http://testserver/settings/menu/restore "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=f12bf230-3d6c-40dc-a03b-bc2692be7682 method=GET path=/settings/menu status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+ok
+test_postgres_table_has_rls (__main__.MenuPhotoTests.test_postgres_table_has_rls) ... ok
+test_replacement_cas_and_remove_undo (__main__.MenuPhotoTests.test_replacement_cas_and_remove_undo) ... INFO:hsr-bms:request_id=0da715de-9027-43d6-b953-67b2d84c5027 method=GET path=/settings/menu status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=4313a750-617a-4035-b3d3-772f7aa9ff16 method=PUT path=/settings/menu/228/photo status=200 duration_ms=26
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/228/photo "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=2e66eec7-60f8-4483-841d-44c51de5d01a method=GET path=/settings/menu status=200 duration_ms=7
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=f9e721c9-38ce-4b7e-99b6-6f282fb682b2 method=PUT path=/settings/menu/228/photo status=409 duration_ms=11
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/228/photo "HTTP/1.1 409 Conflict"
+INFO:hsr-bms:request_id=6d5fc0f8-70ad-4396-9b8a-309cc353b712 method=GET path=/settings/menu status=200 duration_ms=10
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=bc8f31f4-d911-4ac9-8ebd-6c32b233414f method=PUT path=/settings/menu/228/photo status=200 duration_ms=28
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/228/photo "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=0ba68dd3-79d8-4d2d-9904-9bb4fbfaf50b method=GET path=/settings/menu status=200 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=4cc0d402-563d-469d-badd-fd7c78944569 method=GET path=/settings/menu status=200 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=f094a3fa-c470-467f-890a-90ad46f65c8e method=PUT path=/settings/menu/228/photo status=200 duration_ms=61
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/228/photo "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=54ecedc6-755b-4fbc-a70d-5026019757e4 method=GET path=/settings/menu status=200 duration_ms=11
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=4c5be1d8-995a-49b1-919b-6044f894c53e method=GET path=/settings/menu status=200 duration_ms=11
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=1ece13a8-a74e-49e7-ab08-f8e35e366452 method=PUT path=/settings/menu/228/photo status=200 duration_ms=19
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/228/photo "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=38d0f2bc-2ec6-4a89-8aff-e7e1c93ecf77 method=GET path=/settings/menu status=200 duration_ms=11
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+ok
+test_upload_resize_metadata_and_small_authenticated_response (__main__.MenuPhotoTests.test_upload_resize_metadata_and_small_authenticated_response) ... INFO:hsr-bms:request_id=c962bebb-87d3-44b3-8d89-f48036cbf45a method=GET path=/settings/menu status=200 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=c758442f-8375-40ff-b8a1-56029072f315 method=GET path=/settings/menu status=200 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=fb9abae0-0d88-421e-945c-fdeb33b7ed6c method=PUT path=/settings/menu/229/photo status=200 duration_ms=27
+INFO:httpx:HTTP Request: PUT http://testserver/settings/menu/229/photo "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=3162f880-875a-4f0a-82b1-0c3aaad6251b method=GET path=/settings/menu status=200 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/settings/menu "HTTP/1.1 200 OK"
+INFO:hsr-bms:request_id=dc336f8b-882a-4c91-8f9f-570b9948188a method=GET path=/settings/photos/9904195dfef1420b95b5ca7c3c376d1d status=200 duration_ms=8
+INFO:httpx:HTTP Request: GET http://testserver/settings/photos/9904195dfef1420b95b5ca7c3c376d1d "HTTP/1.1 200 OK"
+ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 5.174s
+
+OK
